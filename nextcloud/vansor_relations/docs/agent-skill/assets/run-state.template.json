@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "profileType": "relations-run-state",
+  "runId": null,
+  "profileId": null,
+  "profileVersion": null,
+  "workspaceId": null,
+  "startedAt": null,
+  "lastCheckpointAt": null,
+  "status": "not-started",
+  "sourceCoverage": [],
+  "candidateDecisions": [],
+  "recordChanges": [],
+  "artifacts": [],
+  "connectorOperations": [],
+  "checks": [],
+  "errors": [],
+  "pendingWork": [],
+  "nextHumanActions": [],
+  "note": "Private supporting file only. Each change includes canonical ID and revision; each artifact includes actual ID/ETag or checksum. No credentials/full email bodies. This file is not a lock or an exactly-once guarantee."
+}

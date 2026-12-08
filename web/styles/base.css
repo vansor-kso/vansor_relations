@@ -1,0 +1,70 @@
+/* Record content styles do not reset Nextcloud's navigation or component internals. */
+:where(.vansor-ui) {
+  font-size: var(--default-font-size, 15px);
+  line-height: 1.6;
+  color: var(--ink);
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, h4, p, ul, dl { margin: 0; }
+  h1 { font-size: 24px; font-weight: 600; line-height: 1.4; }
+  h2 { font-size: 20px; font-weight: 600; line-height: 1.4; }
+  h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  p { line-height: 1.6; }
+  a { color: var(--teal); }
+  button:not(.button-vue), input, select, textarea { font: inherit; }
+  button:not(.button-vue) { cursor: pointer; margin: 0; padding: 0; min-height: 0; width: auto; border: 0; background: transparent; }
+  button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity: .6; }
+  input:not(.input-field__input), select, textarea:not(.input-field__input) { box-sizing: border-box; width: 100%; min-width: 0; border: 1px solid var(--line-strong); border-radius: var(--border-radius, 3px); padding: 8px 10px; min-height: 38px; background: var(--paper); color: var(--ink); margin: 0; }
+  input:focus, select:focus, textarea:focus { outline-color: var(--teal); }
+  input[type='checkbox'] { width: 18px; height: 18px; min-height: 18px; flex: 0 0 18px; padding: 0; accent-color: var(--teal); }
+  textarea { resize: vertical; }
+  svg { flex: 0 0 auto; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th { padding: 12px; color: var(--muted); font-weight: 500; font-size: 13px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  td { padding: 12px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
+  code { font-size: 13px; background: var(--canvas); border-radius: 3px; padding: 2px 4px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  dt, dd { float: none; clear: none; width: auto; min-width: 0; max-width: 100%; margin: 0; padding: 0; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+  button:not(.button-vue):focus-visible, summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .muted, small { color: var(--muted); }
+  .danger-text { color: var(--danger) !important; }
+  .nowrap { white-space: nowrap; }
+  .block { display: block; }
+  .text-left { text-align: left; }
+  .unstyled { border: 0; background: none; padding: 0; color: inherit; }
+  .preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .eyebrow { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .page-heading .eyebrow { display: none; }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: var(--border-radius-pill, 100px); min-height: 44px; padding: 8px 16px; font-size: 14px; font-weight: 600; text-decoration: none; background: var(--paper); color: var(--ink); }
+  .button.primary { color: var(--color-primary-element-text, #fff); background: var(--teal); border-color: var(--teal); }
+  .button.primary:hover:not(:disabled) { background: var(--teal-dark); }
+  .button.subtle:hover:not(:disabled) { background: var(--canvas); }
+  .button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .button.small { min-height: 34px; padding: 5px 12px; }
+  .button-row { display: flex; align-items: center; gap: 8px; }
+  .wrap { flex-wrap: wrap; }
+  .icon-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; border: 0; border-radius: 50%; padding: 0; background: transparent; }
+  .icon-button:hover:not(:disabled) { background: var(--canvas); }
+  .text-button { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 4px 0; color: var(--teal); font-weight: 500; font-size: 14px; line-height: 1.5; }
+  .text-button:hover { text-decoration: underline; }
+  .count-pill, .status-pill { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 100px; color: var(--muted); background: var(--canvas); font-size: 12px; line-height: 1.5; font-weight: 500; }
+  .status-pill { text-transform: capitalize; }
+  .status-pill.active, .status-pill.completed { color: var(--color-success-text, #246a39); background: var(--color-success-light, #e7f2e9); }
+  .status-pill.warning { color: var(--color-warning-text, #6e5400); background: var(--color-warning-light, #fff5d5); }
+  .role-tag { display: inline-flex; padding: 3px 8px; border-radius: 100px; font-size: 12px; white-space: nowrap; color: var(--ink); background: color-mix(in srgb, var(--role-color, #617b91) 15%, var(--paper)); border-inline-start: 3px solid var(--role-color, #617b91); }
+  .role-stack { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .avatar { --avatar-color: var(--teal); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); background: color-mix(in srgb, var(--avatar-color) 20%, var(--paper)); font-size: 14px; font-weight: 600; }
+  .avatar.large { width: 64px; height: 64px; flex-basis: 64px; font-size: 24px; }
+  .avatar.small { width: 32px; height: 32px; flex-basis: 32px; font-size: 12px; }
+  .priority-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .priority-label i { width: 7px; height: 7px; background: var(--muted); border-radius: 50%; }
+  .priority-label.high i { background: var(--warning); }
+  .priority-label.critical i { background: var(--danger); }
+  .section-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .info-card { display: flex; gap: 12px; padding: 16px; border-radius: var(--border-radius-large, 10px); background: var(--teal-wash); font-size: 14px; }
+  .info-card svg { margin-top: 3px; color: var(--teal); }
+  .message { padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 16px; }
+  .message.error { color: var(--color-error-text, #9d2925); background: var(--color-error-light, #fcebea); }
+  .success-note { display: flex; align-items: center; gap: 7px; color: var(--color-success-text, #246a39); }
+  .page-footnote { display: flex; align-items: flex-start; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.6; margin-top: 16px; }
+}
+.vansor-root .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }

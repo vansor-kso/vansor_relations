@@ -1,0 +1,65 @@
+/* The directory responds to the available content width, including an open sidebar. */
+.vansor-root .directory-page { container-type: inline-size; min-width: 0; }
+.vansor-root .directory-primary-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 16px; }
+.vansor-root .directory-primary-controls > label { flex: 0 1 220px; }
+.vansor-root .directory-primary-controls label,
+.vansor-root .directory-filter-grid label,
+.vansor-root .directory-display-settings > label { display: grid; gap: 5px; font-size: .9rem; color: var(--muted); min-width: 0; }
+.vansor-root .directory-primary-controls select,
+.vansor-root .directory-filter-grid select,
+.vansor-root .directory-display-settings select { min-width: 0; width: 100%; color: var(--ink); }
+.vansor-root .directory-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; }
+.vansor-root .directory-advanced-filters { padding: 16px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
+.vansor-root .directory-advanced-filters > p { margin-top: 12px; }
+.vansor-root .directory-results-toolbar { margin-bottom: 4px; }
+.vansor-root .directory-display-options { margin-bottom: 14px; }
+.vansor-root .directory-display-options > summary { cursor: pointer; width: fit-content; min-height: 36px; padding: 6px 0; color: var(--muted); font-size: .9rem; }
+.vansor-root .directory-display-options > summary:hover { color: var(--ink); }
+.vansor-root .directory-display-options[open] { border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 14px; }
+.vansor-root .directory-display-settings { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 0; }
+.vansor-root .directory-display-settings > label { flex: 0 1 190px; }
+.vansor-root .directory-columns { flex: 1 1 100%; min-width: 0; }
+.vansor-root .directory-columns legend { margin-bottom: 6px; color: var(--muted); font-size: .9rem; }
+.vansor-root .directory-columns > div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.vansor-root .directory-columns label { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.vansor-root .directory-display-options > p { font-size: .9rem; }
+.vansor-root .directory-bulk { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px; margin-bottom: 12px; background: var(--teal-wash); border-radius: 10px; }
+.vansor-root .directory-bulk select { max-width: 200px; }
+.vansor-root .directory-page input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; }
+.vansor-root .directory-table-shell { width: 100%; max-width: 100%; }
+.vansor-root .directory-page .directory-table { table-layout: fixed; width: 100%; min-width: var(--directory-min-width, 100%); }
+.vansor-root .directory-page .directory-name-column { width: 34%; }
+.vansor-root .directory-page .directory-selection-column { width: 40px; }
+.vansor-root .directory-page .directory-table td,
+.vansor-root .directory-page .directory-table th { min-width: 0; padding: 14px 12px; white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.vansor-root .directory-page .directory-table th { font-size: .9rem; background: var(--canvas); }
+.vansor-root .directory-page .directory-table tr:last-child td { border-bottom: 0; }
+.vansor-root .directory-page .directory-table .select-cell { width: 40px; min-width: 0; padding: 17px 10px; }
+.vansor-root .directory-page .entity-cell { min-width: 0; max-width: 100%; width: 100%; align-items: start; gap: 10px; }
+.vansor-root .directory-page .entity-cell > span:last-child { min-width: 0; flex: 1; }
+.vansor-root .directory-page .entity-cell strong,
+.vansor-root .directory-page .entity-cell small { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.vansor-root .directory-page .entity-cell strong { color: var(--ink); font-size: .95rem; }
+.vansor-root .directory-page .entity-cell small { line-height: 1.45; }
+.vansor-root .directory-page .avatar { width: 34px; height: 34px; flex-basis: 34px; }
+.vansor-root .directory-page .location-cell { min-width: 0; align-items: start; }
+.vansor-root .directory-page .location-cell > span { min-width: 0; overflow-wrap: anywhere; }
+.vansor-root .directory-page .directory-table a { color: var(--teal); display: inline-block; max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+.vansor-root .directory-contact-details { display: grid; gap: 4px; min-width: 0; }
+.vansor-root .directory-page .directory-next-step { display: flex; flex-direction: column; align-items: start; max-width: 100%; text-align: start; white-space: normal; overflow-wrap: anywhere; gap: 3px; }
+.vansor-root .directory-page .role-tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@container (max-width: 640px) {
+  .vansor-root .directory-page .directory-table,
+  .vansor-root .directory-page .directory-table tbody { display: block; min-width: 0; width: 100%; }
+  .vansor-root .directory-page .directory-table colgroup,
+  .vansor-root .directory-page .directory-table thead { display: none; }
+  .vansor-root .directory-page .directory-table tr { display: grid; grid-template-columns: minmax(0, 1fr); padding: 12px; border-bottom: 1px solid var(--line); }
+  .vansor-root .directory-page .directory-table tr:last-child { border-bottom: 0; }
+  .vansor-root .directory-page .directory-table td { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px; padding: 6px 0; border: 0; }
+  .vansor-root .directory-page .directory-table td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: .85rem; }
+  .vansor-root .directory-page .directory-table td.directory-name-cell { display: block; padding: 4px 0 10px; }
+  .vansor-root .directory-page .directory-table td.select-cell { display: block; width: auto; padding: 2px 0 8px; }
+}
+
+.vansor-root .directory-page .directory-map-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; padding: 8px 12px; margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); font-size: 13px; }
+.vansor-root .directory-page .directory-map-filter > span { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; overflow-wrap: anywhere; }

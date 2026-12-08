@@ -1,0 +1,1057 @@
+{
+  "organization": {
+    "organizationType": {
+      "type": "text",
+      "options": [
+        "Company",
+        "University",
+        "Public authority",
+        "Nonprofit",
+        "Investor",
+        "Association",
+        "Other"
+      ]
+    },
+    "employeeCount": {
+      "type": "integer",
+      "min": 0,
+      "max": 1000000000
+    },
+    "annualRevenue": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "revenueCurrency": {
+      "type": "currency"
+    },
+    "yearFounded": {
+      "type": "integer",
+      "min": 1400,
+      "max": 2100
+    },
+    "relationshipHealth": {
+      "type": "text",
+      "options": [
+        "strong",
+        "stable",
+        "needs-attention",
+        "at-risk"
+      ]
+    },
+    "partnershipFocus": {
+      "type": "text"
+    },
+    "valueProposition": {
+      "type": "longtext"
+    },
+    "decisionProcess": {
+      "type": "longtext"
+    },
+    "source": {
+      "type": "text"
+    },
+    "nextReviewAt": {
+      "type": "date"
+    },
+    "mapIcon": {
+      "type": "text",
+      "options": [
+        "defence",
+        "dual-use",
+        "customer",
+        "satellite",
+        "data",
+        "climate",
+        "radar",
+        "navigation",
+        "maritime",
+        "aviation",
+        "research",
+        "university",
+        "government",
+        "investor",
+        "supplier",
+        "partner",
+        "manufacturing",
+        "software",
+        "hardware",
+        "energy"
+      ]
+    },
+    "mapColor": {
+      "type": "text",
+      "options": [
+        "red",
+        "green",
+        "yellow",
+        "black",
+        "white",
+        "blue",
+        "purple",
+        "orange"
+      ]
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    },
+    "expertiseTags": {
+      "type": "text-list",
+      "maxItems": 50,
+      "maxLength": 100
+    },
+    "sectors": {
+      "type": "text-list",
+      "maxItems": 50,
+      "maxLength": 100
+    },
+    "operatingCountries": {
+      "type": "text-list",
+      "maxItems": 50,
+      "maxLength": 100
+    },
+    "partnerRoles": {
+      "type": "text-list",
+      "maxItems": 50,
+      "maxLength": 100
+    },
+    "services": {
+      "type": "longtext"
+    },
+    "facilities": {
+      "type": "longtext"
+    },
+    "fundingExperience": {
+      "type": "longtext"
+    },
+    "capacityNotes": {
+      "type": "longtext"
+    },
+    "collaborationInterests": {
+      "type": "longtext"
+    },
+    "partnershipConstraints": {
+      "type": "longtext"
+    },
+    "capabilityEvidence": {
+      "type": "longtext"
+    },
+    "capabilityVerifiedAt": {
+      "type": "date"
+    },
+    "doNotContact": {
+      "type": "boolean"
+    }
+  },
+  "person": {
+    "department": {
+      "type": "text"
+    },
+    "seniority": {
+      "type": "text",
+      "options": [
+        "Executive",
+        "Director",
+        "Manager",
+        "Specialist",
+        "Founder",
+        "Other"
+      ]
+    },
+    "decisionRole": {
+      "type": "text",
+      "options": [
+        "Decision maker",
+        "Budget owner",
+        "Champion",
+        "Technical evaluator",
+        "Influencer",
+        "User",
+        "Other"
+      ]
+    },
+    "mobile": {
+      "type": "text"
+    },
+    "secondaryEmail": {
+      "type": "email"
+    },
+    "linkedInUrl": {
+      "type": "url"
+    },
+    "assistantName": {
+      "type": "text"
+    },
+    "contactFrequencyDays": {
+      "type": "integer",
+      "min": 1,
+      "max": 3650
+    },
+    "nextReviewAt": {
+      "type": "date"
+    },
+    "doNotContact": {
+      "type": "boolean"
+    },
+    "mapIcon": {
+      "type": "text",
+      "options": [
+        "defence",
+        "dual-use",
+        "customer",
+        "satellite",
+        "data",
+        "climate",
+        "radar",
+        "navigation",
+        "maritime",
+        "aviation",
+        "research",
+        "university",
+        "government",
+        "investor",
+        "supplier",
+        "partner",
+        "manufacturing",
+        "software",
+        "hardware",
+        "energy"
+      ]
+    },
+    "mapColor": {
+      "type": "text",
+      "options": [
+        "red",
+        "green",
+        "yellow",
+        "black",
+        "white",
+        "blue",
+        "purple",
+        "orange"
+      ]
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    },
+    "expertiseTags": {
+      "type": "text-list",
+      "maxItems": 50,
+      "maxLength": 100
+    },
+    "sectors": {
+      "type": "text-list",
+      "maxItems": 50,
+      "maxLength": 100
+    },
+    "operatingCountries": {
+      "type": "text-list",
+      "maxItems": 50,
+      "maxLength": 100
+    },
+    "partnerRoles": {
+      "type": "text-list",
+      "maxItems": 50,
+      "maxLength": 100
+    },
+    "services": {
+      "type": "longtext"
+    },
+    "facilities": {
+      "type": "longtext"
+    },
+    "fundingExperience": {
+      "type": "longtext"
+    },
+    "capacityNotes": {
+      "type": "longtext"
+    },
+    "collaborationInterests": {
+      "type": "longtext"
+    },
+    "partnershipConstraints": {
+      "type": "longtext"
+    },
+    "capabilityEvidence": {
+      "type": "longtext"
+    },
+    "capabilityVerifiedAt": {
+      "type": "date"
+    }
+  },
+  "site": {
+    "postalCode": {
+      "type": "text"
+    },
+    "state": {
+      "type": "text"
+    },
+    "timezone": {
+      "type": "text"
+    },
+    "accessNotes": {
+      "type": "longtext"
+    },
+    "visitingHours": {
+      "type": "text"
+    },
+    "mapIcon": {
+      "type": "text",
+      "options": [
+        "defence",
+        "dual-use",
+        "customer",
+        "satellite",
+        "data",
+        "climate",
+        "radar",
+        "navigation",
+        "maritime",
+        "aviation",
+        "research",
+        "university",
+        "government",
+        "investor",
+        "supplier",
+        "partner",
+        "manufacturing",
+        "software",
+        "hardware",
+        "energy"
+      ]
+    },
+    "mapColor": {
+      "type": "text",
+      "options": [
+        "red",
+        "green",
+        "yellow",
+        "black",
+        "white",
+        "blue",
+        "purple",
+        "orange"
+      ]
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "task": {
+    "category": {
+      "type": "text",
+      "options": [
+        "Call",
+        "Email",
+        "Meeting",
+        "Research",
+        "Proposal",
+        "Delivery",
+        "Review",
+        "Other"
+      ]
+    },
+    "estimatedMinutes": {
+      "type": "integer",
+      "min": 0,
+      "max": 100000
+    },
+    "outcome": {
+      "type": "longtext"
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "interaction": {
+    "durationMinutes": {
+      "type": "integer",
+      "min": 0,
+      "max": 100000
+    },
+    "meetingLocation": {
+      "type": "text"
+    },
+    "actionItems": {
+      "type": "longtext"
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "opportunity": {
+    "productOrService": {
+      "type": "text"
+    },
+    "leadSource": {
+      "type": "text"
+    },
+    "budgetConfirmed": {
+      "type": "boolean"
+    },
+    "competitors": {
+      "type": "text"
+    },
+    "buyingProcess": {
+      "type": "longtext"
+    },
+    "closePlan": {
+      "type": "longtext"
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "project": {
+    "projectCode": {
+      "type": "text"
+    },
+    "budget": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "currency": {
+      "type": "currency"
+    },
+    "deliveryStatus": {
+      "type": "text",
+      "options": [
+        "planned",
+        "on-track",
+        "at-risk",
+        "blocked",
+        "completed"
+      ]
+    },
+    "nextStep": {
+      "type": "text"
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "agreement": {
+    "agreementNumber": {
+      "type": "text"
+    },
+    "signedAt": {
+      "type": "date"
+    },
+    "autoRenew": {
+      "type": "boolean"
+    },
+    "paymentTerms": {
+      "type": "text"
+    },
+    "obligations": {
+      "type": "longtext"
+    },
+    "cancellationNotes": {
+      "type": "longtext"
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "document": {
+    "version": {
+      "type": "text"
+    },
+    "confidentiality": {
+      "type": "text",
+      "options": [
+        "Public",
+        "Internal",
+        "Confidential",
+        "Restricted"
+      ]
+    },
+    "reviewFrequencyDays": {
+      "type": "integer",
+      "min": 1,
+      "max": 3650
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "relationship": {
+    "strength": {
+      "type": "text",
+      "options": [
+        "strong",
+        "established",
+        "developing",
+        "weak"
+      ]
+    },
+    "rationale": {
+      "type": "longtext"
+    },
+    "evidenceUrl": {
+      "type": "url"
+    },
+    "ownershipPercent": {
+      "type": "number",
+      "min": 0,
+      "max": 100
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "funding": {
+    "programmeType": {
+      "type": "text"
+    },
+    "fundingType": {
+      "type": "text"
+    },
+    "amountText": {
+      "type": "text"
+    },
+    "amountBasisText": {
+      "type": "text"
+    },
+    "city": {
+      "type": "text"
+    },
+    "country": {
+      "type": "text"
+    },
+    "sourceReference": {
+      "type": "text"
+    },
+    "sourceFile": {
+      "type": "text"
+    },
+    "sourceSheet": {
+      "type": "text"
+    },
+    "eligibilityArea": {
+      "type": "longtext"
+    },
+    "eligibilityNotes": {
+      "type": "longtext"
+    },
+    "sourceNotes": {
+      "type": "longtext"
+    },
+    "sourceDetails": {
+      "type": "longtext"
+    },
+    "sourceData": {
+      "type": "longtext"
+    },
+    "accessRoute": {
+      "type": "longtext"
+    },
+    "localEstablishment": {
+      "type": "longtext"
+    },
+    "partnerRequirements": {
+      "type": "longtext"
+    },
+    "requirements": {
+      "type": "longtext"
+    },
+    "locationNotes": {
+      "type": "longtext"
+    },
+    "deadlineText": {
+      "type": "longtext"
+    },
+    "amountMin": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "amountMax": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "amountProjectBudget": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "referenceMin": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "referenceMax": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "ownContribution": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "startAt": {
+      "type": "date"
+    },
+    "endAt": {
+      "type": "date"
+    },
+    "deadlineAt": {
+      "type": "date"
+    },
+    "nextReviewAt": {
+      "type": "date"
+    },
+    "verifiedAt": {
+      "type": "date"
+    },
+    "sourceUrl": {
+      "type": "url"
+    },
+    "locationSourceUrl": {
+      "type": "url"
+    },
+    "stage": {
+      "type": "text",
+      "options": [
+        "researching",
+        "eligible",
+        "preparing",
+        "submitted",
+        "awarded",
+        "rejected",
+        "withdrawn",
+        "closed"
+      ]
+    },
+    "level": {
+      "type": "text",
+      "options": [
+        "call",
+        "programme",
+        "product",
+        "portal"
+      ]
+    },
+    "amountBasis": {
+      "type": "text",
+      "options": [
+        "unknown",
+        "grant",
+        "loan",
+        "equity",
+        "project-budget",
+        "mixed",
+        "contract",
+        "tax",
+        "service",
+        "prize",
+        "natural-benefit"
+      ]
+    },
+    "currency": {
+      "type": "currency"
+    },
+    "fundingRate": {
+      "type": "number",
+      "min": 0,
+      "max": 100
+    },
+    "latitude": {
+      "type": "number",
+      "min": -90,
+      "max": 90
+    },
+    "longitude": {
+      "type": "number",
+      "min": -180,
+      "max": 180
+    },
+    "locationBasis": {
+      "type": "text",
+      "options": [
+        "unknown",
+        "administrator",
+        "eligibility",
+        "delivery",
+        "representative"
+      ]
+    },
+    "precision": {
+      "type": "text",
+      "options": [
+        "unknown",
+        "city",
+        "region",
+        "exact"
+      ]
+    },
+    "eligibilityStatus": {
+      "type": "text",
+      "options": [
+        "unassessed",
+        "eligible",
+        "needs-check",
+        "ineligible"
+      ]
+    },
+    "deadlineStatus": {
+      "type": "text",
+      "options": [
+        "unknown",
+        "confirmed",
+        "provisional",
+        "rolling",
+        "planned",
+        "window",
+        "awaiting",
+        "portal"
+      ]
+    },
+    "sourceRelevance": {
+      "type": "integer",
+      "min": 1,
+      "max": 5
+    },
+    "sourceAccess": {
+      "type": "integer",
+      "min": 1,
+      "max": 5
+    },
+    "sourceRow": {
+      "type": "integer",
+      "min": 1,
+      "max": 1048576
+    },
+    "windowStartMonth": {
+      "type": "month"
+    },
+    "windowEndMonth": {
+      "type": "month"
+    },
+    "sourceCheckedAt": {
+      "type": "date"
+    },
+    "fundingCountry": {
+      "type": "text"
+    },
+    "sourceUncertainty": {
+      "type": "text"
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "initiative": {
+    "valueScore": {
+      "type": "integer",
+      "min": 0,
+      "max": 5
+    },
+    "easeScore": {
+      "type": "integer",
+      "min": 0,
+      "max": 5
+    },
+    "demandScore": {
+      "type": "integer",
+      "min": 0,
+      "max": 5
+    },
+    "fitScore": {
+      "type": "integer",
+      "min": 0,
+      "max": 5
+    },
+    "confidenceScore": {
+      "type": "integer",
+      "min": 0,
+      "max": 5
+    },
+    "decisionNotes": {
+      "type": "longtext"
+    },
+    "evidenceNotes": {
+      "type": "longtext"
+    },
+    "valueBasis": {
+      "type": "longtext"
+    },
+    "initiativeType": {
+      "type": "text",
+      "options": [
+        "idea",
+        "product",
+        "theme",
+        "funding"
+      ]
+    },
+    "stage": {
+      "type": "text",
+      "options": [
+        "idea",
+        "evaluating",
+        "planned",
+        "in-progress",
+        "completed",
+        "parked"
+      ]
+    },
+    "valueAmount": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "currency": {
+      "type": "currency"
+    },
+    "effortDays": {
+      "type": "number",
+      "min": 0,
+      "max": 100000
+    },
+    "dueAt": {
+      "type": "date"
+    },
+    "startAt": {
+      "type": "date"
+    },
+    "endAt": {
+      "type": "date"
+    },
+    "trl": {
+      "type": "integer",
+      "min": 1,
+      "max": 9
+    },
+    "targetTrl": {
+      "type": "integer",
+      "min": 1,
+      "max": 9
+    },
+    "trlEvidence": {
+      "type": "longtext"
+    },
+    "productLine": {
+      "type": "text"
+    },
+    "topic": {
+      "type": "text"
+    },
+    "technologies": {
+      "type": "text"
+    },
+    "offeringType": {
+      "type": "text",
+      "options": [
+        "hardware",
+        "software",
+        "hybrid",
+        "service",
+        "other"
+      ]
+    },
+    "revenueProbability": {
+      "type": "number",
+      "min": 0,
+      "max": 100
+    },
+    "revenueHorizon": {
+      "type": "text"
+    },
+    "tamAmount": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "tamCurrency": {
+      "type": "currency"
+    },
+    "tamBasis": {
+      "type": "longtext"
+    },
+    "marketEvidenceUrl": {
+      "type": "url"
+    },
+    "developmentCost": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "customerEvidence": {
+      "type": "longtext"
+    },
+    "strategicFitNotes": {
+      "type": "longtext"
+    },
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "view": {
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  },
+  "feedback": {
+    "mailAddresses": {
+      "type": "email-list",
+      "maxItems": 30
+    },
+    "mailDomains": {
+      "type": "domain-list",
+      "maxItems": 30
+    },
+    "mailTrackingEnabled": {
+      "type": "boolean"
+    },
+    "mailIncludeContactAddresses": {
+      "type": "boolean"
+    }
+  }
+}

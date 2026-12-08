@@ -1,0 +1,27 @@
+{
+  "Postgres": {
+    "POSTGRES_DB": "nextcloud",
+    "POSTGRES_USER": "nextcloud",
+    "PGDATA": "/var/lib/postgresql/data/pgdata",
+    "PGHOST": "${{RAILWAY_PRIVATE_DOMAIN}}",
+    "PGPORT": "5432",
+    "PGDATABASE": "${{POSTGRES_DB}}",
+    "PGUSER": "${{POSTGRES_USER}}",
+    "PGPASSWORD": "${{POSTGRES_PASSWORD}}",
+    "RAILWAY_RUN_UID": "0",
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": "30"
+  },
+  "Nextcloud": {
+    "RAILWAY_DOCKERFILE_PATH": "docker/railway.Dockerfile",
+    "PORT": "80",
+    "NEXTCLOUD_ADMIN_USER": "vansor-review-admin",
+    "POSTGRES_HOST": "${{Postgres.PGHOST}}:${{Postgres.PGPORT}}",
+    "POSTGRES_DB": "${{Postgres.PGDATABASE}}",
+    "POSTGRES_USER": "${{Postgres.PGUSER}}",
+    "POSTGRES_PASSWORD": "${{Postgres.PGPASSWORD}}",
+    "NEXTCLOUD_INIT_HTACCESS": "true",
+    "RAILWAY_RUN_UID": "0",
+    "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": "600",
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": "35"
+  }
+}

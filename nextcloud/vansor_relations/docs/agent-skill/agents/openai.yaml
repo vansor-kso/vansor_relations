@@ -1,0 +1,14 @@
+interface:
+  display_name: VANSOR Relations Operator
+  short_description: Run the Relations workspace and prepare funding proposals
+  default_prompt: Use $vansor-relations-operator to maintain our Relations workspace,
+    find relevant funding and prepare evidence-backed proposals for human review.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

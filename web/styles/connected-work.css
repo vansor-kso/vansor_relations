@@ -1,0 +1,24 @@
+.vansor-root, .vansor-dialog {
+  .connected-work-page { max-width: 1440px; margin-inline: auto; }
+  .connected-app-tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 20px; }
+  .connected-context { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; margin-bottom: 14px; background: var(--color-primary-element-light); border-radius: var(--border-radius-large); }
+  .integration-links .connection-panel { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+  .integration-links .integration-import-actions { padding-top: 12px; }
+  .integration-empty-state { padding: 16px; border: 1px solid var(--line); border-radius: var(--border-radius-large); color: var(--muted); line-height: 1.6; font-size: .875rem; }
+  .schedule-field { display: grid; gap: 6px; min-width: 0; }
+  .schedule-field .checkbox-label { font-size: .8125rem; gap: 7px; flex-wrap: wrap; }
+  .schedule-field input[type=datetime-local] { width: 100%; min-width: 0; box-sizing: border-box; }
+  .member-options { border: 0; padding: 0; margin: 0; max-height: 220px; overflow-y: auto; }
+  .member-options legend { font-size: .875rem; font-weight: 500; margin-bottom: 6px; }
+  .funding-period-filter .map-deadline-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; margin-top: 10px; padding-top: 8px; }
+  .funding-period-filter .map-deadline-controls > label { flex: 0 1 190px; }
+  .funding-period-filter .map-deadline-controls > .filter-pair { display: flex; gap: 10px; flex: 1 1 290px; max-width: 440px; }
+  .funding-period-filter .map-deadline-controls > .checkbox-label { flex: 0 1 auto; margin-bottom: 8px; }
+  .funding-period-filter .map-deadline-help, .funding-period-filter p[role=alert] { flex: 1 1 100%; }
+}
+
+.vansor-root .connected-context > span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .vansor-root .connected-context { align-items: flex-start; flex-wrap: wrap; }
+  .vansor-root .connected-work-page > .page-heading > .button-row { gap: 4px; }
+}

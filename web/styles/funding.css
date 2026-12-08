@@ -1,0 +1,154 @@
+.vansor-root {
+  .workspace-modes { display: flex; padding: 4px 16px; gap: 8px; border-bottom: 1px solid var(--line); background: var(--paper); flex-shrink: 0; }
+  .funding-workspace { display: flex; flex-direction: column; min-height: 100%; min-width: 0; max-width: 100%; }
+  .funding-view-tabs { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 24px; border-bottom: 1px solid var(--line); background: var(--paper); flex-shrink: 0; }
+  .funding-view-tabs nav { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .funding-section-settings { padding: 8px 24px 24px; }
+  .funding-context { padding: 12px 20px 4px; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 14px; }
+  .funding-context strong { font-size: 20px; margin-inline-end: 4px; }
+  .funding-context span { color: var(--muted); }
+  .funding-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 8px 12px; padding: 8px 20px 14px; border-bottom: 1px solid var(--line); }
+  .funding-filters label:not(.checkbox-label) { flex: 1 1 130px; max-width: 240px; }
+  .funding-filters label > span { display: block; font-size: 14px; margin-bottom: 3px; }
+  .funding-filters select { font-size: 14px; padding: 6px 8px; height: 38px; }
+  .funding-filters .checkbox-label { font-size: 14px; min-height: 38px; white-space: nowrap; }
+  .funding-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 32%); min-height: 520px; height: calc(100dvh - 365px); flex: none; }
+  .funding-map-layout > * { min-height: 0; min-width: 0; }
+  .funding-map-panel { position: relative; min-height: 440px; overflow: hidden; }
+  .funding-map-surface { position: absolute; inset: 0; background: #eaf1f5; }
+  .funding-map-controls { position: absolute; top: 14px; right: 14px; z-index: 450; display: flex; gap: 6px; }
+  .funding-map-controls .button-vue { background: var(--paper); box-shadow: 0 2px 6px #0001; }
+  .funding-map-note { position: absolute; left: 16px; bottom: 32px; z-index: 450; background: var(--paper); box-shadow: 0 2px 12px #0001; border-radius: var(--border-radius-large); padding: 12px 14px; max-width: min(390px, calc(100% - 32px)); pointer-events: none; }
+  .funding-map-note strong, .funding-map-note span { display: block; }
+  .funding-map-note span { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+  .funding-results { border-inline-start: 1px solid var(--line); background: var(--paper); display: flex; flex-direction: column; min-height: 0; }
+  .funding-results-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .funding-results-heading h3 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .funding-results-heading > span { color: var(--muted); }
+  .funding-results-scroll { overflow: auto; flex: 1; }
+  .funding-result { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .funding-result:hover { background: var(--canvas); }
+  .funding-result.selected { background: var(--teal-wash); }
+  .funding-result > .section-line { flex-wrap: wrap; gap: 4px 8px; }
+  .funding-result > .section-line small { min-width: 0; overflow-wrap: anywhere; }
+  .funding-result-title { display: block; max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.45; margin: 6px 0 !important; }
+  .funding-result-title:hover { color: var(--teal); text-decoration: underline; }
+  .funding-result-location { min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); }
+  .funding-certainty { font-size: 12px; color: var(--certainty-color, var(--muted)); border-radius: 6px; padding: 2px 6px; background: var(--canvas); }
+  .funding-amount { font-size: 14px; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .funding-result-footer { display: flex; flex-wrap: wrap; min-width: 0; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .funding-result-footer > span { min-width: 0; overflow-wrap: anywhere; font-size: 13px; display: inline-flex; gap: 4px; align-items: center; }
+  .funding-result-footer svg, .funding-result-location svg { flex-shrink: 0; }
+  .priorities-page { padding: 24px; max-width: 1700px; min-width: 0; width: 100%; margin: 0 auto; container-type: inline-size; }
+  .priority-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .priority-heading p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .priority-summary { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 20px 0; }
+  .priority-summary > div { background: var(--canvas); padding: 14px 18px; border-radius: var(--border-radius-large); }
+  .priority-summary strong { display: block; font-size: 25px; font-weight: 600; }
+  .priority-summary span { display: block; font-size: 14px; color: var(--muted); }
+  .priority-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 20px 0 14px; }
+  .priority-category-select { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .priority-category-select select { width: auto; min-width: 140px; }
+  .priority-result-count { font-size: 14px; color: var(--muted); }
+  .priority-categories { display: flex; flex-wrap: wrap; gap: 4px; }
+  .priority-rubric { border: 1px solid var(--line); border-radius: var(--border-radius-large); padding: 20px; margin-bottom: 18px; background: var(--canvas); }
+  .priority-rubric > p { font-size: 14px; margin-top: 6px; }
+  .priority-weight-fields { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin: 14px 0; }
+  .priority-weight-fields label > span { font-size: 14px; display: block; min-height: 42px; }
+  .priority-weight-fields input { max-width: 110px; }
+  .priority-table-wrap { width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--border-radius-large); }
+  .priority-table { table-layout: fixed; width: 100%; min-width: 520px; }
+  .priority-col-score { width: 100px; }
+  .priority-col-value { width: 18%; }
+  .priority-col-timing, .priority-col-assessment { width: 130px; }
+  .priority-col-action { width: 90px; }
+  .priority-table th, .priority-table td { white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+  .priority-table td :is(span, small, strong, a) { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .priority-table td .priority-number { white-space: nowrap; }
+  .priority-table td { vertical-align: top; line-height: 1.5; }
+  .priority-table td small { display: block; font-size: 13px; margin-top: 5px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .priority-table td > span { max-width: 100%; white-space: normal; }
+  .priority-table .status-pill { text-align: center; }
+  .priority-table .priority-action-cell { padding-inline: 8px; }
+  .priority-action-cell .button-vue { max-width: 100%; }
+  .priority-table td:first-child small { display: inline; }
+  .priority-rank { display: block; color: var(--muted); font-size: 13px; }
+  .priority-number { font-size: 22px; font-weight: 600; white-space: nowrap; }
+  .priority-name { min-width: 0; }
+  .priority-name > .text-button { display: block; max-width: 100%; height: auto; min-width: 0; font-weight: 600; text-align: left; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+  .priority-name p { font-size: 13px; margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .priority-empty { padding: 32px; border: 1px dashed var(--line-strong); border-radius: var(--border-radius-large); text-align: center; }
+  .priority-empty h3 { margin-top: 8px; }
+  .priority-empty p { max-width: 550px; margin: 6px auto 16px; color: var(--muted); }
+  .priority-candidates { margin-top: 24px; border: 1px solid var(--line); border-radius: var(--border-radius-large); padding: 16px; }
+  .priority-candidates > summary { cursor: pointer; font-size: 16px; font-weight: 600; }
+  .priority-candidates > summary > span { margin-inline-start: 8px; color: var(--muted); font-weight: 400; }
+  .priority-row-details { margin-top: 10px; font-size: 14px; }
+  .priority-row-details summary, .priority-weight-settings summary { cursor: pointer; color: var(--teal); }
+  .priority-row-details > span { display: block; margin-top: 8px; }
+  .priority-incomplete { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .priority-weight-settings { margin-top: 16px; }
+  .priority-candidates > p { margin: 6px 0 14px; font-size: 14px; }
+  .priority-candidate-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  .priority-candidate-grid article { display: flex; align-items: flex-start; flex-direction: column; min-width: 0; gap: 8px; border: 1px solid var(--line); padding: 16px; border-radius: var(--border-radius-large); }
+  .priority-candidate-grid .text-button { display: block; max-width: 100%; height: auto; text-align: left; font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
+  .priority-candidate-grid article > span { font-size: 13px; color: var(--muted); margin-top: auto; }
+}
+.vansor-dialog {
+  .funding-phases-editor { margin: 20px 0 12px; }
+  .funding-phases-editor details { border: 1px solid var(--line); border-radius: var(--border-radius-large); padding: 12px; margin-top: 8px; }
+  .funding-phases-editor summary { cursor: pointer; font-weight: 600; }
+  .funding-phases-editor summary small { font-weight: 400; margin-inline-start: 8px; }
+  .priority-wizard h2 { margin-bottom: 8px; }
+  .priority-progress { padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  .priority-progress > span { display: block; font-size: 14px; margin-bottom: 8px; }
+  .priority-progress progress { display: block; width: 100%; height: 5px; accent-color: var(--teal); }
+  .priority-optional { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .priority-optional summary { cursor: pointer; font-size: 14px; font-weight: 500; }
+  .priority-optional summary > span { font-size: 13px; color: var(--muted); margin-inline-start: 8px; font-weight: 400; }
+  .priority-breakdown-wrap { max-width: 100%; overflow-x: auto; padding-top: 12px; }
+  .priority-breakdown { table-layout: fixed; width: 100%; min-width: 360px; }
+  .priority-breakdown th, .priority-breakdown td { white-space: normal; overflow-wrap: anywhere; }
+  .priority-wizard .field { margin-top: 16px; }
+  .priority-preview { display: flex; gap: 18px; padding: 18px; background: var(--teal-wash); border-radius: var(--border-radius-large); margin: 16px 0; }
+  .priority-preview > strong { font-size: 34px; white-space: nowrap; }
+  .priority-preview > strong small { font-size: 14px; font-weight: 400; }
+  .priority-preview p { font-size: 14px; }
+}
+@media (max-width: 1150px) {
+  .vansor-root .funding-map-layout { grid-template-columns: minmax(0,1fr) 300px; }
+  .vansor-root .priority-candidate-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .vansor-root.has-drawer .funding-map-layout { display: flex; flex-direction: column; height: auto; }
+  .vansor-root.has-drawer .funding-results-scroll { max-height: 450px; }
+}
+@media (max-width: 768px) {
+  .vansor-root .workspace-modes { padding: 4px 8px; gap: 4px; }
+  .vansor-root .workspace-modes .button-vue__text { font-size: 13px; }
+  .vansor-root .funding-view-tabs { padding: 8px; flex-wrap: wrap; }
+  .vansor-root .funding-section-settings { padding: 8px 16px 16px; }
+  .vansor-root .funding-context { padding-inline: 12px; }
+  .vansor-root .funding-filters { padding-inline: 12px; }
+  .vansor-root .funding-map-layout { display: flex; flex-direction: column; height: auto; }
+  .vansor-root .funding-map-panel { min-height: 420px; }
+  .vansor-root .funding-results-scroll { max-height: 550px; }
+  .vansor-root .priorities-page { padding: 16px; }
+  .vansor-root .priority-heading { flex-wrap: wrap; }
+  .vansor-root .priority-summary { grid-template-columns: repeat(2,1fr); }
+  .vansor-root .priority-weight-fields { grid-template-columns: repeat(2,1fr); }
+  .vansor-root .priority-candidate-grid { grid-template-columns: 1fr; }
+}
+/* A record drawer can make this view narrow even on a large desktop. */
+@container (max-width: 650px) {
+  .vansor-root .priority-heading { flex-wrap: wrap; gap: 12px; }
+  .vansor-root .priority-table { display: block; min-width: 0; }
+  .vansor-root .priority-table colgroup, .vansor-root .priority-table thead { display: none; }
+  .vansor-root .priority-table tbody { display: block; }
+  .vansor-root .priority-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px; border-bottom: 1px solid var(--line); }
+  .vansor-root .priority-table tr:last-child { border-bottom: 0; }
+  .vansor-root .priority-table td { display: block; min-width: 0; padding: 0; border: 0; }
+  .vansor-root .priority-table .priority-name { grid-column: 1 / -1; grid-row: 1; }
+  .vansor-root .priority-table .priority-action-cell { grid-column: 1 / -1; padding: 0; }
+  .vansor-root .priority-table td[data-label]:not(.priority-name)::before { content: attr(data-label); display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+  .vansor-root .priority-candidate-grid { grid-template-columns: minmax(0, 1fr); }
+  .vansor-root .priority-weight-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

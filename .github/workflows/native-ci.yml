@@ -1,0 +1,313 @@
+name: Native Nextcloud verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Exact source ref for a release verification run
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  sqlite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, sqlite3, gd, curl, mbstring, xml, zip, intl
+          coverage: none
+      - run: npm ci
+      - name: Audit all npm dependencies
+        if: matrix.php == '8.4'
+        run: npm audit --audit-level=moderate
+      - run: npm test
+      - run: npm run check
+      - name: Public API dependency guard
+        run: php scripts/check-public-api.php
+      - run: npm run build
+      - name: PHP syntax
+        run: find nextcloud/vansor_relations -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Native domain tests
+        run: php nextcloud/vansor_relations/tests/run.php
+      - name: Install disposable Nextcloud 35.0.3
+        run: python tests/native-integration/setup.py --target "$RUNNER_TEMP/vansor-nextcloud" --app-dir "$GITHUB_WORKSPACE/nextcloud/vansor_relations"
+      - name: Release packaging and trusted certificate rejection
+        env:
+          NEXTCLOUD_RELEASE_TEST_ROOT: ${{ runner.temp }}/vansor-nextcloud/nextcloud
+        run: python -m unittest discover -s tests/release -p 'test_*.py'
+      - name: Validate exact metadata schema
+        run: php scripts/check-native.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud"
+      - name: Exercise real sessions, ACL, imports and concurrency
+        run: python tests/native-integration/run.py --server-root "$RUNNER_TEMP/vansor-nextcloud/nextcloud" --credentials "$RUNNER_TEMP/vansor-nextcloud/credentials.json" --report "$RUNNER_TEMP/native-report.json"
+      - name: Package unsigned review build
+        run: python scripts/release-native.py
+      - name: Preserve native evidence and unsigned archive
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-sqlite-php-${{ matrix.php }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/vansor-nextcloud/setup-report.json
+            ${{ runner.temp }}/native-report.json
+            artifacts/vansor_relations-*-unsigned.tar.gz
+            artifacts/vansor_relations-*-unsigned.tar.gz.sha256
+            artifacts/vansor_relations-*-unsigned.tar.gz.json
+
+  postgresql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.12-bookworm
+        env:
+          POSTGRES_PASSWORD: isolated-ci-fixture
+          POSTGRES_DB: vansor_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, gd, curl, mbstring, xml, zip, intl
+          coverage: none
+      - run: npm ci
+      - run: npm run build
+      - name: Install against PostgreSQL
+        env:
+          VANSOR_TEST_DB_PASSWORD: isolated-ci-fixture
+        run: python tests/native-integration/setup.py --target "$RUNNER_TEMP/vansor-nextcloud" --app-dir "$GITHUB_WORKSPACE/nextcloud/vansor_relations" --database pgsql
+      - name: Exercise the PostgreSQL app
+        run: python tests/native-integration/run.py --server-root "$RUNNER_TEMP/vansor-nextcloud/nextcloud" --credentials "$RUNNER_TEMP/vansor-nextcloud/credentials.json" --report "$RUNNER_TEMP/native-report.json"
+      - name: Preserve PostgreSQL evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-postgresql-php-8.4
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/vansor-nextcloud/setup-report.json
+            ${{ runner.temp }}/native-report.json
+
+  mariadb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: isolated-ci-fixture
+          MARIADB_DATABASE: vansor_test
+          MARIADB_USER: vansor_ci
+          MARIADB_PASSWORD: isolated-ci-fixture
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, gd, curl, mbstring, xml, zip, intl
+          coverage: none
+      - run: npm ci
+      - run: npm run build
+      - name: Install against MariaDB
+        env:
+          VANSOR_TEST_DB_PASSWORD: isolated-ci-fixture
+        run: python tests/native-integration/setup.py --target "$RUNNER_TEMP/vansor-nextcloud" --app-dir "$GITHUB_WORKSPACE/nextcloud/vansor_relations" --database mysql --db-user vansor_ci
+      - name: Exercise the MariaDB app
+        run: python tests/native-integration/run.py --server-root "$RUNNER_TEMP/vansor-nextcloud/nextcloud" --credentials "$RUNNER_TEMP/vansor-nextcloud/credentials.json" --report "$RUNNER_TEMP/native-report.json"
+      - name: Preserve MariaDB evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-mariadb-php-8.4
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/vansor-nextcloud/setup-report.json
+            ${{ runner.temp }}/native-report.json
+
+  upgrade-and-restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3, gd, curl, mbstring, xml, zip, intl
+          coverage: none
+      - run: npm ci
+      - run: npm run build:native
+      - name: Upgrade actual alpha16 and restore a coordinated backup
+        run: python tests/native-integration/lifecycle.py --target "$RUNNER_TEMP/lifecycle-nextcloud" --current-app "$GITHUB_WORKSPACE/nextcloud/vansor_relations" --report "$RUNNER_TEMP/lifecycle-report.json"
+      - name: Preserve lifecycle evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-upgrade-and-restore
+          retention-days: 14
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/lifecycle-report.json
+
+  companion-integrations:
+    # Exercise optional apps once rather than multiplying the PHP/database matrix.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3, gd, curl, mbstring, xml, zip, intl
+          coverage: none
+      - run: npm ci
+      - run: npm run build:native
+      - name: Prepare disposable native instance and report directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/native-integration-reports"
+          python tests/native-integration/setup.py --target "$RUNNER_TEMP/vansor-nextcloud" --app-dir "$GITHUB_WORKSPACE/nextcloud/vansor_relations"
+          cp "$RUNNER_TEMP/vansor-nextcloud/setup-report.json" "$RUNNER_TEMP/native-integration-reports/setup.json"
+      - name: Install checksum-pinned Calendar and Deck companions
+        run: |
+          node docker/fetch-review-addons.mjs --output "$RUNNER_TEMP/vansor-addons"
+          cp "$RUNNER_TEMP/vansor-addons/review-addons-provenance.json" "$RUNNER_TEMP/native-integration-reports/companions.json"
+          for addon in calendar deck; do
+            mkdir -p "$RUNNER_TEMP/vansor-nextcloud/nextcloud/apps/$addon"
+            rsync -rlt --delete "$RUNNER_TEMP/vansor-addons/$addon/" "$RUNNER_TEMP/vansor-nextcloud/nextcloud/apps/$addon/"
+            php "$RUNNER_TEMP/vansor-nextcloud/nextcloud/occ" app:enable "$addon"
+            php "$RUNNER_TEMP/vansor-nextcloud/nextcloud/occ" integrity:check-app "$addon"
+          done
+      - name: Exercise CSV, Files, funding, Deck, Calendar and named dates
+        # Reuse the trusted local port; each suite starts and stops its own listener.
+        # files-upload owns a four-worker process group on this disposable Linux runner.
+        run: |
+          failed=0
+          for suite in csv-import integrations funding deck-exchange calendar-exchange scheduled-dates files-upload; do
+            if ! python "tests/native-integration/$suite.py" \
+              --server-root "$RUNNER_TEMP/vansor-nextcloud/nextcloud" \
+              --php php --port 8765 \
+              --credentials "$RUNNER_TEMP/vansor-nextcloud/credentials.json" \
+              --report "$RUNNER_TEMP/native-integration-reports/$suite.json"; then
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Exercise native mapping and concurrency guards
+        if: ${{ !cancelled() && success() }}
+        run: |
+          php tests/native-integration/calendar-mapper.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/calendar-mapper.log"
+          php tests/native-integration/integration-state.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/integration-state.log"
+          php tests/native-integration/deck-commit-concurrency.php | tee "$RUNNER_TEMP/native-integration-reports/deck-commit-concurrency.json"
+          php tests/native-integration/document-workspaces.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/document-workspaces.log"
+          php tests/native-integration/connector-services.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/connector-services.log"
+          php tests/native-integration/funding-reminders.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/funding-reminders.log"
+          php tests/native-integration/funding-reminder-service.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/funding-reminder-service.log"
+      - name: Verify the supported Mail public API against signed Mail 5.13.5
+        run: |
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/mail-v5.13.5.tar.gz" "https://github.com/nextcloud-releases/mail/releases/download/v5.13.5/mail-v5.13.5.tar.gz"
+          printf '%s  %s\n' 'f54a3b7962d4f518357ca3ca5979166b5358c1912c5415c200e10a23a823bafe' "$RUNNER_TEMP/mail-v5.13.5.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/mail-v5.13.5.tar.gz" --no-same-owner -C "$RUNNER_TEMP/vansor-nextcloud/nextcloud/apps"
+          php "$RUNNER_TEMP/vansor-nextcloud/nextcloud/occ" app:enable mail
+          php "$RUNNER_TEMP/vansor-nextcloud/nextcloud/occ" integrity:check-app mail
+          php tests/native-integration/mail-index.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" "$RUNNER_TEMP/native-integration-reports/mail-public-api.json"
+      - name: Verify authenticated agent resources and app-password transport
+        run: |
+          php tests/native-integration/agent-discovery.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/agent-discovery.json"
+          python tests/native-integration/agent-transport.py --server-root "$RUNNER_TEMP/vansor-nextcloud/nextcloud" --php php --port 8765 --report "$RUNNER_TEMP/native-integration-reports/agent-http.json"
+      - name: Check Railway configuration guards
+        run: python infra/railway/check.py --php php
+      - name: Preserve companion integration evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-companion-integrations-php-8.4
+          retention-days: 14
+          if-no-files-found: warn
+          # Only fixture reports/provenance; never the server, data or credentials.
+          path: ${{ runner.temp }}/native-integration-reports/
+
+  docker-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - name: Check local review credential guards
+        run: python -m unittest discover -s docker/tests -p 'test_*.py'
+      - name: Build the Railway image without deployment
+        run: docker build --file docker/railway.Dockerfile --tag vansor-relations-railway-ci:35.0.3 .
+      - name: Build, start and recreate the disposable Docker review
+        run: python scripts/ci-docker-smoke.py --report-directory "$RUNNER_TEMP/docker-reports"
+      - name: Preserve Docker evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-docker-review
+          retention-days: 14
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/docker-reports/

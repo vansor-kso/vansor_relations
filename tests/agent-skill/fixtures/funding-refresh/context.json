@@ -1,0 +1,58 @@
+{
+  "workspaceId": "fixture-workspace",
+  "humanOwnerId": "owner-fixture",
+  "members": [
+    {
+      "userId": "owner-fixture",
+      "displayName": "Fixture owner"
+    }
+  ],
+  "appCapabilities": {
+    "contractVersion": 4,
+    "canEdit": true,
+    "mailSendApi": false
+  },
+  "documentAccess": {
+    "background": true,
+    "supporting": true,
+    "proposal": true,
+    "annexA": false,
+    "annexB": false
+  },
+  "companyFacts": {
+    "legalName": "Fictional Coastal Systems",
+    "legalEligibility": "unknown",
+    "existingProductRecordId": "product-coast"
+  },
+  "stakeholders": [
+    {
+      "id": "org-sea",
+      "kind": "organization",
+      "name": "Sea Lab",
+      "tags": [
+        "Maritime"
+      ],
+      "data": {
+        "services": "Field testing",
+        "capabilityEvidence": "Prior test report available",
+        "capacityNotes": "Not confirmed",
+        "operatingCountries": [
+          "Denmark"
+        ]
+      }
+    },
+    {
+      "id": "person-sea",
+      "kind": "person",
+      "name": "Sea Lab contact",
+      "tags": [
+        "Maritime"
+      ],
+      "data": {
+        "organizationId": "org-sea",
+        "email": "contact@example.invalid"
+      }
+    }
+  ],
+  "files": []
+}

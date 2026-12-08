@@ -1,0 +1,28 @@
+{
+  "format": "vansor-review-deployment-settings-v1",
+  "description": "Operator settings for a new isolated Railway environment, not a railway.json Config as Code file or an API request.",
+  "projectName": "VANSOR Nextcloud Review",
+  "environmentName": "review",
+  "services": {
+    "Postgres": {
+      "source": {"image": "postgres:17.12-bookworm"},
+      "volumeMountPath": "/var/lib/postgresql/data",
+      "publicNetworking": false,
+      "replicas": 1,
+      "startCommand": null,
+      "requiredSecrets": ["POSTGRES_PASSWORD"]
+    },
+    "Nextcloud": {
+      "source": {"rootDirectory": "/", "dockerfilePath": "docker/railway.Dockerfile"},
+      "volumeMountPath": "/var/www/html",
+      "generatedDomainTargetPort": 80,
+      "healthcheckPath": "/__vansor_health",
+      "healthcheckTimeoutSeconds": 600,
+      "replicas": 1,
+      "startCommand": null,
+      "preDeployCommand": null,
+      "sleepingEnabled": false,
+      "requiredSecrets": ["NEXTCLOUD_ADMIN_PASSWORD"]
+    }
+  }
+}

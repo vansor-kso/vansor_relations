@@ -1,0 +1,156 @@
+/* Funding history uses the host theme and remains legible beside the record drawer. */
+.vansor-root {
+  .funding-applications-view { container-type: inline-size; min-width: 0; padding: 16px 24px 24px; }
+  .application-page-heading, .application-list-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .application-page-heading { margin: 8px 0 20px; }
+  .application-page-heading h2 { font-size: 22px; line-height: 1.4; }
+  .application-page-heading p { max-width: 700px; margin-top: 5px; font-size: 15px; color: var(--muted); }
+  .application-counts { display: flex; gap: 10px 24px; flex-wrap: wrap; padding: 12px 0 18px; font-size: 14px; color: var(--muted); }
+  .application-counts strong { color: var(--ink); font-size: 17px; }
+  .application-financial-details { border: 1px solid var(--line); border-radius: var(--border-radius-large); padding: 12px 16px; }
+  .application-financial-details > summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+  .application-financial-details[open] > summary { margin-bottom: 16px; }
+  .application-financial-details .application-totals-scope { margin-bottom: 0; }
+  .funding-money-summary { min-width: 0; container-type: inline-size; }
+  .funding-money-currency { margin-bottom: 16px; }
+  .funding-money-currency h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .funding-money-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+  .funding-money-grid > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--border-radius-large); background: var(--paper); }
+  .funding-money-grid dt { display: block; width: auto; max-width: 100%; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .funding-money-grid dd { display: block; width: auto; max-width: 100%; font-size: 22px; font-weight: 600; line-height: 1.3; margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .funding-money-grid dt, .funding-money-grid dd { float: none; clear: none; min-width: 0; padding: 0; text-align: start; white-space: normal; }
+  .funding-money-grid :is(dt, dd, small) { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .funding-money-grid small { display: block; font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .funding-money-grid .money-received { background: var(--teal-wash); border-color: var(--teal-wash); }
+  .funding-money-note, .funding-money-empty, .application-totals-scope { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+  .funding-money-summary.compact .funding-money-grid dd { font-size: 20px; }
+  .overview-funding-finances { margin: 22px 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--border-radius-large); }
+  .overview-funding-finances > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .overview-funding-finances h3 { font-size: 17px; }
+  .overview-funding-finances header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .application-list-heading { margin: 26px 0 14px; align-items: baseline; }
+  .application-list-heading h3 { font-size: 18px; }
+  .application-list-heading > span { color: var(--muted); font-size: 14px; }
+  .application-list-filters { display: flex; align-items: end; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .application-list-filters label { flex: 0 1 200px; min-width: 160px; }
+  .application-list-filters label > span { display: block; margin-bottom: 5px; font-size: 14px; }
+  .application-list-filters select { width: 100%; max-width: 100%; min-height: 40px; font-size: 14px; }
+  .application-table-wrap { max-width: 100%; border: 1px solid var(--line); border-radius: var(--border-radius-large); overflow: hidden; }
+  .application-table { table-layout: fixed; width: 100%; border-collapse: collapse; font-size: 14px; }
+  .application-table th { background: var(--canvas); color: var(--muted); font-size: 13px; font-weight: 500; text-align: start; padding: 12px 14px; }
+  .application-table th:nth-child(1) { width: 28%; }
+  .application-table th:nth-child(2) { width: 26%; }
+  .application-table th:nth-child(3) { width: 27%; }
+  .application-table th:nth-child(4) { width: 19%; }
+  .application-table td { min-width: 0; padding: 16px 14px; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  /* Nextcloud table text can use nowrap; each record cell must contain its own text. */
+  .application-table th, .application-table td,
+  .application-table td :is(p, span, small, strong, a, dt, dd) { white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+  .application-table td :is(p, span, small, strong, a, dt, dd) { min-width: 0; max-width: 100%; }
+  .application-table td > span:not(.application-status), .application-table td > small { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .application-table td > p { margin-top: 10px; font-size: 13px; }
+  .application-record-name { display: block; padding: 0; min-height: 0; max-width: 100%; text-align: start; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
+  .application-record-name:hover { text-decoration: underline; color: var(--teal); }
+  .application-record-name:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .application-row-amounts { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .application-row-amounts > div { display: flex; gap: 5px 12px; justify-content: space-between; flex-wrap: wrap; }
+  .application-row-amounts dt { font-size: 13px; color: var(--muted); }
+  .application-row-amounts dd { margin: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .application-row-amounts dt, .application-row-amounts dd { float: none; clear: none; width: auto; min-width: 0; max-width: 100%; margin: 0; padding: 0; text-align: start; white-space: normal; }
+  .application-table-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .application-table-actions .button-vue { max-width: 100%; height: auto; min-height: 34px; }
+  .application-table-actions .button-vue__text { white-space: normal; }
+  .application-status { display: inline-flex; align-items: center; max-width: 100%; padding: 3px 9px; font-size: 12px; line-height: 1.5; border-radius: 12px; background: var(--canvas); color: var(--ink); }
+  .application-status.submitted { background: var(--teal-wash); color: var(--color-primary-element-light-text, var(--teal)); }
+  .application-status.awarded { background: var(--color-success-light, #e8f4eb); color: var(--color-success-text, #225b30); }
+  .application-status.rejected { background: var(--color-error-light, #fae9e9); color: var(--color-error-text, #8b2727); }
+  .application-legacy, .application-not-applied { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 20px; }
+  .application-legacy > summary, .application-not-applied > summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+  .application-legacy > p, .application-not-applied > p { font-size: 14px; color: var(--muted); margin: 10px 0; }
+  .application-legacy-list { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 12px 0; }
+  .application-legacy-list button { text-align: start; max-width: 100%; overflow-wrap: anywhere; white-space: normal; font-size: 14px; color: var(--teal); }
+  .application-empty { padding: 28px 20px; border: 1px dashed var(--line); border-radius: var(--border-radius-large); }
+  .application-empty h3 { font-size: 17px; }
+  .application-empty p { font-size: 14px; color: var(--muted); margin: 8px 0 14px; max-width: 650px; }
+  .application-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .application-pagination > span:first-child { margin-inline-end: auto; }
+  .funding-applications-panel { padding-top: 20px; border-top: 1px solid var(--line); margin-top: 16px; }
+  .funding-applications-panel > .section-line { align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .funding-applications-panel .section-line h3 { display: flex; gap: 7px; align-items: center; font-size: 16px; }
+  .funding-applications-panel .section-line p { color: var(--muted); font-size: 13px; margin-top: 5px; }
+  .application-history-note, .application-empty-note { font-size: 14px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+  .funding-application-card { border: 1px solid var(--line); border-radius: var(--border-radius-large); padding: 14px; margin-top: 12px; }
+  .funding-application-card > header { display: flex; align-items: start; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .funding-application-card h4 { font-size: 15px; overflow-wrap: anywhere; }
+  .funding-application-card > a { display: inline-block; font-size: 14px; margin-top: 8px; }
+  .application-small-amounts { display: flex; gap: 14px 20px; flex-wrap: wrap; margin: 0 0 10px; }
+  .application-small-amounts > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .application-small-amounts dt { font-size: 12px; color: var(--muted); }
+  .application-small-amounts dd { font-size: 15px; font-weight: 600; margin: 3px 0 0; overflow-wrap: anywhere; }
+  .application-small-amounts dt, .application-small-amounts dd { float: none; clear: none; width: auto; max-width: 100%; padding: 0; text-align: start; white-space: normal; }
+  .application-detail-note { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .application-next-date { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; margin-top: 10px; }
+  .funding-view-tabs nav { flex-wrap: wrap; }
+  .application-next-date.overdue { color: var(--danger); }
+  .application-saved-details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .application-saved-details > summary { cursor: pointer; font-size: 13px; font-weight: 500; }
+  .application-saved-details h5 { margin: 14px 0 4px; font-size: 13px; font-weight: 600; }
+  .application-history-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .application-history-list li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; overflow-wrap: anywhere; }
+  .application-history-list li:first-child { border-top: 0; }
+  .application-history-list strong, .application-history-list span { display: block; }
+  .application-history-list span { color: var(--muted); }
+  .application-history-list p, .application-saved-notes { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+  .application-next-date svg { flex-shrink: 0; margin-top: 2px; }
+  .application-actions, .application-related-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; }
+}
+
+/* Dialogs are teleported outside the app root by the native Nextcloud components. */
+.vansor-dialog {
+  .funding-application-editor .application-parent { font-weight: 600; font-size: 15px; margin-bottom: 6px; overflow-wrap: anywhere; }
+  .application-intro { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .funding-application-editor .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .funding-application-editor .field { min-width: 0; }
+  .application-decision { border: 1px solid var(--line); border-radius: var(--border-radius-large); padding: 14px; margin: 16px 0; }
+  .application-decision > p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .application-disclosure { border-top: 1px solid var(--line); padding: 16px 0 2px; margin-top: 16px; }
+  .application-disclosure > summary { cursor: pointer; font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .application-disclosure > summary > span { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .application-disclosure > p { font-size: 14px; color: var(--muted); margin: 10px 0 14px; }
+  .application-disclosure > .field { margin-top: 14px; }
+  .application-payment-row { padding: 14px; margin: 14px 0; border: 1px solid var(--line); border-radius: var(--border-radius-large); }
+  .application-payment-row > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .application-payment-row h4 { font-size: 14px; }
+  .application-payment-row details > summary { cursor: pointer; font-size: 13px; }
+  .application-payment-row details .field { margin-top: 10px; }
+  .application-opportunity-choice > p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .application-opportunity-choice .record-picker { margin-bottom: 16px; }
+  .funding-application-editor .modal-footer > span { max-width: 230px; font-size: 12px; }
+}
+
+@container (max-width: 720px) {
+  .vansor-root .application-table { display: block; }
+  .vansor-root .application-table thead { display: none; }
+  .vansor-root .application-table tbody { display: block; }
+  .vansor-root .application-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; gap: 14px; border-top: 1px solid var(--line); }
+  .vansor-root .application-table tr:first-child { border-top: 0; }
+  .vansor-root .application-table td { display: block; border: 0; padding: 0; }
+  .vansor-root .application-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .vansor-root .application-table td:first-child { grid-column: 1 / -1; }
+  .vansor-root .application-table td:last-child { grid-column: 1 / -1; }
+  .vansor-root .application-table-actions { flex-direction: row; flex-wrap: wrap; }
+  .vansor-root .funding-applications-view .funding-money-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .vansor-root .funding-applications-view { padding: 12px 16px 20px; }
+  .vansor-root .funding-money-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vansor-root .funding-money-grid > div { padding: 12px; }
+  .vansor-root .funding-money-grid dd { font-size: 19px; }
+  .vansor-dialog .funding-application-editor .field-grid { grid-template-columns: 1fr; }
+  .vansor-dialog .funding-application-editor .modal-footer > span { max-width: none; }
+}
+
+@container (max-width: 560px) { .vansor-root .funding-money-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 340px) { .vansor-root .funding-money-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.application-document-progress { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--color-border); min-width: 0; }

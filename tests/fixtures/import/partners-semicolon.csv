@@ -1,0 +1,5 @@
+Company;Main email;Telephone;Website;Industry;Roles;Importance;City;Country;Lat;Lng;Notes;Research focus
+Øresund Test Harbour;harbour@example.invalid;004512345678;https://example.invalid/harbour;Maritime;Customer|Partner;High;Copenhagen;Denmark;55,68;12,57;"Fictional review organisation.
+Interested in joint trials.";Coastal sensing
+Åland Example Research;research@example.invalid;;https://example.invalid/research;Research;Research|Partner;Normal;Mariehamn;Finland;60,10;19,94;Fictional research partner.;Monitoring
+Nordic Sample Supplier;supplier@example.invalid;;;Engineering;Supplier;Low;Gothenburg;Sweden;57,71;11,97;Fictional supplier for import review.;Components

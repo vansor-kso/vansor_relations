@@ -1,0 +1,77 @@
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/map.css';
+@import './styles/records.css';
+@import './styles/workflows.css';
+@import './styles/forms.css';
+@import './styles/import.css';
+@import './styles/editor.css';
+@import './styles/funding.css';
+@import './styles/funding-controls.css';
+@import './styles/connected-work.css';
+
+/* Nextcloud provides the font, theme and global header in the native app. */
+.vansor-root, .vansor-dialog {
+  --ink: var(--color-main-text, #222);
+  --muted: var(--color-text-maxcontrast, #666);
+  --line: var(--color-border, #ededed);
+  --line-strong: var(--color-border-maxcontrast, #949494);
+  --paper: var(--color-main-background, #fff);
+  --canvas: var(--color-background-hover, #f5f5f5);
+  --teal: var(--color-primary-element, #00679e);
+  --teal-dark: var(--color-primary-element-hover, #005681);
+  --teal-wash: var(--color-primary-element-light, #e5f0f5);
+  /* Nextcloud 35 uses the base semantic colours as pale backgrounds. */
+  --danger: var(--color-error-text, #9d2925);
+  --warning: var(--color-warning-text, #765200);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* The old standalone review remains available, without imitating a server header. */
+.vansor-root.review, body.vansor-review-runtime {
+  --default-font-size: 15px;
+  --default-line-height: 24px;
+  --default-clickable-area: 44px;
+  --default-clickable-area-small: 34px;
+  --clickable-area-small: 34px;
+  --clickable-area-large: 54px;
+  --default-grid-baseline: 4px;
+  --body-height: 100dvh;
+  --body-container-radius: 0px;
+  --body-container-margin: 0px;
+  --header-height: 0px;
+  --color-main-background: #fff;
+  --color-main-background-translucent: #fffffff0;
+  --color-main-text: #222;
+  --color-text-maxcontrast: #666;
+  --color-text-light: #555;
+  --color-background-hover: #f5f5f5;
+  --color-background-dark: #ededed;
+  --color-background-darker: #ddd;
+  --color-border: #ededed;
+  --color-border-dark: #ddd;
+  --color-border-maxcontrast: #949494;
+  --color-primary-element: #00679e;
+  --color-primary-element-hover: #005681;
+  --color-primary-element-light: #e5f0f5;
+  --color-primary-element-light-hover: #d3e6ee;
+  --color-primary-element-text: #fff;
+  --color-primary-element-text-dark: #ededed;
+  --color-primary-element-light-text: #003c5c;
+  --border-radius: 3px;
+  --border-radius-large: 10px;
+  --border-radius-element: 10px;
+  --border-radius-pill: 100px;
+  --animation-quick: 100ms;
+  --animation-slow: 300ms;
+  --font-face: system-ui, sans-serif;
+  font: 15px/1.6 system-ui, sans-serif;
+  height: 100dvh;
+}
+
+.review-skip-actions:not(:focus-within) { position: fixed; top: -100vh; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vansor-root *, .vansor-dialog * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

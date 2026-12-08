@@ -1,0 +1,1670 @@
+{
+  "records": [
+    {
+      "kind": "organization",
+      "name": "Icon demo · Defence",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "defence",
+        "mapColor": "red"
+      },
+      "id": "review10-icon-defence"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Defence · Demonstration grid 1.1",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 46,
+        "longitude": 1,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-defence",
+        "city": "Demonstration grid 1.1"
+      },
+      "id": "4dac56f7-3569-466c-82b5-d21ca8deb8fc"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Dual use",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "dual-use",
+        "mapColor": "green"
+      },
+      "id": "review10-icon-dual-use"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Dual use · Demonstration grid 1.2",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 46,
+        "longitude": 5,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-dual-use",
+        "city": "Demonstration grid 1.2"
+      },
+      "id": "e6ca47ba-dbaa-4de2-b1df-d1824555a383"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Customer",
+      "roles": [
+        "Customer"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "customer",
+        "mapColor": "yellow"
+      },
+      "id": "review10-icon-customer"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Customer · Demonstration grid 1.3",
+      "roles": [
+        "Customer"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 46,
+        "longitude": 9,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-customer",
+        "city": "Demonstration grid 1.3"
+      },
+      "id": "9c1a4f88-6894-46ce-b421-90061072a09b"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Satellite",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "satellite",
+        "mapColor": "black"
+      },
+      "id": "review10-icon-satellite"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Satellite · Demonstration grid 1.4",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 46,
+        "longitude": 13,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-satellite",
+        "city": "Demonstration grid 1.4"
+      },
+      "id": "c21dc9cc-a665-43c0-a210-0963ecde49a3"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Data",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "data",
+        "mapColor": "white"
+      },
+      "id": "review10-icon-data"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Data · Demonstration grid 1.5",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 46,
+        "longitude": 17,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-data",
+        "city": "Demonstration grid 1.5"
+      },
+      "id": "5404d07f-b066-434d-b0e0-a46cdae60751"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Climate",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "climate",
+        "mapColor": "blue"
+      },
+      "id": "review10-icon-climate"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Climate · Demonstration grid 2.1",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 49,
+        "longitude": 1,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-climate",
+        "city": "Demonstration grid 2.1"
+      },
+      "id": "020ec581-a6b1-4f28-a1bd-98400e35b82a"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Radar",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "radar",
+        "mapColor": "purple"
+      },
+      "id": "review10-icon-radar"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Radar · Demonstration grid 2.2",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 49,
+        "longitude": 5,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-radar",
+        "city": "Demonstration grid 2.2"
+      },
+      "id": "34a5ea83-1318-42fd-8961-972fa42b06a2"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Navigation",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "navigation",
+        "mapColor": "orange"
+      },
+      "id": "review10-icon-navigation"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Navigation · Demonstration grid 2.3",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 49,
+        "longitude": 9,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-navigation",
+        "city": "Demonstration grid 2.3"
+      },
+      "id": "413e97d7-4898-4089-9d0a-b321d451ac42"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Maritime",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "maritime",
+        "mapColor": "red"
+      },
+      "id": "review10-icon-maritime"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Maritime · Demonstration grid 2.4",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 49,
+        "longitude": 13,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-maritime",
+        "city": "Demonstration grid 2.4"
+      },
+      "id": "7a208c9c-efc9-4828-a34c-9617b0eaef81"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Aviation",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "aviation",
+        "mapColor": "green"
+      },
+      "id": "review10-icon-aviation"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Aviation · Demonstration grid 2.5",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 49,
+        "longitude": 17,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-aviation",
+        "city": "Demonstration grid 2.5"
+      },
+      "id": "4bacf487-6f62-417a-99c7-15069af16df5"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Research",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "research",
+        "mapColor": "yellow"
+      },
+      "id": "review10-icon-research"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Research · Demonstration grid 3.1",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 52,
+        "longitude": 1,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-research",
+        "city": "Demonstration grid 3.1"
+      },
+      "id": "28037e4d-8011-4173-a0fd-3f16646cb4ab"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · University",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "university",
+        "mapColor": "black"
+      },
+      "id": "review10-icon-university"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · University · Demonstration grid 3.2",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 52,
+        "longitude": 5,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-university",
+        "city": "Demonstration grid 3.2"
+      },
+      "id": "639d1088-2422-46aa-8968-45fcd83bf662"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Government",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "government",
+        "mapColor": "white"
+      },
+      "id": "review10-icon-government"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Government · Demonstration grid 3.3",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 52,
+        "longitude": 9,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-government",
+        "city": "Demonstration grid 3.3"
+      },
+      "id": "31bf72bf-7e2f-40c5-b5ba-bd39512dc1b2"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Investor",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "investor",
+        "mapColor": "blue"
+      },
+      "id": "review10-icon-investor"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Investor · Demonstration grid 3.4",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 52,
+        "longitude": 13,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-investor",
+        "city": "Demonstration grid 3.4"
+      },
+      "id": "8733934b-f82b-4e3e-b44b-12f46c0ae635"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Supplier",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "supplier",
+        "mapColor": "purple"
+      },
+      "id": "review10-icon-supplier"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Supplier · Demonstration grid 3.5",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 52,
+        "longitude": 17,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-supplier",
+        "city": "Demonstration grid 3.5"
+      },
+      "id": "aa70eefe-e055-4561-9857-59936762eeda"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Partner",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "partner",
+        "mapColor": "orange"
+      },
+      "id": "review10-icon-partner"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Partner · Demonstration grid 4.1",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 55,
+        "longitude": 1,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-partner",
+        "city": "Demonstration grid 4.1"
+      },
+      "id": "aed40156-7d87-492b-84f4-409b48ddda6f"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Manufacturing",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "manufacturing",
+        "mapColor": "red"
+      },
+      "id": "review10-icon-manufacturing"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Manufacturing · Demonstration grid 4.2",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 55,
+        "longitude": 5,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-manufacturing",
+        "city": "Demonstration grid 4.2"
+      },
+      "id": "e23b1c71-5c81-4f59-96f0-7e80222d1052"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Software",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "software",
+        "mapColor": "green"
+      },
+      "id": "review10-icon-software"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Software · Demonstration grid 4.3",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 55,
+        "longitude": 9,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-software",
+        "city": "Demonstration grid 4.3"
+      },
+      "id": "8cd686e1-785e-42ad-a8c8-bc0acc28e2d0"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Hardware",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "hardware",
+        "mapColor": "yellow"
+      },
+      "id": "review10-icon-hardware"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Hardware · Demonstration grid 4.4",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 55,
+        "longitude": 13,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-hardware",
+        "city": "Demonstration grid 4.4"
+      },
+      "id": "50fcf9bb-841d-4dfe-8c7c-1a5b03a4a8b3"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Energy",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "energy",
+        "mapColor": "black"
+      },
+      "id": "review10-icon-energy"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Energy · Demonstration grid 4.5",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 55,
+        "longitude": 17,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-icon-energy",
+        "city": "Demonstration grid 4.5"
+      },
+      "id": "e22fcaf5-9a76-4567-94ce-45af355210b3"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Satellite · Red",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "satellite",
+        "mapColor": "red"
+      },
+      "id": "review10-colour-red"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Satellite · Red · Demonstration grid 6.1",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 61,
+        "longitude": 1,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-colour-red",
+        "city": "Demonstration grid 6.1"
+      },
+      "id": "587d4881-2abd-408c-a364-27d8c0c303f9"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Satellite · Green",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "satellite",
+        "mapColor": "green"
+      },
+      "id": "review10-colour-green"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Satellite · Green · Demonstration grid 6.2",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 61,
+        "longitude": 5,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-colour-green",
+        "city": "Demonstration grid 6.2"
+      },
+      "id": "cc89d96e-75c9-4b84-a4b0-ba1fcfec705d"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Satellite · Yellow",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "satellite",
+        "mapColor": "yellow"
+      },
+      "id": "review10-colour-yellow"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Satellite · Yellow · Demonstration grid 6.3",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 61,
+        "longitude": 9,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-colour-yellow",
+        "city": "Demonstration grid 6.3"
+      },
+      "id": "5617c689-42dc-48eb-ab8a-c9cac89cd456"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Satellite · Black",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "satellite",
+        "mapColor": "black"
+      },
+      "id": "review10-colour-black"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Satellite · Black · Demonstration grid 6.4",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 61,
+        "longitude": 13,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-colour-black",
+        "city": "Demonstration grid 6.4"
+      },
+      "id": "dd89c8d9-f187-40fe-b127-38046c547922"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Satellite · White",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "satellite",
+        "mapColor": "white"
+      },
+      "id": "review10-colour-white"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Satellite · White · Demonstration grid 7.1",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 64,
+        "longitude": 1,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-colour-white",
+        "city": "Demonstration grid 7.1"
+      },
+      "id": "8ca1079e-e005-4d28-8e7f-5ccb2bbd4a81"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Satellite · Blue",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "satellite",
+        "mapColor": "blue"
+      },
+      "id": "review10-colour-blue"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Satellite · Blue · Demonstration grid 7.2",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 64,
+        "longitude": 5,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-colour-blue",
+        "city": "Demonstration grid 7.2"
+      },
+      "id": "ddc9f188-f2c4-432d-bae6-10baabb69212"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Satellite · Purple",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "satellite",
+        "mapColor": "purple"
+      },
+      "id": "review10-colour-purple"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Satellite · Purple · Demonstration grid 7.3",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 64,
+        "longitude": 9,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-colour-purple",
+        "city": "Demonstration grid 7.3"
+      },
+      "id": "0a0161c9-6e54-4bd6-9b06-a3f5dee95183"
+    },
+    {
+      "kind": "organization",
+      "name": "Icon demo · Satellite · Orange",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional marker example. This synthetic grid is not a real organisation or business address.",
+        "mapIcon": "satellite",
+        "mapColor": "orange"
+      },
+      "id": "review10-colour-orange"
+    },
+    {
+      "kind": "site",
+      "name": "Icon demo · Satellite · Orange · Demonstration grid 7.4",
+      "roles": [
+        "Partner"
+      ],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Icon gallery"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "",
+        "latitude": 64,
+        "longitude": 13,
+        "precision": "region",
+        "locationType": "Office",
+        "organizationId": "review10-colour-orange",
+        "city": "Demonstration grid 7.4"
+      },
+      "id": "a009e7f1-e69e-4089-95fd-05753f318592"
+    },
+    {
+      "kind": "initiative",
+      "name": "Example · Task planning tool",
+      "roles": [],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Roadmap example"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Entirely fictional product example. Names, maturity, money, dates and ratings are synthetic and do not describe an actual business.",
+        "initiativeType": "product",
+        "productLine": "Software examples",
+        "offeringType": "software",
+        "topic": "Workflow management",
+        "technologies": "Forms; scheduling",
+        "trl": 6,
+        "targetTrl": 8,
+        "stage": "in-progress",
+        "valueAmount": 10000,
+        "revenueProbability": 50,
+        "effortDays": 20,
+        "developmentCost": 5000,
+        "startAt": "2027-01-05",
+        "endAt": "2027-03-15",
+        "dueAt": "2027-03-22",
+        "currency": "EUR",
+        "valueBasis": "Illustrative annual revenue after launch",
+        "revenueHorizon": "First full year after launch",
+        "trlEvidence": "Illustrative maturity for testing the tool; replace with actual test reports.",
+        "tamAmount": 200000,
+        "tamCurrency": "EUR",
+        "tamBasis": "Fictional annual segment estimate; no market research claim.",
+        "customerEvidence": "Fictional discussion scenario only; no real customer commitment is asserted.",
+        "strategicFitNotes": "Illustrative connection to the stated product family. Review before making decisions.",
+        "marketEvidenceUrl": "https://example.invalid/market-evidence",
+        "valueScore": 4,
+        "easeScore": 4,
+        "demandScore": 3,
+        "fitScore": 4,
+        "confidenceScore": 3,
+        "decisionNotes": "Review the fictional workflow with an example user.",
+        "relatedIds": [
+          "review10-icon-customer",
+          "review10-icon-partner"
+        ],
+        "scheduledDates": [
+          {
+            "id": "date-1",
+            "label": "Prototype review",
+            "dueAt": "2027-02-05",
+            "category": "review",
+            "notes": "",
+            "completed": false
+          },
+          {
+            "id": "date-2",
+            "label": "Example workshop",
+            "dueAt": "2027-03-08",
+            "category": "meeting",
+            "notes": "",
+            "completed": false
+          }
+        ]
+      },
+      "id": "review10-product-planner"
+    },
+    {
+      "kind": "initiative",
+      "name": "Example · Modular desk organiser",
+      "roles": [],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Roadmap example"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Entirely fictional product example. Names, maturity, money, dates and ratings are synthetic and do not describe an actual business.",
+        "initiativeType": "product",
+        "productLine": "Hardware examples",
+        "offeringType": "hardware",
+        "topic": "Workspace organisation",
+        "technologies": "Mechanical design; prototyping",
+        "trl": 4,
+        "targetTrl": 6,
+        "stage": "planned",
+        "valueAmount": 12000,
+        "revenueProbability": 40,
+        "effortDays": 30,
+        "developmentCost": 8000,
+        "startAt": "2027-02-01",
+        "endAt": "2027-07-30",
+        "dueAt": "2027-08-06",
+        "currency": "EUR",
+        "valueBasis": "Illustrative annual revenue after launch",
+        "revenueHorizon": "First full year after launch",
+        "trlEvidence": "Illustrative maturity for testing the tool; replace with actual test reports.",
+        "tamAmount": 240000,
+        "tamCurrency": "EUR",
+        "tamBasis": "Fictional annual segment estimate; no market research claim.",
+        "customerEvidence": "Fictional discussion scenario only; no real customer commitment is asserted.",
+        "strategicFitNotes": "Illustrative connection to the stated product family. Review before making decisions.",
+        "marketEvidenceUrl": "https://example.invalid/market-evidence",
+        "valueScore": 3,
+        "easeScore": 3,
+        "demandScore": 2,
+        "fitScore": 4,
+        "confidenceScore": 2,
+        "decisionNotes": "Review the example dimensions and assembly requirements.",
+        "relatedIds": [
+          "review10-icon-partner"
+        ],
+        "scheduledDates": [
+          {
+            "id": "date-1",
+            "label": "Assembly review",
+            "dueAt": "2027-03-31",
+            "category": "review",
+            "notes": "",
+            "completed": false
+          },
+          {
+            "id": "date-2",
+            "label": "Example demonstration",
+            "dueAt": "2027-06-18",
+            "category": "delivery",
+            "notes": "",
+            "completed": false
+          }
+        ]
+      },
+      "id": "review10-product-organizer"
+    },
+    {
+      "kind": "initiative",
+      "name": "Example · Room temperature logger",
+      "roles": [],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Roadmap example"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Entirely fictional product example. Names, maturity, money, dates and ratings are synthetic and do not describe an actual business.",
+        "initiativeType": "product",
+        "productLine": "Hardware examples",
+        "offeringType": "hardware",
+        "topic": "Indoor comfort",
+        "technologies": "Temperature measurement; display",
+        "trl": 3,
+        "targetTrl": 5,
+        "stage": "evaluating",
+        "valueAmount": 15000,
+        "revenueProbability": 30,
+        "effortDays": 40,
+        "developmentCost": 10000,
+        "startAt": "2027-04-01",
+        "endAt": "2027-11-12",
+        "dueAt": "2027-11-19",
+        "currency": "EUR",
+        "valueBasis": "Illustrative annual revenue after launch",
+        "revenueHorizon": "First full year after launch",
+        "trlEvidence": "Illustrative maturity for testing the tool; replace with actual test reports.",
+        "tamAmount": 300000,
+        "tamCurrency": "EUR",
+        "tamBasis": "Fictional annual segment estimate; no market research claim.",
+        "customerEvidence": "Fictional discussion scenario only; no real customer commitment is asserted.",
+        "strategicFitNotes": "Illustrative connection to the stated product family. Review before making decisions.",
+        "marketEvidenceUrl": "https://example.invalid/market-evidence",
+        "valueScore": 3,
+        "easeScore": 2,
+        "demandScore": 2,
+        "fitScore": 3,
+        "confidenceScore": 2,
+        "decisionNotes": "Check the fictional user need before estimating further work.",
+        "relatedIds": [
+          "review10-icon-research",
+          "review10-icon-partner"
+        ],
+        "scheduledDates": [
+          {
+            "id": "date-1",
+            "label": "Requirements review",
+            "dueAt": "2027-04-23",
+            "category": "review",
+            "notes": "",
+            "completed": false
+          },
+          {
+            "id": "date-2",
+            "label": "Prototype decision",
+            "dueAt": "2027-09-10",
+            "category": "decision",
+            "notes": "",
+            "completed": false
+          }
+        ]
+      },
+      "id": "review10-product-logger"
+    },
+    {
+      "kind": "initiative",
+      "name": "Example · Spreadsheet import connector",
+      "roles": [],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Roadmap example"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Entirely fictional product example. Names, maturity, money, dates and ratings are synthetic and do not describe an actual business.",
+        "initiativeType": "product",
+        "productLine": "Software examples",
+        "offeringType": "software",
+        "topic": "Document handling",
+        "technologies": "CSV parsing; validation",
+        "trl": 5,
+        "targetTrl": 7,
+        "stage": "planned",
+        "valueAmount": 8000,
+        "revenueProbability": 60,
+        "effortDays": 15,
+        "developmentCost": 4000,
+        "startAt": "2027-01-18",
+        "endAt": "2027-03-31",
+        "dueAt": "2027-04-07",
+        "currency": "EUR",
+        "valueBasis": "Illustrative annual revenue after launch",
+        "revenueHorizon": "First full year after launch",
+        "trlEvidence": "Illustrative maturity for testing the tool; replace with actual test reports.",
+        "tamAmount": 160000,
+        "tamCurrency": "EUR",
+        "tamBasis": "Fictional annual segment estimate; no market research claim.",
+        "customerEvidence": "Fictional discussion scenario only; no real customer commitment is asserted.",
+        "strategicFitNotes": "Illustrative connection to the stated product family. Review before making decisions.",
+        "marketEvidenceUrl": "https://example.invalid/market-evidence",
+        "valueScore": 3,
+        "easeScore": 4,
+        "demandScore": 4,
+        "fitScore": 4,
+        "confidenceScore": 4,
+        "decisionNotes": "Agree the example file structure and validation checks.",
+        "relatedIds": [
+          "review10-icon-customer",
+          "review10-icon-partner"
+        ],
+        "scheduledDates": [
+          {
+            "id": "date-1",
+            "label": "File format workshop",
+            "dueAt": "2027-02-01",
+            "category": "meeting",
+            "notes": "",
+            "completed": false
+          },
+          {
+            "id": "date-2",
+            "label": "Import review",
+            "dueAt": "2027-03-19",
+            "category": "review",
+            "notes": "",
+            "completed": false
+          }
+        ]
+      },
+      "id": "review10-product-connector"
+    },
+    {
+      "kind": "initiative",
+      "name": "Example · Introductory training workshop",
+      "roles": [],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Roadmap example"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Entirely fictional product example. Names, maturity, money, dates and ratings are synthetic and do not describe an actual business.",
+        "initiativeType": "product",
+        "productLine": "Service examples",
+        "offeringType": "service",
+        "topic": "Skills development",
+        "technologies": "Teaching materials; facilitation",
+        "trl": 7,
+        "targetTrl": 8,
+        "stage": "planned",
+        "valueAmount": 3000,
+        "revenueProbability": 70,
+        "effortDays": 10,
+        "developmentCost": 1500,
+        "startAt": "2027-02-08",
+        "endAt": "2027-04-16",
+        "dueAt": "2027-04-23",
+        "currency": "EUR",
+        "valueBasis": "Illustrative annual revenue after launch",
+        "revenueHorizon": "First full year after launch",
+        "trlEvidence": "Illustrative maturity for testing the tool; replace with actual test reports.",
+        "tamAmount": 60000,
+        "tamCurrency": "EUR",
+        "tamBasis": "Fictional annual segment estimate; no market research claim.",
+        "customerEvidence": "Fictional discussion scenario only; no real customer commitment is asserted.",
+        "strategicFitNotes": "Illustrative connection to the stated product family. Review before making decisions.",
+        "marketEvidenceUrl": "https://example.invalid/market-evidence",
+        "valueScore": 3,
+        "easeScore": 5,
+        "demandScore": 4,
+        "fitScore": 4,
+        "confidenceScore": 4,
+        "decisionNotes": "Review the fictional workshop outline and learning goals.",
+        "relatedIds": [
+          "review10-icon-research",
+          "review10-icon-partner"
+        ],
+        "scheduledDates": [
+          {
+            "id": "date-1",
+            "label": "Workshop preparation",
+            "dueAt": "2027-02-08",
+            "category": "meeting",
+            "notes": "",
+            "completed": false
+          },
+          {
+            "id": "date-2",
+            "label": "Materials review",
+            "dueAt": "2027-04-09",
+            "category": "review",
+            "notes": "",
+            "completed": false
+          }
+        ]
+      },
+      "id": "review10-product-workshop"
+    },
+    {
+      "kind": "initiative",
+      "name": "Example · garden planning notebook",
+      "roles": [],
+      "status": "active",
+      "priority": "normal",
+      "tags": [
+        "Review example",
+        "Roadmap example"
+      ],
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "data": {
+        "description": "Fictional early idea. Commercial estimates, dates and ratings are deliberately unknown.",
+        "initiativeType": "idea",
+        "productLine": "Exploration",
+        "offeringType": "software",
+        "topic": "Garden organisation",
+        "technologies": "Forms; note taking",
+        "trl": 2,
+        "targetTrl": 3,
+        "stage": "idea",
+        "decisionNotes": "Interview potential users before estimating demand or scheduling work.",
+        "relatedIds": [
+          "review10-icon-research"
+        ]
+      },
+      "id": "review10-product-garden"
+    }
+  ]
+}

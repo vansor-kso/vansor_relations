@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible problem in VANSOR Relations.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use fictional or redacted examples. Report vulnerabilities through SECURITY.md, not this public form."
+  - type: input
+    id: app_version
+    attributes:
+      label: Relations version
+      placeholder: "For example: 0.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: "Nextcloud, PHP, database and relevant Calendar/Deck/Mail versions; browser; native app or separate review build. Do not include passwords or private server details."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: "Include the page, account role, record visibility and smallest example that reproduces the problem."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: "Add the displayed error or a redacted screenshot if helpful."
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before submitting
+      options:
+        - label: "I removed credentials, private messages, customer information and confidential documents."
+          required: true

@@ -1,0 +1,91 @@
+name: Prepare signed release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing version tag, for example v0.1.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signed-release-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.release_tag }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require an exact immutable source tag
+        id: source
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: python scripts/release-preflight.py --tag "$RELEASE_TAG" --github-output "$GITHUB_OUTPUT"
+
+  verify:
+    needs: preflight
+    uses: ./.github/workflows/native-ci.yml
+    with:
+      ref: ${{ needs.preflight.outputs.commit }}
+
+  sign:
+    needs: [preflight, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Configure required human reviewers and tag restrictions on this environment.
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.preflight.outputs.commit }}
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3, gd, curl, mbstring, xml, zip, intl
+          coverage: none
+      - run: npm ci
+      - run: npm run build:native
+      - name: Prepare disposable Nextcloud for trusted signature verification
+        run: |
+          python tests/native-integration/setup.py --target "$RUNNER_TEMP/signing-nextcloud" --app-dir "$GITHUB_WORKSPACE/nextcloud/vansor_relations"
+          php scripts/check-native.php "$RUNNER_TEMP/signing-nextcloud/nextcloud"
+          php scripts/check-public-api.php
+      - name: Sign and independently verify files and final archive
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+          APP_PUBLIC_CRT: ${{ secrets.APP_PUBLIC_CRT }}
+        run: |
+          python scripts/sign-release.py --tag "$RELEASE_TAG" --nextcloud-root "$RUNNER_TEMP/signing-nextcloud/nextcloud" --output "$RUNNER_TEMP/signed-release"
+      - name: Preserve the verified signed candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vansor-relations-${{ inputs.release_tag }}-signed
+          path: ${{ runner.temp }}/signed-release/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Create a draft GitHub release for human review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: python scripts/draft-release.py --tag "$RELEASE_TAG" --directory "$RUNNER_TEMP/signed-release" --nextcloud-root "$RUNNER_TEMP/signing-nextcloud/nextcloud" --repo "$GITHUB_REPOSITORY"
+      # There is deliberately no App Store token or automatic publication step.

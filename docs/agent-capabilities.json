@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "contract": "agent-operations",
+  "guide": "AGENTS.md",
+  "nativeNextcloudTarget": 35,
+  "api": {
+    "typicalBase": "/index.php/apps/vansor_relations/api/v1",
+    "responseFormat": "plain-json",
+    "workspaceHeader": "X-Vansor-Workspace",
+    "discovery": "GET /bootstrap",
+    "currentRecordManifest": "GET /document-workspaces/records/{id}/manifest",
+    "recordList": "GET /records",
+    "recordCreate": "POST /records",
+    "recordUpdate": "PUT /records/{id}",
+    "updateMode": "complete-editable-record-with-current-integer-revision",
+    "importPreview": "POST /import/preview",
+    "importCommit": "POST /import/commit",
+    "importMode": "create-only",
+    "agentGuide": "GET /agents/guide",
+    "agentCapabilities": "GET /agents/capabilities",
+    "agentResources": "GET /agents/resources",
+    "agentResource": "GET /agents/resource?path={exact-manifest-member}",
+    "agentSkill": "GET /agents/skill"
+  },
+  "authentication": {
+    "browser": "Nextcloud session plus requesttoken",
+    "httpClient": "HTTPS Basic using an operator-authorized Nextcloud app password",
+    "requiredClientHeaders": {
+      "Accept": "application/json",
+      "OCS-APIRequest": "true",
+      "X-Vansor-Workspace": "operator-selected-workspace-id"
+    },
+    "credentialsIncluded": false,
+    "automaticCredentialProvisioning": false,
+    "crossOriginBrowserApi": false,
+    "apiPasswordTransportEvidence": "Nextcloud 35 supports HTTPS app-password authentication; verify the actual client and deployment before claiming a successful authenticated HTTP check."
+  },
+  "capabilities": {
+    "readCreateUpdateRecords": true,
+    "revisionConflicts": true,
+    "csvJsonCreateOnlyImport": true,
+    "documentFoldersAndUploads": true,
+    "currentFileManifest": true,
+    "fileVersionReview": true,
+    "indexedMailReads": false,
+    "deckCalendarClientSynchronization": true,
+    "autonomousAgentRunner": false,
+    "backgroundDeckCalendarSynchronization": false,
+    "mcpServer": false,
+    "builtInProposalOrSlideGeneration": false,
+    "builtInBudgetFormulaValidation": false,
+    "fullMailBodiesOrAttachmentsApi": false,
+    "mailSendApi": false,
+    "automaticExternalSubmission": false,
+    "serverEnforcedHumanOnlyReviewRole": false,
+    "genericIdempotencyKeys": false,
+    "agentLocksOrLeases": false,
+    "allSectionOperatingGuide": true,
+    "configurableProductPriorityRubric": true,
+    "workspaceCompanyBranding": true,
+    "optInOwnedTaskDeckAutoLink": true,
+    "namedStakeholderMindmaps": true,
+    "fundingPartnerRequirements": true,
+    "canonicalStakeholderPartnerAssignments": true,
+    "tagBasedPartnerSuggestions": true,
+    "richStakeholderCapabilityProfiles": true,
+    "fundingDeadlineDisplayReminders": true,
+    "autonomousMailSend": false,
+    "portableAgentSkill": true,
+    "authenticatedAgentResources": true,
+    "offlineBudgetArithmeticHelper": true,
+    "offlineFundingIntakePlanner": true,
+    "publicMailApiQueryPlans": true
+  },
+  "funding": {
+    "applicationStatuses": [
+      "draft",
+      "submitted",
+      "awarded",
+      "rejected",
+      "withdrawn"
+    ],
+    "programmeDateStatuses": [
+      "confirmed",
+      "provisional",
+      "rolling",
+      "unknown",
+      "planned",
+      "window",
+      "awaiting",
+      "portal"
+    ],
+    "financialFields": [
+      "requestedAmount",
+      "currency",
+      "submittedAt",
+      "decisionExpectedAt",
+      "decisionAt",
+      "awardedAmount",
+      "payments"
+    ],
+    "documentCategories": {
+      "supporting": "SUPPORTING_DOCUMENTS",
+      "background": "BACKGROUND_DOCUMENTS",
+      "proposal": "PROPOSAL_AND_APPENDIX"
+    },
+    "roundFolders": "One document workspace per funding record; use explicit round prefixes for files and requirements",
+    "humanSubmissionRequiredByWorkflow": true,
+    "humanAwardDecisionRequiredByWorkflow": true,
+    "readinessMeaning": "Current required document versions reviewed; not overall programme compliance or submission",
+    "partnerNeedsField": "data.partnerNeeds",
+    "partnerAssignmentsField": "data.partnerAssignments",
+    "partnerAssignmentStatuses": [
+      "suggested",
+      "shortlisted",
+      "confirmed",
+      "declined"
+    ],
+    "partnerSearchStage": "early, before assuming consortium eligibility or finalising proposal and budget",
+    "partnerSuggestions": "exact case-insensitive overlap with funding/need tags, including explicitly labelled expertise-tag matches, from accessible organisations/people; no eligibility inference or automatic commitment",
+    "agentPartnerAssessment": "agents may inspect all accessible stakeholder profiles and evidence beyond shared tags and record reasons, gaps, proposed plans and canonical links",
+    "partnerCoverage": "distinct confirmed stakeholder records per need; not certification of legal independence, eligibility or readiness",
+    "partnerTasks": "partnerAssignments[].taskIds references canonical tasks; task dates/assignees drive existing Work, Gantt, Deck and Calendar workflows",
+    "partnerBudgets": "estimates separate from requested/awarded/received application amounts",
+    "humanPartnerConfirmationRequiredByWorkflow": true,
+    "humanOutreachRequiredByWorkflow": true
+  },
+  "limits": {
+    "recordDataBytes": 131072,
+    "requestBytes": 2097152,
+    "importRecords": 1000,
+    "applicationRounds": 50,
+    "programmePhases": 200,
+    "namedDatesPerApplication": 100,
+    "paymentsPerApplication": 100,
+    "checklistRequirements": 100,
+    "filesPerRequirement": 20,
+    "uploadBytes": 26214400,
+    "listedChildrenPerCategory": 500,
+    "documentSummaryIds": 50,
+    "namedDatesPerRecord": 100,
+    "partnerNeeds": 50,
+    "partnerAssignments": 200,
+    "tasksPerPartnerAssignment": 100
+  },
+  "mail": {
+    "status": "GET /integrations/mail/status",
+    "messages": "GET /integrations/records/{id}/mail",
+    "directions": [
+      "both",
+      "received",
+      "sent"
+    ],
+    "pagination": "Private client continuation bound to viewer/workspace/record revision/rules/accounts; Mail timestamp cursor with inclusive tie repair; no Relations server cursor or incremental guarantee",
+    "visibility": "authenticated user owned Mail accounts only",
+    "supportedVersions": [
+      ">=5.13.5 <6.0.0"
+    ],
+    "syncOwner": "Nextcloud Mail; public GETs may synchronize folders or hydrate Mail previews",
+    "contentScope": "Public singleton envelope metadata, bounded plain previews and native Mail links; no full bodies or attachment downloads",
+    "matching": "exact addresses and exact domains; no implicit subdomains",
+    "visiblePanelRefreshSeconds": 60,
+    "availabilityMustBeChecked": true,
+    "changesReadFlags": false,
+    "outboundPolicy": "agents may prepare drafts only; humans send all email; no autonomous send, reply, forward, delivery schedule or invitation workaround",
+    "policyEnforcementBoundary": "Relations exposes no send endpoint; operators must restrict separate agent tools. A guide cannot revoke external tool privileges.",
+    "execution": "client-public-ocs",
+    "serverResponse": "record-ACL-checked query plan; empty items are not a completed mailbox search",
+    "serverIncludesMessages": false,
+    "indexedOnly": false,
+    "testedVersion": "5.13.5",
+    "publicApiEndpoints": {
+      "accounts": "GET /ocs/v2.php/apps/mail/account/list",
+      "mailboxes": "GET /ocs/v2.php/apps/mail/ocs/mailboxes?accountId={ownedAccountId}",
+      "messages": "GET /ocs/v2.php/apps/mail/ocs/mailboxes/{mailboxId}/messages?filter={encodedFilter}&limit=100&view=singleton"
+    },
+    "publicApiResponseFormat": "OCS-wrapped JSON; validate meta.statuscode and consume ocs.data",
+    "excludedAccounts": "delegated accounts; shared or non-selectable folders; public junk/trash/draft roles",
+    "candidateMatching": "Mail substring candidates are filtered locally by exact address/domain and received/sent direction; BCC may match but is not displayed",
+    "clientWarnings": [
+      "queryIncomplete",
+      "timestampLimitReached",
+      "recipientsTruncated"
+    ],
+    "previewRecipientLimit": 50,
+    "upstreamPageLimit": 100,
+    "folderMessageRequestsPerRound": 24,
+    "ownAccountChecksPerRound": 1,
+    "oldServerCursorError": "422 mail_client_pagination_required"
+  },
+  "permissionBoundary": "Record, Files, Mail, Deck and Calendar permissions remain independent",
+  "sourceReferences": [
+    "https://docs.nextcloud.com/server/stable/developer_manual/digging_deeper/rest_apis.html",
+    "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/LoginFlow/index.html",
+    "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html",
+    "https://github.com/nextcloud/mail/blob/v5.13.5/openapi.json"
+  ],
+  "contractVersion": 5,
+  "sections": {
+    "overview": "derived summaries; mutate source records",
+    "map": "funding coordinates and stakeholder sites; common layer/date filters",
+    "stakeholders": [
+      "organization",
+      "person",
+      "site",
+      "relationship",
+      "view:stakeholder-mindmap"
+    ],
+    "funding": [
+      "funding",
+      "initiative:funding"
+    ],
+    "products": [
+      "initiative:product",
+      "initiative:idea",
+      "initiative:theme"
+    ],
+    "work": [
+      "task",
+      "project",
+      "opportunity",
+      "agreement",
+      "document",
+      "interaction",
+      "relationship"
+    ],
+    "settings": "manager-controlled partial settings, separate revisioned document roots"
+  },
+  "productScoring": {
+    "setting": "productPriorityRubric",
+    "version": 1,
+    "maxCriteria": 12,
+    "builtinKeys": [
+      "valueScore",
+      "easeScore",
+      "demandScore",
+      "fitScore",
+      "confidenceScore"
+    ],
+    "factoryWeights": [
+      25,
+      15,
+      20,
+      30,
+      10
+    ],
+    "customKeyPattern": "custom_[A-Za-z0-9][A-Za-z0-9_-]{0,55}",
+    "customAnswers": "data.priorityRatings",
+    "answerRange": [
+      0,
+      5
+    ],
+    "unknownAnswer": null,
+    "enabledWeightTotal": 100,
+    "formula": "round(sum(rating / 5 * weight))",
+    "fundingSetting": "priorityWeights",
+    "nullRubric": "preserve legacy workspace percentages until explicit save or funding-weight change",
+    "maxSavedCustomAnswers": 32
+  },
+  "branding": {
+    "setting": "branding",
+    "maxCompanyNameCharacters": 120,
+    "logoTypes": [
+      "image/svg+xml",
+      "image/png"
+    ],
+    "maxDecodedLogoBytes": 262144,
+    "maxPngDimension": 4096,
+    "svgContent": "passive UTF-8 SVG string; no scripts, external resources or style attributes",
+    "pngContent": "base64 encoded PNG",
+    "default": "neutral example company mark"
+  },
+  "deck": {
+    "autoLinkSetting": "deckAutoLink",
+    "autoLinkDefault": false,
+    "autoLinkScope": "existing/new open workspace-visible tasks owned by current editable member; all linked ancestors available and workspace-visible; chosen board/list; no existing card/source or separate manual pending destination",
+    "unlinkedRemoteCards": "explicit import",
+    "synchronization": "while Relations is open; headless client must implement exchange protocol",
+    "fields": [
+      "title",
+      "description",
+      "start",
+      "deadline",
+      "completion",
+      "tags",
+      "assignees"
+    ],
+    "automaticDiscovery": "GET /integrations/pending -> automaticDeckRecordIds",
+    "automaticPlan": "POST /integrations/records/{id}/deck/plan with automatic:true; actual Deck write and exchange still required",
+    "settings": "PUT /integrations/settings",
+    "automaticPlanResponse": [
+      "boardId",
+      "stackId",
+      "recordRevision",
+      "requestId"
+    ],
+    "automaticFailure": {
+      "endpoint": "POST /integrations/records/{id}/deck/result",
+      "body": {
+        "status": "error",
+        "error": "actual error message",
+        "automatic": true,
+        "requestId": "same attempt requestId"
+      },
+      "lateFailureProtection": "requestId must still identify the current automatic plan"
+    },
+    "nativeApiBaseFrom": "GET /integrations/status -> deck.apiBase",
+    "exchange": {
+      "read": "GET /integrations/records/{id}/deck/exchange",
+      "preview": "POST /integrations/records/{id}/deck/exchange/preview",
+      "previewFields": [
+        "boardId",
+        "stackId",
+        "cardId",
+        "snapshot"
+      ],
+      "commit": "POST /integrations/records/{id}/deck/exchange/commit",
+      "commitFields": [
+        "token",
+        "action",
+        "snapshot"
+      ],
+      "actions": [
+        "connect",
+        "pull",
+        "push",
+        "observe"
+      ],
+      "connectImportFields": "importFields:true only when the card task fields should be adopted",
+      "snapshotFields": [
+        "title",
+        "description",
+        "startdate",
+        "duedate",
+        "done",
+        "tags",
+        "assignees"
+      ],
+      "snapshotNormalization": "done boolean; qualified dates; sorted unique tags/users; remove only final managed source footer",
+      "import": "POST /integrations/deck/import",
+      "revisionGuard": "preview captures current record revision and exchange version; commit rejects changed or expired preview"
+    }
+  },
+  "calendar": {
+    "settings": [
+      "calendarEnabled",
+      "calendarKey"
+    ],
+    "writableCalendars": "GET /integrations/calendars",
+    "recordPrefix": "/integrations/records/{id}/calendar",
+    "sequence": [
+      "GET {recordPrefix}/exchange",
+      "Read every linked CalDAV event and ETag",
+      "POST {recordPrefix}/reconcile",
+      "POST {recordPrefix}/plan",
+      "Execute conditional CalDAV operations",
+      "POST {recordPrefix}/result per actual operation"
+    ],
+    "reconcileFields": [
+      "direction",
+      "events"
+    ],
+    "reconcileEventFields": [
+      "url",
+      "ics",
+      "etag"
+    ],
+    "missingEventFields": [
+      "url",
+      "missing"
+    ],
+    "resultFields": [
+      "operationId",
+      "status",
+      "etag"
+    ],
+    "failureFields": [
+      "operationId",
+      "status",
+      "error"
+    ],
+    "conditionalWrites": [
+      "If-None-Match: * for creation",
+      "If-Match: observed ETag for update/removal"
+    ],
+    "multipleDates": "separate stable identities for each supported named date, application obligation and confirmed programme phase",
+    "programmePhaseCertainty": "confirmed only",
+    "browse": "GET /integrations/calendar/events?calendarKey=...&from=...&to=...&timezone=...",
+    "import": "POST /integrations/calendar/import",
+    "importFields": [
+      "calendarKey",
+      "uri",
+      "ics",
+      "etag",
+      "relatedId",
+      "visibility"
+    ],
+    "disconnect": "POST {recordPrefix}/disconnect with current record revision; keeps native events",
+    "reconnect": "POST {recordPrefix}/reconnect with current record revision; restores former identities",
+    "series": "recurring series rejected",
+    "invitationChanges": "remain in Nextcloud Calendar",
+    "synchronization": "while Relations is open; headless client supplies its own scheduler and exchange implementation",
+    "missingEventValue": true,
+    "failureStatus": "error",
+    "resultStatus": "synced",
+    "fundingReminderSetting": "fundingReminders",
+    "fundingReminderDefault": {
+      "enabled": true,
+      "daysBefore": 7
+    },
+    "fundingReminderDaysRange": [
+      1,
+      365
+    ],
+    "fundingReminderAction": "DISPLAY",
+    "fundingReminderMarker": "X-VANSOR-FUNDING-REMINDER:1",
+    "fundingReminderScope": "generated events for supported open funding dates; confirmed programme phases only; no fabricated dates",
+    "fundingReminderPreservation": "change/off/completion removes only the managed alarm; existing external alarms remain",
+    "fundingReminderDelivery": "Calendar client/server handles stored alarms after successful synchronization; Relations does not run an unattended reminder daemon"
+  },
+  "documents": {
+    "settings": "GET or PUT /document-workspaces/settings",
+    "settingsWriteFields": [
+      "revision",
+      "section",
+      "folderId",
+      "subpath"
+    ],
+    "settingsRevision": "separate document-root settings revision, not a record revision",
+    "recordPrefix": "/document-workspaces/records/{id}",
+    "manifest": "GET {recordPrefix}/manifest",
+    "lazyCreation": "first valid upload, copy or explicit brief save; read endpoints do not create folders",
+    "upload": "POST {recordPrefix}/upload as multipart file/category",
+    "copy": "POST {recordPrefix}/copy with fileId/category",
+    "optionalChecklistLinkFields": [
+      "checklistItemId",
+      "revision"
+    ],
+    "checklistLinkRevision": "current integer record revision",
+    "partialSuccess": "file plus warning can mean saved file with stale checklist link; reuse returned file ID after refresh",
+    "review": "POST {recordPrefix}/review",
+    "reviewFields": [
+      "revision",
+      "itemId",
+      "reviewed",
+      "expectedFiles"
+    ],
+    "expectedFileFields": [
+      "id",
+      "etag"
+    ],
+    "informationSnapshot": "POST {recordPrefix}/brief with current record revision; never overwrites existing snapshots",
+    "readinessPath": "manifest.workspace.progress.readyToSubmit",
+    "readinessMeaning": "required current document versions reviewed, not overall compliance, human signoff or submission",
+    "permissions": "record rights and Files rights checked independently; unavailable/truncated listings have unknown readiness"
+  },
+  "stakeholderProfiles": {
+    "kinds": [
+      "organization",
+      "person"
+    ],
+    "lists": [
+      "expertiseTags",
+      "sectors",
+      "operatingCountries",
+      "partnerRoles"
+    ],
+    "listMaxItems": 50,
+    "listItemMaxCharacters": 100,
+    "text": [
+      "services",
+      "facilities",
+      "fundingExperience",
+      "capacityNotes",
+      "collaborationInterests",
+      "partnershipConstraints",
+      "capabilityEvidence"
+    ],
+    "textMaxCharacters": 30000,
+    "checkedDate": "capabilityVerifiedAt",
+    "contactRestriction": "doNotContact",
+    "automaticSuggestionTags": "top-level tags and expertiseTags, separately explained"
+  },
+  "agentSkill": {
+    "name": "vansor-relations-operator",
+    "entry": "SKILL.md",
+    "sourcePath": "docs/agent-skill",
+    "manifest": "GET /agents/resources",
+    "download": "GET /agents/skill",
+    "standard": "Agent Skills",
+    "structure": [
+      "SKILL.md",
+      "references/",
+      "assets/",
+      "scripts/",
+      "agents/openai.yaml"
+    ],
+    "resourceIntegrity": "SHA-256 and exact size; integrity metadata, not a publisher signature",
+    "installationGrantsAccess": false,
+    "runnerIncluded": false,
+    "schedulerEnabled": false,
+    "emailSendingAllowed": false,
+    "finalSubmission": "human",
+    "sourceTemplatesAreSupportingFiles": true,
+    "runtimeGuidance": [
+      "Hermes",
+      "Claude",
+      "Codex",
+      "generic authorized agent"
+    ],
+    "helpersExecution": "Downloaded Python standard-library scripts run in the authorized agent environment; not server-side formula validation or write endpoints"
+  }
+}

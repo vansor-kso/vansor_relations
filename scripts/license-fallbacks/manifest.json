@@ -1,0 +1,14 @@
+{
+  "@nextcloud/vue@9.15.0": {
+    "license": "AGPL-3.0-or-later",
+    "file": "nextcloud-vue-9.15.0-LICENSE.txt",
+    "upstream": "https://github.com/nextcloud-libraries/nextcloud-vue/blob/v9.15.0/LICENSE",
+    "sha256": "fce2d35e81ded984be06ac5aff949d9dd9ab265241d3ae8246eee38cc635cff0"
+  },
+  "@nextcloud/event-bus@3.3.3": {
+    "license": "GPL-3.0-or-later",
+    "file": "nextcloud-event-bus-3.3.3-LICENSE.txt",
+    "upstream": "https://github.com/nextcloud-libraries/nextcloud-event-bus/blob/v3.3.3/LICENSE",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  }
+}

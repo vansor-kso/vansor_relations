@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "profileType": "relations-research-runner",
+  "enabled": false,
+  "profileId": null,
+  "profileVersion": 1,
+  "baseUrl": null,
+  "apiBase": null,
+  "workspaceId": null,
+  "humanOwnerId": null,
+  "secretReference": null,
+  "timezone": "Europe/Stockholm",
+  "scope": {
+    "companyRecordIds": [],
+    "productRecordIds": [],
+    "territories": [],
+    "technologies": [],
+    "instruments": [],
+    "sourceRegisterFileId": null,
+    "allowedSourceHosts": [],
+    "dateHorizon": null
+  },
+  "authorization": {
+    "evidenceReference": null,
+    "allowedInternalActions": [
+      "research",
+      "prepare-draft-plan"
+    ],
+    "mayCreateRecords": false,
+    "mayUpdateRecords": false,
+    "mayUploadDocuments": false,
+    "mayCreateTasks": false,
+    "maySynchronizeConnectors": false,
+    "mayChangeSharedSettings": false,
+    "maySendEmail": false,
+    "maySubmitApplications": false,
+    "mayConfirmAwardsOrPartners": false
+  },
+  "runtime": {
+    "scheduler": null,
+    "schedule": null,
+    "workingDirectory": null,
+    "overlapPrevention": null,
+    "maxSourcesPerRun": 25,
+    "maxRecordsPerRun": 50,
+    "maxRuntimeMinutes": 30,
+    "maxTransientRetries": 2
+  },
+  "reporting": {
+    "delivery": "local-or-authorized-workspace-file",
+    "outputFolderId": null,
+    "runStateFileId": null
+  },
+  "note": "Supporting runner template, not a Relations API payload. A human-configured execution host, authorized tools and access are required. No schedule is activated by saving this file."
+}

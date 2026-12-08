@@ -1,0 +1,61 @@
+:where(.vansor-root, .vansor-dialog) {
+  .import-wizard { display: flex; flex-direction: column; min-height: 0; max-height: 80dvh; }
+  .import-body h3 { margin: 0 0 12px; font-size: 19px; line-height: 1.4; }
+  .import-body h4 { margin: 0 0 8px; font-size: 16px; }
+  .import-body > p, .import-section > p { line-height: 1.6; margin: 10px 0 16px; }
+  .import-steps { display: flex; list-style: none; padding: 14px 24px; margin: 0; gap: 18px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+  .import-steps li { display: flex; align-items: center; gap: 7px; color: var(--color-text-maxcontrast); font-size: 13px; }
+  .import-steps li > span { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; border: 1px solid var(--line-strong); flex-shrink: 0; }
+  .import-steps li.current { color: var(--color-main-text); font-weight: 600; }
+  .import-steps li.current > span, .import-steps li.complete > span { background: var(--color-primary-element); color: var(--color-primary-element-text); border-color: var(--color-primary-element); }
+  .import-template-box { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: var(--border-radius-large); margin: 20px 0; }
+  .import-template-box > div { flex: 1 1 240px; }
+  .import-template-box p { line-height: 1.5; margin-top: 5px; font-size: 13px; color: var(--color-text-maxcontrast); }
+  .import-template-box .field { margin: 0; flex: 0 1 190px; }
+  .import-agent-tools { flex: 1 1 100%; width: 100%; border-top: 1px solid var(--line); padding-top: 12px; }
+  .import-agent-tools summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+  .import-agent-tools p { font-size: 14px; max-width: 76ch; }
+  .import-agent-tools .import-actions { gap: 8px; }
+  .import-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .import-table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: var(--border-radius); }
+  .import-mapping-table { width: 100%; border-collapse: collapse; min-width: 620px; table-layout: fixed; }
+  .import-mapping-table th, .import-mapping-table td { white-space: normal; overflow-wrap: anywhere; text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .import-mapping-table th { font-size: 13px; color: var(--color-text-maxcontrast); background: var(--color-background-hover); }
+  .import-mapping-table td > small, .import-duplicates td small, .import-body .compact-table td small { display: block; color: var(--color-text-maxcontrast); font-size: 12px; margin-top: 5px; }
+  .import-mapping-table td > small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .import-mapping-table select, .import-mapping-table input, .import-controls select, .import-template-box select, .import-duplicates select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--color-border-dark); border-radius: var(--border-radius); background: var(--color-main-background); color: var(--color-main-text); min-height: 36px; }
+  .import-protected { display: block; font-size: 13px; line-height: 1.5; color: var(--color-text-maxcontrast); margin-top: 6px; }
+  .import-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 15px 0; }
+  .import-summary > div { display: flex; flex-direction: column; gap: 6px; background: var(--color-background-hover); padding: 14px; border-radius: var(--border-radius-large); }
+  .import-summary strong { font-size: 25px; font-weight: 650; }
+  .import-summary span { font-size: 12px; line-height: 1.4; }
+  .import-section { padding-top: 20px; margin-top: 10px; border-top: 1px solid var(--line); }
+  .import-duplicates { min-width: 660px; }
+  .import-table-wrap .compact-table { table-layout: fixed; }
+  .import-table-wrap .compact-table th, .import-table-wrap .compact-table td { white-space: normal; overflow-wrap: anywhere; }
+  .import-duplicates td:nth-child(2) > span { display: block; margin-bottom: 5px; font-size: 12px; max-width: 330px; overflow-wrap: anywhere; }
+  .import-duplicates td:last-child { min-width: 200px; }
+  .import-row-error { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; margin: 6px 0; border: 1px solid var(--danger); border-radius: var(--border-radius); background: var(--color-error, #fcebea); color: var(--danger); font-size: 14px; line-height: 1.5; }
+  .import-row-error > strong { flex: 0 0 100px; }
+  .import-row-error > span { overflow-wrap: anywhere; }
+  .import-actions, .import-pagination { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .import-pagination { justify-content: space-between; font-size: 13px; }
+  .import-progress { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--color-background-hover); border-radius: var(--border-radius); }
+  .import-progress progress { width: 100px; accent-color: var(--color-primary-element); }
+  .import-completion { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 16px; gap: 18px; }
+  .import-completion progress { max-width: 100%; width: 300px; accent-color: var(--color-primary-element); }
+  .import-completion h3, .import-completion p { margin: 0; }
+  .import-explanation { padding-left: 22px; line-height: 1.7; }
+  .import-explanation li { margin-bottom: 10px; }
+  .import-footer { flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  .vansor-dialog .import-wizard { max-height: calc(100dvh - 120px); }
+  .vansor-dialog .import-steps { padding: 12px; gap: 9px; flex-wrap: wrap; }
+  .vansor-dialog .import-steps li { font-size: 13px; gap: 4px; }
+  .vansor-dialog .import-summary { grid-template-columns: 1fr 1fr; }
+  .vansor-dialog .import-controls { grid-template-columns: 1fr; gap: 0; }
+  .vansor-dialog .import-footer > div { flex-wrap: wrap; justify-content: flex-end; }
+  .vansor-dialog .import-row-error { flex-direction: column; gap: 4px; }
+  .vansor-dialog .import-row-error > strong { flex-basis: auto; }
+}

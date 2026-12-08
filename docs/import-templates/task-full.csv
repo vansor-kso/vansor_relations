@@ -1,0 +1,2 @@
+﻿"kind","id","name","roles","status","priority","tags","description","relatedId","dueAt","startAt","endAt","category","estimatedMinutes","outcome","completedAt","relatedIds","mailAddresses","mailDomains","mailTrackingEnabled","mailIncludeContactAddresses","customFields","documentChecklist"
+"task","example-task","Example task","","open","normal","Import example","Fictional template. Replace example information before importing.","","2027-01-20","","","Research","","","","","","","","","",""

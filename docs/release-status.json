@@ -1,0 +1,86 @@
+{
+  "app": "VANSOR Relations",
+  "appId": "vansor_relations",
+  "version": "0.1.1",
+  "date": "2026-12-08",
+  "stage": "Public source preparation; exact-source CI and trusted signing remain separate gates",
+  "productionReady": false,
+  "appStorePublished": false,
+  "nativePackageSigned": false,
+  "publicRepository": "https://github.com/vansor-kso/vansor_relations",
+  "releasePage": "https://github.com/vansor-kso/vansor_relations/releases",
+  "declaredCompatibility": {
+    "nextcloud": ">=35.0.0 <36.0.0",
+    "php": ">=8.3 <8.6",
+    "mail": ">=5.13.5 <6.0.0"
+  },
+  "ci": {
+    "workflow": "https://github.com/vansor-kso/vansor_relations/actions/workflows/native-ci.yml",
+    "status": "pending-exact-source-run",
+    "recordedCurrentRun": null,
+    "note": "Read the actual workflow result for this source commit; this snapshot was prepared before its first remote run."
+  },
+  "publicContent": {
+    "workspaceDataIncluded": false,
+    "examples": "Generic fictional records only",
+    "firstNativeWorkspace": "empty",
+    "reviewStatus": "passed-independent-source-and-built-package-review"
+  },
+  "mail": {
+    "execution": "client-public-ocs",
+    "serverIncludesMessages": false,
+    "readOnly": true,
+    "sendsEmail": false,
+    "productionProviderAcceptance": "Not performed"
+  },
+  "signing": {
+    "publicCsr": "signing/vansor_relations.csr",
+    "csrVerified": true,
+    "requestSubmitted": true,
+    "requestUrl": "https://github.com/nextcloud/app-certificate-requests/pull/1568",
+    "humanConfirmationsComplete": true,
+    "certificateIssued": false,
+    "nextcloudAction": "Review request and issue the app-specific certificate"
+  },
+  "remainingReleaseGates": [
+    "Record passing native CI for the exact release commit/tag",
+    "Obtain the official app certificate",
+    "Build and verify trusted file and archive signatures",
+    "Publish the verified GitHub release",
+    "Register and publish a non-nightly App Store release and verify installation through Apps"
+  ],
+  "guides": {
+    "install": "INSTALL.md",
+    "verification": "VERIFICATION.md",
+    "release": "RELEASE.md",
+    "certificate": "signing/README.md",
+    "mail": "MAIL_TRACKING.md",
+    "agent": "agent-skill/SKILL.md"
+  },
+  "releaseChannel": "stable",
+  "snapshotOnly": true,
+  "finalEvidence": "Use the exact source CI and signed-package reports. Prepared documentation does not establish external publication or production acceptance.",
+  "localVerification": {
+    "javascriptTests": 365,
+    "javascriptFailures": 0,
+    "agentHelperTests": 16,
+    "skillPackagerTests": 6,
+    "dockerGuardTests": 8,
+    "sourceCheck": "passed",
+    "nativeAndReviewBuild": "passed",
+    "bundledReviewWorker": "passed",
+    "nativePackageValidation": "passed"
+  },
+  "unsignedNativeArchive": {
+    "name": "vansor_relations-0.1.1-unsigned.tar.gz",
+    "sha256": "c9219febf45d365aa45e278a58437da0bc3290bd5df7a990ab2774aaa6e3cb34",
+    "bytes": 1358224,
+    "files": 236,
+    "signed": false
+  },
+  "agentSkill": {
+    "contractVersion": 5,
+    "files": 38,
+    "zipSha256": "5d7527f29c5cab727be168ffd8f9b4c3d7b98698bf7e2c2e8075368283016287"
+  }
+}

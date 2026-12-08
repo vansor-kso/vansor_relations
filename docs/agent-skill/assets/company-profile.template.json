@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "profileType": "relations-company-evidence",
+  "companyRecordId": null,
+  "verifiedAt": null,
+  "facts": {
+    "legalName": null,
+    "registrationCountry": null,
+    "registrationId": null,
+    "companySizeStatus": null,
+    "ownershipAndControl": null,
+    "eligibleEstablishments": [],
+    "productsAndTechnologies": [],
+    "customerEvidence": [],
+    "relevantTrackRecord": [],
+    "availableFacilities": [],
+    "capacity": null,
+    "financialEvidence": [],
+    "existingAidAndDoubleFundingConstraints": [],
+    "ipAndDataConstraints": [],
+    "approvedStrategy": null
+  },
+  "evidence": [],
+  "missingInputs": [],
+  "note": "Supporting file. Attach each material fact to a source/file and check date; null means unknown, not false. Do not copy this object into record.data."
+}

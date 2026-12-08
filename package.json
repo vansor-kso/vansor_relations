@@ -1,0 +1,51 @@
+{
+  "name": "vansor-relations",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-native.mjs",
+    "dev:review": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:web": "node scripts/build.mjs --web-only",
+    "build:native": "node scripts/build.mjs --native-only",
+    "db:generate": "drizzle-kit generate",
+    "test": "node --test tests/review/*.test.mjs web/tests/*.test.mjs",
+    "check": "node scripts/check-source.mjs"
+  },
+  "dependencies": {
+    "frappe-gantt": "1.2.2",
+    "@nextcloud/vue": "9.15.0",
+    "leaflet": "1.9.4",
+    "vue": "3.5.47",
+    "drizzle-orm": "0.45.4",
+    "@nextcloud/dialogs": "8.0.0",
+    "@nextcloud/router": "3.2.0",
+    "@nextcloud/auth": "2.6.0",
+    "sax": "1.6.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.1",
+    "drizzle-kit": "0.31.11",
+    "esbuild": "0.28.2",
+    "vite": "8.4.1"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    },
+    "webdav": {
+      "minimatch": "11.0.10"
+    },
+    "vite": {
+      "esbuild": "$esbuild"
+    },
+    "unplugin": {
+      "esbuild": "$esbuild"
+    }
+  }
+}

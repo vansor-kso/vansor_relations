@@ -1,0 +1,29 @@
+name: Feature request
+description: Describe a workflow that Relations could support better.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: "Describe the user, their task and the page or workflow involved."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a successful result look like?
+      description: "Include a small example and keep advanced options separate from the everyday flow."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: "Optional. Existing Nextcloud integrations or a simpler approach may be enough."

@@ -1,0 +1,130 @@
+# Installing and updating VANSOR Relations
+
+## Install through Nextcloud Apps
+
+After a signed compatible release is published in the official App Store:
+
+1. Sign in to your Nextcloud as an administrator.
+2. Open **Apps**, search for **VANSOR Relations**, and choose **Download and enable**.
+3. Open **Relations** from Nextcloud's app navigation.
+4. Create a workspace and add the existing Nextcloud users who need access.
+5. Add a stakeholder, funding opportunity or product, or use the CSV import templates.
+
+The native app runs inside Nextcloud. Customer installation requires no terminal,
+Node, Python, Composer, separate database, map-service account or Docker sidecar.
+Nextcloud describes browser installation and updates in its
+[Apps management guide](https://docs.nextcloud.com/server/stable/admin_manual/apps_management.html).
+Administrator access, a compatible server and server connectivity to the App Store
+are required.
+
+## Check the exact release first
+
+The public source repository is
+[github.com/vansor-kso/vansor_relations](https://github.com/vansor-kso/vansor_relations).
+The stable release target is **0.1.0**, for **Nextcloud 35** and **PHP 8.3–8.5**.
+The package's `appinfo/info.xml` is authoritative for the version being installed.
+Release notes and verification reports distinguish declared compatibility from
+combinations that have actually passed tests.
+
+A development ZIP backs up source code. An unsigned `.tar.gz` is a test package.
+Neither becomes an App Store listing when downloaded. Official installation is
+available only after certificate-backed signing, App Store registration and
+release publication have completed.
+
+Normal Apps installation on a compatible stable-channel server needs a published
+stable version such as `0.1.0`. The App Store accepts `0.1.0-rc.1`, but Nextcloud
+filters prereleases from the default stable channel. They are eligible by default
+on the `beta`, `daily` and `git` channels. Use an isolated test server for candidates;
+changing a version label or GitHub prerelease checkbox does not complete release
+checks or change the version inside the package. See the
+[official prerelease rules](https://docs.nextcloud.com/server/stable/developer_manual/app_publishing_maintenance/release_process.html#pre-releases),
+[App Store version rules](https://nextcloudappstore.readthedocs.io/en/latest/developer.html#info-xml)
+and the repository's [Releases page](https://github.com/vansor-kso/vansor_relations/releases).
+
+If the app is not listed or the server reports no compatible release, check the
+published version, compatibility range and channel. Do not disable signature
+checks or alter compatibility metadata to bypass a rejection.
+
+## Set up the workspace
+
+Start with a small number of records and connect additional sections as needed:
+
+| Setting | What to choose |
+| --- | --- |
+| Members and roles | Existing Nextcloud users, with viewer, editor, manager or administrator roles. |
+| Company appearance | Your company name and an optional validated SVG or PNG logo. |
+| Shared document folders | Existing accessible Files roots for Funding, Stakeholders, Products & ideas, and Work. |
+| Calendar | A writable calendar for generated dates; automatic creation is an explicit personal setting. |
+| Deck | A board/list for tasks; automatic linking of eligible owned tasks is a separate opt-in setting. |
+| Mail | Connect your mailbox in Nextcloud Mail, then add exact-address/domain rules on relevant records. |
+
+A section root can contain an optional relative path. Per-record document folders
+are created only on the first upload, copy or explicit record-information save;
+viewing a record or saving settings does not create all folders in advance.
+
+The same person, organisation, funding opportunity or product should be linked
+from other records instead of being copied into a second profile. Records with
+no coordinates remain available in lists and do not disappear from the workspace.
+
+## Connect optional Nextcloud apps
+
+Calendar, Deck and Mail remain separate apps. Administrators enable compatible
+versions through Nextcloud Apps. Files is part of the native Nextcloud environment.
+Relations does not change file shares, calendar sharing, board membership or
+mailbox access automatically.
+
+**Calendar and Deck are bidirectional for supported mapped fields.** A change on
+one side can update its counterpart; a change on both sides requires conflict
+review. Connections run while Relations is open and visible, with retries on a
+later visit. A record can hold several named dates with independent events.
+Recurring Calendar series and invitation changes remain in Calendar. Tasks connect
+to Deck; an organisation or funding item connects through its related tasks.
+
+Funding reminders use Calendar DISPLAY alarms, seven days before eligible funding
+deadlines by default, configurable from 1–365 days or off. A successful event
+synchronization does not guarantee delivery by every Calendar client.
+
+**Mail is read-only.** Matching uses the current viewer's accessible Mail messages
+and exact-address/domain rules. The record Emails tab refreshes while visible.
+Mailbox synchronization remains Mail's responsibility. The app does not send,
+reply, forward, mark messages read or copy private matching results into the shared
+business record.
+
+For details, see [connected work](CONNECTED_WORK.md),
+[document workspaces](DOCUMENT_WORKSPACES.md), [Mail tracking](MAIL_TRACKING.md)
+and [agent imports](AGENT_IMPORT.md).
+
+## Updates and recovery
+
+Published compatible updates appear in Nextcloud's Apps screen. Before upgrading,
+read the release notes and make a coordinated backup of the Nextcloud database,
+configuration and file storage. Follow the
+[Nextcloud backup guide](https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html)
+and [restore guide](https://docs.nextcloud.com/server/stable/admin_manual/maintenance/restore.html).
+
+Relations business records, memberships, settings and integration state are not
+stored entirely in ordinary files. CSV/JSON exports and a source ZIP do not
+replace a full server backup. Keep linked documents and database state together
+when rehearsing recovery. A code downgrade alone is not a database rollback.
+
+Disabling the app preserves its stored records. Archive and soft-delete/restore
+are application workflows; they do not erase linked Nextcloud documents. Cards,
+events or documents already created in other apps retain their own lifecycle and
+permissions. If permanently retiring the app, plan retention and cleanup with the
+server administrator rather than deleting database tables by guesswork.
+
+## Troubleshooting
+
+| Symptom | First check |
+| --- | --- |
+| App missing from Apps | Confirm there is a published compatible release for the server and update channel. |
+| Files cannot be opened | Verify that this user can open the same folder/file in Nextcloud Files. |
+| Calendar or Deck fails | Open the destination directly, check access, then review the visible connection error or conflict. |
+| No related mail appears | Check the account and Mail synchronization, matching rules, direction and account filters. Read the panel's partial/error status. |
+| A total differs from expectations | Check workspace, access scope, filters, application status and currency. Unknown amounts are not zero. |
+| Import fails | Download the per-kind template and correct the reported row/field errors before trying again. |
+
+Report reproducible issues through the
+[public issue tracker](https://github.com/vansor-kso/vansor_relations/issues/new/choose).
+Include versions and a redacted error message. Never post account passwords,
+private mail content, database dumps or customer documents publicly.

@@ -1,0 +1,3 @@
+﻿"kind","id","name","roles","status","priority","tags","description","organizationId","personId","address","city","country","latitude","longitude","precision","mapIcon","mapColor"
+"site","example-site","Example site","","active","normal","Import example","Fictional template. Replace example information before importing.","example-org-a","","","Copenhagen","Denmark","55.6761","12.5683","city","",""
+"organization","example-org-a","Example organisation a","Partner","active","normal","Import example","Fictional supporting organisation; replace or link an existing record.","","","","","","","","","",""

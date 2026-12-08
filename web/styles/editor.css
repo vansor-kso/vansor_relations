@@ -1,0 +1,97 @@
+/* Native components own controls and focus; these rules arrange record content. */
+:where(.vansor-root, .vansor-dialog) {
+  .editor-sections { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 12px 12px; border-bottom: 1px solid var(--line); }
+  .editor-intro { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .field-control { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-control > span { font-size: 14px; color: var(--ink); }
+  .field-control.checkbox-label { flex-direction: row; align-items: center; }
+  .field-control.checkbox-label input { order: -1; }
+  .editor-section { border-top: 1px solid var(--line); padding-top: 16px; margin: 20px 0; }
+  .editor-section > h3, .editor-section > .section-line { margin-bottom: 12px; }
+  .editor-section > .muted { font-size: 13px; margin-bottom: 12px; }
+  .inline-warning, .contact-restriction { padding: 12px; border-radius: 8px; background: var(--color-warning-light, #fff5d5); color: var(--color-warning-text, #6e5400); margin: 8px 0 16px; font-size: 14px; }
+  .milestone-editor-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 150px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .milestone-editor-row > .button-row { grid-column: 2 / -1; justify-self: end; }
+  .custom-value-row { display: flex; gap: 12px; align-items: end; margin: 12px 0; }
+  .custom-value-row > .field-control { flex: 1; }
+  .selected-file { display: flex; gap: 8px; align-items: center; overflow-wrap: anywhere; padding: 12px 0; }
+  .selected-file > .button-vue { margin-inline-start: auto; }
+  .connection-add { padding: 12px; border: 1px solid var(--line); border-radius: 10px; margin: 12px 0; }
+  .connection-add .button-vue { margin-top: 8px; }
+  .connection-panel > .button-row { margin-top: 16px; }
+  .connection-panel > .muted { font-size: 13px; margin: 8px 0; }
+  .integration-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 24px 0; }
+  .integration-columns h3 { margin-bottom: 12px; }
+  .integration-columns h3 > svg { margin-inline-end: 6px; }
+  .integration-columns .muted { font-size: 13px; margin-top: 12px; }
+  .integration-columns .checkbox-label { margin-bottom: 12px; }
+  .integration-status-list > div { display: flex; align-items: start; gap: 8px; margin: 12px 0; }
+  .integration-status-list > div > span { flex: 1; min-width: 0; }
+  .integration-status-list strong, .integration-status-list small { display: block; font-size: 13px; }
+  .integration-links .muted { font-size: 13px; margin: 12px 0; }
+  .deck-connect-form { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+  .deadline-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .deadline-list { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .deadline-row { display: flex; gap: 20px; padding: 16px; align-items: center; border-bottom: 1px solid var(--line); }
+  .deadline-row:last-child { border-bottom: 0; }
+  .deadline-date { flex: 0 0 160px; }
+  .deadline-row.overdue .deadline-date { color: var(--danger); }
+  .deadline-title { flex: 1; min-width: 0; }
+  .deadline-row strong, .deadline-row small { display: block; }
+  .deadline-row small { font-size: 13px; }
+  .deadline-row.completed .deadline-title > strong { text-decoration: line-through; color: var(--muted); }
+  .custom-field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .custom-field-row > .icon-button { justify-self: end; }
+  .custom-field-row > .checkbox-label { align-self: center; }
+}
+@media (max-width: 1000px) {
+  .vansor-root .integration-columns { grid-template-columns: 1fr; }
+  .vansor-root .deadline-row { flex-wrap: wrap; gap: 12px; }
+  .vansor-root .deadline-date { flex-basis: 130px; }
+}
+@media (max-width: 600px) {
+  .vansor-root .custom-field-row { grid-template-columns: 1fr; }
+  .vansor-dialog .editor-sections .button-vue { flex: 1; min-width: 110px; }
+  .vansor-dialog .milestone-editor-row { grid-template-columns: 24px minmax(0, 1fr); }
+  .vansor-dialog .milestone-editor-row > .field-control:nth-child(3) { grid-column: 2; }
+  .vansor-dialog .custom-value-row { flex-wrap: wrap; }
+  .vansor-dialog .custom-value-row > .field-control { flex-basis: 100%; }
+}
+
+/* Secondary settings stay available without competing with the task at hand. */
+:where(.vansor-root, .vansor-dialog, .relations-record-sidebar) {
+  .editor-disclosure, .drawer-disclosure { border-top: 1px solid var(--line); margin: 14px 0; min-width: 0; }
+  .editor-disclosure > summary, .drawer-disclosure > summary { cursor: pointer; min-height: 44px; padding: 12px 0; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+  .editor-disclosure > summary > span, .drawer-disclosure > summary > span { color: var(--muted); font-weight: 400; font-size: 13px; margin-inline-start: 8px; }
+  .editor-disclosure[open] > summary, .drawer-disclosure[open] > summary { margin-bottom: 8px; }
+  .editor-disclosure > summary:focus-visible, .drawer-disclosure > summary:focus-visible, .connection-help > summary:focus-visible { outline: 2px solid var(--color-primary-element); outline-offset: 3px; border-radius: 4px; }
+  .editor-section-title { margin-bottom: 8px; font-size: 16px; font-weight: 600; }
+  .connection-help { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .connection-help > summary { cursor: pointer; min-height: 32px; padding-block: 6px; color: var(--ink); }
+  .connection-help > p { line-height: 1.6; margin: 8px 0 0; }
+  .drawer-disclosure > .drawer-section:first-of-type { margin-top: 0; border-top: 0; padding-top: 0; }
+  .drawer-disclosure .detail-list dd, .drawer-disclosure .timeline-entry p { overflow-wrap: anywhere; }
+}
+.vansor-root {
+  .settings-progressive { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 1100px; }
+  .settings-progressive > .integration-settings { margin-bottom: 8px; }
+  .settings-disclosure { min-width: 0; border: 1px solid var(--line); border-radius: var(--border-radius-large); background: var(--paper); }
+  .settings-disclosure > summary { cursor: pointer; min-height: 44px; padding: 16px 20px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+  .settings-disclosure > summary > small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin: 3px 0 0 18px; overflow-wrap: anywhere; }
+  .settings-disclosure > summary:focus-visible { outline: 2px solid var(--color-primary-element); outline-offset: 2px; border-radius: var(--border-radius-large); }
+  .settings-disclosure > .settings-card { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--border-radius-large) var(--border-radius-large); padding: 16px 20px 20px; }
+  .settings-progressive .member-row, .settings-progressive .inline-form, .settings-progressive .member-form { flex-wrap: wrap; }
+  .settings-progressive .member-row > span:first-child { min-width: 150px; overflow-wrap: anywhere; }
+  .settings-progressive .integration-columns { gap: 24px; }
+  .settings-progressive .integration-columns > section { min-width: 0; }
+  .settings-progressive .integration-columns h3 { display: flex; align-items: center; gap: 8px; }
+  .settings-progressive .integration-columns h3 > svg { margin-inline-end: 0; }
+  .settings-progressive .integration-columns .checkbox-label { align-items: start; font-size: 14px; }
+  .settings-progressive .integration-columns input[type=checkbox] { flex-shrink: 0; }
+}
+@media (max-width: 600px) {
+  .vansor-dialog .progressive-editor .editor-sections > .button-vue { flex: 0 1 auto; min-width: 0; }
+  .vansor-dialog .editor-disclosure > summary > span { display: block; margin-inline-start: 18px; }
+  .vansor-root .settings-disclosure > summary { padding-inline: 16px; }
+  .vansor-root .settings-disclosure > .settings-card { padding-inline: 16px; }
+}

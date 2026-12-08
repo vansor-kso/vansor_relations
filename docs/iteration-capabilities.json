@@ -1,0 +1,532 @@
+{
+  "version": "0.1.1",
+  "date": "2026-12-07",
+  "note": "This is a researched capability review, not a reconstruction of the user’s unprovided list. Added, enhanced and retained describe code coverage, not production release certification. See the verification report for executed checks.",
+  "items": [
+    {
+      "id": 1,
+      "area": "Profiles and connections",
+      "name": "Progressive record editor",
+      "status": "Added",
+      "description": "Essentials, Details, Connections and Access keep advanced fields out of the first step."
+    },
+    {
+      "id": 2,
+      "area": "Profiles and connections",
+      "name": "Validation across hidden sections",
+      "status": "Added",
+      "description": "Saving finds invalid fields and takes the user to the section that needs attention."
+    },
+    {
+      "id": 3,
+      "area": "Profiles and connections",
+      "name": "Searchable record selection",
+      "status": "Added",
+      "description": "Search permitted records by name and select an existing record instead of typing an identifier."
+    },
+    {
+      "id": 4,
+      "area": "Profiles and connections",
+      "name": "Connections across record types",
+      "status": "Enhanced",
+      "description": "Organisations, people, work, documents and agreements can share canonical links."
+    },
+    {
+      "id": 5,
+      "area": "Profiles and connections",
+      "name": "Contextual creation",
+      "status": "Enhanced",
+      "description": "Create a follow-up, document or other related record with the current source already linked."
+    },
+    {
+      "id": 6,
+      "area": "Profiles and connections",
+      "name": "Backlinks and connection groups",
+      "status": "Enhanced",
+      "description": "See records that point to the current record as well as its own outgoing connections."
+    },
+    {
+      "id": 7,
+      "area": "Profiles and connections",
+      "name": "Evidence for relationships",
+      "status": "Added",
+      "description": "Record relationship strength, rationale, supporting URL and ownership percentage."
+    },
+    {
+      "id": 8,
+      "area": "Profiles and connections",
+      "name": "Organisation profile",
+      "status": "Added",
+      "description": "Capture organisation type, employee count, year founded and annual revenue with currency."
+    },
+    {
+      "id": 9,
+      "area": "Profiles and connections",
+      "name": "Partnership and buying context",
+      "status": "Added",
+      "description": "Capture partnership focus, value proposition and the organisation’s decision process."
+    },
+    {
+      "id": 10,
+      "area": "Profiles and connections",
+      "name": "Relationship health and reviews",
+      "status": "Added",
+      "description": "Record team-assessed health and a date for the next relationship review."
+    },
+    {
+      "id": 11,
+      "area": "Profiles and connections",
+      "name": "Decision-making contacts",
+      "status": "Added",
+      "description": "Capture department, seniority and role in the buying or partnership decision."
+    },
+    {
+      "id": 12,
+      "area": "Profiles and connections",
+      "name": "Additional contact channels",
+      "status": "Added",
+      "description": "Keep mobile, secondary email, profile URL and assistant details beside the main contact."
+    },
+    {
+      "id": 13,
+      "area": "Profiles and connections",
+      "name": "Contact preferences",
+      "status": "Enhanced",
+      "description": "Record desired contact frequency and a visible do-not-contact flag; internal notes remain available."
+    },
+    {
+      "id": 14,
+      "area": "Profiles and connections",
+      "name": "Practical location details",
+      "status": "Added",
+      "description": "Store postal code, state, time zone, access notes and visiting hours."
+    },
+    {
+      "id": 15,
+      "area": "Profiles and connections",
+      "name": "Follow-up planning",
+      "status": "Added",
+      "description": "Record category, estimated effort and the outcome of a follow-up."
+    },
+    {
+      "id": 16,
+      "area": "Profiles and connections",
+      "name": "Interaction context",
+      "status": "Added",
+      "description": "Record meeting location, duration and action items alongside the interaction history."
+    },
+    {
+      "id": 17,
+      "area": "Profiles and connections",
+      "name": "Opportunity qualification",
+      "status": "Added",
+      "description": "Track offering, lead source, confirmed budget, competitors, buying process and close plan."
+    },
+    {
+      "id": 18,
+      "area": "Profiles and connections",
+      "name": "Project delivery context",
+      "status": "Added",
+      "description": "Track project code, budget, currency, delivery status and next step."
+    },
+    {
+      "id": 19,
+      "area": "Profiles and connections",
+      "name": "Agreement obligations",
+      "status": "Added",
+      "description": "Record agreement number, signing date, automatic renewal, payment terms and obligations."
+    },
+    {
+      "id": 20,
+      "area": "Profiles and connections",
+      "name": "Document governance",
+      "status": "Added",
+      "description": "Record version, confidentiality label and desired review frequency."
+    },
+    {
+      "id": 21,
+      "area": "Profiles and connections",
+      "name": "Imported custom details remain editable",
+      "status": "Added",
+      "description": "Unknown scalar spreadsheet columns remain visible and editable instead of being silently dropped."
+    },
+    {
+      "id": 22,
+      "area": "Profiles and connections",
+      "name": "Typed and required custom fields",
+      "status": "Enhanced",
+      "description": "Workspace-defined custom fields can apply to selected record types and enforce required values."
+    },
+    {
+      "id": 23,
+      "area": "Profiles and connections",
+      "name": "Consistent typed validation",
+      "status": "Enhanced",
+      "description": "The native and review APIs use one shared definition for 56 additional business fields."
+    },
+    {
+      "id": 24,
+      "area": "Profiles and connections",
+      "name": "Stable project milestone identity",
+      "status": "Added",
+      "description": "Milestone identifiers survive edits and reordering so calendar references remain stable."
+    },
+    {
+      "id": 25,
+      "area": "CSV and data transfer",
+      "name": "Delimiter choice",
+      "status": "Added",
+      "description": "Detect or choose comma, semicolon or tab-separated spreadsheets."
+    },
+    {
+      "id": 26,
+      "area": "CSV and data transfer",
+      "name": "Common column aliases",
+      "status": "Added",
+      "description": "Recognise familiar headers and case differences when proposing a mapping."
+    },
+    {
+      "id": 27,
+      "area": "CSV and data transfer",
+      "name": "Import record-type selection",
+      "status": "Added",
+      "description": "Choose the business record type when the spreadsheet has no kind column."
+    },
+    {
+      "id": 28,
+      "area": "CSV and data transfer",
+      "name": "Column mapping",
+      "status": "Added",
+      "description": "Map source columns to the correct business fields before importing."
+    },
+    {
+      "id": 29,
+      "area": "CSV and data transfer",
+      "name": "Custom or ignored columns",
+      "status": "Added",
+      "description": "Keep a column as a custom value or explicitly skip it."
+    },
+    {
+      "id": 30,
+      "area": "CSV and data transfer",
+      "name": "Preview before saving",
+      "status": "Enhanced",
+      "description": "Review the planned records and generated location records before committing."
+    },
+    {
+      "id": 31,
+      "area": "CSV and data transfer",
+      "name": "Source-row error report",
+      "status": "Added",
+      "description": "Trace validation errors to the original spreadsheet rows and download a report."
+    },
+    {
+      "id": 32,
+      "area": "CSV and data transfer",
+      "name": "Templates for different record types",
+      "status": "Added",
+      "description": "Download suitable starting CSV files for the type of information being imported."
+    },
+    {
+      "id": 33,
+      "area": "CSV and data transfer",
+      "name": "Duplicate warnings",
+      "status": "Added",
+      "description": "Compare accessible existing records and incoming rows for possible duplicates."
+    },
+    {
+      "id": 34,
+      "area": "CSV and data transfer",
+      "name": "Explicit duplicate handling",
+      "status": "Added",
+      "description": "Choose safe skipping or deliberate creation without silent updates to existing records."
+    },
+    {
+      "id": 35,
+      "area": "CSV and data transfer",
+      "name": "Resolve existing relationships",
+      "status": "Added",
+      "description": "Resolve supported links using a unique existing identifier or exact unique matching value."
+    },
+    {
+      "id": 36,
+      "area": "CSV and data transfer",
+      "name": "Ambiguous links stop the import",
+      "status": "Added",
+      "description": "Do not guess which organisation or person a spreadsheet row refers to."
+    },
+    {
+      "id": 37,
+      "area": "CSV and data transfer",
+      "name": "Canonical location import",
+      "status": "Retained",
+      "description": "Address and coordinate columns create a linked location record instead of duplicating a company."
+    },
+    {
+      "id": 38,
+      "area": "CSV and data transfer",
+      "name": "JSON graph transfer",
+      "status": "Retained",
+      "description": "Remap source record IDs and preserve links inside a transferred business graph."
+    },
+    {
+      "id": 39,
+      "area": "CSV and data transfer",
+      "name": "Safe ownership on import",
+      "status": "Retained",
+      "description": "Assign imported records to the current workspace and user; do not copy source user grants."
+    },
+    {
+      "id": 40,
+      "area": "CSV and data transfer",
+      "name": "Atomic create-only commit",
+      "status": "Retained",
+      "description": "Revalidate before committing and save the complete valid batch together."
+    },
+    {
+      "id": 41,
+      "area": "Directory operations",
+      "name": "Owner filter",
+      "status": "Enhanced",
+      "description": "Filter the directory by the relationship owner."
+    },
+    {
+      "id": 42,
+      "area": "Directory operations",
+      "name": "Country filter",
+      "status": "Added",
+      "description": "Find stakeholders through the countries of their linked locations."
+    },
+    {
+      "id": 43,
+      "area": "Directory operations",
+      "name": "Industry filter",
+      "status": "Added",
+      "description": "Narrow organisations to a selected industry or market."
+    },
+    {
+      "id": 44,
+      "area": "Directory operations",
+      "name": "Tag filter",
+      "status": "Added",
+      "description": "Use the team’s own labels to narrow the directory."
+    },
+    {
+      "id": 45,
+      "area": "Directory operations",
+      "name": "Status filter",
+      "status": "Added",
+      "description": "Review active, prospect, on-hold, inactive or archived records deliberately."
+    },
+    {
+      "id": 46,
+      "area": "Directory operations",
+      "name": "Importance sorting",
+      "status": "Added",
+      "description": "Bring critical and high-importance relationships to the top."
+    },
+    {
+      "id": 47,
+      "area": "Directory operations",
+      "name": "Next-action sorting",
+      "status": "Added",
+      "description": "Order relationships by their earliest open dated follow-up."
+    },
+    {
+      "id": 48,
+      "area": "Directory operations",
+      "name": "Oldest-contact sorting",
+      "status": "Added",
+      "description": "Find relationships with no external contact or the oldest contact first."
+    },
+    {
+      "id": 49,
+      "area": "Directory operations",
+      "name": "Column controls",
+      "status": "Added",
+      "description": "Choose which information is visible in the directory table."
+    },
+    {
+      "id": 50,
+      "area": "Directory operations",
+      "name": "Page-size controls",
+      "status": "Added",
+      "description": "Show 25, 50 or 100 rows per page."
+    },
+    {
+      "id": 51,
+      "area": "Directory operations",
+      "name": "Explicit row selection",
+      "status": "Added",
+      "description": "Select individual rows or all rows on the current page."
+    },
+    {
+      "id": 52,
+      "area": "Directory operations",
+      "name": "Selected-record CSV export",
+      "status": "Added",
+      "description": "Export only the selected accessible records, with spreadsheet formula protection."
+    },
+    {
+      "id": 53,
+      "area": "Directory operations",
+      "name": "Bulk owner changes",
+      "status": "Added",
+      "description": "Change owners through the existing permission and revision checks."
+    },
+    {
+      "id": 54,
+      "area": "Directory operations",
+      "name": "Bulk importance changes",
+      "status": "Added",
+      "description": "Update the importance of selected records without opening every profile."
+    },
+    {
+      "id": 55,
+      "area": "Directory operations",
+      "name": "Bulk status changes",
+      "status": "Added",
+      "description": "Update selected statuses and report partial failures or concurrent edits clearly."
+    },
+    {
+      "id": 56,
+      "area": "Quality and review",
+      "name": "Efficient related-record indexes",
+      "status": "Enhanced",
+      "description": "Compute locations, latest contact and next action once for table rendering."
+    },
+    {
+      "id": 57,
+      "area": "Quality and review",
+      "name": "More duplicate signals",
+      "status": "Enhanced",
+      "description": "Review same-type matches for names, emails, registration IDs and website domains."
+    },
+    {
+      "id": 58,
+      "area": "Quality and review",
+      "name": "Missing contact queue",
+      "status": "Added",
+      "description": "Open stakeholders without an email, phone or mobile directly from the quality report."
+    },
+    {
+      "id": 59,
+      "area": "Quality and review",
+      "name": "Unmapped location queue",
+      "status": "Added",
+      "description": "Find location records with no usable coordinate pair."
+    },
+    {
+      "id": 60,
+      "area": "Quality and review",
+      "name": "Relationship review queue",
+      "status": "Added",
+      "description": "Find relationship review dates that have arrived."
+    },
+    {
+      "id": 61,
+      "area": "Quality and review",
+      "name": "Attention and risk queue",
+      "status": "Added",
+      "description": "Review relationships that the team has marked as needing attention or at risk."
+    },
+    {
+      "id": 62,
+      "area": "Quality and review",
+      "name": "Document review queue",
+      "status": "Added",
+      "description": "Find document expiry or review dates that have arrived."
+    },
+    {
+      "id": 63,
+      "area": "Quality and review",
+      "name": "Unlinked document queue",
+      "status": "Added",
+      "description": "Find documents that have no incoming or outgoing business-record connection."
+    },
+    {
+      "id": 64,
+      "area": "Quality and review",
+      "name": "Important next-step queue",
+      "status": "Added",
+      "description": "Find important stakeholders without a dated open follow-up."
+    },
+    {
+      "id": 65,
+      "area": "Nextcloud work integration",
+      "name": "One deadline overview",
+      "status": "Added",
+      "description": "Combine follow-ups, document reviews, agreement dates, notice periods, project milestones and expected closes."
+    },
+    {
+      "id": 66,
+      "area": "Nextcloud work integration",
+      "name": "Deadline filters and completion context",
+      "status": "Added",
+      "description": "Review overdue and upcoming work with owner, category and completion context."
+    },
+    {
+      "id": 67,
+      "area": "Nextcloud work integration",
+      "name": "Native Files picker",
+      "status": "Added",
+      "description": "Choose a permitted Nextcloud file through the official picker; no manual file ID is needed."
+    },
+    {
+      "id": 68,
+      "area": "Nextcloud work integration",
+      "name": "Upload to Nextcloud Files",
+      "status": "Added",
+      "description": "Upload a document through the native connection and attach the resulting file reference."
+    },
+    {
+      "id": 69,
+      "area": "Nextcloud work integration",
+      "name": "Independent Files permissions",
+      "status": "Retained",
+      "description": "A relationship record never grants access to the underlying Nextcloud file."
+    },
+    {
+      "id": 70,
+      "area": "Nextcloud work integration",
+      "name": "Writable Calendar destination",
+      "status": "Added",
+      "description": "Select a calendar accessible to the current user, with clear sharing context."
+    },
+    {
+      "id": 71,
+      "area": "Nextcloud work integration",
+      "name": "Automatic deadline publication",
+      "status": "Added",
+      "description": "Create and update all-day Calendar events while Relations is open and after record changes."
+    },
+    {
+      "id": 72,
+      "area": "Nextcloud work integration",
+      "name": "Safe Calendar retry and conflicts",
+      "status": "Added",
+      "description": "Use stable identifiers, ETags, saved synchronization state and visible retry handling."
+    },
+    {
+      "id": 73,
+      "area": "Nextcloud work integration",
+      "name": "Deck board and list selection",
+      "status": "Added",
+      "description": "Choose existing accessible Deck destinations from the app settings."
+    },
+    {
+      "id": 74,
+      "area": "Nextcloud work integration",
+      "name": "Create a Deck card from a record",
+      "status": "Added",
+      "description": "Create a card with context and a source link, using Deck’s authenticated API."
+    },
+    {
+      "id": 75,
+      "area": "Nextcloud work integration",
+      "name": "Connect an existing Deck card",
+      "status": "Added",
+      "description": "Keep an explicit record-to-card connection and open the existing card from the record."
+    }
+  ]
+}

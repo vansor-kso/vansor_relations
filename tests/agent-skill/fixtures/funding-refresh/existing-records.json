@@ -1,0 +1,77 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "id": "funding-aurora",
+      "kind": "funding",
+      "name": "Aurora coastal pilot programme",
+      "revision": 7,
+      "roles": [],
+      "status": "active",
+      "priority": "high",
+      "ownerId": "owner-fixture",
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "tags": [
+        "Maritime"
+      ],
+      "data": {
+        "sourceUrl": "https://agency.example.invalid/aurora",
+        "sourceReference": "AURORA-PILOT",
+        "sourceCheckedAt": "2026-11-20",
+        "stage": "researching",
+        "currency": "EUR",
+        "amountMax": 100000,
+        "amountBasis": "grant",
+        "partnerRequirements": "Old guidance: see call pack",
+        "deadlines": [
+          {
+            "id": "round27-close",
+            "name": "2027 submission",
+            "dueAt": "2027-03-01",
+            "dateStatus": "confirmed",
+            "time": "17:00",
+            "timezone": "Europe/Paris",
+            "sourceUrl": "https://agency.example.invalid/aurora",
+            "done": false
+          }
+        ],
+        "applications": [
+          {
+            "id": "round26",
+            "name": "2026 pilot",
+            "status": "awarded",
+            "currency": "EUR",
+            "requestedAmount": 60000,
+            "submittedAt": "2026-02-01",
+            "decisionAt": "2026-05-01",
+            "awardedAmount": 30000,
+            "payments": [
+              {
+                "id": "p1",
+                "amount": 10000,
+                "receivedAt": "2026-06-01",
+                "reference": "Bank receipt 123"
+              }
+            ],
+            "scheduledDates": [
+              {
+                "id": "report26",
+                "label": "2026 project report",
+                "dueAt": "2027-06-30",
+                "category": "delivery",
+                "notes": "Signed agreement obligation",
+                "completed": false
+              }
+            ]
+          }
+        ],
+        "relatedIds": [
+          "product-coast"
+        ],
+        "documentChecklist": [],
+        "notes": "Human note: preserve this programme history."
+      }
+    }
+  ]
+}

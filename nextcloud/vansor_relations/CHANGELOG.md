@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.1.1 — Release preparation
+
+- Native Nextcloud workspace for organisations, people, funding, products and linked work.
+- Map, stakeholder mindmaps, product priorities, roadmap and overview views.
+- CSV/JSON import, permission-aware workspaces and configurable fields.
+- Document links and version-aware checks through Nextcloud Files.
+- Optional Deck and Calendar exchange and read-only public Mail API integration.
+- Portable agent guidance, public field contracts and generic fictional import examples.
+- Empty native workspaces by default; optional demonstration data is entirely fictional.
+- Deterministic native packaging, dependency notices and trusted signing verification.
+- Native CI for supported PHP/database combinations, companion APIs, upgrade/restore and Docker persistence.
+
+Compatibility: Nextcloud 35; PHP 8.3–8.5; optional Mail 5.13.5–5.x.
+The app does not send email or submit funding applications. A changelog entry does
+not establish that a signed release or App Store listing has been published.

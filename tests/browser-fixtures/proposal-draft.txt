@@ -1,0 +1,9 @@
+FICTIONAL DOCUMENT WORKFLOW EXAMPLE
+
+This is a placeholder for testing the example document workspace in the disposable
+Nextcloud review. It is not a real proposal and states no funding requirements.
+
+Review task: confirm that this file belongs in PROPOSAL_AND_APPENDIX, that its
+presence is detected, and that review is an explicit action on this version.
+
+Next steps: add eligibility evidence and a budget appendix. Nothing is submitted.

@@ -1,0 +1,2 @@
+﻿"kind","id","name","roles","status","priority","tags","description","relatedIds","startAt","endAt","deliveryStatus","budget","currency","milestones"
+"project","example-project","Example project","","active","normal","Import example","Fictional template. Replace example information before importing.","","2027-01-15","2027-06-30","planned","","","[{""id"":""prototype-review"",""name"":""Prototype review"",""dueAt"":""2027-03-15"",""done"":false}]"

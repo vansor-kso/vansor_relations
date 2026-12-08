@@ -1,0 +1,74 @@
+.vansor-root {
+  .relations-content { min-width: 0; display: flex; flex-direction: column; }
+  .relations-navigation-top { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .relations-workspace-name { padding: 4px 12px; color: var(--muted); font-size: 13px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .relations-toolbar { min-height: 60px; display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 60px; border-bottom: 1px solid var(--line); background: var(--paper); flex-shrink: 0; }
+  .relations-navigation .app-navigation__body { flex-shrink: 0; overflow: visible; }
+  .relations-toolbar h1 { font-size: 20px; font-weight: 600; margin: 0; white-space: nowrap; }
+  .relations-search { width: min(320px, 42%); margin-inline-start: auto; }
+  .relations-toolbar > .input-field { margin-top: 0; }
+  .relations-toolbar h1 + .relations-refresh { margin-inline-start: auto; }
+  .view-toolbar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 4px 16px; gap: 12px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); background: var(--paper); flex-shrink: 0; }
+  .view-toolbar > div, .view-toolbar-actions { display: flex; align-items: center; gap: 6px; }
+  .view-toolbar strong { color: var(--ink); }
+  .view-toggle { display: flex; align-items: center; }
+  .view-toggle button.active { background: var(--teal-wash); color: var(--teal); }
+  .capacity-banner, .review-banner { padding: 8px 16px; font-size: 13px; background: var(--color-warning-light, #fff5d5); color: var(--color-warning-text, #6e5400); }
+  .connection-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 14px; }
+  .review-banner { display: flex; justify-content: space-between; gap: 16px; }
+  .view-content { min-height: 0; min-width: 0; overflow: auto; flex: 1; background: var(--paper); }
+  .view-content.map-content { overflow: hidden; }
+  .page-section { padding: 24px; max-width: 1600px; margin: 0 auto; }
+  .page-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+  .page-heading h1 { display: flex; align-items: center; gap: 12px; }
+  .page-heading p:not(.eyebrow) { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .empty-state, .app-loading, .app-error { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--muted); padding: 56px 24px; }
+  .empty-state { min-height: 280px; }
+  .empty-state > svg, .app-error > svg { margin-bottom: 16px; }
+  .empty-state h3, .app-error h2 { color: var(--ink); }
+  .empty-state p { max-width: 420px; margin: 8px 0 20px; }
+  .app-loading, .app-error { flex: 1; }
+  .app-loading h2, .app-error h2 { margin: 16px 0 8px; }
+  .app-loading p, .app-error p { max-width: 500px; margin-bottom: 20px; }
+  .toast-stack { position: fixed; right: 24px; bottom: 24px; z-index: 2100; display: flex; flex-direction: column; gap: 8px; max-width: 440px; pointer-events: none; }
+  .toast { display: flex; align-items: center; gap: 12px; background: var(--paper); border: 1px solid var(--line); padding: 12px 16px; border-radius: 10px; box-shadow: 0 4px 24px #0002; pointer-events: auto; font-size: 14px; }
+  .toast > span { flex: 1; }
+  .toast > svg { color: var(--color-success-text, #246a39); }
+  .toast.error > svg { color: var(--danger); }
+  .toast .icon-button { width: 32px; height: 32px; min-width: 32px; }
+  .navigation-count { margin-inline-end: 8px; background: var(--canvas); border-radius: 100px; min-width: 22px; text-align: center; font-size: 12px; }
+}
+@media (max-width: 1024px) {
+  .vansor-root .page-heading { align-items: flex-start; flex-wrap: wrap; }
+  .vansor-root .page-section { padding: 20px; }
+}
+@media (max-width: 768px) {
+  .vansor-root .relations-toolbar { padding-inline-start: 52px; padding-inline-end: 8px; }
+  .vansor-root .relations-toolbar h1 { font-size: 16px; }
+  .vansor-root .relations-search { min-width: 130px; width: auto; flex: 1; }
+  .vansor-root .relations-refresh { display: none; }
+  .vansor-root .view-toolbar { padding-inline: 12px; font-size: 13px; gap: 4px; }
+  .vansor-root .search-summary { display: none; }
+  .vansor-root .page-section { padding: 16px; }
+  .vansor-root .toast-stack { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+}
+
+/* One primary sidebar, followed only by controls for the current task. */
+.vansor-root .section-navigation { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 8px 20px; border-bottom: 1px solid var(--line); background: var(--paper); flex-shrink: 0; }
+.vansor-root .section-navigation nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.vansor-root .work-navigation label { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.vansor-root .work-navigation select { width: auto; min-width: 180px; }
+.vansor-root .work-navigation > span { color: var(--muted); font-size: 14px; }
+.vansor-root .page-section { width: 100%; min-width: 0; }
+.vansor-root .page-heading > div { min-width: 0; }
+.vansor-root .page-heading h1 { flex-wrap: wrap; }
+.vansor-root .page-heading .button-row { flex-wrap: wrap; }
+.vansor-root .relations-navigation-top { padding: 16px 8px 10px; }
+.vansor-root .relations-workspace-name { font-size: 14px; }
+.vansor-root .optional-section { padding: 14px 0; border-top: 1px solid var(--line); margin-top: 16px; min-width: 0; }
+.vansor-root .optional-section > summary { cursor: pointer; color: var(--ink); font-weight: 500; min-height: 36px; line-height: 1.5; }
+.vansor-root .optional-section[open] > summary { margin-bottom: 14px; }
+@media (max-width: 768px) {
+  .vansor-root .section-navigation { padding: 8px 12px; }
+  .vansor-root .work-navigation > span { display: none; }
+}

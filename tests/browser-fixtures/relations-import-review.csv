@@ -1,0 +1,7 @@
+﻿Source ID;Record type;Name;Organisation;Email;Phone;Roles;Importance;City;Country;Lat;Lng;Precision;Notes;Review theme
+alpha8-org-lab;organisation;"Review demo · CSV Example ""Lab""";;office@csv-lab.example.invalid;;Partner|Research;high;Copenhagen;Denmark;55,6761;12,5683;city;"Fictional import test; no outreach.
+Second line preserves notes.";CSV parsing
+alpha8-person-asa;person;Review demo · CSV Åsa Example;alpha8-org-lab;asa@csv-lab.example.invalid;;Primary contact;normal;;;;;;Fictional person for CSV linking. Do not contact.;Import acceptance
+alpha8-org-lab-copy;organization;"Review demo · CSV Example ""Lab""";;office@csv-lab.example.invalid;;Partner|Research;normal;Copenhagen;Denmark;55,6761;12,5683;city;"Possible duplicate row: default Skip; original must be retained.";Duplicate check
+alpha8-org-supplier;organization;"Review demo · CSV Example; Supplier";;hello@csv-supplier.example.invalid;;Prospect;normal;Stockholm;Sweden;59,3293;18,0686;city;;Import review
+alpha8-person-invalid;person;Review demo · CSV Invalid Contact;alpha8-org-supplier;not-an-email;;Primary contact;normal;;;;;;Intentional invalid email for rejection review.;Import acceptance

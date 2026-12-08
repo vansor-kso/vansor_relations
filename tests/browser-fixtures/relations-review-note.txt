@@ -1,0 +1,5 @@
+VANSOR Relations — document upload review
+
+This is a fictional demonstration document for testing linked Nextcloud Files.
+Customer: Example organisation 03 (fictional).
+Purpose: Verify upload, selection and record links without changing file sharing.

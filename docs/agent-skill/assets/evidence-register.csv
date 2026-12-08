@@ -1,0 +1,2 @@
+evidence_id,claim,source_type,source_url,source_version,source_section,accessed_at,checked_by,record_id,file_id,file_etag,confidence,limitations,permission_scope,review_due
+EXAMPLE-REMOVE-EVID-01,Current call deadline is verified,official_call,,,,,,,,,unverified,REMOVE illustrative row; obtain the actual source and preserve its timezone and uncertainty,not_yet_checked,

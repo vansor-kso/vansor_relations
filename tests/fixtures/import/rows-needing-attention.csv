@@ -1,0 +1,6 @@
+name,email,latitude,longitude,notes
+Fictional duplicate,one@example.invalid,,,First row is retained by default
+Fictional duplicate,one@example.invalid,,,Second row is a possible duplicate
+Invalid coordinates,bad@example.invalid,not-a-number,12.57,Correct the latitude or explicitly exclude this row
+Invalid email,not-an-email,,,Server validation reports this row
+Too many cells,extra@example.invalid,,,Review the rejected-row report,unexpected

@@ -1,0 +1,29 @@
+# Allowlist the source needed by this Dockerfile. Local review passwords,
+# git metadata, installed host dependencies and reports never enter the context.
+**
+!package.json
+!package-lock.json
+!scripts/
+!scripts/build.mjs
+!scripts/native-notices.mjs
+!scripts/license-fallbacks/
+!scripts/license-fallbacks/**
+!web/
+!web/**
+!shared/
+!shared/**
+!nextcloud/
+!nextcloud/vansor_relations/
+!nextcloud/vansor_relations/**
+nextcloud/vansor_relations/vendor/
+nextcloud/vansor_relations/tests/
+nextcloud/vansor_relations/js/
+nextcloud/vansor_relations/css/
+!docker/
+!docker/Dockerfile
+!docker/Dockerfile.dockerignore
+!docker/healthcheck.php
+!docker/fetch-review-addons.mjs
+!docker/review-addons.json
+!docker/hooks/
+!docker/hooks/**

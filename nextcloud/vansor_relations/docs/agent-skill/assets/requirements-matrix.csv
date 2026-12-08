@@ -1,0 +1,2 @@
+requirement_id,application_id,source_url,source_version,source_section,requirement,applicability,mandatory,owner,artifact_category,artifact_name,acceptance_check,status,evidence_file_id,evidence_etag,checked_at,unresolved_issue
+EXAMPLE-REMOVE-REQ-01,EXAMPLE-ROUND,,,,Obtain the current call-specific template,to_confirm,true,,background,,"Compare downloaded title/version and stage against the actual call instructions",blocked,,,,"REMOVE illustrative row; replace with a requirement from the actual programme; current template and source are not yet verified"

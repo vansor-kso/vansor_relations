@@ -1,0 +1,2 @@
+﻿"kind","id","name","roles","status","priority","tags","description","relatedIds","occurredAt","channel","summary","completed"
+"interaction","example-interaction","Example interaction","","active","normal","Import example","Fictional template. Replace example information before importing.","","2027-01-15","meeting","Example discussion and next step.","true"

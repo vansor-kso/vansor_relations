@@ -1,0 +1,9 @@
+{
+  "name": "vansor/relations",
+  "description": "Native relationship workspace for Nextcloud",
+  "type": "project",
+  "license": "AGPL-3.0-or-later",
+  "require": { "php": ">=8.3 <8.6" },
+  "autoload": { "psr-4": { "OCA\\VansorRelations\\": "lib/" } },
+  "scripts": { "test": "php tests/run.php" }
+}

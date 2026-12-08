@@ -1,0 +1,2 @@
+﻿"kind","id","name","roles","status","priority","tags","description","relatedIds","occurredAt","channel","completed","summary","outcome","nextStep","durationMinutes","meetingLocation","actionItems","mailAddresses","mailDomains","mailTrackingEnabled","mailIncludeContactAddresses","customFields","documentChecklist"
+"interaction","example-interaction","Example interaction","","active","normal","Import example","Fictional template. Replace example information before importing.","","2027-01-15","meeting","true","Example discussion and next step.","","","","","","","","","","",""

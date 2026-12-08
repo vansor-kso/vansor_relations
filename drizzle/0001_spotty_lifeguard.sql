@@ -1,0 +1,1 @@
+ALTER TABLE `vr_records` ADD `write_token` text DEFAULT '' NOT NULL;

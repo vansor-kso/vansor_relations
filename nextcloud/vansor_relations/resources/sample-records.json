@@ -1,0 +1,2432 @@
+[
+  {
+    "id": "52dfe656-74eb-5d6f-8777-8aa38ccac52c",
+    "kind": "organization",
+    "name": "Example organisation 01",
+    "roles": [
+      "Customer"
+    ],
+    "status": "active",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Workflow tools",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Services",
+      "region": "Demonstration",
+      "technologies": [
+        "Workflow tools"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person01@org01.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-12-02",
+      "legalName": "Example organisation 01"
+    }
+  },
+  {
+    "id": "c4e47cfa-66bf-5ad5-81fc-7072b37afd3f",
+    "kind": "person",
+    "name": "Example Person 01",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "52dfe656-74eb-5d6f-8777-8aa38ccac52c",
+      "jobTitle": "Example coordinator",
+      "email": "person01@org01.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "971181f3-9a15-57fb-8784-e987fa4ec223",
+    "kind": "relationship",
+    "name": "Example Person 01 · Example organisation 01",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "c4e47cfa-66bf-5ad5-81fc-7072b37afd3f",
+      "targetId": "52dfe656-74eb-5d6f-8777-8aa38ccac52c",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "111bbda8-cd88-5fa2-bad2-74ab215ac9f3",
+    "kind": "site",
+    "name": "Example organisation 01 · Example location 01",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "52dfe656-74eb-5d6f-8777-8aa38ccac52c",
+      "city": "Example location 01",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 36.1,
+      "longitude": -18.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "ac56786e-fb89-54b5-b191-1d15bf229a9d",
+    "kind": "task",
+    "name": "Review example requirements 01",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "52dfe656-74eb-5d6f-8777-8aa38ccac52c",
+      "dueAt": "2026-12-10",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "dccd3c97-fbeb-5d4a-9dc1-35901d501134",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 01",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "52dfe656-74eb-5d6f-8777-8aa38ccac52c"
+      ],
+      "occurredAt": "2026-12-02T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 01"
+    }
+  },
+  {
+    "id": "56cadd19-1570-53d9-8410-1c9ea4e6dd0d",
+    "kind": "opportunity",
+    "name": "Example organisation 01 · example project",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "52dfe656-74eb-5d6f-8777-8aa38ccac52c",
+      "stage": "negotiation",
+      "amount": 1000,
+      "currency": "EUR",
+      "probability": 70,
+      "expectedCloseAt": "2027-03-31",
+      "nextStep": "Review example requirements 01",
+      "description": "Synthetic amounts for testing the tool; no actual business forecast is represented."
+    }
+  },
+  {
+    "id": "a9174f55-4e88-54d2-8350-a1e664952906",
+    "kind": "organization",
+    "name": "Example organisation 02",
+    "roles": [
+      "Partner",
+      "Supplier"
+    ],
+    "status": "active",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Document management",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Education",
+      "region": "Demonstration",
+      "technologies": [
+        "Document management"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person02@org02.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-12-01",
+      "legalName": "Example organisation 02"
+    }
+  },
+  {
+    "id": "31303683-b29f-50c4-94d0-71e0a625a706",
+    "kind": "person",
+    "name": "Example Person 02",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "a9174f55-4e88-54d2-8350-a1e664952906",
+      "jobTitle": "Example coordinator",
+      "email": "person02@org02.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "567841c0-d971-57c5-8e0f-85efd931869c",
+    "kind": "relationship",
+    "name": "Example Person 02 · Example organisation 02",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "31303683-b29f-50c4-94d0-71e0a625a706",
+      "targetId": "a9174f55-4e88-54d2-8350-a1e664952906",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "6ddae656-c6d2-55c1-9d96-1bc242f70e8c",
+    "kind": "site",
+    "name": "Example organisation 02 · Example location 02",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "a9174f55-4e88-54d2-8350-a1e664952906",
+      "city": "Example location 02",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 37.2,
+      "longitude": -16.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "a7a9bb7d-d80a-5305-8a11-621396650b54",
+    "kind": "task",
+    "name": "Review example requirements 02",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "a9174f55-4e88-54d2-8350-a1e664952906",
+      "dueAt": "2026-12-08",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "8a17be97-a1c8-572f-92a8-ed8668277d6e",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 02",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "a9174f55-4e88-54d2-8350-a1e664952906"
+      ],
+      "occurredAt": "2026-12-01T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 02"
+    }
+  },
+  {
+    "id": "e977ca3f-ca05-5eec-81e0-3d200bbabf19",
+    "kind": "opportunity",
+    "name": "Example organisation 02 · example project",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "a9174f55-4e88-54d2-8350-a1e664952906",
+      "stage": "qualified",
+      "amount": 2000,
+      "currency": "EUR",
+      "probability": 25,
+      "expectedCloseAt": "2027-03-31",
+      "nextStep": "Review example requirements 02",
+      "description": "Synthetic amounts for testing the tool; no actual business forecast is represented."
+    }
+  },
+  {
+    "id": "cc5880a1-2d48-5ee2-9519-7ed0635af2b7",
+    "kind": "organization",
+    "name": "Example organisation 03",
+    "roles": [
+      "Customer"
+    ],
+    "status": "active",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Scheduling",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Manufacturing",
+      "region": "Demonstration",
+      "technologies": [
+        "Scheduling"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person03@org03.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-11-28",
+      "legalName": "Example organisation 03"
+    }
+  },
+  {
+    "id": "f3f679ba-4b52-5685-b4db-3d84fe2c0423",
+    "kind": "person",
+    "name": "Example Person 03",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "cc5880a1-2d48-5ee2-9519-7ed0635af2b7",
+      "jobTitle": "Example coordinator",
+      "email": "person03@org03.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "0d5af259-363e-5f9e-ab5f-0360b5403d44",
+    "kind": "relationship",
+    "name": "Example Person 03 · Example organisation 03",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "f3f679ba-4b52-5685-b4db-3d84fe2c0423",
+      "targetId": "cc5880a1-2d48-5ee2-9519-7ed0635af2b7",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "d1410571-8092-55a3-a438-e0c4d2ce61ad",
+    "kind": "site",
+    "name": "Example organisation 03 · Example location 03",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "cc5880a1-2d48-5ee2-9519-7ed0635af2b7",
+      "city": "Example location 03",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 38.3,
+      "longitude": -14.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "7cd665ff-86a6-550a-8f1f-6fbc977e1263",
+    "kind": "task",
+    "name": "Review example requirements 03",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "cc5880a1-2d48-5ee2-9519-7ed0635af2b7",
+      "dueAt": "2026-12-09",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "c4ee6c0c-0272-5087-9264-3e692fd2d55a",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 03",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "cc5880a1-2d48-5ee2-9519-7ed0635af2b7"
+      ],
+      "occurredAt": "2026-11-28T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 03"
+    }
+  },
+  {
+    "id": "affba2f2-9a54-5b47-a868-3813d903f9a2",
+    "kind": "opportunity",
+    "name": "Example organisation 03 · example project",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "cc5880a1-2d48-5ee2-9519-7ed0635af2b7",
+      "stage": "proposal",
+      "amount": 3000,
+      "currency": "EUR",
+      "probability": 50,
+      "expectedCloseAt": "2027-03-31",
+      "nextStep": "Review example requirements 03",
+      "description": "Synthetic amounts for testing the tool; no actual business forecast is represented."
+    }
+  },
+  {
+    "id": "a1fa7b94-831c-55a9-b32e-14587465fde4",
+    "kind": "organization",
+    "name": "Example organisation 04",
+    "roles": [
+      "Investor",
+      "Shareholder"
+    ],
+    "status": "active",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Reporting",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Community projects",
+      "region": "Demonstration",
+      "technologies": [
+        "Reporting"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person04@org04.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-11-26",
+      "legalName": "Example organisation 04"
+    }
+  },
+  {
+    "id": "27d33c07-35dd-5967-98b9-298ae7c51a94",
+    "kind": "person",
+    "name": "Example Person 04",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "a1fa7b94-831c-55a9-b32e-14587465fde4",
+      "jobTitle": "Example coordinator",
+      "email": "person04@org04.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "e1b5f0c7-ad27-5cc2-bc38-e088d7f1ce59",
+    "kind": "relationship",
+    "name": "Example Person 04 · Example organisation 04",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "27d33c07-35dd-5967-98b9-298ae7c51a94",
+      "targetId": "a1fa7b94-831c-55a9-b32e-14587465fde4",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "b08092bc-53fb-5734-b0d6-fc43cc974b20",
+    "kind": "site",
+    "name": "Example organisation 04 · Example location 04",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "a1fa7b94-831c-55a9-b32e-14587465fde4",
+      "city": "Example location 04",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 39.4,
+      "longitude": -12.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "8ca5e213-0804-5742-8c36-ed8ed206a5fe",
+    "kind": "task",
+    "name": "Review example requirements 04",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "a1fa7b94-831c-55a9-b32e-14587465fde4",
+      "dueAt": "2026-12-15",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "1a84fe4d-7245-5ef3-8bfc-a7be19a85714",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 04",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "a1fa7b94-831c-55a9-b32e-14587465fde4"
+      ],
+      "occurredAt": "2026-11-26T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 04"
+    }
+  },
+  {
+    "id": "adfc3194-248c-576a-b8b3-5b0d7841b52b",
+    "kind": "organization",
+    "name": "Example organisation 05",
+    "roles": [
+      "Research"
+    ],
+    "status": "active",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Quality assurance",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Professional services",
+      "region": "Demonstration",
+      "technologies": [
+        "Quality assurance"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person05@org05.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-11-30",
+      "legalName": "Example organisation 05"
+    }
+  },
+  {
+    "id": "e22b25c7-513d-5e39-9ca3-7384deb8b939",
+    "kind": "person",
+    "name": "Example Person 05",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "adfc3194-248c-576a-b8b3-5b0d7841b52b",
+      "jobTitle": "Example coordinator",
+      "email": "person05@org05.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "d3491080-ccb0-5447-99f4-5887ff1ee162",
+    "kind": "relationship",
+    "name": "Example Person 05 · Example organisation 05",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "e22b25c7-513d-5e39-9ca3-7384deb8b939",
+      "targetId": "adfc3194-248c-576a-b8b3-5b0d7841b52b",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "e6cfe33c-195d-586e-ae2d-54015ab3af37",
+    "kind": "site",
+    "name": "Example organisation 05 · Example location 05",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "adfc3194-248c-576a-b8b3-5b0d7841b52b",
+      "city": "Example location 05",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 40.5,
+      "longitude": -10.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "4177a21d-48eb-502f-a358-fc26c3f355c0",
+    "kind": "task",
+    "name": "Review example requirements 05",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "adfc3194-248c-576a-b8b3-5b0d7841b52b",
+      "dueAt": "2026-12-12",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "0b3a4240-6dcc-5cec-977a-1b25de1733af",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 05",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "adfc3194-248c-576a-b8b3-5b0d7841b52b"
+      ],
+      "occurredAt": "2026-11-30T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 05"
+    }
+  },
+  {
+    "id": "762e36fb-7e78-5300-b5d8-dceb25564904",
+    "kind": "organization",
+    "name": "Example organisation 06",
+    "roles": [
+      "Partner"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Workflow tools",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Services",
+      "region": "Demonstration",
+      "technologies": [
+        "Workflow tools"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person06@org06.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-12-03",
+      "legalName": "Example organisation 06"
+    }
+  },
+  {
+    "id": "9b6fcbba-5153-5fe2-af20-12caaaf45745",
+    "kind": "person",
+    "name": "Example Person 06",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "762e36fb-7e78-5300-b5d8-dceb25564904",
+      "jobTitle": "Example coordinator",
+      "email": "person06@org06.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "8bbd7480-b0a8-5d78-8fa4-ba07add951db",
+    "kind": "relationship",
+    "name": "Example Person 06 · Example organisation 06",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "9b6fcbba-5153-5fe2-af20-12caaaf45745",
+      "targetId": "762e36fb-7e78-5300-b5d8-dceb25564904",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "cb051431-7157-51d2-ba6c-eb78a8526935",
+    "kind": "site",
+    "name": "Example organisation 06 · Example location 06",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "762e36fb-7e78-5300-b5d8-dceb25564904",
+      "city": "Example location 06",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 41.6,
+      "longitude": -8.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "f3536c52-1cea-5222-bef6-85bc3c725890",
+    "kind": "task",
+    "name": "Review example requirements 06",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "762e36fb-7e78-5300-b5d8-dceb25564904",
+      "dueAt": "2026-12-16",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "06c6fac3-b711-5bae-87ac-5aaf81ecc306",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 06",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "762e36fb-7e78-5300-b5d8-dceb25564904"
+      ],
+      "occurredAt": "2026-12-03T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 06"
+    }
+  },
+  {
+    "id": "7d39e221-5c6b-5467-888a-21f77ea9d1c9",
+    "kind": "opportunity",
+    "name": "Example organisation 06 · example project",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "762e36fb-7e78-5300-b5d8-dceb25564904",
+      "stage": "proposal",
+      "amount": 6000,
+      "currency": "EUR",
+      "probability": 50,
+      "expectedCloseAt": "2027-03-31",
+      "nextStep": "Review example requirements 06",
+      "description": "Synthetic amounts for testing the tool; no actual business forecast is represented."
+    }
+  },
+  {
+    "id": "56b5ad6d-fc8b-5798-9d95-d48a7d6e66cf",
+    "kind": "organization",
+    "name": "Example organisation 07",
+    "roles": [
+      "Prospect"
+    ],
+    "status": "active",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Document management",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Education",
+      "region": "Demonstration",
+      "technologies": [
+        "Document management"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person07@org07.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-11-20",
+      "legalName": "Example organisation 07"
+    }
+  },
+  {
+    "id": "c4a6a0bc-01eb-50dc-a776-81e7df1049aa",
+    "kind": "person",
+    "name": "Example Person 07",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "56b5ad6d-fc8b-5798-9d95-d48a7d6e66cf",
+      "jobTitle": "Example coordinator",
+      "email": "person07@org07.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "70b5643a-da83-5f79-86f4-63dceffd580f",
+    "kind": "relationship",
+    "name": "Example Person 07 · Example organisation 07",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "c4a6a0bc-01eb-50dc-a776-81e7df1049aa",
+      "targetId": "56b5ad6d-fc8b-5798-9d95-d48a7d6e66cf",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "925805ed-ee6e-5bcc-870c-9491063efaba",
+    "kind": "site",
+    "name": "Example organisation 07 · Example location 07",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "56b5ad6d-fc8b-5798-9d95-d48a7d6e66cf",
+      "city": "Example location 07",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 42.7,
+      "longitude": -6.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "127ffd0a-de6c-576f-97b5-0a2212c1b4ca",
+    "kind": "task",
+    "name": "Review example requirements 07",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "56b5ad6d-fc8b-5798-9d95-d48a7d6e66cf",
+      "dueAt": "2026-12-11",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "27af2142-af36-5e1b-9433-dc1ce1a994f4",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 07",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "56b5ad6d-fc8b-5798-9d95-d48a7d6e66cf"
+      ],
+      "occurredAt": "2026-11-20T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 07"
+    }
+  },
+  {
+    "id": "90090715-aa90-56a4-bd0f-f7f180dd63b9",
+    "kind": "opportunity",
+    "name": "Example organisation 07 · example project",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "56b5ad6d-fc8b-5798-9d95-d48a7d6e66cf",
+      "stage": "qualified",
+      "amount": 7000,
+      "currency": "EUR",
+      "probability": 25,
+      "expectedCloseAt": "2027-03-31",
+      "nextStep": "Review example requirements 07",
+      "description": "Synthetic amounts for testing the tool; no actual business forecast is represented."
+    }
+  },
+  {
+    "id": "641b697d-5640-5a20-bcd2-29a7e18a073a",
+    "kind": "organization",
+    "name": "Example organisation 08",
+    "roles": [
+      "Prospect"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Scheduling",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Manufacturing",
+      "region": "Demonstration",
+      "technologies": [
+        "Scheduling"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person08@org08.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-11-24",
+      "legalName": "Example organisation 08"
+    }
+  },
+  {
+    "id": "0d47f871-33c4-53a5-ae43-ed2b570dee3c",
+    "kind": "person",
+    "name": "Example Person 08",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "641b697d-5640-5a20-bcd2-29a7e18a073a",
+      "jobTitle": "Example coordinator",
+      "email": "person08@org08.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "d7450433-5d53-5710-88bb-dc1fa186cbf1",
+    "kind": "relationship",
+    "name": "Example Person 08 · Example organisation 08",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "0d47f871-33c4-53a5-ae43-ed2b570dee3c",
+      "targetId": "641b697d-5640-5a20-bcd2-29a7e18a073a",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "49e91ce0-2156-5373-b329-40e4ff6686cf",
+    "kind": "site",
+    "name": "Example organisation 08 · Example location 08",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "641b697d-5640-5a20-bcd2-29a7e18a073a",
+      "city": "Example location 08",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 43.8,
+      "longitude": -4.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "cbeabe3a-04b9-543d-b518-9f7a99664569",
+    "kind": "task",
+    "name": "Review example requirements 08",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "641b697d-5640-5a20-bcd2-29a7e18a073a",
+      "dueAt": "2026-12-18",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "278ab85f-b9fd-5936-898e-4a807a5bb655",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 08",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "641b697d-5640-5a20-bcd2-29a7e18a073a"
+      ],
+      "occurredAt": "2026-11-24T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 08"
+    }
+  },
+  {
+    "id": "7a050c24-9930-5955-8284-3553febe845e",
+    "kind": "opportunity",
+    "name": "Example organisation 08 · example project",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "641b697d-5640-5a20-bcd2-29a7e18a073a",
+      "stage": "qualified",
+      "amount": 8000,
+      "currency": "EUR",
+      "probability": 25,
+      "expectedCloseAt": "2027-03-31",
+      "nextStep": "Review example requirements 08",
+      "description": "Synthetic amounts for testing the tool; no actual business forecast is represented."
+    }
+  },
+  {
+    "id": "e6419587-6f3c-5986-9a4e-6f81271207c9",
+    "kind": "organization",
+    "name": "Example organisation 09",
+    "roles": [
+      "Research"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Reporting",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Community projects",
+      "region": "Demonstration",
+      "technologies": [
+        "Reporting"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person09@org09.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-11-27",
+      "legalName": "Example organisation 09"
+    }
+  },
+  {
+    "id": "e66174a6-79c0-5ae2-8a00-33be14c21157",
+    "kind": "person",
+    "name": "Example Person 09",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "e6419587-6f3c-5986-9a4e-6f81271207c9",
+      "jobTitle": "Example coordinator",
+      "email": "person09@org09.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "70ef4d33-86fc-5c43-b5c1-900ccb48c087",
+    "kind": "relationship",
+    "name": "Example Person 09 · Example organisation 09",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "e66174a6-79c0-5ae2-8a00-33be14c21157",
+      "targetId": "e6419587-6f3c-5986-9a4e-6f81271207c9",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "07ac4e26-eb01-5f0e-8d20-546fa6834b4e",
+    "kind": "site",
+    "name": "Example organisation 09 · Example location 09",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "e6419587-6f3c-5986-9a4e-6f81271207c9",
+      "city": "Example location 09",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 44.9,
+      "longitude": -2.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "7d779c6a-547a-5980-af74-e8a1351a40f8",
+    "kind": "task",
+    "name": "Review example requirements 09",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "e6419587-6f3c-5986-9a4e-6f81271207c9",
+      "dueAt": "2026-12-20",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "ca8a367a-3948-502f-8259-74ff12d74c99",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 09",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "e6419587-6f3c-5986-9a4e-6f81271207c9"
+      ],
+      "occurredAt": "2026-11-27T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 09"
+    }
+  },
+  {
+    "id": "c6bceff9-1921-5ae8-9138-c65b0f810f4c",
+    "kind": "organization",
+    "name": "Example organisation 10",
+    "roles": [
+      "Research"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Quality assurance",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Professional services",
+      "region": "Demonstration",
+      "technologies": [
+        "Quality assurance"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person10@org10.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-12-01",
+      "legalName": "Example organisation 10"
+    }
+  },
+  {
+    "id": "14159910-f502-5592-aa45-9aa731b3ef7f",
+    "kind": "person",
+    "name": "Example Person 10",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "c6bceff9-1921-5ae8-9138-c65b0f810f4c",
+      "jobTitle": "Example coordinator",
+      "email": "person10@org10.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "6fe54588-6110-5df0-8c0f-b565cce9ed70",
+    "kind": "relationship",
+    "name": "Example Person 10 · Example organisation 10",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "14159910-f502-5592-aa45-9aa731b3ef7f",
+      "targetId": "c6bceff9-1921-5ae8-9138-c65b0f810f4c",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "fa7263af-9769-512e-9a78-024839dec636",
+    "kind": "site",
+    "name": "Example organisation 10 · Example location 10",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "c6bceff9-1921-5ae8-9138-c65b0f810f4c",
+      "city": "Example location 10",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 46.0,
+      "longitude": 0.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "3f72e21e-cb5e-57ad-9a0c-5c94bb195beb",
+    "kind": "task",
+    "name": "Review example requirements 10",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "c6bceff9-1921-5ae8-9138-c65b0f810f4c",
+      "dueAt": "2026-12-14",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "7a3686ef-9e42-5108-b4ea-74ebf9f12a8e",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 10",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "c6bceff9-1921-5ae8-9138-c65b0f810f4c"
+      ],
+      "occurredAt": "2026-12-01T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 10"
+    }
+  },
+  {
+    "id": "25563578-471c-5ece-a970-f8719d594684",
+    "kind": "organization",
+    "name": "Example organisation 11",
+    "roles": [
+      "Partner",
+      "Supplier"
+    ],
+    "status": "active",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Workflow tools",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Services",
+      "region": "Demonstration",
+      "technologies": [
+        "Workflow tools"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person11@org11.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-12-02",
+      "legalName": "Example organisation 11"
+    }
+  },
+  {
+    "id": "2aec2934-6e38-57bb-b2a0-7a2155e7b005",
+    "kind": "person",
+    "name": "Example Person 11",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "25563578-471c-5ece-a970-f8719d594684",
+      "jobTitle": "Example coordinator",
+      "email": "person11@org11.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "8e09e399-c8fe-558c-918a-3ac9c41f82a1",
+    "kind": "relationship",
+    "name": "Example Person 11 · Example organisation 11",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "2aec2934-6e38-57bb-b2a0-7a2155e7b005",
+      "targetId": "25563578-471c-5ece-a970-f8719d594684",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "c5407b9c-8e5b-55a8-a0ed-beeaf423c6d4",
+    "kind": "site",
+    "name": "Example organisation 11 · Example location 11",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "25563578-471c-5ece-a970-f8719d594684",
+      "city": "Example location 11",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 47.1,
+      "longitude": 2.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "fdaa28d1-a0fd-5f15-b3e3-7ec429927a33",
+    "kind": "task",
+    "name": "Review example requirements 11",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "25563578-471c-5ece-a970-f8719d594684",
+      "dueAt": "2026-12-13",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "ac9384fb-2397-50b5-aa9b-953eef7ba2e9",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 11",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "25563578-471c-5ece-a970-f8719d594684"
+      ],
+      "occurredAt": "2026-12-02T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 11"
+    }
+  },
+  {
+    "id": "e6d6f24d-b1cd-5ed9-972b-0a049eedb911",
+    "kind": "opportunity",
+    "name": "Example organisation 11 · example project",
+    "roles": [],
+    "status": "open",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "25563578-471c-5ece-a970-f8719d594684",
+      "stage": "negotiation",
+      "amount": 11000,
+      "currency": "EUR",
+      "probability": 70,
+      "expectedCloseAt": "2027-03-31",
+      "nextStep": "Review example requirements 11",
+      "description": "Synthetic amounts for testing the tool; no actual business forecast is represented."
+    }
+  },
+  {
+    "id": "61b36481-0480-5d2c-8e0d-1d20116a666f",
+    "kind": "organization",
+    "name": "Example organisation 12",
+    "roles": [
+      "Partner",
+      "Supplier"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Document management",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Education",
+      "region": "Demonstration",
+      "technologies": [
+        "Document management"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person12@org12.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-11-29",
+      "legalName": "Example organisation 12"
+    }
+  },
+  {
+    "id": "2bb7cbb4-efa0-578b-974d-f64937c6d332",
+    "kind": "person",
+    "name": "Example Person 12",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "61b36481-0480-5d2c-8e0d-1d20116a666f",
+      "jobTitle": "Example coordinator",
+      "email": "person12@org12.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "c92f78bd-0075-55fb-9067-7d25ff5d983a",
+    "kind": "relationship",
+    "name": "Example Person 12 · Example organisation 12",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "2bb7cbb4-efa0-578b-974d-f64937c6d332",
+      "targetId": "61b36481-0480-5d2c-8e0d-1d20116a666f",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "dd2129de-fc6c-5b6f-a9b3-5ad30f151ead",
+    "kind": "site",
+    "name": "Example organisation 12 · Example location 12",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "61b36481-0480-5d2c-8e0d-1d20116a666f",
+      "city": "Example location 12",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 48.2,
+      "longitude": 4.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "9cdea395-4ff2-5d8a-87b8-87063461cd3a",
+    "kind": "task",
+    "name": "Review example requirements 12",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "61b36481-0480-5d2c-8e0d-1d20116a666f",
+      "dueAt": "2026-12-17",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "dc85085b-e358-5d2c-bdcb-b8c317b703dd",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 12",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "61b36481-0480-5d2c-8e0d-1d20116a666f"
+      ],
+      "occurredAt": "2026-11-29T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 12"
+    }
+  },
+  {
+    "id": "9e458406-c0fa-5bed-a379-7a72d44bbf4f",
+    "kind": "organization",
+    "name": "Example organisation 13",
+    "roles": [
+      "Partner"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Scheduling",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Manufacturing",
+      "region": "Demonstration",
+      "technologies": [
+        "Scheduling"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person13@org13.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-11-22",
+      "legalName": "Example organisation 13"
+    }
+  },
+  {
+    "id": "fd039c46-b8d0-5dc4-8108-d1793ae2d2aa",
+    "kind": "person",
+    "name": "Example Person 13",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "9e458406-c0fa-5bed-a379-7a72d44bbf4f",
+      "jobTitle": "Example coordinator",
+      "email": "person13@org13.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "aacb6047-c38e-5a1b-a2b3-c5ee8255b851",
+    "kind": "relationship",
+    "name": "Example Person 13 · Example organisation 13",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "fd039c46-b8d0-5dc4-8108-d1793ae2d2aa",
+      "targetId": "9e458406-c0fa-5bed-a379-7a72d44bbf4f",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "60e782af-20eb-5ba2-baea-cc04aa29600d",
+    "kind": "site",
+    "name": "Example organisation 13 · Example location 13",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "9e458406-c0fa-5bed-a379-7a72d44bbf4f",
+      "city": "Example location 13",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 49.3,
+      "longitude": 6.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "003e611e-c5f1-51bf-8070-6d3dcd1050da",
+    "kind": "task",
+    "name": "Review example requirements 13",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "9e458406-c0fa-5bed-a379-7a72d44bbf4f",
+      "dueAt": "2026-12-22",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "bc74620f-85f6-5c5a-9896-35d7f3d5f40e",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 13",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "9e458406-c0fa-5bed-a379-7a72d44bbf4f"
+      ],
+      "occurredAt": "2026-11-22T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 13"
+    }
+  },
+  {
+    "id": "23c84346-1308-5e9e-b428-4515acc7f7b6",
+    "kind": "opportunity",
+    "name": "Example organisation 13 · example project",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "9e458406-c0fa-5bed-a379-7a72d44bbf4f",
+      "stage": "qualified",
+      "amount": 13000,
+      "currency": "EUR",
+      "probability": 25,
+      "expectedCloseAt": "2027-03-31",
+      "nextStep": "Review example requirements 13",
+      "description": "Synthetic amounts for testing the tool; no actual business forecast is represented."
+    }
+  },
+  {
+    "id": "9667a221-6063-578d-8ea7-ce472b6b4f14",
+    "kind": "organization",
+    "name": "Example organisation 14",
+    "roles": [
+      "Customer"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Reporting",
+      "Demonstration"
+    ],
+    "data": {
+      "industry": "Community projects",
+      "region": "Demonstration",
+      "technologies": [
+        "Reporting"
+      ],
+      "description": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "website": "",
+      "email": "person14@org14.example.invalid",
+      "phone": "",
+      "verifiedAt": "2026-12-03",
+      "legalName": "Example organisation 14"
+    }
+  },
+  {
+    "id": "e063d248-0d2d-5172-8ca6-02b49760e36f",
+    "kind": "person",
+    "name": "Example Person 14",
+    "roles": [
+      "Primary contact"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "9667a221-6063-578d-8ea7-ce472b6b4f14",
+      "jobTitle": "Example coordinator",
+      "email": "person14@org14.example.invalid",
+      "language": "English",
+      "preferredChannel": "email",
+      "description": "Fictional example person. Do not contact."
+    }
+  },
+  {
+    "id": "90a95a97-97a4-5002-a03f-ec0659699b76",
+    "kind": "relationship",
+    "name": "Example Person 14 · Example organisation 14",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "sourceId": "e063d248-0d2d-5172-8ca6-02b49760e36f",
+      "targetId": "9667a221-6063-578d-8ea7-ce472b6b4f14",
+      "relationshipType": "works at",
+      "startAt": "2026-01-01",
+      "influence": "high",
+      "description": "Fictional employment relationship, editable independently from the contact."
+    }
+  },
+  {
+    "id": "6975f7ae-4d2f-598b-b651-3289dfc5315f",
+    "kind": "site",
+    "name": "Example organisation 14 · Example location 14",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "9667a221-6063-578d-8ea7-ce472b6b4f14",
+      "city": "Example location 14",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 50.4,
+      "longitude": 8.0,
+      "locationType": "Office",
+      "precision": "city",
+      "verifiedAt": "2026-12-01",
+      "description": "Approximate city location for a fictional organisation."
+    }
+  },
+  {
+    "id": "b73dd16a-3f62-51c9-88a7-f11596b0d1b8",
+    "kind": "task",
+    "name": "Review example requirements 14",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "9667a221-6063-578d-8ea7-ce472b6b4f14",
+      "dueAt": "2026-12-19",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "18b77f6f-edae-5930-9407-f6abc8753292",
+    "kind": "interaction",
+    "name": "Introduction · Example organisation 14",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "9667a221-6063-578d-8ea7-ce472b6b4f14"
+      ],
+      "occurredAt": "2026-12-03T10:00:00Z",
+      "channel": "meeting",
+      "completed": true,
+      "summary": "Entirely fictional demonstration record. Names, locations, dates and amounts are synthetic and do not describe an actual business.",
+      "outcome": "Requirements discussed",
+      "nextStep": "Review example requirements 14"
+    }
+  },
+  {
+    "id": "756a8f9b-177f-50ba-ae9b-bf8820a55f3a",
+    "kind": "opportunity",
+    "name": "Example organisation 14 · example project",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "9667a221-6063-578d-8ea7-ce472b6b4f14",
+      "stage": "negotiation",
+      "amount": 14000,
+      "currency": "EUR",
+      "probability": 70,
+      "expectedCloseAt": "2027-03-31",
+      "nextStep": "Review example requirements 14",
+      "description": "Synthetic amounts for testing the tool; no actual business forecast is represented."
+    }
+  },
+  {
+    "id": "1808911c-79e6-5eea-a050-e67549210e18",
+    "kind": "organization",
+    "name": "Example organisation 15",
+    "roles": [
+      "Prospect"
+    ],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [
+      "Quality assurance",
+      "Unknown"
+    ],
+    "data": {
+      "industry": "To qualify",
+      "region": "Unknown",
+      "technologies": [
+        "Quality assurance"
+      ],
+      "description": "A missing location must never remove a record from the workspace.",
+      "website": "",
+      "email": "",
+      "phone": "",
+      "verifiedAt": null,
+      "legalName": "Example organisation 15"
+    }
+  },
+  {
+    "id": "d24b2052-f58c-507c-a585-a89a363390c5",
+    "kind": "task",
+    "name": "Review example requirements 15",
+    "roles": [],
+    "status": "open",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedId": "1808911c-79e6-5eea-a050-e67549210e18",
+      "dueAt": "2026-12-21",
+      "completedAt": null,
+      "description": "Review example. Assign a real owner before using operationally."
+    }
+  },
+  {
+    "id": "bdb97322-949b-5928-970a-49f8e32ea28a",
+    "kind": "site",
+    "name": "Example organisation 01 · secondary site",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "52dfe656-74eb-5d6f-8777-8aa38ccac52c",
+      "city": "Example secondary location",
+      "country": "Example country",
+      "region": "Demonstration",
+      "latitude": 36.2,
+      "longitude": -17.8,
+      "locationType": "Operating site",
+      "precision": "city",
+      "description": "A second site for the same organisation. Map pins and organisation totals differ."
+    }
+  },
+  {
+    "id": "36a21f47-6266-5b18-8985-275a84b5ea7c",
+    "kind": "project",
+    "name": "Example organisation 01 · service trial",
+    "roles": [],
+    "status": "active",
+    "priority": "high",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "52dfe656-74eb-5d6f-8777-8aa38ccac52c",
+        "a9174f55-4e88-54d2-8350-a1e664952906"
+      ],
+      "startAt": "2026-12-01",
+      "endAt": "2027-03-31",
+      "description": "Fictional pilot joining a customer and a technology partner.",
+      "milestones": [
+        {
+          "name": "Requirements confirmed",
+          "dueAt": "2026-12-10",
+          "done": false
+        },
+        {
+          "name": "Integration review",
+          "dueAt": "2027-01-15",
+          "done": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "adb8fc7a-2519-544b-94b3-4d6b5ca9c2a1",
+    "kind": "project",
+    "name": "Example organisations · shared project scope",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "adfc3194-248c-576a-b8b3-5b0d7841b52b",
+        "c6bceff9-1921-5ae8-9138-c65b0f810f4c"
+      ],
+      "startAt": "2026-12-15",
+      "endAt": "2027-06-30",
+      "description": "Fictional research planning across multiple institutions."
+    }
+  },
+  {
+    "id": "fc50fd6a-e580-5d91-9b05-a07d7c148a60",
+    "kind": "agreement",
+    "name": "Example organisation 02 · collaboration agreement",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "a9174f55-4e88-54d2-8350-a1e664952906",
+      "agreementType": "Partnership",
+      "startAt": "2026-06-01",
+      "endAt": "2027-05-31",
+      "renewalAt": "2027-05-31",
+      "noticeDays": 90,
+      "description": "Example only. Store the executed document in Nextcloud Files."
+    }
+  },
+  {
+    "id": "3778f3b5-729b-5dda-8eec-cb82fd2b8f99",
+    "kind": "agreement",
+    "name": "Example organisation 01 · trial terms",
+    "roles": [],
+    "status": "draft",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "organizationId": "52dfe656-74eb-5d6f-8777-8aa38ccac52c",
+      "agreementType": "Pilot",
+      "startAt": "2026-12-01",
+      "endAt": "2027-03-31",
+      "noticeDays": 30,
+      "amount": 1000,
+      "currency": "EUR",
+      "description": "Fictional draft terms for review, not a real contract."
+    }
+  },
+  {
+    "id": "3244bb0d-f5a1-5879-a393-5601f746c44b",
+    "kind": "document",
+    "name": "Example organisation 01 · requirements reference",
+    "roles": [],
+    "status": "draft",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "relatedIds": [
+        "52dfe656-74eb-5d6f-8777-8aa38ccac52c"
+      ],
+      "documentType": "Requirements",
+      "fileId": null,
+      "url": "",
+      "description": "Reference placeholder. Link an actual document in the native Nextcloud app."
+    }
+  },
+  {
+    "id": "b7a32dff-fda7-5a63-8d67-9a7af481ee93",
+    "kind": "view",
+    "name": "Priority partners",
+    "roles": [],
+    "status": "active",
+    "priority": "normal",
+    "ownerId": "sample",
+    "ownerName": "Workspace owner",
+    "visibility": "workspace",
+    "allowedUserIds": [],
+    "tags": [],
+    "data": {
+      "viewType": "map",
+      "filters": {
+        "role": "Partner",
+        "priority": "high"
+      }
+    }
+  }
+]

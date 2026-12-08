@@ -1,0 +1,16 @@
+[
+  {
+    "id": "calendar",
+    "version": "6.7.1",
+    "filename": "calendar-v6.7.1.tar.gz",
+    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v6.7.1/calendar-v6.7.1.tar.gz",
+    "sha256": "8fcbbf54ef7a7965e28f090bb2e3605f9f130e5714d1f15c3d85745ddda2fe3c"
+  },
+  {
+    "id": "deck",
+    "version": "1.19.0",
+    "filename": "deck-v1.19.0.tar.gz",
+    "url": "https://github.com/nextcloud-releases/deck/releases/download/v1.19.0/deck-v1.19.0.tar.gz",
+    "sha256": "4946ae3e0f7939d8cdd6c3a72f35ccc92703d2c5a694586d65ce02d724d3eaa8"
+  }
+]

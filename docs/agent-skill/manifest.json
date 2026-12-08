@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "skillName": "vansor-relations-operator",
+  "contractVersion": 5,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "bda10479a4992774f5e31fc7e784a094695ff100e307545e7518d2c401c9251f",
+      "sizeBytes": 11022
+    },
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "d14a638ca022b413a9b9e2418babeeef9c524975d7c0cbf5c0c438c97d1620b6",
+      "sizeBytes": 454
+    },
+    {
+      "path": "assets/budget-lines.csv",
+      "sha256": "50dacec6cf9432e95faec83b1cb3c6a8f3fc55b4237f549af42ccec5d3b97b5f",
+      "sizeBytes": 662
+    },
+    {
+      "path": "assets/company-profile.template.json",
+      "sha256": "52c6c505b2319bb52dc8ab93a4530bf40bb940e017f40e26006e8191de633528",
+      "sizeBytes": 811
+    },
+    {
+      "path": "assets/evidence-register.csv",
+      "sha256": "8dae51d3a4fea7ffbe32c537a9238b759198153ce58d3e7551f87c48c3a60845",
+      "sizeBytes": 372
+    },
+    {
+      "path": "assets/funding-source-register.csv",
+      "sha256": "ee6394dbae9f8a7c0d16c9b3fda017f8b13eaca20a93936dee5e1a2486b88e87",
+      "sizeBytes": 402
+    },
+    {
+      "path": "assets/icon.svg",
+      "sha256": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
+      "sizeBytes": 420
+    },
+    {
+      "path": "assets/import-contract.json",
+      "sha256": "3864227568f3abe7f92ecd2891ddcf46668b0295dc3e9e16916d8a8d1d49fb81",
+      "sizeBytes": 141863
+    },
+    {
+      "path": "assets/import-instructions.md",
+      "sha256": "efb3dbbcb7121cdd6f1fa9d45dc41fc6c2f5bf59fbbae7b333069ca498f33444",
+      "sizeBytes": 5214
+    },
+    {
+      "path": "assets/proposal-outline.md",
+      "sha256": "2a68aec1e479b1b365df6be2d5d9d6ec35902daf42e85c11ef2f0dac3d4bf3fa",
+      "sizeBytes": 9926
+    },
+    {
+      "path": "assets/requirements-matrix.csv",
+      "sha256": "2af2d1169d4f02f888502497048dbd00815092bf54b238e62b520732cc5f92d0",
+      "sizeBytes": 561
+    },
+    {
+      "path": "assets/review-report.md",
+      "sha256": "616430569e8ed8821085833ee4c18e6e03281043c80f6ae139510a1ef1520c69",
+      "sizeBytes": 6689
+    },
+    {
+      "path": "assets/risk-register.csv",
+      "sha256": "82505e193dd352fd53a927b2fdddc447386f070627ab20fa5fb591e8f11d58e7",
+      "sizeBytes": 642
+    },
+    {
+      "path": "assets/run-state.template.json",
+      "sha256": "ff92c80003f07c1f168ffaf80968c37a195860eb5c2b614f9f7bc3e3b4ea13a3",
+      "sizeBytes": 660
+    },
+    {
+      "path": "assets/runner-profile.template.json",
+      "sha256": "5eb3a5df12c1dd56b0dfddb4fd60f4cfc5956d10f07277054104490e09aa3cf6",
+      "sizeBytes": 1522
+    },
+    {
+      "path": "assets/work-packages.csv",
+      "sha256": "c90aac47bda5d96993f9aacef4d7821d483bdf58319e19cf327669c51a05ab31",
+      "sizeBytes": 634
+    },
+    {
+      "path": "references/app-map.md",
+      "sha256": "f924234cc532bca44ec8a4ac7fc43fce2bccbc0950cf0a61b1237bae29683547",
+      "sizeBytes": 6129
+    },
+    {
+      "path": "references/connection-api.md",
+      "sha256": "2ddff5eba69db05cab10af3c966514c2080be9ff490edf01595166b875b6101f",
+      "sizeBytes": 14672
+    },
+    {
+      "path": "references/connectors.md",
+      "sha256": "21507efa5ef72686606f0bbfb0ad9f9403e43b90b4edb55669ad6875e309df0f",
+      "sizeBytes": 26526
+    },
+    {
+      "path": "references/documents-evidence.md",
+      "sha256": "e9a32eedac4a863e639a04de9cde3314562a3e2133b364336fd2149a21cbf793",
+      "sizeBytes": 14153
+    },
+    {
+      "path": "references/finance-budgets.md",
+      "sha256": "d54da3753f52849fbe39845a4096093b84b1cd2480476cf1f101592ce40fbb41",
+      "sizeBytes": 15288
+    },
+    {
+      "path": "references/funding-discovery.md",
+      "sha256": "7a79832ffab26c812ba6d954d4c3e524f26b616ecda2d178a10c503a515ae00f",
+      "sizeBytes": 17214
+    },
+    {
+      "path": "references/funding-records.md",
+      "sha256": "4f4a4dbccaa6c599b4f5ff3c267795592633f7242513f505dae6019caee1222c",
+      "sizeBytes": 8646
+    },
+    {
+      "path": "references/multi-agent-review.md",
+      "sha256": "fc4b93d3c37787542476d4c669ce1b7f6727782c4ea7d7a106397082c50e0a87",
+      "sizeBytes": 4142
+    },
+    {
+      "path": "references/platform-adapters.md",
+      "sha256": "0acd4b406cc8545007f7bdf37264f31a8b6a4a0e1f5b252ffbf144025aa7a815",
+      "sizeBytes": 12952
+    },
+    {
+      "path": "references/products-technologies.md",
+      "sha256": "3bb51ff524c2525661727156a256949a32410bf53497530a7f457c075105a77b",
+      "sizeBytes": 7482
+    },
+    {
+      "path": "references/project-delivery.md",
+      "sha256": "2a9ee5346ddb60f722e63906390c99fa6f49c7b15493c805e0fa9ac33e3d5822",
+      "sizeBytes": 13688
+    },
+    {
+      "path": "references/proposal-writing.md",
+      "sha256": "01ebc70b1499e904a79a9e3e234c9415e6d7fdcdb904d677e30a8ed67bb18dac",
+      "sizeBytes": 17615
+    },
+    {
+      "path": "references/records-imports.md",
+      "sha256": "a77aa775c4f323201573b04ccc8613df4484c9dc6bd5d10abd276333ab0cb847",
+      "sizeBytes": 6674
+    },
+    {
+      "path": "references/research-monitoring.md",
+      "sha256": "16be94ad073ed33754596a01dbd1b4cd4aed5c23f0fdf8c8ca9ffe8ea721d425",
+      "sizeBytes": 8601
+    },
+    {
+      "path": "references/settings-recovery.md",
+      "sha256": "2d8eeef3415d272bd59eaced579075d844b6f757105bc3b71b24b5eb055645bb",
+      "sizeBytes": 19758
+    },
+    {
+      "path": "references/skill-maintenance.md",
+      "sha256": "3718a8ae19f2e5456ee5eb5b36162bee8853741f34e2b2cef1031352050ed331",
+      "sizeBytes": 5371
+    },
+    {
+      "path": "references/sources.md",
+      "sha256": "68a9fcaa9404b55bf7d33a37eb2db62d3e906ceaff987aa10858a20dcb8eccbb",
+      "sizeBytes": 5414
+    },
+    {
+      "path": "references/stakeholders-partners.md",
+      "sha256": "9f9bf35f0c8615483791dee30aa3f1756418e61731436dc35012417445b9d8b7",
+      "sizeBytes": 13582
+    },
+    {
+      "path": "references/venture-strategy.md",
+      "sha256": "d09ae2f9e677a4a4d47826c3f5ba42cc8282e4b8f4b8ab05244b0908efed1b14",
+      "sizeBytes": 15470
+    },
+    {
+      "path": "references/work-schedules.md",
+      "sha256": "c2405c74c16b232c2d66d3546918f98025081d128a700e225fe05873bcb863b9",
+      "sizeBytes": 4603
+    },
+    {
+      "path": "scripts/budget_audit.py",
+      "sha256": "d1e35c540ff5b789c4a912169c0cb0618acc39925f2d6a80373f5f4fb5c5ba83",
+      "sizeBytes": 18732
+    },
+    {
+      "path": "scripts/intake_plan.py",
+      "sha256": "3b054d7111252f354828c64e84419ecfc60a4457bf1b52092b8d3f9489a72c99",
+      "sizeBytes": 8667
+    }
+  ],
+  "bundle": {
+    "sha256": "5d7527f29c5cab727be168ffd8f9b4c3d7b98698bf7e2c2e8075368283016287",
+    "sizeBytes": 454209
+  }
+}

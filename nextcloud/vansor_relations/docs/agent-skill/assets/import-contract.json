@@ -1,0 +1,5254 @@
+{
+  "format": "vansor-relations-import/v1",
+  "appVersion": "0.1.1",
+  "encoding": "UTF-8",
+  "acceptedFiles": [
+    "csv",
+    "tsv",
+    "json"
+  ],
+  "delimiters": [
+    ",",
+    ";",
+    "\t"
+  ],
+  "limits": {
+    "bytes": 2097152,
+    "rows": 1000,
+    "records": 1000,
+    "columns": 128,
+    "cell": 50000
+  },
+  "behaviour": "create-only-with-preview",
+  "customFieldDefinitions": [],
+  "productScoring": {
+    "settingsKey": "productPriorityRubric",
+    "factoryDefaults": {
+      "version": 1,
+      "criteria": [
+        {
+          "key": "valueScore",
+          "label": "Value to us",
+          "question": "How valuable would this be for us?",
+          "weight": 25,
+          "enabled": true,
+          "options": [
+            "No useful value",
+            "Small",
+            "Limited",
+            "Useful",
+            "High",
+            "Transformative"
+          ]
+        },
+        {
+          "key": "easeScore",
+          "label": "Ease of delivery",
+          "question": "How easy is it for us to do?",
+          "weight": 15,
+          "enabled": true,
+          "options": [
+            "Not feasible",
+            "Very difficult",
+            "Difficult",
+            "Manageable",
+            "Easy",
+            "Ready to execute"
+          ]
+        },
+        {
+          "key": "demandScore",
+          "label": "Customer evidence",
+          "question": "Do we have a customer lined up?",
+          "weight": 20,
+          "enabled": true,
+          "options": [
+            "No demand identified",
+            "Assumed demand",
+            "Interested contacts",
+            "Active customer discussions",
+            "Customer commitment",
+            "Signed / paying customer"
+          ]
+        },
+        {
+          "key": "fitScore",
+          "label": "Strategic fit",
+          "question": "Is this directly in our pathway?",
+          "weight": 30,
+          "enabled": true,
+          "options": [
+            "Outside our direction",
+            "Weak fit",
+            "Some connection",
+            "Supports our direction",
+            "Strong fit",
+            "Core to our pathway"
+          ]
+        },
+        {
+          "key": "confidenceScore",
+          "label": "Evidence strength",
+          "question": "How sure are we about these answers?",
+          "weight": 10,
+          "enabled": true,
+          "options": [
+            "Guesswork",
+            "Early assumptions",
+            "Some supporting evidence",
+            "Several checks",
+            "Strong evidence",
+            "Verified with relevant people"
+          ]
+        }
+      ]
+    },
+    "current": {
+      "version": 1,
+      "criteria": [
+        {
+          "key": "valueScore",
+          "label": "Value to us",
+          "question": "How valuable would this be for us?",
+          "weight": 25,
+          "enabled": true,
+          "options": [
+            "No useful value",
+            "Small",
+            "Limited",
+            "Useful",
+            "High",
+            "Transformative"
+          ]
+        },
+        {
+          "key": "easeScore",
+          "label": "Ease of delivery",
+          "question": "How easy is it for us to do?",
+          "weight": 15,
+          "enabled": true,
+          "options": [
+            "Not feasible",
+            "Very difficult",
+            "Difficult",
+            "Manageable",
+            "Easy",
+            "Ready to execute"
+          ]
+        },
+        {
+          "key": "demandScore",
+          "label": "Customer evidence",
+          "question": "Do we have a customer lined up?",
+          "weight": 20,
+          "enabled": true,
+          "options": [
+            "No demand identified",
+            "Assumed demand",
+            "Interested contacts",
+            "Active customer discussions",
+            "Customer commitment",
+            "Signed / paying customer"
+          ]
+        },
+        {
+          "key": "fitScore",
+          "label": "Strategic fit",
+          "question": "Is this directly in our pathway?",
+          "weight": 30,
+          "enabled": true,
+          "options": [
+            "Outside our direction",
+            "Weak fit",
+            "Some connection",
+            "Supports our direction",
+            "Strong fit",
+            "Core to our pathway"
+          ]
+        },
+        {
+          "key": "confidenceScore",
+          "label": "Evidence strength",
+          "question": "How sure are we about these answers?",
+          "weight": 10,
+          "enabled": true,
+          "options": [
+            "Guesswork",
+            "Early assumptions",
+            "Some supporting evidence",
+            "Several checks",
+            "Strong evidence",
+            "Verified with relevant people"
+          ]
+        }
+      ]
+    },
+    "inheritsLegacyWeights": true,
+    "formula": "Sum (rating / 5 * weight) for enabled criteria with positive weight; unknown answers produce a range.",
+    "note": "This section describes scoring, not record-import fields. Download a fresh contract from the installed workspace or read its settings before supplying custom answers. Packaged templates use factory defaults. Importing answers does not change the rubric."
+  },
+  "destinations": {
+    "map": [
+      "organization",
+      "person",
+      "site"
+    ],
+    "stakeholders": [
+      "organization",
+      "person",
+      "relationship"
+    ],
+    "funding": [
+      "funding"
+    ],
+    "products": [
+      "initiative"
+    ],
+    "work": [
+      "task",
+      "interaction",
+      "opportunity",
+      "project",
+      "agreement",
+      "document"
+    ],
+    "overview": "Computed from canonical records; do not import a separate overview.",
+    "gantt": "Computed from the planning dates and phases on canonical records."
+  },
+  "rules": [
+    "Leave unknown optional cells blank. Zero and false are actual values, not missing information.",
+    "CSV and TSV use one record per row, with the canonical kind column. Product/idea/theme are initiativeType values on initiative records.",
+    "Use numeric values without currency symbols or thousands separators. Store the currency in its own ISO-code column.",
+    "Use YYYY-MM-DD for dates. Schedule fields also accept ISO timestamps with Z or an explicit numeric time-zone offset. Never guess a deadline.",
+    "Reference fields accept a source ID in this file, an accessible server ID, or an exact unique name/email. Multiple references use semicolons or pipes.",
+    "For mixed-kind files, leave irrelevant columns blank in each row. Unknown columns remain visible custom values in mapping.",
+    "Imported IDs connect a batch; the server remaps them. Duplicate matching is visible, defaults to skip, and does not update existing records.",
+    "Organisation/person address columns create separate linked locations. Both coordinates are needed. No geocoder is called.",
+    "Owners, permission grants, user assignment IDs and Deck/Calendar bindings are not transferred. Select real users and destinations in the app after importing.",
+    "Dates use the existing Calendar integration when enabled and writable. CSV does not embed credentials or grant access to Calendars or Deck.",
+    "Funding applications use the applications JSON column, including explicit decisions, amounts, receipts and independent named dates. Advertised programme amounts are not application or receipt totals.",
+    "Funding partnerNeeds defines sourced requirements; partnerAssignments links those needs to existing organisation/person records and canonical taskIds. Keep stable nested IDs. Suggestions and shortlist entries are not confirmed commitments. Agents never send emails; outreach stays with a human.",
+    "Product built-in ratings retain valueScore/easeScore/demandScore/fitScore/confidenceScore. Custom answers use the priorityRatings JSON object with stable custom_ keys from the current product rubric. Never invent calculated score or rank fields.",
+    "documentChecklist is a JSON array on every record kind. Preserve stable requirement IDs, labels, categories, required flags, exact expected filenames and notes. Files IDs and reviewedFiles are cleared on import; Files roots and folder bindings are never transferred.",
+    "mailAddresses and mailDomains use semicolon, pipe or comma-separated values (quote a comma-delimited CSV cell). Matching rules do not import Mail accounts, authorise mailbox access or send messages."
+  ],
+  "structuredFields": {
+    "applications": {
+      "type": "array",
+      "maxItems": 50,
+      "kinds": [
+        "funding"
+      ],
+      "item": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "id": "Optional unique [A-Za-z0-9_-]{1,64}; retain on subsequent record edits",
+          "name": "Text, at most 255 characters",
+          "status": [
+            "draft",
+            "submitted",
+            "awarded",
+            "rejected",
+            "withdrawn"
+          ],
+          "reference": "Optional application reference, at most 2048 characters",
+          "currency": "Uppercase three-letter code; required for any amount or payment",
+          "requestedAmount": "Optional number 0..1000000000000; null means unknown",
+          "submittedAt": "Optional ISO date or zoned timestamp; unknown history stays blank",
+          "decisionExpectedAt": "Optional ISO date or zoned timestamp; creates an expected-decision Calendar date",
+          "decisionAt": "Optional actual decision ISO date or zoned timestamp",
+          "awardedAmount": "Optional number 0..1000000000000; counted as awarded only with status=awarded",
+          "notes": "Optional text, at most 4000 characters",
+          "sourceUrl": "Optional http/https URL without credentials, at most 2048 characters",
+          "scheduledDates": {
+            "type": "array",
+            "maxItems": 100,
+            "item": "Same named-date shape as structuredFields.scheduledDates; independent completion, stable IDs"
+          },
+          "payments": {
+            "type": "array",
+            "maxItems": 100,
+            "item": {
+              "required": [
+                "amount",
+                "receivedAt"
+              ],
+              "properties": {
+                "id": "Optional unique [A-Za-z0-9_-]{1,64}",
+                "amount": "Number 0..1000000000000 in the application currency",
+                "receivedAt": "Actual receipt ISO date or zoned timestamp",
+                "reference": "Optional text, at most 2048 characters",
+                "notes": "Optional text, at most 4000 characters"
+              }
+            }
+          }
+        }
+      },
+      "rules": [
+        "One opportunity may contain several separate submissions or rounds. Application status is entered explicitly; never infer awards from email.",
+        "Requested, awarded and actually received are separate facts. Leave unknown amounts null; zero is a known amount.",
+        "Totals group by currency. Programme maxima and legacy opportunity stages do not create application money.",
+        "Awarding or submitting an application does not complete its reporting or other named dates.",
+        "The entire record remains subject to the 128 KiB limit; maximum item counts are not a promise all maximum-length entries fit together."
+      ]
+    },
+    "partnerNeeds": {
+      "type": "array",
+      "maxItems": 50,
+      "kinds": [
+        "funding"
+      ],
+      "item": {
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "id": "Optional unique [A-Za-z0-9_-]{1,64}; supply it when an assignment references the need",
+          "title": "Required text, at most 180 characters",
+          "description": "Optional text, at most 4000 characters",
+          "tags": "Array of up to 30 nonempty text labels, each at most 100 characters",
+          "organizationTypes": "Array of up to 30 organisation-type requirements, each at most 100 characters",
+          "countries": "Array of up to 30 required countries/regions, each at most 100 characters",
+          "minimumCount": "Whole number 1–100; default 1",
+          "required": "Boolean; default true",
+          "sourceUrl": "Optional safe http/https link, at most 2048 characters"
+        }
+      },
+      "rules": [
+        "Keep the original call wording and evidence. Tags only suggest possible partners; they do not prove eligibility.",
+        "Legacy partnerRequirements text remains supported and is not converted or discarded."
+      ]
+    },
+    "partnerAssignments": {
+      "type": "array",
+      "maxItems": 200,
+      "kinds": [
+        "funding"
+      ],
+      "item": {
+        "required": [
+          "needId",
+          "stakeholderId"
+        ],
+        "properties": {
+          "id": "Optional unique [A-Za-z0-9_-]{1,64}",
+          "needId": "Stable ID from this record’s partnerNeeds array",
+          "stakeholderId": "Existing accessible organisation/person ID, or source ID from this import",
+          "status": [
+            "suggested",
+            "shortlisted",
+            "confirmed",
+            "declined"
+          ],
+          "role": "Optional text, at most 180 characters",
+          "matchReason": "Optional text, at most 8000 characters",
+          "evidence": "Optional text, at most 8000 characters",
+          "workPlan": "Optional text, at most 8000 characters",
+          "deliverables": "Optional text, at most 8000 characters",
+          "budgetAmount": "Number 0–1000000000000, or null for unknown",
+          "currency": "Uppercase three-letter code, required when a budget amount is supplied",
+          "effortDays": "Number 0–100000, or null for unknown",
+          "taskIds": "Array of up to 100 accessible task IDs or task source IDs from this import",
+          "notes": "Optional text, at most 8000 characters"
+        }
+      },
+      "rules": [
+        "Status defaults to suggested. Explicit evidence and human confirmation are needed for a confirmed partner; a tag match alone is insufficient.",
+        "Each (needId, stakeholderId) pair is unique. One stakeholder can have separate assignments to several needs.",
+        "Dates and user assignments belong on the linked task records, which feed Work, Gantt, Deck and Calendar through configured connections.",
+        "Agents may draft outreach and work plans, but must never send email. A human performs outreach and submission."
+      ]
+    },
+    "documentChecklist": {
+      "type": "array",
+      "maxItems": 100,
+      "kinds": [
+        "organization",
+        "person",
+        "site",
+        "task",
+        "interaction",
+        "opportunity",
+        "project",
+        "agreement",
+        "document",
+        "relationship",
+        "view",
+        "feedback",
+        "funding",
+        "initiative"
+      ],
+      "item": {
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$",
+            "uniqueWithin": "documentChecklist",
+            "help": "Keep stable when editing or reordering a requirement."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "supporting",
+              "background",
+              "proposal"
+            ],
+            "default": "proposal"
+          },
+          "required": {
+            "type": "boolean",
+            "default": true
+          },
+          "expectedFileName": {
+            "type": "string",
+            "maxLength": 240,
+            "default": "",
+            "help": "An exact, case-insensitive basename in the selected category. No paths or wildcards. Blank without linked IDs remains unlinked."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 4000,
+            "default": ""
+          },
+          "fileIds": {
+            "type": "array",
+            "maxItems": 20,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "default": [],
+            "transfer": "Always cleared on import. File IDs identify nodes on one Nextcloud server only."
+          },
+          "reviewedFiles": {
+            "type": "array",
+            "maxItems": 20,
+            "default": [],
+            "transfer": "Always cleared on import. A new review requires current file access and current etags.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "etag"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "etag": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            }
+          }
+        }
+      },
+      "rules": [
+        "Requirements are supported on every canonical record kind. They do not create a folder, a file, or a Calendar/Deck task when imported.",
+        "Presence is computed from a current permission-checked Files listing in the selected category, never from a completed flag supplied in the spreadsheet.",
+        "Explicit fileIds take precedence over expectedFileName. Every linked file must exist in the category. Import clears explicit IDs and review evidence.",
+        "A file is reviewed only while its current etag matches the saved review. Replacing, editing, moving out of the category or deleting it changes readiness.",
+        "Changing requirement instructions, category, required flag, expected filename or selected file IDs clears prior reviews, including direct API edits. New records and requirements start unreviewed.",
+        "No required checklist means readiness is unassessed. An inaccessible or incomplete listing means unknown, not complete.",
+        "A checklist is a preparation aid. It does not submit a proposal or certify compliance with a funding call.",
+        "Root and record-folder bindings are instance/workspace app configuration, not part of a business JSON export. Preserve them with a Nextcloud/server backup; reconnect after a transfer.",
+        "Agent API writes use the existing authenticated Nextcloud session and CSRF protection. Templates and manifests grant no access, and no autonomous submission or review is performed."
+      ]
+    },
+    "scheduledDates": {
+      "type": "array",
+      "maxItems": 100,
+      "kinds": [
+        "organization",
+        "person",
+        "opportunity",
+        "project",
+        "agreement",
+        "document",
+        "funding",
+        "initiative"
+      ],
+      "item": {
+        "required": [
+          "label",
+          "dueAt"
+        ],
+        "properties": {
+          "id": "Optional unique [A-Za-z0-9_-]{1,64}",
+          "label": "Text, at most 180 characters",
+          "dueAt": "ISO date or zoned ISO timestamp",
+          "category": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "notes": "Optional text, at most 4000 characters",
+          "completed": "Boolean; false by default"
+        }
+      }
+    },
+    "deadlines": {
+      "type": "array",
+      "maxItems": 200,
+      "kinds": [
+        "funding"
+      ],
+      "item": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "id": "Optional unique [A-Za-z0-9_-]{1,64}",
+          "name": "Text, at most 255 characters",
+          "dueAt": "Optional YYYY-MM-DD",
+          "dateStatus": [
+            "confirmed",
+            "provisional",
+            "planned",
+            "window",
+            "rolling",
+            "awaiting",
+            "portal",
+            "unknown"
+          ],
+          "dateText": "Original date wording",
+          "time": "Optional HH:mm; requires a dueAt and timezone",
+          "timezone": "IANA time zone, for example Europe/Stockholm",
+          "condition": "Conditions for this phase",
+          "sourceUrl": "http/https URL",
+          "sourceReference": "Source reference",
+          "done": "Boolean"
+        }
+      },
+      "rules": [
+        "A confirmed phase requires a date.",
+        "A dated phase needs confirmed, provisional, planned or window certainty.",
+        "Keep unknown/rolling dates as text; do not invent a date."
+      ]
+    },
+    "milestones": {
+      "type": "array",
+      "maxItems": 200,
+      "kinds": [
+        "project"
+      ],
+      "item": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "id": "Optional unique [A-Za-z0-9_-]{1,64}",
+          "name": "Text, at most 255 characters",
+          "dueAt": "Optional ISO date or zoned timestamp",
+          "done": "Boolean"
+        }
+      }
+    },
+    "customFields": {
+      "type": "object",
+      "maxProperties": 80,
+      "key": "Nonempty name, at most 64 UTF-8 bytes",
+      "value": "Text (up to 10000 characters), number, boolean or null. Registered custom-field rules still apply."
+    },
+    "priorityRatings": {
+      "type": "object",
+      "maxProperties": 32,
+      "kinds": [
+        "initiative"
+      ],
+      "key": "Stable custom_[A-Za-z0-9][A-Za-z0-9_-]{0,55} identifier from productPriorityRubric",
+      "value": "Whole number 0–5, or null for unknown. Retired criterion answers can be retained without affecting current scores."
+    },
+    "mapBounds": {
+      "type": "object",
+      "kinds": [
+        "view"
+      ],
+      "properties": {
+        "south": "Latitude",
+        "west": "Longitude",
+        "north": "Latitude",
+        "east": "Longitude"
+      }
+    }
+  },
+  "kinds": {
+    "organization": {
+      "label": "Organisation",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "organization"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "mapIcon",
+          "label": "Map icon",
+          "type": "select",
+          "section": "appearance",
+          "options": [
+            "defence",
+            "dual-use",
+            "customer",
+            "satellite",
+            "data",
+            "climate",
+            "radar",
+            "navigation",
+            "maritime",
+            "aviation",
+            "research",
+            "university",
+            "government",
+            "investor",
+            "supplier",
+            "partner",
+            "manufacturing",
+            "software",
+            "hardware",
+            "energy"
+          ]
+        },
+        {
+          "key": "mapColor",
+          "label": "Map colour",
+          "type": "select",
+          "section": "appearance",
+          "options": [
+            "red",
+            "green",
+            "yellow",
+            "black",
+            "white",
+            "blue",
+            "purple",
+            "orange"
+          ]
+        },
+        {
+          "key": "expertiseTags",
+          "label": "Skills & expertise",
+          "type": "list",
+          "section": "partner-profile",
+          "maxItems": 50,
+          "maxLength": 100
+        },
+        {
+          "key": "sectors",
+          "label": "Sectors & markets",
+          "type": "list",
+          "section": "partner-profile",
+          "maxItems": 50,
+          "maxLength": 100
+        },
+        {
+          "key": "partnerRoles",
+          "label": "Potential partner roles",
+          "type": "list",
+          "section": "partner-profile",
+          "maxItems": 50,
+          "maxLength": 100
+        },
+        {
+          "key": "operatingCountries",
+          "label": "Countries of operation",
+          "type": "list",
+          "section": "partner-profile",
+          "maxItems": 50,
+          "maxLength": 100
+        },
+        {
+          "key": "services",
+          "label": "Capabilities & services",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "facilities",
+          "label": "Facilities, equipment & assets",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "fundingExperience",
+          "label": "Funding & project experience",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "capacityNotes",
+          "label": "Availability & capacity",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "collaborationInterests",
+          "label": "Collaboration interests",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "partnershipConstraints",
+          "label": "Constraints & requirements",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "capabilityEvidence",
+          "label": "Capability evidence & sources",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "capabilityVerifiedAt",
+          "label": "Profile last checked",
+          "type": "date",
+          "section": "partner-profile"
+        },
+        {
+          "key": "doNotContact",
+          "label": "Do not contact",
+          "type": "checkbox",
+          "section": "partner-profile",
+          "help": "Agents can draft plans; only a human sends outreach."
+        },
+        {
+          "key": "industry",
+          "label": "Industry / market",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "website",
+          "label": "Website",
+          "type": "url",
+          "section": "essentials"
+        },
+        {
+          "key": "email",
+          "label": "Main email",
+          "type": "email",
+          "section": "essentials"
+        },
+        {
+          "key": "phone",
+          "label": "Main phone",
+          "type": "tel",
+          "section": "essentials"
+        },
+        {
+          "key": "organizationType",
+          "label": "Organisation type",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "Company",
+            "University",
+            "Public authority",
+            "Nonprofit",
+            "Investor",
+            "Association",
+            "Other"
+          ]
+        },
+        {
+          "key": "legalName",
+          "label": "Legal name",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "registrationId",
+          "label": "Registration ID",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "vatNumber",
+          "label": "VAT number",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "employeeCount",
+          "label": "Employees",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000,
+          "step": 1
+        },
+        {
+          "key": "yearFounded",
+          "label": "Year founded",
+          "type": "number",
+          "section": "details",
+          "min": 1400,
+          "max": 2100,
+          "step": 1
+        },
+        {
+          "key": "annualRevenue",
+          "label": "Annual revenue",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "0.01"
+        },
+        {
+          "key": "revenueCurrency",
+          "label": "Revenue currency",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "EUR",
+            "DKK",
+            "SEK",
+            "NOK",
+            "GBP",
+            "USD",
+            "CAD",
+            "CHF"
+          ]
+        },
+        {
+          "key": "region",
+          "label": "Region / territory",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "technologies",
+          "label": "Technologies",
+          "type": "list",
+          "section": "details"
+        },
+        {
+          "key": "relationshipHealth",
+          "label": "Relationship health",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "strong",
+            "stable",
+            "needs-attention",
+            "at-risk"
+          ]
+        },
+        {
+          "key": "partnershipFocus",
+          "label": "Partnership focus",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "valueProposition",
+          "label": "Value we bring",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "decisionProcess",
+          "label": "Buying / decision process",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "source",
+          "label": "How we met / source",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "sourceUrl",
+          "label": "Source / registry link",
+          "type": "url",
+          "section": "details"
+        },
+        {
+          "key": "verifiedAt",
+          "label": "Last verified",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "nextReviewAt",
+          "label": "Next relationship review",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Additional connected records",
+          "type": "references",
+          "section": "connections"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "scheduledDates",
+          "label": "All named dates (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "date1Label",
+          "label": "Named date 1 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1At",
+          "label": "Named date 1 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Category",
+          "label": "Named date 1 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Notes",
+          "label": "Named date 1 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Label",
+          "label": "Named date 2 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2At",
+          "label": "Named date 2 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Category",
+          "label": "Named date 2 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Notes",
+          "label": "Named date 2 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Label",
+          "label": "Named date 3 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3At",
+          "label": "Named date 3 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Category",
+          "label": "Named date 3 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Notes",
+          "label": "Named date 3 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "locationName",
+          "type": "text",
+          "label": "Linked location · locationName",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "address",
+          "type": "text",
+          "label": "Linked location · address",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "city",
+          "type": "text",
+          "label": "Linked location · city",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "country",
+          "type": "text",
+          "label": "Linked location · country",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "latitude",
+          "type": "number",
+          "min": -90,
+          "max": 90,
+          "label": "Linked location · latitude",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "longitude",
+          "type": "number",
+          "min": -180,
+          "max": 180,
+          "label": "Linked location · longitude",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "precision",
+          "type": "select",
+          "options": [
+            "exact",
+            "city",
+            "region",
+            "unknown"
+          ],
+          "label": "Linked location · precision",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "locationType",
+          "type": "select",
+          "options": [
+            "Office",
+            "Headquarters",
+            "Test site",
+            "Facility",
+            "Other"
+          ],
+          "label": "Linked location · locationType",
+          "createsLinkedLocation": true
+        }
+      ]
+    },
+    "person": {
+      "label": "Person",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "person"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "mapIcon",
+          "label": "Map icon",
+          "type": "select",
+          "section": "appearance",
+          "options": [
+            "defence",
+            "dual-use",
+            "customer",
+            "satellite",
+            "data",
+            "climate",
+            "radar",
+            "navigation",
+            "maritime",
+            "aviation",
+            "research",
+            "university",
+            "government",
+            "investor",
+            "supplier",
+            "partner",
+            "manufacturing",
+            "software",
+            "hardware",
+            "energy"
+          ]
+        },
+        {
+          "key": "mapColor",
+          "label": "Map colour",
+          "type": "select",
+          "section": "appearance",
+          "options": [
+            "red",
+            "green",
+            "yellow",
+            "black",
+            "white",
+            "blue",
+            "purple",
+            "orange"
+          ]
+        },
+        {
+          "key": "expertiseTags",
+          "label": "Skills & expertise",
+          "type": "list",
+          "section": "partner-profile",
+          "maxItems": 50,
+          "maxLength": 100
+        },
+        {
+          "key": "sectors",
+          "label": "Sectors & markets",
+          "type": "list",
+          "section": "partner-profile",
+          "maxItems": 50,
+          "maxLength": 100
+        },
+        {
+          "key": "partnerRoles",
+          "label": "Potential partner roles",
+          "type": "list",
+          "section": "partner-profile",
+          "maxItems": 50,
+          "maxLength": 100
+        },
+        {
+          "key": "operatingCountries",
+          "label": "Countries of operation",
+          "type": "list",
+          "section": "partner-profile",
+          "maxItems": 50,
+          "maxLength": 100
+        },
+        {
+          "key": "services",
+          "label": "Capabilities & services",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "facilities",
+          "label": "Facilities, equipment & assets",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "fundingExperience",
+          "label": "Funding & project experience",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "capacityNotes",
+          "label": "Availability & capacity",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "collaborationInterests",
+          "label": "Collaboration interests",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "partnershipConstraints",
+          "label": "Constraints & requirements",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "capabilityEvidence",
+          "label": "Capability evidence & sources",
+          "type": "textarea",
+          "section": "partner-profile"
+        },
+        {
+          "key": "capabilityVerifiedAt",
+          "label": "Profile last checked",
+          "type": "date",
+          "section": "partner-profile"
+        },
+        {
+          "key": "jobTitle",
+          "label": "Job title",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "organizationId",
+          "label": "Organisation",
+          "type": "reference",
+          "section": "essentials",
+          "kinds": [
+            "organization"
+          ]
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "section": "essentials"
+        },
+        {
+          "key": "phone",
+          "label": "Phone",
+          "type": "tel",
+          "section": "essentials"
+        },
+        {
+          "key": "firstName",
+          "label": "First name",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "lastName",
+          "label": "Last name",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "department",
+          "label": "Department",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "seniority",
+          "label": "Seniority",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "Executive",
+            "Director",
+            "Manager",
+            "Specialist",
+            "Founder",
+            "Other"
+          ]
+        },
+        {
+          "key": "decisionRole",
+          "label": "Role in decisions",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "Decision maker",
+            "Budget owner",
+            "Champion",
+            "Technical evaluator",
+            "Influencer",
+            "User",
+            "Other"
+          ]
+        },
+        {
+          "key": "mobile",
+          "label": "Mobile phone",
+          "type": "tel",
+          "section": "details"
+        },
+        {
+          "key": "secondaryEmail",
+          "label": "Secondary email",
+          "type": "email",
+          "section": "details"
+        },
+        {
+          "key": "linkedInUrl",
+          "label": "Professional profile",
+          "type": "url",
+          "section": "details"
+        },
+        {
+          "key": "assistantName",
+          "label": "Assistant / coordinator",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "preferredChannel",
+          "label": "Preferred contact",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "Email",
+            "Phone",
+            "Meeting",
+            "No preference"
+          ]
+        },
+        {
+          "key": "language",
+          "label": "Language",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "timezone",
+          "label": "Time zone",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "contactFrequencyDays",
+          "label": "Reconnect every (days)",
+          "type": "number",
+          "section": "details",
+          "min": 1,
+          "max": 3650,
+          "step": 1
+        },
+        {
+          "key": "nextReviewAt",
+          "label": "Next relationship review",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "doNotContact",
+          "label": "Do not contact",
+          "type": "checkbox",
+          "section": "details",
+          "help": "Shown prominently to colleagues before outreach."
+        },
+        {
+          "key": "consentNotes",
+          "label": "Contact preferences / permission notes",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Additional connected records",
+          "type": "references",
+          "section": "connections"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "scheduledDates",
+          "label": "All named dates (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "date1Label",
+          "label": "Named date 1 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1At",
+          "label": "Named date 1 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Category",
+          "label": "Named date 1 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Notes",
+          "label": "Named date 1 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Label",
+          "label": "Named date 2 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2At",
+          "label": "Named date 2 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Category",
+          "label": "Named date 2 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Notes",
+          "label": "Named date 2 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Label",
+          "label": "Named date 3 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3At",
+          "label": "Named date 3 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Category",
+          "label": "Named date 3 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Notes",
+          "label": "Named date 3 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "locationName",
+          "type": "text",
+          "label": "Linked location · locationName",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "address",
+          "type": "text",
+          "label": "Linked location · address",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "city",
+          "type": "text",
+          "label": "Linked location · city",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "country",
+          "type": "text",
+          "label": "Linked location · country",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "region",
+          "type": "text",
+          "label": "Linked location · region",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "latitude",
+          "type": "number",
+          "min": -90,
+          "max": 90,
+          "label": "Linked location · latitude",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "longitude",
+          "type": "number",
+          "min": -180,
+          "max": 180,
+          "label": "Linked location · longitude",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "precision",
+          "type": "select",
+          "options": [
+            "exact",
+            "city",
+            "region",
+            "unknown"
+          ],
+          "label": "Linked location · precision",
+          "createsLinkedLocation": true
+        },
+        {
+          "key": "locationType",
+          "type": "select",
+          "options": [
+            "Office",
+            "Headquarters",
+            "Test site",
+            "Facility",
+            "Other"
+          ],
+          "label": "Linked location · locationType",
+          "createsLinkedLocation": true
+        }
+      ]
+    },
+    "site": {
+      "label": "Location",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "site"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "mapIcon",
+          "label": "Map icon",
+          "type": "select",
+          "section": "appearance",
+          "options": [
+            "defence",
+            "dual-use",
+            "customer",
+            "satellite",
+            "data",
+            "climate",
+            "radar",
+            "navigation",
+            "maritime",
+            "aviation",
+            "research",
+            "university",
+            "government",
+            "investor",
+            "supplier",
+            "partner",
+            "manufacturing",
+            "software",
+            "hardware",
+            "energy"
+          ]
+        },
+        {
+          "key": "mapColor",
+          "label": "Map colour",
+          "type": "select",
+          "section": "appearance",
+          "options": [
+            "red",
+            "green",
+            "yellow",
+            "black",
+            "white",
+            "blue",
+            "purple",
+            "orange"
+          ]
+        },
+        {
+          "key": "organizationId",
+          "label": "Organisation",
+          "type": "reference",
+          "section": "essentials",
+          "kinds": [
+            "organization"
+          ]
+        },
+        {
+          "key": "personId",
+          "label": "Person (for an individual location)",
+          "type": "reference",
+          "section": "essentials",
+          "kinds": [
+            "person"
+          ]
+        },
+        {
+          "key": "address",
+          "label": "Business address",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "city",
+          "label": "City",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "country",
+          "label": "Country",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "postalCode",
+          "label": "Postal code",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "state",
+          "label": "State / province",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "region",
+          "label": "Region",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "timezone",
+          "label": "Time zone",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "latitude",
+          "label": "Latitude",
+          "type": "number",
+          "section": "essentials",
+          "min": -90,
+          "max": 90,
+          "step": "any"
+        },
+        {
+          "key": "longitude",
+          "label": "Longitude",
+          "type": "number",
+          "section": "essentials",
+          "min": -180,
+          "max": 180,
+          "step": "any"
+        },
+        {
+          "key": "locationType",
+          "label": "Location type",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "Office",
+            "Headquarters",
+            "Test site",
+            "Facility",
+            "Other"
+          ]
+        },
+        {
+          "key": "precision",
+          "label": "Location precision",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "exact",
+            "city",
+            "region",
+            "unknown"
+          ]
+        },
+        {
+          "key": "accessNotes",
+          "label": "Access / arrival instructions",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "visitingHours",
+          "label": "Visiting hours",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "verifiedAt",
+          "label": "Last verified",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Additional connected records",
+          "type": "references",
+          "section": "connections"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        }
+      ]
+    },
+    "task": {
+      "label": "Follow-up",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "task"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "relatedId",
+          "label": "Related organisation / person / work",
+          "type": "reference",
+          "section": "essentials"
+        },
+        {
+          "key": "dueAt",
+          "label": "Deadline",
+          "type": "schedule",
+          "section": "essentials",
+          "help": "Optional. Add a time when the deadline has a precise cutoff."
+        },
+        {
+          "key": "startAt",
+          "label": "Planned start",
+          "type": "schedule",
+          "section": "details"
+        },
+        {
+          "key": "endAt",
+          "label": "Planned end",
+          "type": "schedule",
+          "section": "details"
+        },
+        {
+          "key": "category",
+          "label": "Follow-up type",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "Call",
+            "Email",
+            "Meeting",
+            "Research",
+            "Proposal",
+            "Delivery",
+            "Review",
+            "Other"
+          ]
+        },
+        {
+          "key": "estimatedMinutes",
+          "label": "Estimated effort (minutes)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 100000,
+          "step": 1
+        },
+        {
+          "key": "outcome",
+          "label": "Completion outcome",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "completedAt",
+          "label": "Completed on",
+          "type": "schedule",
+          "section": "details"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Additional connected records",
+          "type": "references",
+          "section": "connections"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        }
+      ]
+    },
+    "interaction": {
+      "label": "Interaction",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "interaction"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "relatedIds",
+          "label": "People, organisations and work involved",
+          "type": "references",
+          "section": "essentials"
+        },
+        {
+          "key": "occurredAt",
+          "label": "Date",
+          "type": "date",
+          "section": "essentials",
+          "required": true
+        },
+        {
+          "key": "channel",
+          "label": "Channel",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "meeting",
+            "call",
+            "email",
+            "visit",
+            "note"
+          ]
+        },
+        {
+          "key": "completed",
+          "label": "Interaction took place",
+          "type": "checkbox",
+          "section": "essentials"
+        },
+        {
+          "key": "summary",
+          "label": "Summary",
+          "type": "textarea",
+          "section": "essentials"
+        },
+        {
+          "key": "outcome",
+          "label": "Outcome",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "nextStep",
+          "label": "Next step",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "durationMinutes",
+          "label": "Duration (minutes)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 100000,
+          "step": 1
+        },
+        {
+          "key": "meetingLocation",
+          "label": "Meeting location",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "actionItems",
+          "label": "Agreed actions",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        }
+      ]
+    },
+    "opportunity": {
+      "label": "Opportunity",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "opportunity"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "organizationId",
+          "label": "Organisation",
+          "type": "reference",
+          "section": "essentials",
+          "kinds": [
+            "organization"
+          ],
+          "required": true
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "lead",
+            "qualified",
+            "discovery",
+            "proposal",
+            "negotiation",
+            "won",
+            "lost"
+          ]
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number",
+          "section": "essentials",
+          "min": 0,
+          "step": "0.01"
+        },
+        {
+          "key": "currency",
+          "label": "Currency",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "EUR",
+            "DKK",
+            "SEK",
+            "NOK",
+            "GBP",
+            "USD",
+            "CAD",
+            "CHF"
+          ]
+        },
+        {
+          "key": "probability",
+          "label": "Probability (%)",
+          "type": "number",
+          "section": "essentials",
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "key": "expectedCloseAt",
+          "label": "Expected close",
+          "type": "date",
+          "section": "essentials"
+        },
+        {
+          "key": "nextStep",
+          "label": "Next step",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "productOrService",
+          "label": "Product / service",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "leadSource",
+          "label": "Lead source",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "budgetConfirmed",
+          "label": "Budget confirmed",
+          "type": "checkbox",
+          "section": "details"
+        },
+        {
+          "key": "competitors",
+          "label": "Alternatives / competitors",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "buyingProcess",
+          "label": "Buying process",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "closePlan",
+          "label": "Plan to close",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "lossReason",
+          "label": "Loss reason",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Additional connected records",
+          "type": "references",
+          "section": "connections"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "scheduledDates",
+          "label": "All named dates (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "date1Label",
+          "label": "Named date 1 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1At",
+          "label": "Named date 1 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Category",
+          "label": "Named date 1 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Notes",
+          "label": "Named date 1 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Label",
+          "label": "Named date 2 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2At",
+          "label": "Named date 2 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Category",
+          "label": "Named date 2 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Notes",
+          "label": "Named date 2 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Label",
+          "label": "Named date 3 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3At",
+          "label": "Named date 3 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Category",
+          "label": "Named date 3 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Notes",
+          "label": "Named date 3 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        }
+      ]
+    },
+    "project": {
+      "label": "Project",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "project"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Organisations, people and work involved",
+          "type": "references",
+          "section": "essentials"
+        },
+        {
+          "key": "startAt",
+          "label": "Start date",
+          "type": "date",
+          "section": "essentials"
+        },
+        {
+          "key": "endAt",
+          "label": "Delivery date",
+          "type": "date",
+          "section": "essentials"
+        },
+        {
+          "key": "deliveryStatus",
+          "label": "Delivery status",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "planned",
+            "on-track",
+            "at-risk",
+            "blocked",
+            "completed"
+          ]
+        },
+        {
+          "key": "projectCode",
+          "label": "Project code",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "0.01"
+        },
+        {
+          "key": "currency",
+          "label": "Budget currency",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "EUR",
+            "DKK",
+            "SEK",
+            "NOK",
+            "GBP",
+            "USD",
+            "CAD",
+            "CHF"
+          ]
+        },
+        {
+          "key": "nextStep",
+          "label": "Next step",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "scheduledDates",
+          "label": "All named dates (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "date1Label",
+          "label": "Named date 1 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1At",
+          "label": "Named date 1 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Category",
+          "label": "Named date 1 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Notes",
+          "label": "Named date 1 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Label",
+          "label": "Named date 2 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2At",
+          "label": "Named date 2 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Category",
+          "label": "Named date 2 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Notes",
+          "label": "Named date 2 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Label",
+          "label": "Named date 3 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3At",
+          "label": "Named date 3 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Category",
+          "label": "Named date 3 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Notes",
+          "label": "Named date 3 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "milestones",
+          "label": "Project milestones (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 200
+        }
+      ]
+    },
+    "agreement": {
+      "label": "Agreement",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "agreement"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "organizationId",
+          "label": "Organisation",
+          "type": "reference",
+          "section": "essentials",
+          "kinds": [
+            "organization"
+          ],
+          "required": true
+        },
+        {
+          "key": "agreementType",
+          "label": "Agreement type",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "NDA",
+            "Customer contract",
+            "Partnership",
+            "Supplier contract",
+            "Grant",
+            "Shareholder agreement",
+            "Other"
+          ]
+        },
+        {
+          "key": "startAt",
+          "label": "Start date",
+          "type": "date",
+          "section": "essentials"
+        },
+        {
+          "key": "endAt",
+          "label": "End date",
+          "type": "date",
+          "section": "essentials"
+        },
+        {
+          "key": "renewalAt",
+          "label": "Renewal date",
+          "type": "date",
+          "section": "essentials"
+        },
+        {
+          "key": "noticeDays",
+          "label": "Notice period (days)",
+          "type": "number",
+          "section": "essentials",
+          "min": 0,
+          "max": 3650,
+          "step": 1
+        },
+        {
+          "key": "autoRenew",
+          "label": "Automatically renews",
+          "type": "checkbox",
+          "section": "essentials"
+        },
+        {
+          "key": "agreementNumber",
+          "label": "Agreement number",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "signedAt",
+          "label": "Signed on",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "amount",
+          "label": "Value",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "step": "0.01"
+        },
+        {
+          "key": "currency",
+          "label": "Currency",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "EUR",
+            "DKK",
+            "SEK",
+            "NOK",
+            "GBP",
+            "USD",
+            "CAD",
+            "CHF"
+          ]
+        },
+        {
+          "key": "paymentTerms",
+          "label": "Payment terms",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "obligations",
+          "label": "Key obligations",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "cancellationNotes",
+          "label": "Cancellation instructions",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "documentId",
+          "label": "Agreement document",
+          "type": "reference",
+          "section": "connections",
+          "kinds": [
+            "document"
+          ]
+        },
+        {
+          "key": "relatedIds",
+          "label": "Additional connected records",
+          "type": "references",
+          "section": "connections"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "scheduledDates",
+          "label": "All named dates (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "date1Label",
+          "label": "Named date 1 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1At",
+          "label": "Named date 1 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Category",
+          "label": "Named date 1 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Notes",
+          "label": "Named date 1 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Label",
+          "label": "Named date 2 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2At",
+          "label": "Named date 2 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Category",
+          "label": "Named date 2 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Notes",
+          "label": "Named date 2 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Label",
+          "label": "Named date 3 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3At",
+          "label": "Named date 3 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Category",
+          "label": "Named date 3 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Notes",
+          "label": "Named date 3 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        }
+      ]
+    },
+    "document": {
+      "label": "Document",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "document"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Related organisations, people and work",
+          "type": "references",
+          "section": "essentials"
+        },
+        {
+          "key": "documentType",
+          "label": "Document type",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "Link",
+            "Contract",
+            "NDA",
+            "Proposal",
+            "Meeting notes",
+            "Technical",
+            "Evidence",
+            "Other"
+          ]
+        },
+        {
+          "key": "url",
+          "label": "External document URL",
+          "type": "url",
+          "section": "essentials"
+        },
+        {
+          "key": "expiresAt",
+          "label": "Expiry / review date",
+          "type": "date",
+          "section": "essentials"
+        },
+        {
+          "key": "version",
+          "label": "Document version",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "confidentiality",
+          "label": "Confidentiality",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "Public",
+            "Internal",
+            "Confidential",
+            "Restricted"
+          ]
+        },
+        {
+          "key": "reviewFrequencyDays",
+          "label": "Review frequency (days)",
+          "type": "number",
+          "section": "details",
+          "min": 1,
+          "max": 3650,
+          "step": 1
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "scheduledDates",
+          "label": "All named dates (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "date1Label",
+          "label": "Named date 1 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1At",
+          "label": "Named date 1 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Category",
+          "label": "Named date 1 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Notes",
+          "label": "Named date 1 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Label",
+          "label": "Named date 2 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2At",
+          "label": "Named date 2 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Category",
+          "label": "Named date 2 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Notes",
+          "label": "Named date 2 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Label",
+          "label": "Named date 3 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3At",
+          "label": "Named date 3 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Category",
+          "label": "Named date 3 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Notes",
+          "label": "Named date 3 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        }
+      ]
+    },
+    "relationship": {
+      "label": "Relationship",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "relationship"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "sourceId",
+          "label": "From",
+          "type": "reference",
+          "section": "essentials",
+          "required": true
+        },
+        {
+          "key": "targetId",
+          "label": "To",
+          "type": "reference",
+          "section": "essentials",
+          "required": true
+        },
+        {
+          "key": "relationshipType",
+          "label": "Connection type",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "Partner of",
+            "Works at",
+            "Parent of",
+            "Subsidiary of",
+            "Shareholder of",
+            "Advises",
+            "Introduced by",
+            "Supplies",
+            "Funds",
+            "Other"
+          ]
+        },
+        {
+          "key": "influence",
+          "label": "Influence",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        {
+          "key": "strength",
+          "label": "Connection strength",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "strong",
+            "established",
+            "developing",
+            "weak"
+          ]
+        },
+        {
+          "key": "startAt",
+          "label": "Since",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "endAt",
+          "label": "Until",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "rationale",
+          "label": "Why this connection matters",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "evidenceUrl",
+          "label": "Evidence / source",
+          "type": "url",
+          "section": "details"
+        },
+        {
+          "key": "ownershipPercent",
+          "label": "Ownership (%)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 100,
+          "step": "0.01"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Additional connected records",
+          "type": "references",
+          "section": "connections"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        }
+      ]
+    },
+    "view": {
+      "label": "Saved view",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "view"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "viewType",
+          "label": "View",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "map",
+            "directory",
+            "pipeline",
+            "stakeholder-mindmap"
+          ]
+        },
+        {
+          "key": "relatedIds",
+          "label": "Starting stakeholders (mindmap)",
+          "type": "references",
+          "section": "connections",
+          "kinds": [
+            "organization",
+            "person"
+          ]
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "filters",
+          "label": "Saved filters (JSON object)",
+          "type": "json",
+          "shape": "object"
+        },
+        {
+          "key": "mapBounds",
+          "label": "Map bounds (JSON object)",
+          "type": "json",
+          "shape": "object"
+        }
+      ]
+    },
+    "feedback": {
+      "label": "Feedback",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "feedback"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "screen",
+          "label": "Screen",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "Map",
+            "Directory",
+            "People",
+            "Follow-ups",
+            "Deadlines",
+            "Activity",
+            "Pipeline",
+            "Projects",
+            "Agreements",
+            "Documents",
+            "Reports",
+            "Settings",
+            "General"
+          ]
+        },
+        {
+          "key": "severity",
+          "label": "Type",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "idea",
+            "issue",
+            "blocker"
+          ]
+        },
+        {
+          "key": "resolved",
+          "label": "Resolved",
+          "type": "checkbox",
+          "section": "details"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        }
+      ]
+    },
+    "funding": {
+      "label": "Funding opportunity",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "funding"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "fundingType",
+          "label": "Funding instrument",
+          "type": "text",
+          "section": "essentials",
+          "help": "Grant, loan, equity, contract, tax relief, service or another route."
+        },
+        {
+          "key": "level",
+          "label": "What is this entry?",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "call",
+            "programme",
+            "product",
+            "portal"
+          ]
+        },
+        {
+          "key": "stage",
+          "label": "Application stage",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "researching",
+            "eligible",
+            "preparing",
+            "submitted",
+            "awarded",
+            "rejected",
+            "withdrawn",
+            "closed"
+          ]
+        },
+        {
+          "key": "organizationId",
+          "label": "Funding organisation",
+          "type": "reference",
+          "section": "connections",
+          "kinds": [
+            "organization"
+          ]
+        },
+        {
+          "key": "amountText",
+          "label": "How much funding is available?",
+          "type": "textarea",
+          "section": "essentials",
+          "help": "Keep ranges and conditions. A programme budget is different from money available to us."
+        },
+        {
+          "key": "currency",
+          "label": "Amount currency (ISO code)",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "amountMin",
+          "label": "Minimum amount for our company",
+          "type": "number",
+          "section": "essentials",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "amountMax",
+          "label": "Maximum amount for our company",
+          "type": "number",
+          "section": "essentials",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "amountBasis",
+          "label": "Amount basis",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "grant",
+            "loan",
+            "equity",
+            "contract",
+            "project-budget",
+            "mixed",
+            "unknown"
+          ]
+        },
+        {
+          "key": "amountBasisText",
+          "label": "Amount assumptions / basis",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "amountProjectBudget",
+          "label": "Total project / consortium budget",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "referenceMin",
+          "label": "Reference minimum (not our share)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "referenceMax",
+          "label": "Reference maximum (not our share)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "fundingRate",
+          "label": "Funding rate (%)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 100,
+          "step": "any"
+        },
+        {
+          "key": "ownContribution",
+          "label": "Own contribution required",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "deadlineStatus",
+          "label": "Deadline certainty",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "confirmed",
+            "provisional",
+            "planned",
+            "window",
+            "rolling",
+            "awaiting",
+            "portal",
+            "unknown"
+          ]
+        },
+        {
+          "key": "deadlineAt",
+          "label": "Main deadline (only if dated)",
+          "type": "date",
+          "section": "essentials"
+        },
+        {
+          "key": "deadlineText",
+          "label": "Deadline details / original wording",
+          "type": "textarea",
+          "section": "essentials"
+        },
+        {
+          "key": "startAt",
+          "label": "Our preparation starts",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "endAt",
+          "label": "Our preparation ends",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "nextReviewAt",
+          "label": "Review this opportunity on",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "windowStartMonth",
+          "label": "Estimated opening month (YYYY-MM)",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "windowEndMonth",
+          "label": "Estimated closing month (YYYY-MM)",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "city",
+          "label": "Map city",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "country",
+          "label": "Map country",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "fundingCountry",
+          "label": "Programme country / region",
+          "type": "text",
+          "section": "essentials",
+          "help": "The programme’s geographic scope. This can differ from its office location and does not establish applicant eligibility."
+        },
+        {
+          "key": "latitude",
+          "label": "Latitude",
+          "type": "number",
+          "section": "details",
+          "min": -90,
+          "max": 90,
+          "step": "any"
+        },
+        {
+          "key": "longitude",
+          "label": "Longitude",
+          "type": "number",
+          "section": "details",
+          "min": -180,
+          "max": 180,
+          "step": "any"
+        },
+        {
+          "key": "precision",
+          "label": "Map accuracy",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "exact",
+            "city",
+            "region",
+            "unknown"
+          ]
+        },
+        {
+          "key": "locationBasis",
+          "label": "What does the map point represent?",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "administrator",
+            "eligibility",
+            "delivery",
+            "representative",
+            "unknown"
+          ]
+        },
+        {
+          "key": "locationNotes",
+          "label": "Location evidence / limitations",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "eligibilityArea",
+          "label": "Where can applicants / projects be based?",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "eligibilityStatus",
+          "label": "Can we apply?",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "unassessed",
+            "eligible",
+            "needs-check",
+            "ineligible"
+          ]
+        },
+        {
+          "key": "eligibilityNotes",
+          "label": "Eligibility evidence / open questions",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "accessRoute",
+          "label": "How we can access the funding",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "localEstablishment",
+          "label": "Local establishment requirements",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "partnerRequirements",
+          "label": "Partners / consortium required",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "requirements",
+          "label": "Application requirements",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "sourceUrl",
+          "label": "Official programme / call link",
+          "type": "url",
+          "section": "essentials"
+        },
+        {
+          "key": "locationSourceUrl",
+          "label": "Source for map location",
+          "type": "url",
+          "section": "details"
+        },
+        {
+          "key": "verifiedAt",
+          "label": "Our source review date",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "sourceCheckedAt",
+          "label": "Register source check date",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "sourceReference",
+          "label": "Register ID / source reference",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "sourceNotes",
+          "label": "Source notes",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Connected products, people and work",
+          "type": "references",
+          "section": "connections"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "programmeType",
+          "label": "programme type",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "sourceFile",
+          "label": "source file",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "sourceSheet",
+          "label": "source sheet",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "sourceDetails",
+          "label": "source details",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "sourceData",
+          "label": "source data",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "sourceRelevance",
+          "label": "source relevance",
+          "type": "number",
+          "section": "details",
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "key": "sourceAccess",
+          "label": "source access",
+          "type": "number",
+          "section": "details",
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "key": "sourceRow",
+          "label": "source row",
+          "type": "number",
+          "section": "details",
+          "min": 1,
+          "max": 1048576,
+          "step": 1
+        },
+        {
+          "key": "sourceUncertainty",
+          "label": "source uncertainty",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "scheduledDates",
+          "label": "All named dates (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "date1Label",
+          "label": "Named date 1 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1At",
+          "label": "Named date 1 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Category",
+          "label": "Named date 1 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Notes",
+          "label": "Named date 1 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Label",
+          "label": "Named date 2 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2At",
+          "label": "Named date 2 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Category",
+          "label": "Named date 2 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Notes",
+          "label": "Named date 2 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Label",
+          "label": "Named date 3 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3At",
+          "label": "Named date 3 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Category",
+          "label": "Named date 3 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Notes",
+          "label": "Named date 3 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "deadlines",
+          "label": "Application phases (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 200
+        },
+        {
+          "key": "applications",
+          "label": "Funding applications and receipts (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 50
+        },
+        {
+          "key": "partnerNeeds",
+          "label": "Partner requirements (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 50
+        },
+        {
+          "key": "partnerAssignments",
+          "label": "Partner links and work plans (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 200
+        }
+      ]
+    },
+    "initiative": {
+      "label": "Priority item",
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Record kind",
+          "type": "select",
+          "options": [
+            "initiative"
+          ],
+          "required": true
+        },
+        {
+          "key": "id",
+          "label": "Source ID",
+          "type": "text",
+          "maxBytes": 64,
+          "help": "Unique within the file. References use this ID; the server creates new IDs. This is not an update key."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "key": "roles",
+          "label": "Relationship roles",
+          "type": "list",
+          "help": "Semicolon-separated labels, such as Customer;Partner."
+        },
+        {
+          "key": "status",
+          "label": "Record status",
+          "type": "text",
+          "help": "Usually active; open for tasks/opportunities/feedback. This differs from a product or funding stage."
+        },
+        {
+          "key": "priority",
+          "label": "Importance",
+          "type": "select",
+          "options": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "type": "list"
+        },
+        {
+          "key": "description",
+          "label": "Description / notes",
+          "type": "textarea"
+        },
+        {
+          "key": "initiativeType",
+          "label": "Item type",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "product",
+            "idea",
+            "theme",
+            "funding"
+          ]
+        },
+        {
+          "key": "stage",
+          "label": "Decision stage",
+          "type": "select",
+          "section": "essentials",
+          "options": [
+            "idea",
+            "evaluating",
+            "planned",
+            "in-progress",
+            "completed",
+            "parked"
+          ]
+        },
+        {
+          "key": "relatedId",
+          "label": "Main connected funding / customer / project",
+          "type": "reference",
+          "section": "connections"
+        },
+        {
+          "key": "valueAmount",
+          "label": "Expected value to us",
+          "type": "number",
+          "section": "essentials",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "currency",
+          "label": "Value currency",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "valueBasis",
+          "label": "What does this amount mean?",
+          "type": "text",
+          "section": "essentials"
+        },
+        {
+          "key": "effortDays",
+          "label": "Estimated person-days",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "dueAt",
+          "label": "Decision / delivery date",
+          "type": "date",
+          "section": "essentials"
+        },
+        {
+          "key": "productLine",
+          "label": "Product line",
+          "type": "text",
+          "section": "essentials",
+          "help": "Your own grouping, such as a product family or business area."
+        },
+        {
+          "key": "trl",
+          "label": "Current TRL (1–9)",
+          "type": "number",
+          "section": "essentials",
+          "min": 1,
+          "max": 9,
+          "step": 1,
+          "help": "Technology maturity, kept separate from commercial priority."
+        },
+        {
+          "key": "targetTrl",
+          "label": "Target TRL (1–9)",
+          "type": "number",
+          "section": "details",
+          "min": 1,
+          "max": 9,
+          "step": 1
+        },
+        {
+          "key": "trlEvidence",
+          "label": "TRL evidence",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "topic",
+          "label": "Topic / customer problem",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "technologies",
+          "label": "Technologies",
+          "type": "text",
+          "section": "details",
+          "help": "Use semicolons to separate technologies."
+        },
+        {
+          "key": "offeringType",
+          "label": "Offering type",
+          "type": "select",
+          "section": "details",
+          "options": [
+            "hardware",
+            "software",
+            "hybrid",
+            "service",
+            "other"
+          ]
+        },
+        {
+          "key": "revenueProbability",
+          "label": "Commercial likelihood (%)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 100,
+          "step": "any"
+        },
+        {
+          "key": "revenueHorizon",
+          "label": "Commercial estimate period",
+          "type": "text",
+          "section": "details",
+          "help": "For example: first year after launch. This is your team’s estimate."
+        },
+        {
+          "key": "developmentCost",
+          "label": "Development budget estimate",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "tamAmount",
+          "label": "Total addressable market (TAM)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 1000000000000,
+          "step": "any"
+        },
+        {
+          "key": "tamCurrency",
+          "label": "TAM currency (ISO code)",
+          "type": "text",
+          "section": "details"
+        },
+        {
+          "key": "tamBasis",
+          "label": "TAM scope, period and assumptions",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "marketEvidenceUrl",
+          "label": "Market evidence link",
+          "type": "url",
+          "section": "details"
+        },
+        {
+          "key": "customerEvidence",
+          "label": "Customer evidence / commitment",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "strategicFitNotes",
+          "label": "Why this fits our direction",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "startAt",
+          "label": "Planned work starts",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "endAt",
+          "label": "Planned work ends",
+          "type": "date",
+          "section": "details"
+        },
+        {
+          "key": "valueScore",
+          "label": "Value rating (0–5)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "key": "easeScore",
+          "label": "Ease rating (0–5)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "key": "demandScore",
+          "label": "Demand rating (0–5)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "key": "fitScore",
+          "label": "Fit rating (0–5)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "key": "confidenceScore",
+          "label": "Confidence rating (0–5)",
+          "type": "number",
+          "section": "details",
+          "min": 0,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "key": "decisionNotes",
+          "label": "Decision / next action",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "evidenceNotes",
+          "label": "Evidence and assumptions",
+          "type": "textarea",
+          "section": "details"
+        },
+        {
+          "key": "relatedIds",
+          "label": "Additional connected records",
+          "type": "references",
+          "section": "connections"
+        },
+        {
+          "key": "mailAddresses",
+          "label": "Tracked email addresses",
+          "type": "email-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailDomains",
+          "label": "Tracked email domains",
+          "type": "domain-list",
+          "section": "mail",
+          "maxItems": 30
+        },
+        {
+          "key": "mailTrackingEnabled",
+          "label": "Show matching emails",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "mailIncludeContactAddresses",
+          "label": "Include contact email addresses",
+          "type": "checkbox",
+          "section": "mail"
+        },
+        {
+          "key": "customFields",
+          "label": "Custom values (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 80
+        },
+        {
+          "key": "documentChecklist",
+          "label": "Document checklist (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "scheduledDates",
+          "label": "All named dates (JSON array)",
+          "type": "json",
+          "shape": "array",
+          "maxEntries": 100
+        },
+        {
+          "key": "date1Label",
+          "label": "Named date 1 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1At",
+          "label": "Named date 1 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Category",
+          "label": "Named date 1 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date1Notes",
+          "label": "Named date 1 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Label",
+          "label": "Named date 2 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2At",
+          "label": "Named date 2 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Category",
+          "label": "Named date 2 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date2Notes",
+          "label": "Named date 2 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Label",
+          "label": "Named date 3 · name",
+          "type": "text",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3At",
+          "label": "Named date 3 · date / time",
+          "type": "schedule",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Category",
+          "label": "Named date 3 · category",
+          "type": "select",
+          "options": [
+            "meeting",
+            "proposal",
+            "follow-up",
+            "decision",
+            "delivery",
+            "review",
+            "other"
+          ],
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "date3Notes",
+          "label": "Named date 3 · notes",
+          "type": "textarea",
+          "helper": true,
+          "storesIn": "scheduledDates"
+        },
+        {
+          "key": "priorityRatings",
+          "label": "Custom priority answers (JSON object)",
+          "type": "json",
+          "shape": "object",
+          "maxEntries": 32
+        }
+      ]
+    }
+  }
+}

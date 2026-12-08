@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/vansor-kso/vansor_relations/blob/main/SECURITY.md
+    about: Follow the private reporting policy. Do not disclose vulnerabilities in public bug reports.
+  - name: Installation and user guides
+    url: https://github.com/vansor-kso/vansor_relations#documentation-and-support
+    about: Read the guides for installation, connected work, funding, products and agents.

@@ -1,0 +1,223 @@
+{
+  "workspaceId": "fixture-workspace",
+  "settings": {
+    "productPriorityRubric": {
+      "version": 1,
+      "criteria": [
+        {
+          "key": "valueScore",
+          "label": "valueScore",
+          "question": "valueScore",
+          "enabled": true,
+          "weight": 20,
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "key": "easeScore",
+          "label": "easeScore",
+          "question": "easeScore",
+          "enabled": true,
+          "weight": 15,
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "key": "demandScore",
+          "label": "demandScore",
+          "question": "demandScore",
+          "enabled": true,
+          "weight": 20,
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "key": "fitScore",
+          "label": "fitScore",
+          "question": "fitScore",
+          "enabled": true,
+          "weight": 20,
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "key": "confidenceScore",
+          "label": "confidenceScore",
+          "question": "confidenceScore",
+          "enabled": true,
+          "weight": 10,
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "key": "custom_field_readiness",
+          "label": "custom_field_readiness",
+          "question": "custom_field_readiness",
+          "enabled": true,
+          "weight": 15,
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "p-alpha",
+      "kind": "initiative",
+      "revision": 2,
+      "name": "Example hardware product",
+      "roles": [],
+      "status": "active",
+      "priority": "normal",
+      "ownerId": "owner-fixture",
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "tags": [
+        "Example"
+      ],
+      "data": {
+        "initiativeType": "product",
+        "stage": "evaluating",
+        "valueScore": 5,
+        "easeScore": 5,
+        "demandScore": 2,
+        "fitScore": null,
+        "confidenceScore": 2,
+        "priorityRatings": {
+          "custom_field_readiness": 5
+        },
+        "trl": 4,
+        "targetTrl": 7,
+        "tamAmount": 1000000000,
+        "tamCurrency": "EUR",
+        "tamBasis": "Illustrative unverified market estimate",
+        "valueAmount": null,
+        "currency": "EUR",
+        "description": "Offline fictional portfolio item"
+      }
+    },
+    {
+      "id": "p-beta",
+      "kind": "initiative",
+      "revision": 2,
+      "name": "Example service product",
+      "roles": [],
+      "status": "active",
+      "priority": "normal",
+      "ownerId": "owner-fixture",
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "tags": [
+        "Example"
+      ],
+      "data": {
+        "initiativeType": "product",
+        "stage": "evaluating",
+        "valueScore": 3,
+        "easeScore": 3,
+        "demandScore": 4,
+        "fitScore": 4,
+        "confidenceScore": 4,
+        "priorityRatings": {
+          "custom_field_readiness": 3
+        },
+        "trl": 6,
+        "targetTrl": 7,
+        "tamAmount": 40000000,
+        "tamCurrency": "EUR",
+        "tamBasis": "Illustrative unverified market estimate",
+        "valueAmount": null,
+        "currency": "EUR",
+        "description": "Offline fictional portfolio item"
+      }
+    },
+    {
+      "id": "i-gamma",
+      "kind": "initiative",
+      "revision": 2,
+      "name": "Example platform idea",
+      "roles": [],
+      "status": "active",
+      "priority": "normal",
+      "ownerId": "owner-fixture",
+      "visibility": "workspace",
+      "allowedUserIds": [],
+      "tags": [
+        "Example"
+      ],
+      "data": {
+        "initiativeType": "idea",
+        "stage": "evaluating",
+        "valueScore": 5,
+        "easeScore": 5,
+        "demandScore": 5,
+        "fitScore": 5,
+        "confidenceScore": 5,
+        "priorityRatings": {
+          "custom_field_readiness": 5
+        },
+        "trl": null,
+        "targetTrl": null,
+        "tamAmount": 5000000000,
+        "tamCurrency": "EUR",
+        "tamBasis": "Illustrative unverified market estimate",
+        "valueAmount": null,
+        "currency": "EUR",
+        "description": "Offline fictional portfolio item"
+      }
+    }
+  ],
+  "evidence": {
+    "p-alpha": {
+      "trlEvidence": "Component proof report; no full field trial",
+      "customerEvidence": "Interest only; no signed commitment",
+      "strategicFit": "Not assessed"
+    },
+    "p-beta": {
+      "trlEvidence": "Relevant-environment pilot report",
+      "customerEvidence": "Human-confirmed paid pilot",
+      "strategicFit": "Approved product direction",
+      "capacity": "Named internal owner, availability confirmed"
+    },
+    "i-gamma": {
+      "ratingsNote": "Ratings were imported from an unsourced brainstorming sheet; no current evidence"
+    }
+  }
+}

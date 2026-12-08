@@ -1,0 +1,199 @@
+<script setup>
+import { uniqueTags } from '../lib/tags.js'
+import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
+import land from '../assets/land.json'
+import NcButton from '@nextcloud/vue/components/NcButton'
+import NcActions from '@nextcloud/vue/components/NcActions'
+import NcActionButton from '@nextcloud/vue/components/NcActionButton'
+import Icon from './Icon.vue'
+import DeadlineFilters from './map/DeadlineFilters.vue'
+import MapResults from './map/MapResults.vue'
+import { MAP_LAYERS, mapEntries, selectedMapLayers } from '../lib/map/layers.js'
+import { isLocated, roleColor, DEFAULT_ROLES } from '../lib/model.js'
+import { deadlineRange } from '../lib/map/deadlines.js'
+import { markerAppearance, markerBadgeHtml, markerIconSvg } from '../lib/map/icons.js'
+
+const props = defineProps({ records: Array, entities: Array, fundingRecords: { type: Array, default: () => [] }, currentBounds: Object, filters: Object, members: Array, selectedId: String, canEdit: Boolean, roles: Array, targetBounds: Object, savedViews: { type: Array, default: () => [] } })
+const emit = defineEmits(['select', 'filter', 'create', 'bounds', 'directory', 'import', 'save-view', 'apply-view'])
+const surface = ref(null); const showFilters = ref(false); const showResults = ref(false); const clusterIds = ref([])
+let map; let markers; let resizeObserver
+const layers = computed(() => selectedMapLayers(props.filters.mapLayers))
+const entries = computed(() => mapEntries(props.records, props.entities, props.fundingRecords, props.filters, props.currentBounds))
+const resultRows = computed(() => clusterIds.value.length ? entries.value.rows.filter(row => clusterIds.value.includes(row.record.id)) : entries.value.rows)
+const countries = computed(() => [...new Set(props.records.filter(record => ['site', 'funding'].includes(record.kind)).map(record => record.data?.country).filter(Boolean))].sort())
+const fundingTypes = computed(() => [...new Set(props.records.filter(record => record.kind === 'funding').map(record => record.data?.fundingType).filter(Boolean))].sort())
+const entitiesById = computed(() => new Map(props.entities.map(r => [r.id, r])))
+const sites = computed(() => props.records.filter(site => isLocated(site) && site.status !== 'archived' && entitiesById.value.has(site.data.organizationId || site.data.personId)))
+const legend = computed(() => (props.roles || DEFAULT_ROLES).filter(role => props.entities.some(r => r.roles?.includes(role))))
+const dateRange = computed(() => deadlineRange(props.filters))
+const advancedKeys = ['priority', 'ownerId', 'region', 'quality', 'country', 'industry', 'status', 'fundingStage', 'fundingType']
+const tags = computed(() => uniqueTags(props.records.filter(record => ['organization', 'person', 'funding'].includes(record.kind)).flatMap(record => record.tags || [])).sort((a, b) => a.localeCompare(b)))
+const advancedCount = computed(() => advancedKeys.filter(key => props.filters[key]).length + Number(props.filters.withinMap))
+const filterCount = computed(() => Number(Boolean(props.filters.role)) + Number(Boolean(props.filters.tag)) + Number(Boolean(props.filters.entityKind && props.filters.entityKind !== 'all')) + advancedCount.value + Number(dateRange.value.active))
+const inheritedFilters = computed(() => ['country', 'industry', 'status', 'quality', 'region'].filter(key => props.filters[key]).map(key => ({ key, label: `${({ quality: 'Attention', status: 'Status', region: 'Region', industry: 'Industry', country: 'Country' })[key]}: ${props.filters[key]}` })))
+const customSymbols = computed(() => [...new Map(sites.value.map(site => {
+  const parent = entitiesById.value.get(site.data.organizationId || site.data.personId)
+  const appearance = markerAppearance(parent, site, roleColor(parent?.roles?.[0]))
+  return [appearance.iconId, appearance]
+}).filter(([id]) => id)).values()])
+const hasCustomColors = computed(() => sites.value.some(site => site.data.mapColor || entitiesById.value.get(site.data.organizationId || site.data.personId)?.data?.mapColor))
+
+/** Clear visible and inherited criteria together so the map cannot stay silently narrowed. */
+function clearFilters() {
+  emit('filter', { ...props.filters, ...Object.fromEntries(['role', 'tag', ...advancedKeys].map(key => [key, ''])), entityKind: 'all', withinMap: false, deadlineMode: 'all', deadlineFrom: '', deadlineTo: '', deadlineIncludeCompleted: false })
+}
+
+/** Toggle independent map layers without moving to another section. */
+function toggleLayer(id, checked) { setFilter('mapLayers', MAP_LAYERS.map(layer => layer.id).filter(value => value === id ? checked : layers.value.includes(value))) }
+function setFilter(key, value) { emit('filter', { ...props.filters, [key]: value }) }
+/** Give the opened record one primary panel while keeping browse/filter tools available. */
+function closeSecondaryPanels() { showResults.value = false; showFilters.value = false; clusterIds.value = [] }
+function select(id) { closeSecondaryPanels(); emit('select', id) }
+function sendBounds() {
+  if (!map) return
+  const bounds = map.getBounds()
+  emit('bounds', { south: bounds.getSouth(), west: bounds.getWest(), north: bounds.getNorth(), east: bounds.getEast() })
+  drawMarkers()
+}
+function preset(area) {
+  if (area === 'world') map.fitBounds([[-58, -150], [78, 150]], { padding: [25, 30] })
+  if (area === 'europe') map.fitBounds([[38, -28], [70, 38]], { padding: [30, 40] })
+  if (area === 'nordic') map.fitBounds([[52, -28], [71, 33]], { padding: [30, 40] })
+}
+function fitAll() {
+  if (!entries.value.points.length) return preset('world')
+  map.fitBounds(L.latLngBounds(entries.value.points.map(point => [point.latitude, point.longitude])), { padding: [60, 75], maxZoom: 7 })
+}
+/** Cluster at every zoom; co-located records remain selectable in a shared list. */
+function drawMarkers() {
+  if (!map || !markers) return
+  markers.clearLayers()
+  const groups = new Map()
+  for (const point of entries.value.points) {
+    const projected = map.project([point.latitude, point.longitude])
+    const key = `${Math.floor(projected.x / 44)}:${Math.floor(projected.y / 44)}`
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(point)
+  }
+  for (const group of groups.values()) {
+    const first = group[0]; const clustered = group.length > 1
+    const lat = group.reduce((sum, point) => sum + point.latitude, 0) / group.length
+    const lng = group.reduce((sum, point) => sum + point.longitude, 0) / group.length
+    const fundingOnly = group.every(point => point.category === 'funding')
+    const selected = group.some(point => point.recordId === props.selectedId)
+    const size = clustered ? 36 : first.appearance.custom ? 34 : 24
+    const html = clustered ? `<span class="vansor-map-pin cluster-pin ${fundingOnly ? 'funding-cluster' : ''} ${selected ? 'selected-pin' : ''}">${group.length}</span>` : markerBadgeHtml(first.appearance, selected)
+    const icon = L.divIcon({ className: 'vansor-pin-container', html, iconSize: [size, size], iconAnchor: [size / 2, size / 2] })
+    const fundingCount = group.filter(point => point.category === 'funding').length
+    const label = clustered ? `${group.length} locations: ${group.length - fundingCount} stakeholder locations, ${fundingCount} funding opportunities. Show records.`
+      : `${first.record.name} · ${first.location} · ${first.meaning}`
+    const marker = L.marker([lat, lng], { icon, title: label, keyboard: true, alt: label })
+    const tooltip = document.createElement('span'); tooltip.textContent = label
+    marker.bindTooltip(tooltip, { direction: 'top', offset: [0, -12], className: 'vansor-tooltip' })
+    marker.on('click', () => {
+      if (clustered) {
+        clusterIds.value = [...new Set(group.map(point => point.recordId))]; showResults.value = true
+        // The list resolves exact co-location; it never relies on endless zooming.
+        if (map.getZoom() < 7) map.setView([lat, lng], Math.min(map.getZoom() + 1, 7))
+      } else select(first.recordId)
+    })
+    marker.addTo(markers)
+  }
+}
+onMounted(() => {
+  map = L.map(surface.value, { zoomControl: false, attributionControl: false, minZoom: 1, maxZoom: 9, worldCopyJump: true, zoomSnap: 0.5 }).setView([44, 5], 2.5)
+  L.control.zoom({ position: 'topleft' }).addTo(map)
+  L.control.attribution({ position: 'bottomleft', prefix: false }).addAttribution('Geography: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · Public domain').addTo(map)
+  L.geoJSON(land, { interactive: false, style: { color: '#bdc8cf', weight: 0.7, fillColor: '#dce4e8', fillOpacity: 1 } }).addTo(map)
+  for (let longitude = -180; longitude <= 180; longitude += 30) L.polyline([[-80, longitude], [80, longitude]], { interactive: false, color: '#bfd2d7', weight: 0.5, opacity: 0.4 }).addTo(map)
+  for (let latitude = -60; latitude <= 60; latitude += 30) L.polyline([[latitude, -180], [latitude, 180]], { interactive: false, color: '#bfd2d7', weight: 0.5, opacity: 0.4 }).addTo(map)
+  markers = L.layerGroup().addTo(map)
+  map.on('moveend zoomend', sendBounds)
+  resizeObserver = new ResizeObserver(() => map?.invalidateSize())
+  resizeObserver.observe(surface.value)
+  if (props.targetBounds) map.fitBounds([[props.targetBounds.south, props.targetBounds.west], [props.targetBounds.north, props.targetBounds.east]], { padding: [20, 20] })
+  drawMarkers(); sendBounds()
+})
+watch(() => [props.entities, props.fundingRecords, props.records], () => {
+  const available = new Set(entries.value.rows.map(row => row.record.id))
+  clusterIds.value = clusterIds.value.filter(id => available.has(id))
+  drawMarkers()
+}, { deep: true })
+watch(() => props.filters, () => { clusterIds.value = []; drawMarkers() }, { deep: true })
+watch(() => props.selectedId, id => { if (id) closeSecondaryPanels(); drawMarkers() })
+watch(() => props.targetBounds, bounds => { if (map && bounds) map.fitBounds([[bounds.south, bounds.west], [bounds.north, bounds.east]], { padding: [20, 20] }) })
+onBeforeUnmount(() => { resizeObserver?.disconnect(); map?.remove() })
+</script>
+
+<template>
+  <section class="map-page" aria-label="Workspace map">
+    <header class="map-page-heading">
+      <div><h2>Your workspace on the map</h2><p>Choose what to show, then open a marker for its details, dates and documents.</p></div>
+      <div class="button-row wrap">
+        <NcActions force-menu force-name menu-name="Map options" aria-label="Map options" variant="tertiary" size="small">
+          <template #icon><Icon name="layers" :size="18" /></template>
+          <NcActionButton close-after-click v-if="canEdit" @click="emit('import')">Import CSV</NcActionButton>
+          <NcActionButton close-after-click v-if="canEdit" @click="emit('save-view')">Save current view</NcActionButton>
+          <NcActionButton close-after-click v-for="item in savedViews" :key="item.id" @click="emit('apply-view', item)">{{ item.name }}</NcActionButton>
+          <NcActionButton close-after-click v-if="!canEdit && !savedViews.length" disabled>No saved views</NcActionButton>
+        </NcActions>
+        <NcActions v-if="canEdit" force-menu force-name menu-name="Add to map" aria-label="Add to map" variant="primary">
+          <template #icon><Icon name="plus" :size="18" /></template>
+          <NcActionButton close-after-click @click="emit('create', 'organization')">Organisation</NcActionButton>
+          <NcActionButton close-after-click @click="emit('create', 'person')">Person</NcActionButton>
+          <NcActionButton close-after-click @click="emit('create', 'funding')">Funding opportunity</NcActionButton>
+        </NcActions>
+      </div>
+    </header>
+    <div class="map-layer-bar" aria-label="Map categories">
+      <span>Show on map</span>
+      <label v-for="layer in MAP_LAYERS" :key="layer.id" :class="{ active: layers.includes(layer.id) }"><input type="checkbox" :checked="layers.includes(layer.id)" @change="toggleLayer(layer.id, $event.target.checked)" /><Icon :name="layer.icon" :size="18" /><strong>{{ layer.label }}</strong><small>{{ layer.id === 'funding' ? fundingRecords.length : entities.length }}</small></label>
+      <NcButton variant="tertiary" size="small" :aria-expanded="showFilters" aria-controls="map-filter-panel" @click="showFilters = !showFilters"><template #icon><Icon name="filter" :size="17" /></template>Filters{{ filterCount ? ` (${filterCount})` : '' }}</NcButton>
+      <NcButton variant="tertiary" size="small" :pressed="showResults" @click="showResults = !showResults">Browse records</NcButton>
+    </div>
+    <div v-if="filterCount" class="map-active-summary" role="status">
+      <span>{{ filterCount }} active {{ filterCount === 1 ? 'filter' : 'filters' }}<template v-if="filters.role"> · {{ filters.role }}</template><template v-if="dateRange.active"> · {{ dateRange.error ? 'Check deadline period' : dateRange.label }}</template></span>
+      <NcButton size="small" variant="tertiary" @click="showFilters = true">Review filters</NcButton><NcButton size="small" variant="tertiary" @click="clearFilters">Clear filters</NcButton>
+    </div>
+    <div class="map-tools">
+      <div class="map-location-summary">
+        <strong>{{ entries.mappedCount }} mapped records</strong>
+        <span>{{ entries.points.length }} {{ entries.points.length === 1 ? 'location' : 'locations' }}</span>
+        <button v-if="entries.unlocated.length" class="text-button" @click="clusterIds = entries.unlocated.map(row => row.record.id); showResults = true">{{ entries.unlocated.length }} need a location</button>
+      </div>
+      <div class="map-presets" aria-label="Map regions">
+        <label class="sr-only" for="map-region">Map region</label><select id="map-region" aria-label="Map region" @change="preset($event.target.value)"><option value="" disabled selected>Jump to region</option><option value="world">World</option><option value="europe">Europe</option><option value="nordic">Nordic</option></select>
+        <NcButton size="small" variant="tertiary" aria-label="Fit all matching locations" @click="fitAll"><template #icon><Icon name="target" :size="18" /></template>Fit markers</NcButton>
+      </div>
+    </div>
+    <div class="map-explorer" :class="{ 'with-results': showResults }">
+    <div class="map-workspace">
+      <div ref="surface" class="map-surface" aria-label="Interactive map. Use the zoom buttons or drag to pan." />
+      <aside v-if="showFilters" id="map-filter-panel" class="map-filters" aria-label="Map filters">
+        <div class="map-filter-heading"><span><Icon name="filter" :size="17" /> Filter map</span><NcButton variant="tertiary" size="small" aria-label="Close map filters" @click="showFilters = false"><template #icon><Icon name="close" :size="17" /></template></NcButton></div>
+        <div v-if="showFilters" class="map-filter-fields">
+          <label v-if="layers.includes('stakeholders')"><span>Stakeholder type</span><select :value="filters.entityKind || 'all'" @change="setFilter('entityKind', $event.target.value)"><option value="all">Organisations & people</option><option value="organization">Organisations</option><option value="person">People with locations</option></select></label>
+          <label v-if="layers.includes('stakeholders')"><span>Stakeholder relationship</span><select :value="filters.role" @change="setFilter('role', $event.target.value)"><option value="">All relationships</option><option v-for="role in roles || DEFAULT_ROLES" :key="role">{{ role }}</option></select></label>
+          <label v-if="tags.length || filters.tag"><span>Tag</span><select :value="filters.tag || ''" @change="setFilter('tag', $event.target.value)"><option value="">All tags</option><option v-for="tag in tags" :key="tag">{{ tag }}</option></select></label>
+          <label><span>Country</span><select :value="filters.country || ''" @change="setFilter('country', $event.target.value)"><option value="">All countries</option><option v-for="country in countries" :key="country">{{ country }}</option></select></label>
+          <label v-if="layers.includes('funding')"><span>Funding stage</span><select :value="filters.fundingStage || ''" @change="setFilter('fundingStage', $event.target.value)"><option value="">All stages</option><option v-for="stage in ['researching','eligible','preparing','submitted','awarded','rejected','withdrawn','closed']" :key="stage" :value="stage">{{ stage.charAt(0).toUpperCase() + stage.slice(1) }}</option></select></label>
+          <DeadlineFilters :model-value="filters" :records="records" help="Matches stakeholder work dates and funding application, decision and reporting dates. Estimates retain their recorded certainty." @update:model-value="emit('filter', $event)" />
+          <details class="map-advanced"><summary>More filters{{ advancedCount ? ` (${advancedCount} active)` : '' }}</summary>
+            <div class="filter-pair"><label><span>Importance</span><select :value="filters.priority" @change="setFilter('priority', $event.target.value)"><option value="">Any</option><option value="critical">Critical</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select></label><label><span>Owner</span><select :value="filters.ownerId" @change="setFilter('ownerId', $event.target.value)"><option value="">Everyone</option><option v-for="member in members" :key="member.userId" :value="member.userId">{{ member.displayName }}</option></select></label></div>
+            <label v-if="layers.includes('funding') && fundingTypes.length"><span>Funding instrument</span><select :value="filters.fundingType || ''" @change="setFilter('fundingType', $event.target.value)"><option value="">All instruments</option><option v-for="type in fundingTypes" :key="type">{{ type }}</option></select></label>
+            <label class="checkbox-label"><input type="checkbox" :checked="filters.withinMap" @change="setFilter('withinMap', $event.target.checked)" />Only the visible map area</label>
+            <div v-if="inheritedFilters.length" class="map-inherited-filters"><span>From your saved or directory view</span><NcButton v-for="item in inheritedFilters" :key="item.key" size="small" variant="tertiary" :aria-label="`Remove ${item.label}`" @click="setFilter(item.key, '')"><template #icon><Icon name="close" :size="14" /></template>{{ item.label }}</NcButton></div>
+          </details>
+          <div class="map-filter-footer"><span>{{ entries.rows.length }} matching records</span><button v-if="filterCount" class="text-button" @click="clearFilters">Clear filters</button></div>
+        </div>
+      </aside>
+
+      <div v-if="!entries.rows.length" class="map-empty"><Icon name="globe" :size="32" /><h3>{{ !layers.length ? 'Choose a map category' : dateRange.error ? 'Choose a deadline period' : 'No matching records' }}</h3><p>{{ !layers.length ? 'Select Stakeholders, Funding or both above.' : dateRange.error || (dateRange.active ? 'No linked dates match this period.' : 'Clear a filter or add a record to get started.') }}</p><NcButton v-if="filterCount" variant="secondary" @click="clearFilters">Clear filters</NcButton><NcButton v-else-if="canEdit && layers.length" variant="primary" @click="emit('create', layers.length === 1 && layers[0] === 'funding' ? 'funding' : 'organization')">{{ layers.length === 1 && layers[0] === 'funding' ? 'Add funding' : 'Add organisation' }}</NcButton></div>
+    </div>
+    <MapResults v-if="showResults" :rows="resultRows" :selected-id="selectedId" :cluster="Boolean(clusterIds.length)" @select="select" @clear-cluster="clusterIds = []" @close="showResults = false; clusterIds = []" />
+    </div>
+      <details class="map-legend"><summary>Map legend</summary><p v-if="layers.includes('funding')" class="map-legend-note">Purple investment symbols are funding opportunities. A location can be a funder office or a reference area; it does not establish eligibility.</p><p v-if="hasCustomColors || customSymbols.length" class="map-legend-note">Custom symbols and colours are chosen on each stakeholder or location. Numbered circles group nearby locations.</p><div v-if="layers.includes('stakeholders') && customSymbols.length" class="map-symbol-legend"><span v-for="symbol in customSymbols" :key="symbol.iconId"><i v-html="markerIconSvg(symbol.iconId)"></i>{{ symbol.iconLabel }}</span></div><p v-if="layers.includes('stakeholders') && (hasCustomColors || customSymbols.length)" class="map-legend-subheading">Automatic relationship colours</p><div v-if="layers.includes('stakeholders')"><button v-for="role in legend" :key="role" :class="{ active: filters.role === role }" :aria-pressed="filters.role === role" @click="setFilter('role', filters.role === role ? '' : role)"><i :style="{ background: roleColor(role) }"></i>{{ role }}</button></div></details>
+  </section>
+</template>

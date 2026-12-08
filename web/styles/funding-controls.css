@@ -1,0 +1,31 @@
+/* Keep the first funding choice to place and time; extra criteria are optional. */
+.vansor-root {
+  .funding-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 16px; }
+  .funding-page-heading > div:first-child { min-width: 0; }
+  .funding-page-heading h2 { font-size: 22px; }
+  .funding-page-heading p { color: var(--muted); margin-top: 4px; font-size: 15px; }
+  .funding-page-heading .button-row { flex-shrink: 0; }
+  .funding-control-panel { padding: 14px 24px 12px; border-bottom: 1px solid var(--line); }
+  .funding-primary-filters, .funding-advanced-filters { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px 12px; }
+  .funding-control-panel label { min-width: 0; flex: 0 1 190px; }
+  .funding-control-panel label > span { display: block; font-size: 14px; margin-bottom: 4px; }
+  .funding-control-panel select, .funding-control-panel input[type=date] { font-size: 14px; height: 38px; width: 100%; max-width: 100%; padding: 6px 28px 6px 10px; }
+  .funding-primary-filters > .button-vue { margin-bottom: 2px; }
+  .funding-advanced-filters { margin-top: 12px; padding: 14px; background: var(--canvas); border: 1px solid var(--line); border-radius: var(--border-radius-large); }
+  .funding-advanced-filters label { flex: 1 1 160px; }
+  .funding-control-panel .funding-completed-toggle { display: flex; align-items: center; gap: 8px; min-height: 38px; font-size: 14px; }
+  .funding-active-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .funding-active-filters .funding-filter-chip { background: var(--teal-wash); color: var(--color-primary-element-light-text, var(--ink)); max-width: 100%; }
+  .funding-filter-chip .button-vue__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .funding-result-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 24px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .funding-result-summary strong { color: var(--ink); font-weight: 600; }
+  .funding-summary-separator { padding-inline: 8px; }
+  .funding-phase-hint { width: 100%; font-size: 13px; }
+}
+@media (max-width: 768px) {
+  .vansor-root .funding-page-heading { padding: 16px; flex-wrap: wrap; }
+  .vansor-root .funding-control-panel { padding: 12px 16px; }
+  .vansor-root .funding-control-panel label { flex: 1 1 135px; }
+  .vansor-root .funding-advanced-filters { padding: 12px; }
+  .vansor-root .funding-result-summary { padding-inline: 16px; }
+}

@@ -1,0 +1,2 @@
+source_id,authority,official_url,country_or_scope,instrument,themes,coverage_notes,authorized_cadence,last_attempt_at,last_success_at,status,last_content_hash,linked_funding_ids,next_check_at,changed_items,unresolved_issue
+EXAMPLE-REMOVE-SOURCE-01,,,,,,REMOVE illustrative row; record only the actually searched scope,not_configured,,,not_checked,,,,,No actual source or recurring runner is configured

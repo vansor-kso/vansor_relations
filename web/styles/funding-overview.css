@@ -1,0 +1,64 @@
+.vansor-root .funding-overview { width: 100%; min-width: 0; box-sizing: border-box; padding: 24px; container-type: inline-size; }
+.vansor-root .funding-dashboard-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: 8px 0 20px; }
+.vansor-root .funding-dashboard-heading h2 { font-size: 22px; margin: 0 0 5px; }
+.vansor-root .funding-dashboard-heading p { color: var(--muted); font-size: 15px; max-width: 650px; }
+.vansor-root .funding-dashboard-heading > div:first-child { flex: 1 1 320px; min-width: 0; }
+.vansor-root .funding-dashboard-heading .button-row { flex-shrink: 0; }
+.vansor-root .funding-dashboard-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.vansor-root .funding-dashboard-stats button { display: flex; flex-direction: column; gap: 10px; text-align: left; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 18px; color: var(--ink); }
+.vansor-root .funding-dashboard-stats button:hover { border-color: var(--teal); background: var(--teal-wash); }
+.vansor-root .funding-dashboard-stats button > span { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.vansor-root .funding-dashboard-stats strong { font-size: 30px; line-height: 1.1; }
+.vansor-root .funding-dashboard-stats small { color: var(--muted); line-height: 1.5; }
+.vansor-root .funding-dashboard-panel { border: 1px solid var(--line); border-radius: 12px; min-width: 0; background: var(--paper); margin-bottom: 20px; overflow: hidden; }
+.vansor-root .funding-dashboard-panel > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px; padding: 18px; }
+.vansor-root .funding-dashboard-panel h3 { font-size: 17px; margin: 0 0 5px; }
+.vansor-root .funding-dashboard-panel header p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.vansor-root .funding-dashboard-panel header select { width: auto; min-width: 150px; max-width: 100%; }
+.vansor-root .funding-dashboard-panel > .funding-money-summary { padding: 0 18px 18px; }
+.vansor-root .funding-overview .funding-money-grid { padding: 0; }
+.vansor-root .funding-overview .funding-money-grid > div { padding: 12px 14px; }
+.vansor-root .funding-overview .funding-money-grid dt,
+.vansor-root .funding-overview .funding-money-grid dd { float: none; clear: none; width: auto; min-width: 0; max-width: 100%; margin: 0; padding: 0; text-align: start; white-space: normal; }
+.vansor-root .funding-overview .funding-money-grid dt { margin-bottom: 6px; }
+.vansor-root .funding-dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.vansor-root .funding-dashboard-grid .funding-dashboard-panel { display: flex; flex-direction: column; margin-bottom: 0; }
+.vansor-root .funding-dashboard-panel footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-top: 1px solid var(--line); margin-top: auto; color: var(--muted); font-size: 13px; }
+.vansor-root .funding-dashboard-date { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 14px; padding: 14px 18px; border-top: 1px solid var(--line); }
+.vansor-root .funding-dashboard-date > span { font-size: 14px; color: var(--teal); }
+.vansor-root .funding-dashboard-date button, .vansor-root .funding-dashboard-record, .vansor-root .funding-opportunity-name { text-align: left; border: 0; background: transparent; padding: 0; height: auto; min-width: 0; max-width: 100%; white-space: normal; font-size: 15px; line-height: 1.5; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.vansor-root .funding-opportunity-name:hover, .vansor-root .funding-dashboard-date button:hover { color: var(--teal); text-decoration: underline; }
+.vansor-root .funding-dashboard-date small { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.vansor-root .funding-dashboard-record { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-top: 1px solid var(--line); font-weight: 400; }
+.vansor-root .funding-dashboard-record span { color: var(--muted); font-size: 13px; }
+.vansor-root .funding-dashboard-empty { padding: 18px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.vansor-root .funding-opportunities { container-type: inline-size; min-width: 0; padding: 18px 24px 24px; }
+.vansor-root .funding-opportunities-table { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+.vansor-root .funding-opportunities table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.vansor-root .funding-opportunities th, .vansor-root .funding-opportunities td { box-sizing: border-box; text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); white-space: normal; overflow-wrap: anywhere; }
+.vansor-root .funding-opportunities td :is(p, span, small, strong, a) { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.vansor-root .funding-opportunities th { font-size: 13px; background: var(--canvas); color: var(--muted); }
+.vansor-root .funding-opportunities th:first-child { width: 31%; }
+.vansor-root .funding-opportunities th:nth-child(2) { width: 30%; }
+.vansor-root .funding-opportunities th:nth-child(3) { width: 20%; }
+.vansor-root .funding-opportunities th:last-child { width: 19%; }
+.vansor-root .funding-opportunities td { font-size: 14px; line-height: 1.55; }
+.vansor-root .funding-opportunities td small { display: block; color: var(--muted); font-size: 13px; margin: 6px 0; }
+.vansor-root .funding-opportunities tr.selected { background: var(--teal-wash); }
+.vansor-root .funding-opportunities tbody tr:last-child td { border-bottom: 0; }
+.vansor-root .funding-opportunity-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.vansor-root .funding-opportunity-actions .button-vue { max-width: 100%; min-height: 34px; height: auto; }
+.vansor-root .funding-opportunity-actions .button-vue__text { white-space: normal; }
+@container (max-width: 800px) { .vansor-root .funding-dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vansor-root .funding-dashboard-grid { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 700px) {
+  .vansor-root .funding-opportunities table, .vansor-root .funding-opportunities tbody { display: block; }
+  .vansor-root .funding-opportunities thead { display: none; }
+  .vansor-root .funding-opportunities tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px; border-bottom: 1px solid var(--line); }
+  .vansor-root .funding-opportunities tr:last-child { border-bottom: 0; }
+  .vansor-root .funding-opportunities td { display: block; border: 0; padding: 0; width: 100%; min-width: 0; }
+  .vansor-root .funding-opportunities td:first-child, .vansor-root .funding-opportunities td:last-child { grid-column: 1 / -1; }
+  .vansor-root .funding-opportunities td:not(:first-child):not(:last-child)::before { content: attr(data-label); display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .vansor-root .funding-opportunity-actions { flex-direction: row; flex-wrap: wrap; }
+}
+@container (max-width: 380px) { .vansor-root .funding-opportunities tr { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 768px) { .vansor-root .funding-overview, .vansor-root .funding-opportunities { padding: 16px; } }

@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "ENT-01",
+    "category": "Records & relationships",
+    "feature": "Organisations, people and sites are separate linked records",
+    "detail": "Organisations, people and sites are separate linked records.",
+    "phase": "Pilot",
+    "acceptance": "One organisation with three sites and five staff opens as one account, with correct site/person views."
+  },
+  {
+    "id": "ENT-02",
+    "category": "Records & relationships",
+    "feature": "Multiple simultaneous stakeholder types",
+    "detail": "Multiple simultaneous stakeholder types.",
+    "phase": "Pilot",
+    "acceptance": "Same organisation appears in Partner and Customer filters without duplication."
+  },
+  {
+    "id": "ENT-03",
+    "category": "Records & relationships",
+    "feature": "Configurable role, market, technology and region taxonomies",
+    "detail": "Configurable role, market, technology and region taxonomies.",
+    "phase": "Pilot",
+    "acceptance": "Admin adds a category without editing code or migrating all records."
+  },
+  {
+    "id": "ENT-04",
+    "category": "Records & relationships",
+    "feature": "Owner, team and secondary collaborators",
+    "detail": "Owner, team and secondary collaborators.",
+    "phase": "Pilot",
+    "acceptance": "Handover reassigns active work and preserves the previous owner in history."
+  },
+  {
+    "id": "ENT-05",
+    "category": "Records & relationships",
+    "feature": "Multiple business emails, phones and websites with preferred labels",
+    "detail": "Multiple business emails, phones and websites with preferred labels.",
+    "phase": "Pilot",
+    "acceptance": "Display/export preserves alternatives and a marked preferred method."
+  },
+  {
+    "id": "ENT-06",
+    "category": "Records & relationships",
+    "feature": "Aliases, registration identifiers and source links",
+    "detail": "Aliases, registration identifiers and source links.",
+    "phase": "Pilot",
+    "acceptance": "Search finds an organisation by former name or known identifier."
+  },
+  {
+    "id": "ENT-07",
+    "category": "Records & relationships",
+    "feature": "Person affiliations and employment history",
+    "detail": "Capture validity dates, recorded-at and source from the first import; a job change creates a new dated affiliation.",
+    "phase": "Pilot",
+    "acceptance": "New employment leaves historic activities linked to the former organisation."
+  },
+  {
+    "id": "ENT-08",
+    "category": "Records & relationships",
+    "feature": "Departments, parent/subsidiary and branch hierarchy",
+    "detail": "Departments, parent/subsidiary and branch hierarchy.",
+    "phase": "v1.0",
+    "acceptance": "Group overview distinguishes legal entities and shared offices."
+  },
+  {
+    "id": "ENT-09",
+    "category": "Records & relationships",
+    "feature": "Directed, typed, dated relationships",
+    "detail": "Directed, typed, dated relationships.",
+    "phase": "v1.0",
+    "acceptance": "Supplier-to-customer relation displays correct direction and historical validity."
+  },
+  {
+    "id": "ENT-10",
+    "category": "Records & relationships",
+    "feature": "Restricted investor/shareholder relationships",
+    "detail": "Restricted investor/shareholder relationships.",
+    "phase": "v1.0",
+    "acceptance": "Public account viewers cannot see restricted ownership detail."
+  },
+  {
+    "id": "ENT-11",
+    "category": "Records & relationships",
+    "feature": "Typed custom fields and reusable templates",
+    "detail": "Typed custom fields and reusable templates.",
+    "phase": "Pilot",
+    "acceptance": "Currency/date/choice/URL fields validate and filter consistently."
+  },
+  {
+    "id": "ENT-12",
+    "category": "Records & relationships",
+    "feature": "Draft, active, inactive, archived and merged states",
+    "detail": "Draft, active, inactive, archived and merged states.",
+    "phase": "Pilot",
+    "acceptance": "Archiving hides from normal views but preserves authorised history."
+  },
+  {
+    "id": "MAP-01",
+    "category": "Map & geography",
+    "feature": "Pan, zoom, fit all, fit selection and reset",
+    "detail": "Pan, zoom, fit all, fit selection and reset.",
+    "phase": "Pilot",
+    "acceptance": "Pan, zoom, fit all results, fit selection and reset are usable on mouse, keyboard and touch."
+  },
+  {
+    "id": "MAP-02",
+    "category": "Map & geography",
+    "feature": "Site-aware markers and role-based colours with legend",
+    "detail": "Site-aware markers and role-based colours with legend.",
+    "phase": "Pilot",
+    "acceptance": "One account's three sites appear without tripling unique-account counts."
+  },
+  {
+    "id": "MAP-03",
+    "category": "Map & geography",
+    "feature": "Clustering and overlap handling",
+    "detail": "Clustering and overlap handling.",
+    "phase": "Pilot",
+    "acceptance": "Co-located records remain individually selectable."
+  },
+  {
+    "id": "MAP-04",
+    "category": "Map & geography",
+    "feature": "Map/table filters with explicit entity, site and unlocated counts",
+    "detail": "Both views share the eligible stakeholder set; geographic points are only its mapped subset.",
+    "phase": "Pilot",
+    "acceptance": "Three offices count as one organisation and three sites; unlocated stakeholders remain visible in the list and summary."
+  },
+  {
+    "id": "MAP-05",
+    "category": "Map & geography",
+    "feature": "Lower-right filter/layers/search panel; right inspector",
+    "detail": "Lower-right filter/layers/search panel; right inspector.",
+    "phase": "Pilot",
+    "acceptance": "Selecting a marker does not conceal active controls or selected location."
+  },
+  {
+    "id": "MAP-06",
+    "category": "Map & geography",
+    "feature": "Missing-location queue and manual point editing",
+    "detail": "Missing-location queue and manual point editing.",
+    "phase": "Pilot",
+    "acceptance": "Unknown addresses are listable; moving a pin requires edit authority and updates provenance."
+  },
+  {
+    "id": "MAP-07",
+    "category": "Map & geography",
+    "feature": "Precision and source of geocodes",
+    "detail": "Precision and source of geocodes.",
+    "phase": "Pilot",
+    "acceptance": "City-level coordinates are visibly approximate rather than exact street locations."
+  },
+  {
+    "id": "MAP-08",
+    "category": "Map & geography",
+    "feature": "Bounding-box, radius and region filters",
+    "detail": "Bounding-box, radius and region filters.",
+    "phase": "v1.0",
+    "acceptance": "Distance units and reference centre are explicit; anti-meridian cases are verified."
+  },
+  {
+    "id": "MAP-09",
+    "category": "Map & geography",
+    "feature": "Select visible/selected records and save a segment",
+    "detail": "Select visible/selected records and save a segment.",
+    "phase": "v1.0",
+    "acceptance": "Visible-selection preview includes only authorised viewport records; saving a segment preserves a query rather than copying records."
+  },
+  {
+    "id": "MAP-10",
+    "category": "Map & geography",
+    "feature": "Organisation/site/person display modes",
+    "detail": "Organisation/site/person display modes.",
+    "phase": "v1.0",
+    "acceptance": "Mode explains whether markers represent work sites, people or legal entities."
+  },
+  {
+    "id": "MAP-11",
+    "category": "Map & geography",
+    "feature": "Historical relationship/site view",
+    "detail": "Build historical views only from recorded validity periods and disclose unknown periods; never invent prior locations.",
+    "phase": "v1.0",
+    "acceptance": "Date selection respects known start/end dates and discloses missing history."
+  },
+  {
+    "id": "MAP-12",
+    "category": "Map & geography",
+    "feature": "Optional market-density and relationship overlays",
+    "detail": "Optional market-density and relationship overlays.",
+    "phase": "Later",
+    "acceptance": "Aggregations retain ACL filters and label what is counted."
+  },
+  {
+    "id": "VIEW-01",
+    "category": "Views & usability",
+    "feature": "Search across identity, tags, selected fields and activities",
+    "detail": "Search across identity, tags, selected fields and activities.",
+    "phase": "Pilot",
+    "acceptance": "Search result snippets never reveal restricted records/fields."
+  },
+  {
+    "id": "VIEW-02",
+    "category": "Views & usability",
+    "feature": "Sortable filterable table with configurable columns",
+    "detail": "Sortable filterable table with configurable columns.",
+    "phase": "Pilot",
+    "acceptance": "Saved personal column order returns after sign-in."
+  },
+  {
+    "id": "VIEW-03",
+    "category": "Views & usability",
+    "feature": "Saved personal and team views",
+    "detail": "Saved personal and team views.",
+    "phase": "Pilot",
+    "acceptance": "Shared view reruns in recipient permissions; counts can legitimately differ."
+  },
+  {
+    "id": "VIEW-04",
+    "category": "Views & usability",
+    "feature": "Quick add with minimal fields and progressive detail",
+    "detail": "Quick add with minimal fields and progressive detail.",
+    "phase": "Pilot",
+    "acceptance": "Name/type/owner can be entered quickly; missing optional location does not block saving."
+  },
+  {
+    "id": "VIEW-05",
+    "category": "Views & usability",
+    "feature": "Bulk edit with preview and audit",
+    "detail": "Bulk edit with preview and audit.",
+    "phase": "Pilot",
+    "acceptance": "Twenty selected records update atomically or report per-record failure clearly."
+  },
+  {
+    "id": "VIEW-06",
+    "category": "Views & usability",
+    "feature": "Configurable overview dashboard",
+    "detail": "Configurable overview dashboard.",
+    "phase": "v1.0",
+    "acceptance": "Owner sees due work, inactive relationships, pipeline, renewals and data-quality queues."
+  },
+  {
+    "id": "VIEW-07",
+    "category": "Views & usability",
+    "feature": "Keyboard shortcuts, accessibility and mobile layouts",
+    "detail": "Keyboard shortcuts, accessibility and mobile layouts.",
+    "phase": "v1.0",
+    "acceptance": "All critical workflows are achievable without a pointer and without the map."
+  },
+  {
+    "id": "VIEW-08",
+    "category": "Views & usability",
+    "feature": "Multiple languages, local dates, time zones and currencies",
+    "detail": "Multiple languages, local dates, time zones and currencies.",
+    "phase": "v1.0",
+    "acceptance": "A deadline's instant is preserved across users in different time zones."
+  },
+  {
+    "id": "CRM-01",
+    "category": "Relationship work",
+    "feature": "Complete chronological interaction timeline",
+    "detail": "Complete chronological interaction timeline.",
+    "phase": "Pilot",
+    "acceptance": "A meeting linked to two organisations appears once per relevant account, with one canonical activity ID."
+  },
+  {
+    "id": "CRM-02",
+    "category": "Relationship work",
+    "feature": "Notes with participants, outcome and next step",
+    "detail": "Notes with participants, outcome and next step.",
+    "phase": "Pilot",
+    "acceptance": "Notes are attributed and edited versions are traceable."
+  },
+  {
+    "id": "CRM-03",
+    "category": "Relationship work",
+    "feature": "Tasks, assignees, due dates, reminders and completion",
+    "detail": "Tasks, assignees, due dates, reminders and completion.",
+    "phase": "Pilot",
+    "acceptance": "An overdue follow-up appears on record, overview and assignee queue."
+  },
+  {
+    "id": "CRM-04",
+    "category": "Relationship work",
+    "feature": "Contact cadence and stale-relationship flags",
+    "detail": "Contact cadence and stale-relationship flags.",
+    "phase": "Pilot",
+    "acceptance": "Actual contact updates cadence; editing an address does not."
+  },
+  {
+    "id": "CRM-05",
+    "category": "Relationship work",
+    "feature": "Recurring tasks, task dependencies and handover",
+    "detail": "Recurring tasks, task dependencies and handover.",
+    "phase": "v1.0",
+    "acceptance": "Recurrence creates one next occurrence and avoids duplicate jobs."
+  },
+  {
+    "id": "CRM-06",
+    "category": "Relationship work",
+    "feature": "Nextcloud file/folder links with authorised access",
+    "detail": "Nextcloud file/folder links with authorised access.",
+    "phase": "Pilot",
+    "acceptance": "Linking a private file never grants read access implicitly."
+  },
+  {
+    "id": "CRM-07",
+    "category": "Relationship work",
+    "feature": "Call/email/meeting references and manual message import",
+    "detail": "Call/email/meeting references and manual message import.",
+    "phase": "v1.0",
+    "acceptance": "Imported communication records source and selected visibility."
+  },
+  {
+    "id": "CRM-08",
+    "category": "Relationship work",
+    "feature": "Contact/calendar exchange and optional linking",
+    "detail": "Support selected import/export or links with explicit field authority. General bidirectional sync is a separate adapter milestone.",
+    "phase": "v1.0",
+    "acceptance": "Interoperability preserves source IDs and time zones; unavailable adapters do not block internal workflows or send invitations."
+  },
+  {
+    "id": "CRM-09",
+    "category": "Relationship work",
+    "feature": "Meeting briefs and follow-up templates",
+    "detail": "Meeting briefs and follow-up templates.",
+    "phase": "v1.0",
+    "acceptance": "Brief includes source-linked record facts and clearly marked unresolved items."
+  },
+  {
+    "id": "CRM-10",
+    "category": "Relationship work",
+    "feature": "Mention/assignment notifications and daily digest",
+    "detail": "Mention/assignment notifications and daily digest.",
+    "phase": "v1.0",
+    "acceptance": "Notification is delivered only to someone authorised to see its subject."
+  },
+  {
+    "id": "CRM-11",
+    "category": "Relationship work",
+    "feature": "Events, conferences, visits and introduction provenance",
+    "detail": "Events, conferences, visits and introduction provenance.",
+    "phase": "v1.0",
+    "acceptance": "Event encounter can create a follow-up without duplicating an existing contact."
+  },
+  {
+    "id": "CRM-12",
+    "category": "Relationship work",
+    "feature": "Optional AI-assisted summary/extraction",
+    "detail": "Optional AI-assisted summary/extraction.",
+    "phase": "Later",
+    "acceptance": "User reviews proposed changes; source links remain; provider is administrator-controlled."
+  },
+  {
+    "id": "SALES-01",
+    "category": "Sales & funding",
+    "feature": "Multiple opportunity pipelines",
+    "detail": "Multiple opportunity pipelines.",
+    "phase": "v1.0",
+    "acceptance": "Sales, partnership and funding pipelines have distinct stages and required fields."
+  },
+  {
+    "id": "SALES-02",
+    "category": "Sales & funding",
+    "feature": "Lead qualification without duplicate person/company copies",
+    "detail": "Lead qualification without duplicate person/company copies.",
+    "phase": "v1.0",
+    "acceptance": "Qualifying a lead reuses or links canonical records."
+  },
+  {
+    "id": "SALES-03",
+    "category": "Sales & funding",
+    "feature": "Kanban plus list view and stage history",
+    "detail": "Kanban plus list view and stage history.",
+    "phase": "v1.0",
+    "acceptance": "Stage drag respects permissions and validates required stage fields."
+  },
+  {
+    "id": "SALES-04",
+    "category": "Sales & funding",
+    "feature": "Value, currency, probability, expected close and scenario",
+    "detail": "Value, currency, probability, expected close and scenario.",
+    "phase": "v1.0",
+    "acceptance": "Weighted totals label assumptions and never imply recognised revenue."
+  },
+  {
+    "id": "SALES-05",
+    "category": "Sales & funding",
+    "feature": "Decision makers, technical evaluators, sponsors and procurement contacts",
+    "detail": "Decision makers, technical evaluators, sponsors and procurement contacts.",
+    "phase": "v1.0",
+    "acceptance": "Roles can be scoped to one opportunity rather than asserted globally."
+  },
+  {
+    "id": "SALES-06",
+    "category": "Sales & funding",
+    "feature": "Products, services, capability fit and customer needs",
+    "detail": "Products, services, capability fit and customer needs.",
+    "phase": "v1.0",
+    "acceptance": "Query finds accounts needing document review and workflow automation regardless of current opportunity stage."
+  },
+  {
+    "id": "SALES-07",
+    "category": "Sales & funding",
+    "feature": "Proposal/quote references and version/status",
+    "detail": "Proposal/quote references and version/status.",
+    "phase": "v1.0",
+    "acceptance": "Signed/accepted document is distinguishable from superseded drafts."
+  },
+  {
+    "id": "SALES-08",
+    "category": "Sales & funding",
+    "feature": "Win/loss/no-bid reasons and competitor context",
+    "detail": "Win/loss/no-bid reasons and competitor context.",
+    "phase": "v1.0",
+    "acceptance": "Closing requires a reason appropriate to the stage and does not erase the opportunity."
+  },
+  {
+    "id": "SALES-09",
+    "category": "Sales & funding",
+    "feature": "Tenders and funding calls with checked deadlines",
+    "detail": "Tenders and funding calls with checked deadlines.",
+    "phase": "v1.0",
+    "acceptance": "Due reminders use original deadline zone and source; eligibility remains evidence-backed."
+  },
+  {
+    "id": "SALES-10",
+    "category": "Sales & funding",
+    "feature": "Consortium roles, capabilities, obligations and missing partners",
+    "detail": "Consortium roles, capabilities, obligations and missing partners.",
+    "phase": "v1.0",
+    "acceptance": "Proposed/confirmed partner status is visible and separate from account importance."
+  },
+  {
+    "id": "SALES-11",
+    "category": "Sales & funding",
+    "feature": "Account development plans and relationship coverage",
+    "detail": "Account development plans and relationship coverage.",
+    "phase": "v1.0",
+    "acceptance": "A plan can show no procurement contact without treating missing data as a negative fact."
+  },
+  {
+    "id": "SALES-12",
+    "category": "Sales & funding",
+    "feature": "Forecast snapshots and cohort conversion reports",
+    "detail": "Forecast snapshots and cohort conversion reports.",
+    "phase": "Later",
+    "acceptance": "Historical forecast is reproducible and is not rewritten when today's value changes."
+  },
+  {
+    "id": "OPS-01",
+    "category": "Delivery & contracts",
+    "feature": "Project/pilot milestones, scope, risks and deliverables",
+    "detail": "Project/pilot milestones, scope, risks and deliverables.",
+    "phase": "v1.0",
+    "acceptance": "Won opportunity can link to a project without copying unrelated restricted notes."
+  },
+  {
+    "id": "OPS-02",
+    "category": "Delivery & contracts",
+    "feature": "Agreements, NDAs, MOUs, licences and renewal/notice dates",
+    "detail": "Agreements, NDAs, MOUs, licences and renewal/notice dates.",
+    "phase": "v1.0",
+    "acceptance": "Reminder uses notice deadline, not merely contract expiry."
+  },
+  {
+    "id": "OPS-03",
+    "category": "Delivery & contracts",
+    "feature": "Customer onboarding and acceptance checklists",
+    "detail": "Customer onboarding and acceptance checklists.",
+    "phase": "v1.0",
+    "acceptance": "Completion has owner/date/evidence, with incomplete requirements visible."
+  },
+  {
+    "id": "OPS-04",
+    "category": "Delivery & contracts",
+    "feature": "Service/deployment register linked to sites and contracts",
+    "detail": "Service/deployment register linked to sites and contracts.",
+    "phase": "v1.0",
+    "acceptance": "Customer record answers which service is delivered at which site."
+  },
+  {
+    "id": "OPS-05",
+    "category": "Delivery & contracts",
+    "feature": "Support cases and customer commitments",
+    "detail": "Support cases and customer commitments.",
+    "phase": "v1.0",
+    "acceptance": "Promise or support task has an owner and due date rather than living only in free text."
+  },
+  {
+    "id": "OPS-06",
+    "category": "Delivery & contracts",
+    "feature": "Supplier/partner capability and qualification records",
+    "detail": "Supplier/partner capability and qualification records.",
+    "phase": "v1.0",
+    "acceptance": "Users distinguish claimed capabilities, verified capability and certification expiry."
+  },
+  {
+    "id": "OPS-07",
+    "category": "Delivery & contracts",
+    "feature": "Commercial reference numbers and accounting references",
+    "detail": "Keep quote/invoice IDs, authorised links and dated manual verification. Provider-specific finance integration is optional.",
+    "phase": "v1.0",
+    "acceptance": "Unconnected status is shown as not retrieved or manually verified on a named date, never as an invented live status."
+  },
+  {
+    "id": "OPS-08",
+    "category": "Delivery & contracts",
+    "feature": "Stakeholder feedback and reasoned satisfaction observations",
+    "detail": "Stakeholder feedback and reasoned satisfaction observations.",
+    "phase": "v1.0",
+    "acceptance": "Assessments carry author/date/evidence and do not masquerade as objective facts."
+  },
+  {
+    "id": "DATA-01",
+    "category": "Data & migration",
+    "feature": "CSV and vCard import; spreadsheet import if packaged safely",
+    "detail": "CSV and vCard import; spreadsheet import if packaged safely.",
+    "phase": "Pilot",
+    "acceptance": "Preview maps columns and shows create/update/skip/error counts before mutation."
+  },
+  {
+    "id": "DATA-02",
+    "category": "Data & migration",
+    "feature": "Duplicate detection and reviewed merges",
+    "detail": "Duplicate detection and reviewed merges.",
+    "phase": "Pilot",
+    "acceptance": "Merge moves relationships/history and preserves aliases and redirects."
+  },
+  {
+    "id": "DATA-03",
+    "category": "Data & migration",
+    "feature": "Repeatable imports with external IDs and import history",
+    "detail": "Repeatable imports with external IDs and import history.",
+    "phase": "Pilot",
+    "acceptance": "Reimporting an unchanged batch creates no duplicate entities or activities."
+  },
+  {
+    "id": "DATA-04",
+    "category": "Data & migration",
+    "feature": "Field-by-field conflict resolution and provenance",
+    "detail": "Field-by-field conflict resolution and provenance.",
+    "phase": "Pilot",
+    "acceptance": "A newer manual correction is not silently replaced by an old import."
+  },
+  {
+    "id": "DATA-05",
+    "category": "Data & migration",
+    "feature": "CSV/JSON export, with separate map GeoJSON export",
+    "detail": "CSV/JSON export, with separate map GeoJSON export.",
+    "phase": "Pilot",
+    "acceptance": "Export includes stable IDs, relationships and schema metadata within granted permissions."
+  },
+  {
+    "id": "DATA-06",
+    "category": "Data & migration",
+    "feature": "Tested versioned application export and recovery workflow",
+    "detail": "Include IDs, relationships, schema, provenance and access mappings; document separately the Nextcloud files/instance backup.",
+    "phase": "Pilot",
+    "acceptance": "Restore a representative workspace, reconcile links and restrict absent principals until explicitly remapped."
+  },
+  {
+    "id": "DATA-07",
+    "category": "Data & migration",
+    "feature": "Quality queue for duplicates, missing owners and stale verification",
+    "detail": "Quality queue for duplicates, missing owners and stale verification.",
+    "phase": "Pilot",
+    "acceptance": "Owner can correct an issue and see it leave the queue."
+  },
+  {
+    "id": "DATA-08",
+    "category": "Data & migration",
+    "feature": "Soft delete, retention, recovery and legal hold",
+    "detail": "Soft delete, retention, recovery and legal hold.",
+    "phase": "v1.0",
+    "acceptance": "Deletion covers derived indexes and sync targets according to policy, with exceptions visible."
+  },
+  {
+    "id": "DATA-09",
+    "category": "Data & migration",
+    "feature": "Reviewed source-linked business evidence",
+    "detail": "Core supports manual evidence, source URLs and verification dates. Automated company-registry connectors are optional later adapters.",
+    "phase": "v1.0",
+    "acceptance": "Record an external assertion, source/date and review outcome without requiring a third-party account or overwriting confirmed values."
+  },
+  {
+    "id": "DATA-10",
+    "category": "Data & migration",
+    "feature": "API with scoped access and webhooks",
+    "detail": "API with scoped access and webhooks.",
+    "phase": "v1.0",
+    "acceptance": "Retries are idempotent and API/export cannot bypass record or field access."
+  },
+  {
+    "id": "SEC-01",
+    "category": "Access & governance",
+    "feature": "Nextcloud identity plus application roles",
+    "detail": "Nextcloud identity plus application roles.",
+    "phase": "Pilot",
+    "acceptance": "Users without app access cannot query its routes, exports, counts or search provider."
+  },
+  {
+    "id": "SEC-02",
+    "category": "Access & governance",
+    "feature": "Record/team access and restricted fields/notes",
+    "detail": "Record/team access and restricted fields/notes.",
+    "phase": "Pilot",
+    "acceptance": "An authorised account viewer sees only allowed data in every representation."
+  },
+  {
+    "id": "SEC-03",
+    "category": "Access & governance",
+    "feature": "Audit of edits, grants, imports, merges and exports",
+    "detail": "Audit of edits, grants, imports, merges and exports.",
+    "phase": "Pilot",
+    "acceptance": "Actors, timestamps and affected IDs can be inspected with limited sensitive content."
+  },
+  {
+    "id": "SEC-04",
+    "category": "Access & governance",
+    "feature": "Concurrent edit detection",
+    "detail": "Concurrent edit detection.",
+    "phase": "Pilot",
+    "acceptance": "Conflicting saves prompt a merge/review instead of silently losing a colleague's work."
+  },
+  {
+    "id": "SEC-05",
+    "category": "Access & governance",
+    "feature": "Contact preferences, retention and subject export/correction flow",
+    "detail": "Contact preferences, retention and subject export/correction flow.",
+    "phase": "Pilot",
+    "acceptance": "Suppressed contact stays suppressed through deduplication/import/sync."
+  },
+  {
+    "id": "SEC-06",
+    "category": "Access & governance",
+    "feature": "External-data controls and no implicit public sharing",
+    "detail": "External-data controls and no implicit public sharing.",
+    "phase": "Pilot",
+    "acceptance": "Third-party geocoding/enrichment/AI is visible and configurable by administrator."
+  },
+  {
+    "id": "SEC-07",
+    "category": "Access & governance",
+    "feature": "Optional external collaborator / guest workflow",
+    "detail": "Use a specifically tested invitation or guest mechanism with narrow grants, expiry and revocation.",
+    "phase": "Later",
+    "acceptance": "External access is restricted to the intentionally shared subset; core users remain authenticated Nextcloud users."
+  },
+  {
+    "id": "SEC-08",
+    "category": "Access & governance",
+    "feature": "Stewardship and user offboarding workflow",
+    "detail": "Stewardship and user offboarding workflow.",
+    "phase": "v1.0",
+    "acceptance": "Deactivated owner's tasks/records are queued for reassignment without erasing authorship."
+  },
+  {
+    "id": "PROD-01",
+    "category": "Product & operations",
+    "feature": "Browser install/setup/upgrade through normal Nextcloud distribution",
+    "detail": "Browser install/setup/upgrade through normal Nextcloud distribution.",
+    "phase": "Pilot",
+    "acceptance": "Clean supported instance reaches usable map and first record without app-specific terminal steps."
+  },
+  {
+    "id": "PROD-02",
+    "category": "Product & operations",
+    "feature": "Useful empty states and example-data mode",
+    "detail": "Useful empty states and example-data mode.",
+    "phase": "Pilot",
+    "acceptance": "Demo data is unmistakably fictional and removable in one action."
+  },
+  {
+    "id": "PROD-03",
+    "category": "Product & operations",
+    "feature": "All core workflows operate without optional apps or external accounts",
+    "detail": "Internal records, map overview, tasks, interactions, opportunities, contracts, reminders, reports and imports remain available.",
+    "phase": "Pilot",
+    "acceptance": "At each milestone test delivered workflows with optional apps/services disabled; repeat the full end-to-end core suite at v1.0."
+  },
+  {
+    "id": "PROD-04",
+    "category": "Product & operations",
+    "feature": "Health/status UI for failed jobs and integrations",
+    "detail": "Health/status UI for failed jobs and integrations.",
+    "phase": "Pilot",
+    "acceptance": "Admin can retry an authorised operation and download safe diagnostics through UI."
+  },
+  {
+    "id": "PROD-05",
+    "category": "Product & operations",
+    "feature": "Upgrade/migration compatibility and rollback/recovery documentation",
+    "detail": "Upgrade/migration compatibility and rollback/recovery documentation.",
+    "phase": "Pilot",
+    "acceptance": "Upgrade test preserves representative records, ACLs and linked documents."
+  },
+  {
+    "id": "PROD-06",
+    "category": "Product & operations",
+    "feature": "Configurable workspace and installation templates",
+    "detail": "Configurable workspace and installation templates.",
+    "phase": "Pilot",
+    "acceptance": "A new installation contains no organisation-specific records and allows categories to be configured."
+  },
+  {
+    "id": "PROD-07",
+    "category": "Product & operations",
+    "feature": "UI-based settings, import mapping and maintenance actions",
+    "detail": "UI-based settings, import mapping and maintenance actions.",
+    "phase": "v1.0",
+    "acceptance": "Ordinary administrators can configure supported features without editing server files."
+  },
+  {
+    "id": "PROD-08",
+    "category": "Product & operations",
+    "feature": "Maintainer documentation and support lifecycle",
+    "detail": "Maintainer documentation and support lifecycle.",
+    "phase": "Pilot",
+    "acceptance": "Release has changelog, known limits, security contact and supported versions."
+  },
+  {
+    "id": "ENT-13",
+    "category": "Records & relationships",
+    "feature": "Separate importance, influence and confidence",
+    "detail": "Use individually defined fields and optional written rationale. Importance describes strategic value; influence is tied to a decision; confidence describes evidence quality.",
+    "phase": "v1.0",
+    "acceptance": "Changing importance does not change sales probability or confidence; each scale has a visible definition."
+  },
+  {
+    "id": "ENT-14",
+    "category": "Records & relationships",
+    "feature": "Canonical identities across imports and integrations",
+    "detail": "Maintain internal UUIDs, external IDs scoped to their source, aliases and merge redirects. Never use email or organisation name as the sole permanent identifier.",
+    "phase": "Pilot",
+    "acceptance": "A renamed organisation and changed email retain the original UUID and linked history."
+  },
+  {
+    "id": "ENT-15",
+    "category": "Records & relationships",
+    "feature": "Relationship evidence and expiry",
+    "detail": "Attach source, verification date and effective dates to important ownership, supplier and partnership assertions. Show unverified, superseded or disputed facts explicitly.",
+    "phase": "v1.0",
+    "acceptance": "An expired evidence item appears in review and does not silently erase the relationship."
+  },
+  {
+    "id": "ENT-16",
+    "category": "Records & relationships",
+    "feature": "Customer versus buyer versus end user",
+    "detail": "Model contracting party, paying party, operating end user and relevant site separately on opportunities and delivery records.",
+    "phase": "v1.0",
+    "acceptance": "An integrator purchase for a government end user is represented without making both organisations the same customer account."
+  },
+  {
+    "id": "MAP-13",
+    "category": "Map & geography",
+    "feature": "Region coverage separate from point location",
+    "detail": "Store served territories and areas of interest independently of registered-office and operating-site coordinates.",
+    "phase": "v1.0",
+    "acceptance": "A supplier serving a separate region can be found through territory filters without moving its headquarters pin."
+  },
+  {
+    "id": "MAP-14",
+    "category": "Map & geography",
+    "feature": "Map service outage fallback",
+    "detail": "Records, tables, search and manual coordinates remain usable when tiles or geocoding are unavailable. Explain the specific map service failure and offer retry.",
+    "phase": "Pilot",
+    "acceptance": "Blocking the map provider leaves the record list usable and does not lose a partially edited account."
+  },
+  {
+    "id": "MAP-15",
+    "category": "Map & geography",
+    "feature": "Clear distinction between address location and tracking",
+    "detail": "Label points as stored office/site/approximate business locations with an update date. No implicit live-person tracking or inference of present whereabouts.",
+    "phase": "Pilot",
+    "acceptance": "Record drawer identifies location type, precision and verification date for every displayed marker."
+  },
+  {
+    "id": "VIEW-09",
+    "category": "Views & usability",
+    "feature": "Stable deep links and restorable view state",
+    "detail": "Support links to records and saved views; retain selection, zoom, filters and list position during normal navigation. Shared links re-evaluate permissions.",
+    "phase": "Pilot",
+    "acceptance": "Back navigation returns to the previous filtered map and an unauthorised recipient learns no private record title."
+  },
+  {
+    "id": "VIEW-10",
+    "category": "Views & usability",
+    "feature": "Recoverable drafts and unsaved change protection",
+    "detail": "Drafts are in-memory by default. Optional persistent drafts are user-scoped, time-limited and cleared on logout/account switch.",
+    "phase": "v1.0",
+    "acceptance": "A failed save preserves work safely; account switching never reveals another user's draft."
+  },
+  {
+    "id": "VIEW-11",
+    "category": "Views & usability",
+    "feature": "Meeting and travel view by local time",
+    "detail": "Show business hours and preferred contact time zone when supplied, with original calendar event time zones preserved.",
+    "phase": "v1.1",
+    "acceptance": "A winter/summer time change does not shift a scheduled meeting to the wrong instant."
+  },
+  {
+    "id": "CRM-13",
+    "category": "Relationship work",
+    "feature": "Channel-specific contact suppression",
+    "detail": "Represent do-not-contact and preferences by channel and purpose, preserve origin/date, and apply them to imports, merges, saved views and future outreach integrations.",
+    "phase": "Pilot",
+    "acceptance": "Merging an unrestricted duplicate into a suppressed contact never removes the suppression."
+  },
+  {
+    "id": "CRM-14",
+    "category": "Relationship work",
+    "feature": "Commitments register",
+    "detail": "Extract explicitly entered promises, requested deliverables and decisions from an interaction into linked owned work items; preserve the source interaction.",
+    "phase": "v1.0",
+    "acceptance": "A promised technical note appears as a due task with source and responsible colleague."
+  },
+  {
+    "id": "CRM-15",
+    "category": "Relationship work",
+    "feature": "Correct activity attribution across many parties",
+    "detail": "Link one canonical meeting or email reference to its participants and relevant organisations, opportunities and projects, with controlled propagation of visibility.",
+    "phase": "v1.0",
+    "acceptance": "A multi-party meeting does not become multiple independently editable copies or leak one party’s restricted note."
+  },
+  {
+    "id": "CRM-16",
+    "category": "Relationship work",
+    "feature": "Opt-in relationship watch notifications",
+    "detail": "Allow following selected records and choosing material changes, assignments or due work; apply digest frequency and recipient permissions.",
+    "phase": "v1.1",
+    "acceptance": "Address edits can be muted while contract deadlines still notify an authorised responsible owner."
+  },
+  {
+    "id": "SALES-13",
+    "category": "Sales & funding",
+    "feature": "Procurement framework and eligibility register",
+    "detail": "Track relevant frameworks, qualification dates, buyer/vendor identifiers, renewal evidence and specific opportunities that depend on them.",
+    "phase": "v1.0",
+    "acceptance": "An opportunity shows missing or expired framework qualification as a sourced open issue."
+  },
+  {
+    "id": "SALES-14",
+    "category": "Sales & funding",
+    "feature": "Funding economics and obligations",
+    "detail": "Track grant request, eligible costs, co-funding, partner allocations and reporting obligations separately from commercial sales value; retain call-specific evidence.",
+    "phase": "v1.0",
+    "acceptance": "Grant contribution and total consortium budget appear as separate labelled values and are not double-counted as sales revenue."
+  },
+  {
+    "id": "SALES-15",
+    "category": "Sales & funding",
+    "feature": "Bid decision and approval history",
+    "detail": "Record go/no-go, bid owner, required internal reviewers, approval date and rationale. Approval is an app workflow, not an assumed customer commitment.",
+    "phase": "v1.0",
+    "acceptance": "A declined bid preserves its reasons and cannot appear as a submitted proposal."
+  },
+  {
+    "id": "SALES-16",
+    "category": "Sales & funding",
+    "feature": "Multiple offers and commercial scenarios",
+    "detail": "Associate alternative scopes and prices with one opportunity; select a current forecast scenario while retaining alternatives and document versions.",
+    "phase": "v1.1",
+    "acceptance": "Alternative offers do not all contribute to the pipeline total unless explicitly modelled as separate deals."
+  },
+  {
+    "id": "OPS-09",
+    "category": "Delivery & contracts",
+    "feature": "IP, data rights and publication obligations",
+    "detail": "Record agreement summaries for background/foreground IP, permitted data use, redistribution, publication review and expiry; link the controlling document.",
+    "phase": "v1.0",
+    "acceptance": "A partner record exposes a relevant data-use restriction to authorised users and links to the agreement version."
+  },
+  {
+    "id": "OPS-10",
+    "category": "Delivery & contracts",
+    "feature": "Notice periods and obligations beyond expiry",
+    "detail": "Represent notice deadlines, deliverable dates, price reviews and reporting dates as distinct contract obligations with named owners.",
+    "phase": "v1.0",
+    "acceptance": "A termination notice due 90 days before expiry has its own reminder and completion evidence."
+  },
+  {
+    "id": "OPS-11",
+    "category": "Delivery & contracts",
+    "feature": "Escalation contacts and continuity",
+    "detail": "Store role-based escalation contacts for business, technical and operational issues, including deputy and validity dates.",
+    "phase": "v1.0",
+    "acceptance": "An inactive primary contact triggers a visible missing-contact item while the deputy remains available."
+  },
+  {
+    "id": "DATA-11",
+    "category": "Data & migration",
+    "feature": "Staged relationship imports",
+    "detail": "Resolve organisations and people before importing affiliations, sites and activities; retain unresolved references in an actionable reconciliation queue.",
+    "phase": "Pilot",
+    "acceptance": "An activity referring to a missing organisation is flagged and can be linked later without being discarded."
+  },
+  {
+    "id": "DATA-12",
+    "category": "Data & migration",
+    "feature": "Safe import rollback",
+    "detail": "Track each batch’s created and updated IDs, before-values and subsequent changes. Preview a rollback and do not overwrite later manual edits blindly.",
+    "phase": "v1.0",
+    "acceptance": "Undoing a batch removes only reversible batch effects and presents conflicts for steward review."
+  },
+  {
+    "id": "DATA-13",
+    "category": "Data & migration",
+    "feature": "International normalisation without data loss",
+    "detail": "Preserve original names, phone/address strings and scripts; store normalised search forms separately. Support locale-specific numbers, dates and CSV conventions.",
+    "phase": "Pilot",
+    "acceptance": "Accented letters, international phone prefixes and decimal comma values survive import/export round trips."
+  },
+  {
+    "id": "DATA-14",
+    "category": "Data & migration",
+    "feature": "Explicit integration data ownership",
+    "detail": "Define which system owns each synced field, one-way or two-way mode, conflict resolution, deletion handling and last successful sync.",
+    "phase": "v1.0",
+    "acceptance": "Editing a field in two linked systems generates a visible resolved policy or review task rather than oscillating values."
+  },
+  {
+    "id": "DATA-15",
+    "category": "Data & migration",
+    "feature": "Provider-specific finance and operational status connectors",
+    "detail": "Extend core source-linked references with selected, read-only status retrieval where justified.",
+    "phase": "v1.1",
+    "acceptance": "Connector identifies source and refresh time, respects permissions and leaves local records usable when unavailable."
+  },
+  {
+    "id": "SEC-09",
+    "category": "Access & governance",
+    "feature": "Permission-aware aggregate counts",
+    "detail": "Apply record/field access before clusters, dashboards, exports, graph edges, autocomplete and search counts; do not reveal hidden records through totals.",
+    "phase": "Pilot",
+    "acceptance": "Adding a hidden account does not change any count visible to an unauthorised viewer."
+  },
+  {
+    "id": "SEC-10",
+    "category": "Access & governance",
+    "feature": "Retention on derived copies and integrations",
+    "detail": "Define deletion and retention for indexes, exports, cached map data, imports and linked external copies; preserve legal holds as explicit exceptions.",
+    "phase": "v1.0",
+    "acceptance": "Deletion test verifies the record is removed from authorised searchable derived copies according to the policy."
+  },
+  {
+    "id": "PROD-09",
+    "category": "Product & operations",
+    "feature": "Demo data isolation and provenance",
+    "detail": "Ship only fictional examples in an explicit demo mode, with no claims that sample organisations, contacts or metrics represent actual business relationships.",
+    "phase": "Pilot",
+    "acceptance": "A clean install contains no real business data; demo deletion leaves manually created records untouched."
+  },
+  {
+    "id": "PROD-10",
+    "category": "Product & operations",
+    "feature": "Documented source-of-truth cutover",
+    "detail": "Require data reconciliation, owner assignment, access review, representative user workflows and export/restore verification before replacing existing stakeholder registers.",
+    "phase": "v1.0",
+    "acceptance": "Cutover checklist has dated evidence and unresolved issues are explicitly accepted or fixed."
+  },
+  {
+    "id": "REPORT-01",
+    "category": "Reporting",
+    "feature": "Separate actuals, estimates and missing data",
+    "detail": "Label pipeline, expected value, contracted value and invoiced revenue separately; expose currency conversion date and missing-data denominator.",
+    "phase": "v1.0",
+    "acceptance": "A dashboard never sums EUR and DKK directly or labels estimated pipeline as revenue."
+  },
+  {
+    "id": "REPORT-02",
+    "category": "Reporting",
+    "feature": "Actionable coverage and quality reports",
+    "detail": "Report relationships without owners, next actions or current decision contacts; stale verification; upcoming obligations and coverage by market/territory.",
+    "phase": "v1.0",
+    "acceptance": "Every flagged count opens the matching authorised records and explains why each is included."
+  },
+  {
+    "id": "REPORT-03",
+    "category": "Reporting",
+    "feature": "Source-linked relationship briefs with freshness and access controls",
+    "detail": "Include creator, generation time, permitted source links, verification dates and unresolved items.",
+    "phase": "v1.0",
+    "acceptance": "A brief contains only permitted facts and clearly distinguishes stale, unverified and unknown information."
+  },
+  {
+    "id": "REPORT-04",
+    "category": "Reporting",
+    "feature": "No silent inferred relationship scores",
+    "detail": "Any optional prioritisation model exposes inputs, weights, missing data and rationale; users can override with an attributed explanation.",
+    "phase": "Later",
+    "acceptance": "An importance score is reproducible and is clearly labelled as a recommendation rather than verified fact."
+  },
+  {
+    "id": "ENG-01",
+    "category": "Distribution & engineering",
+    "feature": "Validate app identity and metadata schema",
+    "detail": "The app ID, folder, version, licence, support links and dependency metadata agree.",
+    "phase": "Pilot",
+    "acceptance": "CI validates the shipped info.xml and catches a mismatched app ID or unsupported range."
+  },
+  {
+    "id": "ENG-02",
+    "category": "Distribution & engineering",
+    "feature": "Build all runtime assets before distribution",
+    "detail": "Ship production PHP dependencies and compiled JS/CSS, map assets and required notices.",
+    "phase": "Pilot",
+    "acceptance": "The exact release works without npm, Composer, Python, runtime CDNs or a separate container."
+  },
+  {
+    "id": "ENG-03",
+    "category": "Distribution & engineering",
+    "feature": "Sign final app files for integrity",
+    "detail": "Generate appinfo/signature.json after building the final package contents.",
+    "phase": "Pilot",
+    "acceptance": "No files change after signing and platform integrity verification succeeds."
+  },
+  {
+    "id": "ENG-04",
+    "category": "Distribution & engineering",
+    "feature": "Package and sign the distribution archive",
+    "detail": "Use the correct app-ID top directory and detached signature of the final tar.gz.",
+    "phase": "Pilot",
+    "acceptance": "Archive structure and signature pass store validation; the delivered archive matches the tested build."
+  },
+  {
+    "id": "ENG-05",
+    "category": "Distribution & engineering",
+    "feature": "Keep public releases free of private records",
+    "detail": "Use generic defaults and unmistakably fictional optional examples; exclude credentials and real contacts.",
+    "phase": "Pilot",
+    "acceptance": "Release-content inspection finds no private contacts, source documents, secrets or production configuration."
+  },
+  {
+    "id": "ENG-06",
+    "category": "Distribution & engineering",
+    "feature": "Protect signing ownership and renewal",
+    "detail": "Name a release owner; protect credentials; document certificate renewal, revocation and continuity.",
+    "phase": "Pilot",
+    "acceptance": "Releases never expose the private key and the documented recovery/rotation process is reviewed."
+  },
+  {
+    "id": "ENG-07",
+    "category": "Distribution & engineering",
+    "feature": "Publish only tested platform combinations",
+    "detail": "Pin supported Nextcloud/PHP/database combinations and dependency versions.",
+    "phase": "Pilot",
+    "acceptance": "Each declared matrix entry has installation, upgrade and key workflow evidence."
+  },
+  {
+    "id": "ENG-08",
+    "category": "Distribution & engineering",
+    "feature": "Use documented public platform interfaces",
+    "detail": "Keep private Nextcloud namespaces and other apps' database tables out of production integration code.",
+    "phase": "Pilot",
+    "acceptance": "Static/review gates identify unsupported APIs and adapter compatibility is documented."
+  },
+  {
+    "id": "ENG-09",
+    "category": "Distribution & engineering",
+    "feature": "Retain database portability",
+    "detail": "Use supported abstractions and typed/indexed fields; no mandatory GIS extension or extra database service.",
+    "phase": "Pilot",
+    "acceptance": "Function and migration suites pass on every database declared in metadata."
+  },
+  {
+    "id": "ENG-10",
+    "category": "Distribution & engineering",
+    "feature": "Keep schema upgrades bounded and recoverable",
+    "detail": "Immutable migrations plus checkpointed large backfills; preserve data on disable/re-enable.",
+    "phase": "Pilot",
+    "acceptance": "Interrupt an upgrade fixture and demonstrate the documented recovery without duplicate data."
+  },
+  {
+    "id": "ENG-11",
+    "category": "Distribution & engineering",
+    "feature": "Account for the host scheduler",
+    "detail": "Use bounded queued/timed jobs, show last execution and foreground due-work calculation.",
+    "phase": "Pilot",
+    "acceptance": "A stale scheduler is visible; opening the app still shows overdue tasks accurately."
+  },
+  {
+    "id": "ENG-12",
+    "category": "Distribution & engineering",
+    "feature": "Bound geographic API payloads",
+    "detail": "Return minimal viewport features or permission-scoped aggregates with explicit result limits.",
+    "phase": "v1.0",
+    "acceptance": "Large map requests do not download all contact objects; cancellation prevents obsolete results replacing newer ones."
+  },
+  {
+    "id": "ENG-13",
+    "category": "Distribution & engineering",
+    "feature": "Handle world bounds and high latitudes",
+    "detail": "Validate coordinates, split dateline bounds and distinguish map projection limits.",
+    "phase": "v1.0",
+    "acceptance": "Tests cover Greenland, antimeridian crossings, world copies, null coordinates and co-located points."
+  },
+  {
+    "id": "ENG-14",
+    "category": "Distribution & engineering",
+    "feature": "Disclose configurable map-provider endpoints",
+    "detail": "Inventory tiles, styles, fonts/glyphs, geocoding and attribution; keep local rendering available.",
+    "phase": "Pilot",
+    "acceptance": "External requests occur only in configured modes and do not contain stakeholder names or notes."
+  },
+  {
+    "id": "ENG-15",
+    "category": "Distribution & engineering",
+    "feature": "Make geocoding deliberate and policy-aware",
+    "detail": "No hard-coded public Nominatim default; selected provider has disclosed payloads, limits and manual override.",
+    "phase": "Pilot",
+    "acceptance": "No lookup occurs before configuration; provider errors leave the record and unlocated queue intact."
+  },
+  {
+    "id": "ENG-16",
+    "category": "Distribution & engineering",
+    "feature": "Secure configurable provider requests",
+    "detail": "Bound URLs, redirects, timeouts and responses; explicit administrator-controlled private-provider mode.",
+    "phase": "Pilot",
+    "acceptance": "Unsafe target/proxy attempts fail before external providers are enabled; authorised private providers are handled intentionally."
+  },
+  {
+    "id": "ENG-17",
+    "category": "Distribution & engineering",
+    "feature": "Invalidate permission-scoped caches and outputs",
+    "detail": "Include effective access and policy revision in caches; recheck requests and queued delivery. Previously copied content cannot be recalled.",
+    "phase": "Pilot",
+    "acceptance": "Revocation denies new requests/delivery and clears active views/caches when detected, without claiming recall of prior exports."
+  },
+  {
+    "id": "ENG-18",
+    "category": "Distribution & engineering",
+    "feature": "Treat spreadsheet data as untrusted input",
+    "detail": "Preserve text IDs/phones, bound archive expansion and avoid evaluating uploaded formulas.",
+    "phase": "Pilot",
+    "acceptance": "Hostile CSV/XLSX fixtures do not execute formulas/scripts and errors identify affected rows."
+  },
+  {
+    "id": "ENG-19",
+    "category": "Distribution & engineering",
+    "feature": "Restore access mappings conservatively",
+    "detail": "Missing users/groups remain unresolved and inaccessible until an authorised mapping is chosen.",
+    "phase": "v1.0",
+    "acceptance": "Restore with absent principals cannot broaden record, field or file visibility."
+  },
+  {
+    "id": "ENG-20",
+    "category": "Distribution & engineering",
+    "feature": "Inventory dependency and map-data licences",
+    "detail": "Package required notices and source availability consistently with the chosen app licence.",
+    "phase": "Pilot",
+    "acceptance": "Release manifest records dependencies and map-data origin; licence review passes."
+  },
+  {
+    "id": "ENG-21",
+    "category": "Distribution & engineering",
+    "feature": "Demonstrate coordinated recovery",
+    "detail": "Test database/configuration records, referenced file bytes and relevant server secrets/state together.",
+    "phase": "v1.0",
+    "acceptance": "Restore evidence distinguishes complete server recovery from a portable JSON or CSV export."
+  },
+  {
+    "id": "ENG-22",
+    "category": "Distribution & engineering",
+    "feature": "Verify real store installation and update",
+    "detail": "Exercise the documented publication path after certificate/ownership prerequisites are complete.",
+    "phase": "v1.0",
+    "acceptance": "A compatible disposable instance installs the actual listed release and updates it through Apps."
+  },
+  {
+    "id": "ENG-23",
+    "category": "Distribution & engineering",
+    "feature": "Document feature and data lifecycle changes",
+    "detail": "Publish changelog, migration impact, supported versions and safe recovery guidance.",
+    "phase": "v1.0",
+    "acceptance": "An upgrade presents relevant changes and never silently opts users into a new external provider."
+  },
+  {
+    "id": "ENG-24",
+    "category": "Distribution & engineering",
+    "feature": "Separate disabling, removal and deliberate purge",
+    "detail": "Follow host lifecycle expectations and protect independently owned files.",
+    "phase": "v1.0",
+    "acceptance": "Disable/re-enable preserves data; removal/purge outcomes are documented and tested."
+  },
+  {
+    "id": "ENG-25",
+    "category": "Distribution & engineering",
+    "feature": "Minimise diagnostic and audit content",
+    "detail": "Log actor, action, IDs and error codes; avoid secrets and repeated sensitive bodies.",
+    "phase": "v1.0",
+    "acceptance": "Support diagnostics and audit-retention tests reveal no unexpected private content or credentials."
+  },
+  {
+    "id": "ENG-26",
+    "category": "Distribution & engineering",
+    "feature": "Publish reproducible performance evidence",
+    "detail": "Benchmark realistic data, ACLs and concurrent sessions on documented infrastructure.",
+    "phase": "v1.0",
+    "acceptance": "Report p50/p95 times, memory, payloads, limits and conditions; no universal capacity claim."
+  }
+]

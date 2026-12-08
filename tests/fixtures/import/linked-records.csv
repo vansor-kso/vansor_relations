@@ -1,0 +1,4 @@
+id,kind,name,organizationId,personId,email,jobTitle,address,city,country,latitude,longitude,description
+fixture-org,organization,Fictional Import Research,,,office@example.invalid,,,,,,,Self-contained fictional import graph
+fixture-person,person,Åsa Example,fixture-org,,asa@example.invalid,Research lead,,,,,,Contact linked to the organisation in this file
+fixture-site,site,Research office,fixture-org,,,,Example Street 1,Copenhagen,Denmark,55.68,12.57,Location linked to the organisation in this file
