@@ -1,0 +1,208 @@
+{
+  "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+  "runId": 48170491759,
+  "runUrl": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "postgresql",
+      "conclusion": "success",
+      "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759/job/147846836792"
+    },
+    {
+      "name": "sqlite (8.4)",
+      "conclusion": "success",
+      "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759/job/147846837106"
+    },
+    {
+      "name": "sqlite (8.5)",
+      "conclusion": "success",
+      "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759/job/147846837169"
+    },
+    {
+      "name": "docker-review",
+      "conclusion": "success",
+      "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759/job/147846837214"
+    },
+    {
+      "name": "mariadb",
+      "conclusion": "success",
+      "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759/job/147846837274"
+    },
+    {
+      "name": "upgrade-and-restore",
+      "conclusion": "success",
+      "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759/job/147846837284"
+    },
+    {
+      "name": "companion-integrations",
+      "conclusion": "success",
+      "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759/job/147846837328"
+    },
+    {
+      "name": "sqlite (8.3)",
+      "conclusion": "success",
+      "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759/job/147846837413"
+    }
+  ],
+  "runtimeComparison": {
+    "runId": 48170491759,
+    "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+    "artifactId": 16222183295,
+    "artifactName": "native-sqlite-php-8.4",
+    "expectedSha256": "3741fa03c2ed1170df00f7f0a2266cdde9bad2c10dec4564510d53904689f8bc",
+    "ciSha256": "3741fa03c2ed1170df00f7f0a2266cdde9bad2c10dec4564510d53904689f8bc",
+    "reviewedSha256": "3741fa03c2ed1170df00f7f0a2266cdde9bad2c10dec4564510d53904689f8bc",
+    "sizeBytes": 1401480,
+    "fileCount": 243,
+    "byteIdentical": true,
+    "manifestIdentical": true,
+    "differences": [],
+    "archiveName": "vansor_relations-0.1.4-unsigned.tar.gz"
+  },
+  "nativeHttp": {
+    "native-sqlite-php-8.4": {
+      "httpChecksPassed": 21,
+      "workspaceAccessChecksPassed": 10,
+      "workspaceAccessChecksFailed": 0
+    },
+    "native-mariadb-php-8.4": {
+      "httpChecksPassed": 21,
+      "workspaceAccessChecksPassed": 10,
+      "workspaceAccessChecksFailed": 0
+    },
+    "native-postgresql-php-8.4": {
+      "httpChecksPassed": 21,
+      "workspaceAccessChecksPassed": 10,
+      "workspaceAccessChecksFailed": 0
+    }
+  },
+  "companionChecks": {
+    "funding.json": {
+      "passed": 6,
+      "failed": 0
+    },
+    "calendar-exchange.json": {
+      "passed": 17,
+      "failed": 0
+    },
+    "calendar-mapper.log": {
+      "passed": 11,
+      "failed": 0
+    },
+    "agent-discovery.json": {
+      "passed": 8,
+      "failed": 0
+    },
+    "funding-reminder-service.log": {
+      "passed": 4,
+      "failed": 0
+    },
+    "funding-reminders.log": {
+      "passed": 6,
+      "failed": 0
+    },
+    "agent-http.json": {
+      "passed": 11,
+      "failed": 0,
+      "fixtureGuardChecksPassed": 2
+    },
+    "document-workspaces.log": {
+      "passed": 13,
+      "failed": 0
+    },
+    "deck-commit-concurrency.json": {
+      "passed": 1,
+      "failed": 0
+    },
+    "deck-exchange.json": {
+      "passed": 15,
+      "failed": 0
+    },
+    "integrations.json": {
+      "passed": 8,
+      "failed": 0
+    },
+    "integration-state.log": {
+      "passed": 8,
+      "failed": 0
+    },
+    "csv-import.json": {
+      "passed": 6,
+      "failed": 0
+    },
+    "connector-services.log": {
+      "passed": 12,
+      "failed": 0
+    },
+    "scheduled-dates.json": {
+      "passed": 9,
+      "failed": 0
+    },
+    "files-upload.json": {
+      "passed": 3,
+      "failed": 0
+    },
+    "mail-public-api.json": {
+      "passed": 6,
+      "failed": 0
+    }
+  },
+  "artifacts": [
+    {
+      "name": "native-upgrade-and-restore",
+      "id": 16222491357,
+      "digest": "sha256:d6acabb41bd6d9906f71f89c35a00e68c6557062552cd09ca6b2d12c3bb4d4a2",
+      "headSha": "cb70bf938cb948588c14fa149968a57e95aa9601"
+    },
+    {
+      "name": "native-docker-review",
+      "id": 16222217190,
+      "digest": "sha256:ad8dce0b817c7f52710f9252b6200c6971f307fa4c7bfe40dcfeeb642a21cfeb",
+      "headSha": "cb70bf938cb948588c14fa149968a57e95aa9601"
+    },
+    {
+      "name": "native-sqlite-php-8.4",
+      "id": 16222183295,
+      "digest": "sha256:d1686321907eaeaa3c9603746f6ecec087333f3dde036d5d819d304a666b988d",
+      "headSha": "cb70bf938cb948588c14fa149968a57e95aa9601"
+    },
+    {
+      "name": "native-sqlite-php-8.5",
+      "id": 16222047386,
+      "digest": "sha256:108ef4a840c04e07dec14abfb4af62f535f42941356a9bcee41d300950ae4163",
+      "headSha": "cb70bf938cb948588c14fa149968a57e95aa9601"
+    },
+    {
+      "name": "native-postgresql-php-8.4",
+      "id": 16221848822,
+      "digest": "sha256:a20d660c9aa19e896c6b7b521ffd96a145d86a1cb3d82b67231e4ec77ee39f18",
+      "headSha": "cb70bf938cb948588c14fa149968a57e95aa9601"
+    },
+    {
+      "name": "native-sqlite-php-8.3",
+      "id": 16221657574,
+      "digest": "sha256:f0a0a955ae0e4bae66d289d88246e53800c17f784692967c1bf2865c07a5cbbe",
+      "headSha": "cb70bf938cb948588c14fa149968a57e95aa9601"
+    },
+    {
+      "name": "native-companion-integrations-php-8.4",
+      "id": 16221319160,
+      "digest": "sha256:4246cad69afa327ca1e5559bc59dce95acf4cbd857cca2b7387fb555e18ddf82",
+      "headSha": "cb70bf938cb948588c14fa149968a57e95aa9601"
+    },
+    {
+      "name": "native-mariadb-php-8.4",
+      "id": 16220633583,
+      "digest": "sha256:336bc491295cfccccb1d8e0eb17711a18e96f195c1d833b45da8f31fa0dd9688",
+      "headSha": "cb70bf938cb948588c14fa149968a57e95aa9601"
+    }
+  ],
+  "companionVersions": {
+    "calendar": "6.7.1",
+    "deck": "1.19.0",
+    "mail": "5.13.5"
+  },
+  "companionScope": "Actual native companion services and authenticated HTTP fixtures; Mail uses fictional cached data and does not sign in to an external provider. Settings board/list creation controls are outside the scoped browser acceptance.",
+  "initialFailureEvidence": "native-ci-0.1.4-initial.json"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "expectedVersion": "0.1.4",
+  "date": "2026-12-08",
+  "status": "pending-catalogue-propagation",
+  "evidenceType": "operator-browser-and-catalogue-checkpoint",
+  "appStoreListingVersion": "0.1.4",
+  "publicCatalogueVersionObserved": "0.1.3",
+  "storeInstallationWorkflow": {
+    "runId": 48171870655,
+    "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655",
+    "status": "in-progress-awaiting-expected-release",
+    "installationAccepted": false
+  },
+  "productionObservation": {
+    "installedVersion": "0.1.3",
+    "relationsUpdateButtonAvailable": false,
+    "normalAppsReloadPerformed": true,
+    "updateInstalled": false,
+    "status": "pending-catalogue-propagation"
+  },
+  "scope": "The release was accepted and displayed by the App Store, but the catalogue observed at this checkpoint still exposed 0.1.3. The authorized production Apps page also retained 0.1.3 with no Relations update action. This is a pending propagation state, not an installation failure.",
+  "serverConfigurationChanged": false,
+  "signatureOrCompatibilityBypassUsed": false
+}

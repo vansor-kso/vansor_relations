@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "version": "0.1.4",
+  "status": "passed",
+  "checkedAt": "2026-12-08T22:00:21Z",
+  "source": {
+    "tag": "v0.1.4",
+    "commit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+    "tagMatchesReportedSource": true
+  },
+  "signedArchive": {
+    "name": "vansor_relations-0.1.4-signed.tar.gz",
+    "sha256": "718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3",
+    "sizeBytes": 1424759,
+    "regularFiles": 244
+  },
+  "unsignedReference": {
+    "sha256": "3741fa03c2ed1170df00f7f0a2266cdde9bad2c10dec4564510d53904689f8bc",
+    "sizeBytes": 1401480,
+    "regularFiles": 243,
+    "previouslyPrivacyAudited": true
+  },
+  "runtimeComparison": {
+    "allUnsignedRuntimeFilesAndModesIdentical": true,
+    "matchingRuntimeFiles": 243,
+    "addedFiles": [
+      "vansor_relations/appinfo/signature.json"
+    ],
+    "missingFiles": [],
+    "changedRuntimeFiles": []
+  },
+  "signatures": {
+    "archiveSha512RsaVerified": true,
+    "appRegistrationSha512RsaVerified": true,
+    "certificateAppIdVerified": true,
+    "certificateCurrentlyValid": true,
+    "nextcloudTrustedFileIntegrityVerified": true,
+    "integrityHashMapMatchesAllUnsignedFiles": true,
+    "embeddedCertificateDerMatchesPublicOutput": true,
+    "certificateDerSha256": "2abdca579b98745ade3bfa7d5836af89c45b949dc19e6cb160b5c8efa2fc6546",
+    "verificationMethods": [
+      "scripts/draft-release.py:validate_candidate",
+      "scripts/draft-release.py:verify_trusted_archive",
+      "Independent SHA-512 inventory comparison for all 243 unsigned runtime files",
+      "Independent DER certificate comparison, allowing PEM line-ending differences"
+    ]
+  },
+  "publicOutputFiles": [
+    {
+      "name": "app-registration.sig",
+      "sizeBytes": 685,
+      "sha256": "fed5ce606334a01c381f91f9506d3105116c80bad09a5e652fe285c8a23a7870"
+    },
+    {
+      "name": "vansor_relations-0.1.4-signed.tar.gz",
+      "sizeBytes": 1424759,
+      "sha256": "718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3"
+    },
+    {
+      "name": "vansor_relations-0.1.4-signed.tar.gz.json",
+      "sizeBytes": 731,
+      "sha256": "7ca90033daeebf19d2ad0257f343d6193161a9445b028c5b223f59730803f51f"
+    },
+    {
+      "name": "vansor_relations-0.1.4-signed.tar.gz.sha256",
+      "sizeBytes": 103,
+      "sha256": "9c7f274bbc360dd24a9c53289bc272c0badbf4bd4d00178a3b150043e920e8df"
+    },
+    {
+      "name": "vansor_relations-0.1.4-signed.tar.gz.sig",
+      "sizeBytes": 685,
+      "sha256": "3daa317d22c718f56d2a716fc966a6e0f2857b8a34dc3fbb315dff288e6b93ad"
+    },
+    {
+      "name": "vansor_relations.crt",
+      "sizeBytes": 1464,
+      "sha256": "b22e2708e8e269823381bd7c25458a878225f5f9ec65e59324581983b5756ee9"
+    }
+  ],
+  "privacy": {
+    "expectedSixRegularPublicFilesOnly": true,
+    "targetedPrivateMaterialScreenPassed": true,
+    "privateSigningKeyReadByThisCheck": false,
+    "privateLogoExclusionInheritedFromByteIdenticalAuditedRuntime": true,
+    "nestedOperatorBundleSha256": "7ee695a6d545ecf0f0b7dc51ca031864f5c6a805eb2080649071deb1d7a33b6c",
+    "findings": []
+  },
+  "limitations": [
+    "This verifies the exact local signed candidate and its reported immutable source tag; it does not publish assets or establish App Store availability.",
+    "Privacy evidence applies to these outputs and the byte-identical previously audited runtime, not all historical repository contents or live workspace data."
+  ]
+}

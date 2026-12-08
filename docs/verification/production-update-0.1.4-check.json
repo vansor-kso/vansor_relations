@@ -1,0 +1,22 @@
+{
+  "appId": "vansor_relations",
+  "targetVersion": "0.1.4",
+  "observedAt": "2026-12-08T22:07:21.068321+00:00",
+  "environment": "existing production Nextcloud 35.0.3",
+  "observationMethod": "normal reload of native Apps detail page in authenticated browser",
+  "installedVersion": "0.1.3",
+  "targetUpdateOffered": false,
+  "observedRelationsActions": [
+    "Disable",
+    "Limit to groups"
+  ],
+  "productionInstallationAttempted": false,
+  "productionChangesMade": false,
+  "status": "awaiting normal App Store catalogue propagation and server catalogue refresh",
+  "independentFreshInstallationWorkflow": "https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655",
+  "remainingAcceptance": [
+    "Install only Relations through its native Update action when offered",
+    "Reload Relations and verify version 0.1.4",
+    "Verify existing connector access and logo save/readback on the production workspace"
+  ]
+}

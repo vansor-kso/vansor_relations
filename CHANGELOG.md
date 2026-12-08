@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.4 — In preparation
+## 0.1.4 — 8 December 2026
 
 - Organize Settings into Connections, Appearance, Workspace & data, and Updates & help, with accessible keyboard navigation and retained drafts.
 - Preview and prepare missing section folders below a selected Nextcloud folder; preserve existing connections and recover safely after interrupted setup.
@@ -9,12 +9,20 @@
 - Show a logo preview and verify saved appearance by reading it back; preserve the original uploaded file.
 - Add an administrator-only check for the Relations version offered by Nextcloud, with an app-specific native update link.
 - Add dynamic workspace grants for existing Nextcloud groups and Teams, alongside individual access, with clear roles and independent companion-app sharing.
-
 - Keep integration, Deck and Calendar lock keys within Nextcloud’s 64-character database limit for MariaDB and PostgreSQL.
 
-API contract 6. Release validation, signing and publication are tracked in
-[release status](docs/release-status.json). This entry does not establish that
-the new version is installed or published.
+API contract 6. Published as a signed stable release on
+[GitHub](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4) and in the
+[Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations).
+The immutable `v0.1.4` source is `cb70bf938cb948588c14fa149968a57e95aa9601`.
+All eight [exact-source CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759)
+passed, including the MariaDB and PostgreSQL checks after the
+[preserved initial failure](docs/verification/native-ci-0.1.4-initial.json).
+The signed package preserves all 243 reviewed runtime files and adds only its
+file-integrity signature. The public download matches the verified archive.
+**Fresh ordinary Store installation and production update acceptance remain
+pending.** See [verification](docs/VERIFICATION.md) and
+[release status](docs/release-status.json).
 
 
 ## 0.1.3 — 8 December 2026

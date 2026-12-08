@@ -118,6 +118,10 @@ The grant controls only this Relations workspace. Files, Calendar, Deck and Mail
 retain their native permissions. Read [workspace access](WORKSPACE_ACCESS.md) for
 the role table, restricted records, removal rules and incomplete-list handling.
 
+If someone cannot open Relations, a Nextcloud administrator can review **Apps →
+VANSOR Relations → Limit to groups**: this native group gate applies before any
+individual or Team workspace grant; see the [three access layers](WORKSPACE_ACCESS.md#native-app-availability).
+
 ## Updating Relations
 
 A **Nextcloud administrator** can use **Updates & help → Check for updates**.

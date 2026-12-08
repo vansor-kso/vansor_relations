@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "appVersion": "0.1.4",
+  "date": "2026-12-08",
+  "status": "published",
+  "evidenceType": "operator-browser-publication-observation",
+  "automatedInstallationTest": false,
+  "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+  "sourceTag": "v0.1.4",
+  "listingUrl": "https://apps.nextcloud.com/apps/vansor_relations",
+  "releaseAccepted": true,
+  "stableVersionShown": "0.1.4",
+  "githubReleaseUrl": "https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4",
+  "archiveUrl": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz",
+  "scope": "The authenticated App Store browser accepted the release and showed stable version 0.1.4. Catalogue propagation to each server, ordinary Store installation and production update are separate gates.",
+  "storeInstallationVerified": false,
+  "productionUpdateVerified": false
+}

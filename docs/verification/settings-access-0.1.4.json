@@ -5,9 +5,9 @@
   "apiContractVersion": 6,
   "checkedOn": "2026-12-08",
   "evidenceType": "sanitized-candidate-validation-summary",
-  "status": "candidate-validation-in-progress",
-  "sourceCommit": null,
-  "scope": "Source tests, independent code review and isolated native Nextcloud checks for the Settings and workspace access candidate. This report does not establish that the candidate has been signed, published, installed from the App Store or accepted in production.",
+  "status": "published-awaiting-store-installation-and-production-acceptance",
+  "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+  "scope": "Recorded source tests, independent reviews, exact-source CI, scoped disposable browser acceptance, signed artifact verification and publication for 0.1.4. Fresh official Store installation and production update acceptance remain pending.",
   "countingPolicy": "Unit tests, native acceptance groups and focused subsets use different units. Focused frontend checks are included in the full frontend suite and must not be added to its total.",
   "automatedSuites": [
     {
@@ -354,18 +354,18 @@
       {
         "id": "database-lock-key-compatibility",
         "resolution": "Hash complete namespaced identities at all five oversized integration, Deck and Calendar lock sites to 64 hexadecimal characters. Preserve existing safe document and Files mutexes.",
-        "verification": "Native core schema/provider/adapter source reviewed and code fix peer-reviewed; corrected SQLite integration-state 8 and workspace-access 10 groups pass. Replacement exact-source CI remains required."
+        "verification": "Core schema/provider/adapter source and correction reviewed. Corrected local integration-state 8 and workspace-access 10 groups passed; exact-source CI then passed all eight jobs including MariaDB and PostgreSQL."
       }
     ]
   },
   "coverageLimits": [
-    "Scoped native browser acceptance of the candidate passed in a disposable runtime, including the privately supplied SVG chooser, preview, save, fresh read, reload and decoded image. It does not establish production acceptance.",
-    "New Deck board/list creation and new Mail account setup have adapter tests and review against the pinned official companion source; the earlier connector fixture did not contain running Deck and Mail companion apps. No new native end-to-end creation or credential-login success is claimed here.",
-    "Pinned companion source review used Deck 1.19.2 and Mail 5.13.5. Credentials remain handled by the corresponding native Nextcloud apps.",
-    "Personal calendar creation, destination selection, save, access check and reload persistence passed through the native browser. Separate earlier CalDAV service acceptance is not included in the captured automated-test counts above.",
-    "Workspace permissions remain separate from native Files, Calendar, Deck and Mail permissions. These checks do not establish arbitrary provider, external directory or deployment compatibility.",
-    "Passing these candidate checks does not establish final signed archive integrity, store availability or production upgrade success.",
-    "The initial exact-source CI run passed six jobs and failed MariaDB/PostgreSQL after their 21 HTTP groups. Five oversized application lock keys were corrected; current SQLite reruns pass, while corrected-source database CI remains pending. See native-ci-0.1.4-initial.json."
+    "Scoped native browser acceptance passed in a disposable runtime, including the privately supplied SVG chooser, preview, save, fresh read, reload and decoded image. It does not establish production acceptance.",
+    "The new Settings UI for Deck board/list creation and Mail provider sign-in remain outside the scoped browser acceptance. Exact-source CI separately passed native Deck board/list APIs, card/exchange, Calendar, Files and Mail public API checks.",
+    "The earlier source review used Deck 1.19.2 and Mail 5.13.5. Executed companion CI used Deck 1.19.0, Calendar 6.7.1 and Mail 5.13.5. Mail fixture checks use cached fictional data; external provider authentication and delivery are not established.",
+    "Personal calendar creation, destination selection, save, access check and reload persistence passed through the native browser. Automated counts and browser observations remain separate.",
+    "Workspace permissions remain independent of native Files, Calendar, Deck and Mail permissions. These checks do not establish arbitrary provider, external directory or deployment compatibility.",
+    "Official signing, anonymous GitHub archive download and stable App Store publication are verified. Fresh ordinary Store installation and production upgrade remain pending.",
+    "The initial CI failure is preserved in native-ci-0.1.4-initial.json. After five lock-key corrections, all eight jobs passed for the exact released source; corrected MariaDB/PostgreSQL each passed 21 authenticated HTTP groups and 10 workspace-access groups."
   ],
   "historicalProductionAcceptance": {
     "appVersion": "0.1.3",
@@ -384,7 +384,10 @@
   },
   "releaseGates": {
     "exactSourceCommit": {
-      "status": "pending"
+      "status": "passed",
+      "commit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+      "tag": "v0.1.4",
+      "sourceUrl": "https://github.com/vansor-kso/vansor_relations/commit/cb70bf938cb948588c14fa149968a57e95aa9601"
     },
     "sourceChecks": {
       "status": "passed",
@@ -494,11 +497,11 @@
       "postAcceptanceChanges": {
         "runtime": "Five backend lock-key encodings corrected after the initial MariaDB/PostgreSQL CI failure.",
         "frontendSourceChanged": false,
-        "scope": "Earlier browser acceptance remains evidence for its disposable SQLite workflows and unchanged Settings interface. The corrected backend still requires a new exact-source CI run."
+        "scope": "Earlier browser acceptance remains evidence for its disposable SQLite workflows and unchanged Settings interface. The corrected backend subsequently passed all eight exact-source CI jobs, including MariaDB and PostgreSQL."
       }
     },
     "repositoryCi": {
-      "status": "pending-corrected-source-ci",
+      "status": "passed",
       "initialRun": {
         "id": 48168760062,
         "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062",
@@ -509,8 +512,15 @@
         "evidenceDocument": "native-ci-0.1.4-initial.json"
       },
       "correction": "Five server lock keys now hash their full namespaced identity to fit Nextcloud’s 64-character database column. Fixture cleanup preserves the primary error.",
-      "correctedSourceCommit": null,
-      "correctedRun": null,
+      "correctedSourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+      "correctedRun": {
+        "id": 48170491759,
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759",
+        "conclusion": "success",
+        "passedJobs": 8,
+        "failedJobs": 0,
+        "evidenceDocument": "native-ci-0.1.4.json"
+      },
       "localCorrectionValidation": [
         {
           "suite": "integration-state",
@@ -549,19 +559,48 @@
       }
     },
     "officialSigningAndArchiveVerification": {
-      "status": "pending"
+      "status": "passed",
+      "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+      "tag": "v0.1.4",
+      "archive": {
+        "name": "vansor_relations-0.1.4-signed.tar.gz",
+        "sha256": "718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3",
+        "sizeBytes": 1424759,
+        "regularFiles": 244
+      },
+      "runtimeFilesMatchingCi": 243,
+      "onlyAddedFile": "appinfo/signature.json",
+      "trustedFileIntegrityVerified": true,
+      "archiveSignatureVerified": true,
+      "evidenceDocument": "independent-artifact-0.1.4-check.json"
     },
     "githubRelease": {
-      "status": "pending"
+      "status": "published",
+      "url": "https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4",
+      "anonymousArchiveDownloadVerified": true,
+      "evidenceDocument": "public-download-0.1.4-check.json"
     },
     "nextcloudAppStorePublication": {
-      "status": "pending"
+      "status": "published",
+      "version": "0.1.4",
+      "channel": "stable",
+      "url": "https://apps.nextcloud.com/apps/vansor_relations",
+      "evidenceDocument": "appstore-publication-0.1.4.json"
     },
     "nextcloudAppStoreInstallation": {
-      "status": "pending"
+      "status": "pending-catalogue-propagation",
+      "runId": 48171870655,
+      "runUrl": "https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655",
+      "catalogueVersionObserved": "0.1.3",
+      "evidenceDocument": "catalogue-propagation-0.1.4.json"
     },
     "productionUpgradeAndAcceptance": {
-      "status": "pending"
+      "status": "pending-catalogue-propagation",
+      "installedVersionObserved": "0.1.3",
+      "relationsUpdateButtonAvailable": false,
+      "updateInstalled": false,
+      "evidenceDocument": "production-update-0.1.4-check.json",
+      "observedAt": "2026-12-08T22:07:21.068321+00:00"
     }
   },
   "privacy": {
@@ -569,6 +608,13 @@
     "reportContainsProductionRecords": false,
     "reportContainsPrivateDeploymentOrUserIdentifiers": false,
     "reportContainsPrivateLogoOrCredentials": false,
-    "externalMessagesSentByTheseChecks": false
-  }
+    "externalMessagesSentByTheseChecks": false,
+    "evidenceDocuments": [
+      "privacy-0.1.4.json",
+      "privacy-0.1.4-corrected.json",
+      "independent-artifact-0.1.4-check.json"
+    ],
+    "signedRuntimeMatchesAuditedUnsignedFiles": true
+  },
+  "sourceTag": "v0.1.4"
 }

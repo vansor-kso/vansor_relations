@@ -1,12 +1,64 @@
 # Release verification
 
-**VANSOR Relations 0.1.3**
+**VANSOR Relations 0.1.4**
 
-Verification applies to an exact source commit and its package bytes. Use the
-completed [native CI run](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662)
-and the package report attached to the
-[0.1.3 GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.3).
-[release-status.json](release-status.json) records the current dated state.
+Verification applies to the immutable source and exact package bytes. The current
+release is [`v0.1.4`](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4),
+source `cb70bf938cb948588c14fa149968a57e95aa9601`. Publication is verified;
+**fresh ordinary Store installation and production update acceptance are pending**.
+[Release status](release-status.json) tracks those remaining gates.
+
+## Recorded results for 0.1.4
+
+Published as a signed stable release on **8 December 2026** on GitHub and in the
+[Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations), for
+Nextcloud 35 and PHP 8.3–8.5. This version adds redesigned Settings, guided folders,
+connection controls, improved logos, group/Team workspace access and a native app
+update link. It also corrects five database lock keys to Nextcloud's 64-character
+limit.
+
+| Check | Recorded result |
+| --- | --- |
+| Exact-source CI | All eight jobs passed in [run 48170491759](https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759): SQLite/PHP 8.3, 8.4 and 8.5; PostgreSQL; MariaDB; upgrade/restore; companion integrations; Docker review. |
+| Initial failure and correction | The [initial run](verification/native-ci-0.1.4-initial.json) passed six jobs and failed MariaDB/PostgreSQL after their 21 authenticated HTTP groups. Five oversized lock keys were corrected; the replacement run passed all database jobs. |
+| Native access | SQLite/PHP 8.4, MariaDB and PostgreSQL each passed 21 authenticated HTTP groups and ten workspace-access groups. |
+| Companion integrations | Seventeen report suites passed, including Calendar exchange 17, Deck exchange 15, connector services 12, document folders 13, multipart Files checks 3, and Mail public API 6. Executed companions were Calendar 6.7.1, Deck 1.19.0 and Mail 5.13.5. |
+| Agent resources | Contract 6: eight installed-discovery groups and eleven authenticated HTTP groups plus two fixture guards passed. Resource/ZIP hashes and temporary-token cleanup were checked. |
+| Scoped browser acceptance | Disposable Nextcloud 35.0.3 verified exact supplied SVG preview/save/readback/reload/reset, group Viewer grant add/readback/remove, retained Administrator, preserved drafts, keyboard navigation, read-only update checking, four persisted section folders and personal Calendar creation/save/reload. |
+| Privacy | [Targeted source/package reviews](verification/privacy-0.1.4-corrected.json) found no actual company records, private contacts, production references, concrete credentials or supplied private logo in the inspected contents. Generic app identity, required attribution and optional fictional samples remain. Scope limitations are preserved in the reports. |
+| Package identity and trust | [Independent verification](verification/independent-artifact-0.1.4-check.json) confirms all 243 reviewed unsigned runtime files match the signed package. Only `appinfo/signature.json` was added. Trusted Nextcloud integrity, archive signature and certificate identity passed. |
+| GitHub release | The signed archive is public; the [anonymous download](verification/public-download-0.1.4-check.json) matched the verified checksum. |
+| App Store publication | The [browser observation](verification/appstore-publication-0.1.4.json) records acceptance and stable version 0.1.4 displayed by the Store. |
+| Ordinary Store installation | **Pending catalogue propagation**. [Run 48171870655](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655) was waiting for 0.1.4; the [checkpoint](verification/catalogue-propagation-0.1.4.json) still observed 0.1.3 in the public catalogue. |
+| Production update and acceptance | **Pending catalogue propagation**. After a normal Apps reload, the authorized deployment remained at 0.1.3 with no Relations Update button. No 0.1.4 production installation or failure is claimed. |
+
+The [candidate validation record](verification/settings-access-0.1.4.json) retains
+93 PHP domain, 448 frontend, 22 Python-helper and 35 release-helper passing tests,
+along with detailed native and browser scopes. Native groups and focused unit
+subsets are not summed into a single total. The
+[exact-source CI summary](verification/native-ci-0.1.4.json) contains job, artifact
+and runtime comparison evidence without private runner paths.
+
+The installable archive is `vansor_relations-0.1.4-signed.tar.gz`:
+
+- SHA-256: `718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3`
+- Size: 1,424,759 bytes
+- Runtime files: 244, including `appinfo/signature.json`
+- Matching unsigned CI/privacy archive: `3741fa03c2ed1170df00f7f0a2266cdde9bad2c10dec4564510d53904689f8bc`, 1,401,480 bytes, 243 files
+
+The attached signing report is an immutable snapshot taken before publication;
+its `appStorePublished: false` describes that signing stage. Later documentation
+records publication without rewriting the release tag, archive or signing report.
+
+### Scope limits
+
+Native Mail tests use fictional cached data and do not sign in to an external
+IMAP provider or send messages. Settings controls for new Deck board/list creation
+and Mail provider login were outside the scoped browser acceptance, while native
+Deck board/list and card/exchange APIs passed separate CI checks. Workspace grants do not share
+Files folders, calendars, boards or mailboxes. No Nextcloud core/server changes
+were made by the candidate checks. Earlier 0.1.3 production acceptance remains
+historical evidence below.
 
 ## Recorded results for 0.1.3
 
@@ -128,7 +180,7 @@ own passing run and exact artifact before closing that release's installation ga
 | Source and package identity | Matching frontend/native/shared versions, a clean source tag and reproducible package inputs. |
 | PHP and databases | Nextcloud 35 on PHP 8.3, 8.4 and 8.5; SQLite, PostgreSQL and MariaDB jobs; schema, permissions, imports and authenticated HTTP checks. |
 | Companion applications | Public APIs for Calendar, Deck, Files and Mail; date, funding, exchange, concurrency and document checks. |
-| Agent resources | Contract 5, synchronized documentation and ZIP, authenticated transport and hashes. |
+| Agent resources | Contract 6 for 0.1.4, synchronized documentation and ZIP, authenticated transport and hashes. |
 | Upgrade and restore | Actual historical runtime upgrade with synthetic fixtures, preserved records/Files/ACL/settings and coordinated restore. |
 | Docker review | Native installation and login, persisted records/Files after recreation and explicit cron execution. |
 | Dependencies | Audit the exact lockfile used by the build. |

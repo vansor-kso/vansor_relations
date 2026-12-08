@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "version": "0.1.4",
+  "status": "passed",
+  "checkedAt": "2026-12-08T21:55:48Z",
+  "auditType": "Independent corrected unsigned-runtime privacy review and comparison to the previously audited candidate",
+  "source": {
+    "commit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+    "workingTreeCleanAtCheck": true
+  },
+  "archive": {
+    "name": "vansor_relations-0.1.4-unsigned.tar.gz",
+    "sha256": "3741fa03c2ed1170df00f7f0a2266cdde9bad2c10dec4564510d53904689f8bc",
+    "sizeBytes": 1401480,
+    "regularFiles": 243,
+    "signed": false
+  },
+  "comparisonToPreviouslyAudited": {
+    "archiveSha256": "832d771bc3f306492303eaf0585b80fcc3a025c873e6a5c31909742e7d12e2c1",
+    "missingFiles": [],
+    "extraFiles": [],
+    "changedFiles": [
+      "vansor_relations/CHANGELOG.md",
+      "vansor_relations/lib/Service/CalendarExchangeService.php",
+      "vansor_relations/lib/Service/DeckExchangeService.php",
+      "vansor_relations/lib/Service/IntegrationStore.php"
+    ],
+    "otherRuntimeFilesByteIdentical": 239,
+    "entryTypesAndModesUnchanged": true,
+    "scopeOfChanges": "Native changelog plus five lock-key length corrections in three PHP services; no business data or assets added."
+  },
+  "operatorBundle": {
+    "path": "docs/relations-workspace-skill.zip",
+    "sha256": "7ee695a6d545ecf0f0b7dc51ca031864f5c6a805eb2080649071deb1d7a33b6c",
+    "sizeBytes": 466102,
+    "resources": 38,
+    "byteIdenticalToPreviouslyAuditedBundle": true,
+    "exactManifestMembership": true,
+    "memberSizesAndHashesVerified": true
+  },
+  "scope": {
+    "archiveAndNestedSkillFilesInspected": 281,
+    "svgCandidatesInspected": 36,
+    "inlineBase64SvgCandidatesDecoded": 0
+  },
+  "checks": [
+    {
+      "name": "Exactly the expected native changelog and three PHP service files changed",
+      "passed": true
+    },
+    {
+      "name": "No production company host, private company label, known private identity markers or private local paths found",
+      "passed": true
+    },
+    {
+      "name": "No concrete access tokens or real private-key material found by targeted content screening",
+      "passed": true
+    },
+    {
+      "name": "Provided original and prepared private logo byte fingerprints are absent",
+      "passed": true
+    },
+    {
+      "name": "Provided private logo normalized polygon geometry fingerprint is absent",
+      "passed": true
+    },
+    {
+      "name": "No fixture databases, logs, credential files or uploaded-user-file directories in the native archive",
+      "passed": true
+    },
+    {
+      "name": "Archive contains only app-scoped ordinary files and directories",
+      "passed": true
+    },
+    {
+      "name": "Nested operator resources and their manifest hashes match the previously reviewed generic bundle",
+      "passed": true
+    }
+  ],
+  "expectedPublicContent": [
+    "Public app identity, repository/release links and generic operating instructions.",
+    "Required third-party license and author attribution.",
+    "Optional explicitly fictional sample records and reserved example domains."
+  ],
+  "sampleData": {
+    "optionalFictionalRecords": 102,
+    "byteIdenticalToPreviouslyAudited": true
+  },
+  "findings": [],
+  "limitations": [
+    "This review covers the identified corrected unsigned archive and its exact changes from the previously audited candidate, not every historical Git object, earlier remote artifact or live workspace contents.",
+    "Targeted signatures and manual classification cannot prove the absence of every possible undisclosed secret or business fact.",
+    "The final signed archive must preserve these reviewed runtime bytes, adding only the normal signing metadata. Later artifact changes require checking their effect."
+  ]
+}

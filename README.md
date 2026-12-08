@@ -16,7 +16,33 @@ VANSOR service.
 [Releases](https://github.com/vansor-kso/vansor_relations/releases) ·
 [Report a bug](https://github.com/vansor-kso/vansor_relations/issues/new/choose)
 
-**Stable `0.1.3` is published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
+**Stable `0.1.4` is published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
+for Nextcloud 35. It adds clearer Settings, guided folder setup, personal Calendar
+and Deck setup controls, native Mail reconnection links, improved logo uploads,
+group and Team workspace grants, and an administrator update check. See
+[Settings](docs/SETTINGS.md) and [workspace access](docs/WORKSPACE_ACCESS.md).
+
+The [signed GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4)
+identifies source `cb70bf938cb948588c14fa149968a57e95aa9601`.
+All eight [exact-source CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759)
+passed. All 243 reviewed runtime files match the signed package; signing adds only
+`appinfo/signature.json`. Trusted integrity, archive signature and an anonymous
+public download were verified. New workspaces start empty; optional examples are
+fictional and the supplied private logo is excluded from the reviewed package.
+
+**Fresh official Store installation and production update acceptance are pending.**
+Publication does not guarantee that every server's cached catalogue offers the
+update immediately. [Release status](docs/release-status.json) and
+[verification](docs/VERIFICATION.md) identify each completed gate and the remaining
+installation checks. At the [recorded checkpoint](docs/verification/catalogue-propagation-0.1.4.json),
+the catalogue and production installation still showed 0.1.3 with no Relations
+update action; the fresh Store workflow was waiting for 0.1.4. This is pending
+propagation, not an installation failure. The [initial CI failure](docs/verification/native-ci-0.1.4-initial.json)
+is preserved; its five database lock-key corrections passed the replacement run.
+
+### Previous release: 0.1.3
+
+**Previous stable `0.1.3` was published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
 for Nextcloud 35. This release fixes false Calendar update conflicts when a proxy
 changes an event's response validator, while preserving conditional overwrite
 protection. The [signed GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.3)
@@ -85,6 +111,10 @@ the factory defaults remain visible.
 | **Calendar** | Connect several dates per record to events, import supported existing events, and synchronize mapped date changes. Funding reminders default to seven days and can be changed or disabled. |
 | **Mail** | Match exact addresses or domains against the signed-in user's accessible Mail messages through supported read-only APIs. Messages stay private to that viewer. |
 
+A Nextcloud administrator can also use **Apps → VANSOR Relations → Limit to
+groups** to control native app availability before workspace grants; see the
+[three access layers](docs/WORKSPACE_ACCESS.md#native-app-availability).
+
 Files, cards, calendars and mailboxes retain their independent Nextcloud
 permissions. Linking a record never grants access to a file or mailbox.
 
@@ -112,12 +142,11 @@ update existing records. JSON export supports transferring the record graph.
 The app ships with a provider-neutral **vansor-relations-operator** skill, focused
 references and templates for research, partner planning, proposals, budgets,
 risks, documents and delivery. Find the guide and downloadable skill in
-**Settings → Agent access & guide**, or start with [AGENTS.md](AGENTS.md).
+**Settings → Updates & help**, or start with [AGENTS.md](AGENTS.md).
 
-In the `0.1.4` source, the redesigned page places this guide under
-**Settings → Updates & help**. See [Settings](docs/SETTINGS.md) for the new folder,
-Calendar, Deck, Mail, appearance and update controls. This source update is being
-verified; the published stable release and completed checks are identified above.
+See [Settings](docs/SETTINGS.md) for the folder, Calendar, Deck, Mail, appearance
+and update controls. The published release and completed checks are identified
+above; provider login and production acceptance retain their separate scopes.
 
 The skill is documentation, not a credential or autonomous worker. A human must
 authorize access to the intended Nextcloud account and workspace. Agents may
@@ -130,11 +159,11 @@ Install the published app on a compatible Nextcloud server:
 
 1. Sign in to Nextcloud as an administrator.
 2. Open **Apps**, search for **VANSOR Relations**, and choose **Download and enable**.
-3. Open **Relations**, create a workspace and add the existing Nextcloud users who need access.
+3. Open **Relations**, create a workspace and grant access to the existing Nextcloud people, groups or Teams who need it.
 4. Configure optional Files, Calendar, Deck and Mail connections for your work.
 
 End users do not need Node, Python, Composer, a separate database or a Docker
-sidecar. Stable `0.1.3` supports **Nextcloud 35** and **PHP 8.3–8.5** and is
+sidecar. Stable `0.1.4` supports **Nextcloud 35** and **PHP 8.3–8.5** and is
 published on the normal stable channel. The package metadata and
 [recorded checks](docs/VERIFICATION.md) describe its compatibility and tested scope.
 Use an isolated test instance for prerelease candidates.

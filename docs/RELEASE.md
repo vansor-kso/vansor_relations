@@ -4,7 +4,7 @@
 
 **Public source:** <https://github.com/vansor-kso/vansor_relations>
 
-**Current stable release:** [`0.1.3`](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.3),
+**Current stable release:** [`0.1.4`](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4),
 published on 8 December 2026 in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations).
 
 **Authority for exact state:** the tagged metadata, CI run, artifact verification
@@ -23,6 +23,35 @@ through Nextcloud's **Apps** screen; they do not run the commands below.
 | GitHub release | An immutable downloadable package and its evidence are published with the matching source tag. |
 | App Store release | Nextcloud's App Store accepted the registered app and release metadata/signature. |
 | Installation acceptance | A compatible test instance installed or updated the exact published package through Apps. |
+
+## Current release: 0.1.4
+
+Immutable tag `v0.1.4` identifies source `cb70bf938cb948588c14fa149968a57e95aa9601`.
+All eight [exact-source CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759)
+passed. The [CI evidence](verification/native-ci-0.1.4.json),
+[corrected privacy review](verification/privacy-0.1.4-corrected.json) and
+[independent signed-artifact check](verification/independent-artifact-0.1.4-check.json)
+show that signing preserved all 243 reviewed runtime files and added only
+`appinfo/signature.json`. Both trusted Nextcloud integrity and the archive signature
+passed. The final archive has 244 regular files and 1,424,759 bytes, with SHA-256
+`718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3`.
+
+GitHub publication and its [anonymous download check](verification/public-download-0.1.4-check.json)
+passed. The App Store accepted stable 0.1.4 and displayed it in the
+[recorded publication observation](verification/appstore-publication-0.1.4.json).
+**Ordinary Store installation and production update acceptance remain pending.**
+These are separate gates from publication and disposable browser testing. The
+[catalogue checkpoint](verification/catalogue-propagation-0.1.4.json) still shows
+0.1.3 selected publicly and installed in production with no Update action. The
+[fresh Store verification run](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655)
+is waiting for catalogue propagation; no failed production installation is claimed.
+
+The [initial CI failure](verification/native-ci-0.1.4-initial.json) remains
+preserved. Its oversized database lock keys were corrected before the successful
+run and immutable release tag. Later documentation changes record release state;
+they do not replace the tagged source or published asset bytes.
+
+### Previous release: 0.1.3
 
 Release `0.1.3` uses immutable tag `v0.1.3` at commit
 `871fdd150b3de7710ff9151191826c5f4bae0234`. The
@@ -121,7 +150,7 @@ ZIP and GitHub's automatic source archives are not this installable artifact.
 The packager refuses to overwrite an existing archive, checksum or report. Use
 a new output directory when comparing repeated builds of the same candidate.
 
-Use a new immutable tag matching the version, for example `v0.1.3`, on the
+Use a new immutable tag matching the version, for example `v0.1.4`, on the
 reviewed commit. Do not move an already published tag or replace an existing release
 asset with different bytes. Correct a failed release with a new version/tag.
 
@@ -158,7 +187,7 @@ release files only, not a server tree, credential file or business database.
 ## Build and sign through GitHub Actions
 
 Open **Actions → Prepare signed release → Run workflow** and supply the exact
-`release_tag`, such as `v0.1.3`. The
+`release_tag`, such as `v0.1.4`. The
 [signed-release workflow](../.github/workflows/signed-release.yml) uses the **release**
 environment and the two secrets above. It does not need an App Store token and
 does not publish to the App Store automatically.
@@ -181,7 +210,7 @@ The corresponding local command, with the same protected environment inputs, is:
 
 ```bash
 python3 scripts/sign-release.py \
-  --tag v0.1.3 \
+  --tag v0.1.4 \
   --nextcloud-root /path/to/disposable/nextcloud \
   --output /path/to/new-empty-release-directory
 ```
@@ -209,7 +238,7 @@ alone cannot authorize publication. To run it after signing locally:
 
 ```bash
 python3 scripts/draft-release.py \
-  --tag v0.1.3 \
+  --tag v0.1.4 \
   --directory /path/to/verified-signed-release \
   --nextcloud-root /path/to/disposable/nextcloud \
   --repo vansor-kso/vansor_relations
@@ -234,8 +263,8 @@ with the signed package; registering the app again is normally unnecessary.
 Follow the [App Store developer guide](https://nextcloudappstore.readthedocs.io/en/latest/developer.html)
 and [release API contract](https://nextcloudappstore.readthedocs.io/en/stable/api/restapi.html).
 
-Release `0.1.3` is published with App Store `nightly` set to **false** and a normal
-GitHub release for tag `v0.1.3`. Use the same stable-channel settings for future
+Release `0.1.4` is published with App Store `nightly` set to **false** and a normal
+GitHub release for tag `v0.1.4`. Use the same stable-channel settings for future
 stable releases. The App Store accepts suffixes such as `-rc.1`, but
 Nextcloud filters those prereleases from the default stable update channel; if no
 eligible release remains, it omits the app from the ordinary Apps list. They are

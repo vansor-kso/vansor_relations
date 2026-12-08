@@ -11,6 +11,25 @@ through Nextcloud's account administration. Teams are user-managed collections o
 people, with their own membership and visibility rules. Relations uses those
 existing identities and checks their current membership.
 
+## Native app availability
+
+A Nextcloud server administrator can open **Apps → VANSOR Relations → Limit to
+groups** to choose which native Nextcloud groups may use the app. This is
+Nextcloud's app-availability gate and is checked before Relations workspace
+permissions. The native selector accepts Nextcloud groups; a Relations Team
+grant is not a substitute for membership in an allowed native group.
+
+A direct individual workspace role or an inherited Team role cannot bypass that
+server gate. If a person cannot open Relations at all, check app availability
+first. Once the app is available to them, grant access to the intended workspace
+separately. Changing one layer does not change the others.
+
+| Layer | Who or what it controls | Where to manage it |
+| --- | --- | --- |
+| Native app availability | Which native Nextcloud groups can use Relations at all. | Nextcloud administrator: Apps → VANSOR Relations → Limit to groups. |
+| Relations workspace and records | Which people, groups or Teams can enter a workspace and which records their role/visibility rules permit. | Relations: Settings → Workspace & data → Team access, plus record visibility. |
+| Connected resources | Access to folders, calendars, boards and each viewer's mailboxes. | Native Files, Calendar, Deck and Mail permissions. |
+
 ## Choose a role
 
 | Relations role | What it allows in this workspace |

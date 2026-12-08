@@ -3,28 +3,66 @@
   "appId": "vansor_relations",
   "version": "0.1.4",
   "date": "2026-12-08",
-  "stage": "Preparing Settings and connection setup update; validation and publication pending",
+  "stage": "Signed stable 0.1.4 published; official catalogue propagation, Store installation and production update pending",
   "productionReady": false,
-  "productionReadinessScope": "Candidate application changes; current stable release 0.1.3 remains separately verified.",
-  "appStorePublished": false,
-  "nativePackageSigned": false,
+  "productionReadinessScope": "Exact-source CI, signed artifact and publication verified; ordinary Store installation and production upgrade remain separate pending gates.",
+  "appStorePublished": true,
+  "nativePackageSigned": true,
   "publicRepository": "https://github.com/vansor-kso/vansor_relations",
+  "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+  "sourceTag": "v0.1.4",
+  "githubRelease": "https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4",
+  "appStoreUrl": "https://apps.nextcloud.com/apps/vansor_relations",
   "releaseChannel": "stable",
   "snapshotOnly": true,
-  "currentStableVersion": "0.1.3",
+  "currentStableVersion": "0.1.4",
   "previousReleaseEvidence": "verification/release-status-0.1.3.json",
+  "signedArchive": {
+    "name": "vansor_relations-0.1.4-signed.tar.gz",
+    "sha256": "718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3",
+    "sizeBytes": 1424759,
+    "regularFiles": 244
+  },
+  "exactSourceCi": {
+    "status": "passed",
+    "runId": 48170491759,
+    "runUrl": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759",
+    "passedJobs": 8,
+    "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+    "evidence": "verification/native-ci-0.1.4.json"
+  },
+  "verificationEvidence": {
+    "candidate": "verification/settings-access-0.1.4.json",
+    "initialCiFailure": "verification/native-ci-0.1.4-initial.json",
+    "privacy": "verification/privacy-0.1.4-corrected.json",
+    "signedArtifact": "verification/independent-artifact-0.1.4-check.json",
+    "publicDownload": "verification/public-download-0.1.4-check.json",
+    "appStorePublication": "verification/appstore-publication-0.1.4.json",
+    "catalogueCheckpoint": "verification/catalogue-propagation-0.1.4.json",
+    "productionCheckpoint": "verification/production-update-0.1.4-check.json"
+  },
   "remainingReleaseGates": [
-    "candidate-validation",
-    "exact-source-ci",
-    "trusted-signing",
-    "github-publication",
-    "appstore-publication",
     "ordinary-store-installation",
     "live-app-update-and-checks"
   ],
+  "storeInstallation": {
+    "status": "pending-catalogue-propagation",
+    "runId": 48171870655,
+    "runUrl": "https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655",
+    "catalogueVersionObserved": "0.1.3",
+    "evidence": "verification/catalogue-propagation-0.1.4.json"
+  },
+  "productionAcceptance": {
+    "status": "pending-catalogue-propagation",
+    "installedVersionObserved": "0.1.3",
+    "updateButtonAvailable": false,
+    "evidence": "verification/production-update-0.1.4-check.json",
+    "observedAt": "2026-12-08T22:07:21.068321+00:00"
+  },
   "guides": {
     "install": "INSTALL.md",
     "settings": "SETTINGS.md",
+    "access": "WORKSPACE_ACCESS.md",
     "verification": "VERIFICATION.md",
     "release": "RELEASE.md"
   }
