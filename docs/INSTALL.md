@@ -2,13 +2,18 @@
 
 ## Install through Nextcloud Apps
 
-After a signed compatible release is published in the official App Store:
+Stable **0.1.1** is available in the
+[official App Store](https://apps.nextcloud.com/apps/vansor_relations) for
+**Nextcloud 35** and **PHP 8.3–8.5**:
 
 1. Sign in to your Nextcloud as an administrator.
 2. Open **Apps**, search for **VANSOR Relations**, and choose **Download and enable**.
 3. Open **Relations** from Nextcloud's app navigation.
 4. Create a workspace and add the existing Nextcloud users who need access.
 5. Add a stakeholder, funding opportunity or product, or use the CSV import templates.
+
+A new workspace starts empty. Company records, contacts and private documents
+are not included in the public app; optional demonstration content is fictional.
 
 The native app runs inside Nextcloud. Customer installation requires no terminal,
 Node, Python, Composer, separate database, map-service account or Docker sidecar.
@@ -17,22 +22,28 @@ Nextcloud describes browser installation and updates in its
 Administrator access, a compatible server and server connectivity to the App Store
 are required.
 
+The listing was published on 8 December 2026. A server may still have an older
+App Store catalogue, so the listing can be live before the app appears in its
+Apps screen. Refresh the Apps page after the catalogue updates. If it remains
+missing, check the published compatibility range and the server's App Store
+connectivity; no fixed propagation time is guaranteed.
+
 ## Check the exact release first
 
 The public source repository is
 [github.com/vansor-kso/vansor_relations](https://github.com/vansor-kso/vansor_relations).
-The stable release target is **0.1.0**, for **Nextcloud 35** and **PHP 8.3–8.5**.
+The current stable release is **0.1.1**, for **Nextcloud 35** and **PHP 8.3–8.5**.
 The package's `appinfo/info.xml` is authoritative for the version being installed.
 Release notes and verification reports distinguish declared compatibility from
 combinations that have actually passed tests.
 
-A development ZIP backs up source code. An unsigned `.tar.gz` is a test package.
-Neither becomes an App Store listing when downloaded. Official installation is
-available only after certificate-backed signing, App Store registration and
-release publication have completed.
+A development ZIP contains source code. An unsigned `.tar.gz` is a test package.
+For manual administration, use the signed installable archive attached to the
+[0.1.1 release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.1),
+with its checksum and signature. Normal users install through Nextcloud Apps.
 
 Normal Apps installation on a compatible stable-channel server needs a published
-stable version such as `0.1.0`. The App Store accepts `0.1.0-rc.1`, but Nextcloud
+stable version such as `0.1.1`. The App Store accepts versions such as `0.1.2-rc.1`, but Nextcloud
 filters prereleases from the default stable channel. They are eligible by default
 on the `beta`, `daily` and `git` channels. Use an isolated test server for candidates;
 changing a version label or GitHub prerelease checkbox does not complete release

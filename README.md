@@ -11,16 +11,21 @@ It uses Nextcloud's interface, accounts, database and Files permissions. The
 installed app runs inside your Nextcloud server; it does not depend on a hosted
 VANSOR service.
 
+[App Store](https://apps.nextcloud.com/apps/vansor_relations) ·
 [Installation](docs/INSTALL.md) · [User guides](#documentation-and-support) ·
 [Releases](https://github.com/vansor-kso/vansor_relations/releases) ·
 [Report a bug](https://github.com/vansor-kso/vansor_relations/issues/new/choose)
 
-**Release target: stable `0.1.1`.** Publication requires verification of the exact
-release commit, a Nextcloud certificate-backed package and App Store acceptance.
-Check [release status](docs/release-status.json), [verification](docs/VERIFICATION.md)
-and the repository's Releases page for the exact artifact and recorded state.
-An unsigned package or a version label alone does not establish an official
-App Store release.
+**Stable `0.1.1` is published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
+for Nextcloud 35. The [signed GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.1)
+contains the installable package, checksums and verification report. New workspaces
+start empty; optional demonstration records are fictional. See
+[release status](docs/release-status.json) and [verification](docs/VERIFICATION.md)
+for the exact source, package and completed checks.
+
+This is a newly published listing. Cached App Store catalogues may take time to
+show it in a server's Apps screen; see [installation](docs/INSTALL.md) if it is not
+visible yet.
 
 ## Six places to work
 
@@ -103,7 +108,7 @@ submit applications and confirm awards**.
 
 ## Install
 
-The customer installation route, once a compatible release is published, is:
+Install the published app on a compatible Nextcloud server:
 
 1. Sign in to Nextcloud as an administrator.
 2. Open **Apps**, search for **VANSOR Relations**, and choose **Download and enable**.
@@ -111,11 +116,10 @@ The customer installation route, once a compatible release is published, is:
 4. Configure optional Files, Calendar, Deck and Mail connections for your work.
 
 End users do not need Node, Python, Composer, a separate database or a Docker
-sidecar. This source targets **Nextcloud 35** and declares **PHP 8.3–8.5**;
-the published package's metadata and executed CI evidence determine its actual
-compatibility. Stable `0.1.1` is intended for ordinary Apps installation on a
-compatible server once published. Prerelease versions are filtered out on the
-default stable update channel; use an isolated test instance for candidates.
+sidecar. Stable `0.1.1` supports **Nextcloud 35** and **PHP 8.3–8.5** and is
+published on the normal stable channel. The package metadata and
+[recorded checks](docs/VERIFICATION.md) describe its compatibility and tested scope.
+Use an isolated test instance for prerelease candidates.
 See [installation and updates](docs/INSTALL.md).
 
 ## Develop and verify

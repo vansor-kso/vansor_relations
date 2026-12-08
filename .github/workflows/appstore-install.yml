@@ -1,0 +1,64 @@
+name: Verify App Store installation
+
+on:
+  workflow_dispatch:
+    inputs:
+      nextcloud_version:
+        description: Official stable Nextcloud server version
+        required: true
+        default: '35.0.3'
+        type: string
+      app_version:
+        description: Expected published stable app version
+        required: true
+        default: '0.1.1'
+        type: string
+      archive_sha256:
+        description: SHA256 of the exact published signed app archive
+        required: true
+        default: '4bd831610845dce5be4e17290aabd9e20bd31f2a48ffa8213da873fe81bf7551'
+        type: string
+      expected_files:
+        description: Expected number of regular files in the signed app archive
+        required: true
+        default: '237'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3, gd, curl, mbstring, xml, zip, intl
+          coverage: none
+      - name: Install the published app through the official Store
+        env:
+          NEXTCLOUD_VERSION: ${{ inputs.nextcloud_version }}
+          APP_VERSION: ${{ inputs.app_version }}
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+          EXPECTED_FILES: ${{ inputs.expected_files }}
+        run: |
+          python3 scripts/check-appstore-install.py \
+            --nextcloud-version "$NEXTCLOUD_VERSION" \
+            --app-version "$APP_VERSION" \
+            --archive-sha256 "$ARCHIVE_SHA256" \
+            --expected-files "$EXPECTED_FILES" \
+            --target "$RUNNER_TEMP/appstore-instance" \
+            --report "$RUNNER_TEMP/appstore-install-report.json"
+      - name: Preserve the public installation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: appstore-installation
+          path: ${{ runner.temp }}/appstore-install-report.json
+          if-no-files-found: warn
+          retention-days: 30

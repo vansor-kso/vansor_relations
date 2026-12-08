@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Verify one ordinary App Store installation in a fresh disposable Nextcloud.
+
+No application source is copied into the server. No keys or publisher credentials
+are needed. The report is public-safe; the server tree must never be uploaded.
+Store feed propagation failures remain failures and are not bypassed or polled.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import secrets
+import socket
+import sqlite3
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+APP_ID = "vansor_relations"
+REPOSITORY = "https://github.com/vansor-kso/vansor_relations"
+STORE_FEED = "https://apps.nextcloud.com/api/v1/apps.json"
+VERSION = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)")
+SHA256 = re.compile(r"[0-9a-f]{64}")
+
+
+def require(condition: bool, message: str) -> None:
+    """Keep verification gates active even when Python assertions are disabled."""
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(path: Path) -> str:
+    """Hash exact file bytes without loading a server archive into memory."""
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def download(url: str, destination: Path, limit: int) -> None:
+    """Retrieve public HTTPS bytes with normal certificate checks and a size cap."""
+    request = urllib.request.Request(url, headers={"User-Agent": "VANSOR-AppStore-Acceptance"})
+    with urllib.request.urlopen(request, timeout=120) as response, destination.open("xb") as output:
+        received = 0
+        while chunk := response.read(1024 * 1024):
+            received += len(chunk)
+            require(received <= limit, "Download exceeds its allowed size")
+            output.write(chunk)
+
+
+def feed_evidence(version: str) -> dict:
+    """Observe the canonical feed once without changing the installer's URL/cache."""
+    try:
+        with urllib.request.urlopen(STORE_FEED, timeout=60) as response:
+            headers = {name: response.headers.get(name) for name in (
+                "Date", "Last-Modified", "ETag", "Age", "Cache-Control")}
+            data = json.load(response)
+        app = next((item for item in data if item.get("id") == APP_ID), None)
+        releases = [] if app is None else [
+            {key: item.get(key) for key in ("version", "isNightly", "download")}
+            for item in app.get("releases", []) if item.get("version") == version
+        ]
+        return {"url": STORE_FEED, "headers": headers, "appPresent": app is not None,
+                "expectedReleases": releases}
+    except Exception as error:
+        return {"url": STORE_FEED, "errorType": type(error).__name__}
+
+
+def app_file_hashes(archive: Path, expected_count: int) -> dict[str, str]:
+    """Validate the signed archive layout and return its complete regular-file map."""
+    result = {}
+    unpacked = 0
+    with tarfile.open(archive, "r:gz") as packed:
+        for member in packed.getmembers():
+            path = Path(member.name)
+            require(not path.is_absolute() and path.parts and path.parts[0] == APP_ID
+                    and ".." not in path.parts and (member.isfile() or member.isdir()),
+                    "App archive contains an unsafe path or unsupported member")
+            if not member.isfile():
+                continue
+            name = path.relative_to(APP_ID).as_posix()
+            require(name not in result, "App archive contains duplicate files")
+            unpacked += member.size
+            require(unpacked <= 100_000_000, "Uncompressed app exceeds its allowed size")
+            with packed.extractfile(member) as handle:
+                result[name] = hashlib.file_digest(handle, "sha256").hexdigest()
+    require(len(result) == expected_count, "Signed archive file count differs from expectation")
+    require("appinfo/signature.json" in result, "Signed archive has no integrity signature")
+    return result
+
+
+def record_count(server: Path) -> int:
+    """Read only the isolated SQLite fixture's count, never its record contents."""
+    database = server.parent / "data/owncloud.db"
+    with sqlite3.connect("file:" + str(database) + "?mode=ro", uri=True) as connection:
+        return connection.execute("SELECT COUNT(*) FROM oc_vr_records").fetchone()[0]
+
+
+def http_smoke(server: Path, php: str, password: str, expected_version: str) -> dict:
+    """Reuse the native session client for a real page/bootstrap/empty-workspace check."""
+    spec = importlib.util.spec_from_file_location("native_http", ROOT / "tests/native-integration/run.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    base = "http://127.0.0.1:8765"
+    with tempfile.TemporaryFile() as logs:
+        process = subprocess.Popen([php, "-S", "127.0.0.1:8765", "-t", str(server)],
+                                   stdout=logs, stderr=logs)
+        try:
+            # This bounded wait is only for our local server startup, not Store polling.
+            for attempt in range(50):
+                require(process.poll() is None, "Local PHP server exited during startup")
+                try:
+                    with socket.create_connection(("127.0.0.1", 8765), timeout=.2):
+                        break
+                except OSError:
+                    time.sleep(.1)
+            else:
+                raise RuntimeError("Local PHP server did not start")
+            client = module.Client(base)
+            client.login("admin", password)
+            with client.http.open(base + "/index.php/apps/" + APP_ID, timeout=30) as response:
+                require(response.status == 200 and "/login" not in response.url,
+                        "Installed app page did not open in the authenticated session")
+                response.read()
+            bootstrap = client.ok("GET", "/bootstrap")
+            require(bootstrap.get("mode") == "nextcloud", "Native bootstrap returned the wrong mode")
+            require(bootstrap.get("version") == expected_version,
+                    "Native bootstrap version differs from the expected installed release")
+            records = client.ok("GET", "/records")
+            require(records.get("total") == 0, "First native workspace contains unexpected records")
+            return {"status": "passed", "appPageStatus": 200, "bootstrapMode": "nextcloud",
+                    "bootstrapVersion": expected_version, "initialWorkspaceRecords": 0}
+        finally:
+            process.terminate()
+            process.wait(timeout=10)
+
+
+def run(args: argparse.Namespace, report: dict, password: str) -> None:
+    """Install the official server, then obtain the app exclusively through the Store."""
+    target = args.target.resolve()
+    require(not target.exists() or not any(target.iterdir()), "Use a new empty --target directory")
+    target.mkdir(mode=0o700, parents=True, exist_ok=True)
+    server = target / "nextcloud"
+
+    def occ(label: str, *arguments: str) -> str:
+        """Capture output and redact the generated fixture password before reporting."""
+        report["phase"] = label
+        try:
+            completed = subprocess.run([args.php, "occ", *arguments], cwd=server,
+                                       capture_output=True, text=True, timeout=240)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(label + " timed out") from None
+        output = (completed.stdout + completed.stderr).replace(password, "[REDACTED]").strip()
+        report["commands"].append({"step": label, "exitCode": completed.returncode, "output": output[:4000]})
+        require(completed.returncode == 0, label + " failed; see the captured command result")
+        return completed.stdout.strip()
+
+    report["phase"] = "download-official-nextcloud"
+    name = f"nextcloud-{args.nextcloud_version}.tar.bz2"
+    url = "https://download.nextcloud.com/server/releases/" + name
+    checksum = target / (name + ".sha256")
+    download(url + ".sha256", checksum, 4096)
+    expected = checksum.read_text().split()[0]
+    require(SHA256.fullmatch(expected) is not None, "Official checksum has an invalid format")
+    archive = target / name
+    download(url, archive, 800_000_000)
+    require(digest(archive) == expected, "Official Nextcloud archive checksum mismatch")
+    report["officialServerArchiveSha256"] = expected
+    with tarfile.open(archive, "r:bz2") as packed:
+        packed.extractall(target, filter="data")
+    occ("initialize-fresh-server", "maintenance:install", "--database=sqlite", "--admin-user=admin",
+        "--admin-pass=" + password, "--data-dir=" + str(target / "data"))
+    state = json.loads(occ("verify-server-version", "status", "--output=json"))
+    require(state.get("versionstring") == args.nextcloud_version and state.get("installed") is True
+            and state.get("maintenance") is False and state.get("needsDbUpgrade") is False,
+            "Installed Nextcloud version or initial server state differs from expectation")
+    report["serverState"] = state
+    occ("configure-local-domain", "config:system:set", "trusted_domains", "1", "--value=127.0.0.1:8765")
+    occ("configure-local-url", "config:system:set", "overwrite.cli.url", "--value=http://127.0.0.1:8765")
+    require(not (server / "apps" / APP_ID).exists(), "Fresh instance already contains this app")
+    with sqlite3.connect("file:" + str(target / "data/owncloud.db") + "?mode=ro", uri=True) as connection:
+        exists = connection.execute("SELECT 1 FROM sqlite_master WHERE name='oc_vr_records'").fetchone()
+    require(exists is None, "Fresh instance already contains app records schema")
+    report["freshInstanceVerified"] = True
+
+    report["canonicalFeed"] = feed_evidence(args.app_version)
+    # Keep default Store URL, DNS/private-host protections and TLS verification.
+    # No force/unstable flags, manual app copy, fallback URL or installation retry.
+    occ("official-store-install", "app:install", APP_ID)
+    installed = server / "apps" / APP_ID
+    version = occ("installed-version", "config:app:get", APP_ID, "installed_version")
+    require(version == args.app_version, "Store installed a different version")
+    require(ET.parse(installed / "appinfo/info.xml").getroot().findtext("version") == version,
+            "Installed metadata and database versions disagree")
+    require(record_count(server) == 0, "New Store installation contains unexpected records")
+    report.update(installedVersion=version, initialRecords=0)
+    occ("trusted-integrity", "integrity:check-app", APP_ID)
+    report["trustedIntegrityVerified"] = True
+
+    report["phase"] = "compare-exact-published-package"
+    package_name = f"{APP_ID}-{args.app_version}-signed.tar.gz"
+    package_url = REPOSITORY + f"/releases/download/v{args.app_version}/" + package_name
+    package = target / package_name
+    download(package_url, package, 20_000_000)
+    require(digest(package) == args.archive_sha256, "Published archive SHA256 differs from expectation")
+    expected_files = app_file_hashes(package, args.expected_files)
+    actual_files = {}
+    for path in installed.rglob("*"):
+        require(not path.is_symlink(), "Installed app contains a symlink")
+        if path.is_file():
+            actual_files[path.relative_to(installed).as_posix()] = digest(path)
+    require(actual_files == expected_files, "Store-installed files differ from the expected signed package")
+    report.update(downloadUrl=package_url, archiveSha256=args.archive_sha256,
+                  installedFiles=len(actual_files), installedFilesMatchArchive=True)
+    report["phase"] = "native-empty-workspace"
+    report["nativeHttp"] = http_smoke(server, args.php, password, args.app_version)
+    require(record_count(server) == 0, "Opening the app populated unexpected records")
+    occ("trusted-integrity-after-http", "integrity:check-app", APP_ID)
+    report.update(trustedIntegrityAfterHttp=True, finalRecords=0, status="passed", phase="complete")
+
+
+def main() -> None:
+    """Expose only bounded public inputs and retain a report even on verification failure."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--nextcloud-version", default="35.0.3")
+    parser.add_argument("--app-version", default="0.1.1")
+    parser.add_argument("--archive-sha256", required=True)
+    parser.add_argument("--expected-files", type=int, default=237)
+    parser.add_argument("--target", type=Path, required=True)
+    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--php", default="php")
+    args = parser.parse_args()
+    if not VERSION.fullmatch(args.nextcloud_version) or not VERSION.fullmatch(args.app_version):
+        parser.error("Use numeric stable x.y.z versions for the server and app")
+    if not SHA256.fullmatch(args.archive_sha256) or not 1 <= args.expected_files <= 10000:
+        parser.error("Supply a lowercase SHA256 and an expected file count between 1 and 10,000")
+    os.umask(0o077)
+    sys.dont_write_bytecode = True
+    password = secrets.token_urlsafe(32)
+    report = {"status": "running", "appId": APP_ID, "expectedVersion": args.app_version,
+              "nextcloudVersion": args.nextcloud_version, "expectedArchiveSha256": args.archive_sha256,
+              "expectedFiles": args.expected_files, "installationMethod": "official-occ-app-install",
+              "manualAppCopy": False, "forcedCompatibility": False, "allowUnstable": False,
+              "customAppStoreUrl": False, "commands": []}
+    try:
+        run(args, report, password)
+    except Exception as error:
+        report.update(status="failed", errorType=type(error).__name__,
+                      error=str(error).replace(password, "[REDACTED]")[:1200])
+    finally:
+        report["checkedAt"] = datetime.now(timezone.utc).isoformat()
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({"status": report["status"], "phase": report.get("phase"),
+                      "report": str(args.report)}, indent=2))
+    if report["status"] != "passed":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
