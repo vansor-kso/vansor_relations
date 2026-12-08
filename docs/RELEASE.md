@@ -39,7 +39,9 @@ integrity and an authenticated empty workspace. The
 [passing report](verification/appstore-install-0.1.3.json) and
 [initial failed attempt](verification/appstore-install-0.1.3-initial.json) are
 preserved. The readiness check observes Nextcloud's own selected release before
-installation. Production upgrade and live Calendar retesting remain pending.
+installation. The subsequent normal Apps update and
+[scoped operator-browser acceptance](verification/live-acceptance-0.1.3.json)
+also passed, closing the recorded production update and live workflow gates.
 The previous `0.1.2`
 [Store installation report](verification/appstore-install-0.1.2.json) remains
 historical evidence for that version.

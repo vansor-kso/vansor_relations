@@ -31,7 +31,7 @@ overwriting an independently changed Calendar event are preserved.
 | App Store | Stable `0.1.3` was accepted and appears on the public listing for Nextcloud 35. |
 | Initial Store attempt | [Run 48137319589](https://github.com/vansor-kso/vansor_relations/actions/runs/48137319589) failed at the exact-version gate: the ordinary installer selected `0.1.2`, although a separate Python feed request had seen `0.1.3`. The [failed report](verification/appstore-install-0.1.3-initial.json) is preserved. |
 | Official Store discovery and installation | [Corrected run 48144271755](https://github.com/vansor-kso/vansor_relations/actions/runs/48144271755) passed on fresh Nextcloud 35.0.3 using its own AppFetcher selection and one ordinary `occ app:install vansor_relations`. Stable `0.1.3` was installed; all 237 files matched the signed archive. Trusted integrity passed before and after the authenticated HTTP check. The app page returned HTTP 200, native bootstrap returned version `0.1.3`, and the workspace started and remained at zero records. No manual app copy, custom Store endpoint, forced compatibility or unstable channel was used. The [passing report](verification/appstore-install-0.1.3.json) is preserved. |
-| Production upgrade and retesting | Pending. Source CI, signing and publication do not establish that a production instance has installed and exercised the new version. |
+| Production upgrade and retesting | Passed for the workflows in the separate [operator-browser acceptance report](verification/live-acceptance-0.1.3.json), recorded at `2026-12-08T20:31:47Z`. The normal Apps update installed `0.1.3`; fresh Apps and Relations Settings views confirmed the version. |
 
 The corrected Store-readiness check passed all **35 release-verification unit tests**, including seven focused methods for native selection, mismatched catalogue views, bounded waiting and sanitized observer output. All eight jobs in the subsequent [native CI run](https://github.com/vansor-kso/vansor_relations/actions/runs/48144187790) also passed for verification-tooling commit `398f56afeb3ea5bcaef6d726b22968a485285e98`. The successful Store workflow used that commit and completed on 8 December 2026; its report was checked at `2026-12-08T19:38:43.772575+00:00`. These tooling and documentation changes do not replace the published `v0.1.3` app source or archive.
 
@@ -47,6 +47,31 @@ its `appStorePublished: false` field describes that signing stage. The current
 publication state is recorded here and in [release-status.json](release-status.json).
 Published tags, archives and their signing reports are not rewritten when later
 installation or deployment evidence becomes available.
+
+### Live acceptance scope
+
+The live report summarizes operator browser observations on one authorized
+deployment. Core Nextcloud remained at `35.0.3`; Mail `5.13.5`, Calendar `6.7.0`
+and Deck `1.19.2` were unchanged by the Relations update.
+
+| Workflow | Observed result after updating Relations to 0.1.3 |
+| --- | --- |
+| Calendar | The previously conflicted event accepted its new title and all-day date with the same UID and no duplicate. A date edit in native Calendar returned to Relations. Clearing the Relations deadline removed the generated event, verified in a fresh Calendar view. |
+| Deck | Clearing the date in Relations cleared the card's due date. The fixture card was recoverably deleted; all three columns of the freshly reloaded dedicated fixture board were empty. |
+| Mail | The matching rule remained configured and native Mail result links were visible. The observed 20 links are not a distinct-message count. The check opened, sent and saved no messages. |
+| Files | An existing fictional document downloaded after the update with the same 242 bytes and SHA-256 recorded in the live report. The reviewed fixture folder was moved through ordinary Files trash and its empty parent retained. |
+| Settings and cleanup | Four document roots, one Mail account, the selected Calendar, Deck board/list and automatic linking remained configured. Sharing and membership were unchanged. The acceptance task was soft-deleted; generated fixture Calendar/Deck-calendar entries and acceptance Work records were empty after cleanup. |
+
+The CSV check used two fictional organizations and the bundled 24-column starter
+template: valid preview, two imported records, persistence after reload and
+soft-deletion cleanup all passed **on 0.1.2 before the update**. Import code is
+unchanged in 0.1.3. Earlier core CRUD and map checks also remain 0.1.2 history;
+these checks were not rerun after the update. The pass status covers the workflows
+and versions explicitly recorded here.
+
+All eight [repository CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48146302525)
+passed for checkpoint commit `f181674f22662b83e81fdb966d8bda3d753a7802`, before this
+live-acceptance documentation update.
 
 The following `0.1.2` results and its installation report remain historical
 evidence for the previous release.
@@ -116,7 +141,7 @@ App Store publication remain separate from an unsigned CI build.
 
 ## Integration limits
 
-Mail acceptance uses the signed Mail app's public controllers with synthetic
+Automated Mail API acceptance uses the signed Mail app's public controllers with synthetic
 cached data in a rolled-back transaction. It does not certify a production IMAP
 provider or send email. See [Mail tracking](MAIL_TRACKING.md).
 

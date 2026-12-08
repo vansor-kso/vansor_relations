@@ -31,7 +31,9 @@ package. [Fresh installation through the official Store passed](https://github.c
 on Nextcloud 35.0.3: all 237 installed files matched the signed archive, trusted
 integrity passed, and the authenticated workspace remained empty. The
 [0.1.3 installation report](docs/verification/appstore-install-0.1.3.json) records
-the result. Production upgrade and live Calendar retesting remain pending.
+the result. The subsequent [operator-observed update and live checks](docs/verification/live-acceptance-0.1.3.json)
+also passed: Calendar edits in both directions and event removal, Deck date
+clearing, read-only Mail matching, document download integrity and fixture cleanup.
 The [initial older-version selection failure](docs/verification/appstore-install-0.1.3-initial.json)
 and the previous `0.1.2`
 [Store installation report](docs/verification/appstore-install-0.1.2.json) remain

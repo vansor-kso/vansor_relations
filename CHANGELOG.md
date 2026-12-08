@@ -19,7 +19,11 @@ installed `0.1.3` on Nextcloud 35.0.3 and passed exact package, trusted integrit
 and authenticated empty-workspace checks. The
 [initial failed attempt](docs/verification/appstore-install-0.1.3-initial.json)
 remains preserved; the readiness check now uses Nextcloud's own selected release.
-Production upgrade and live Calendar retesting remain pending.
+The subsequent normal Apps update and
+[scoped live acceptance](docs/verification/live-acceptance-0.1.3.json) passed,
+including the previously conflicted Calendar event, incoming date edits and
+generated-event removal. Existing connections were retained and acceptance
+fixtures were cleaned up recoverably.
 See [verification](docs/VERIFICATION.md) for the recorded scope.
 
 ## 0.1.2 — 8 December 2026

@@ -37,6 +37,11 @@ Refresh the Apps page after the catalogue updates. If the app remains missing,
 check the published compatibility range and the server's App Store connectivity;
 no fixed cache refresh time is guaranteed.
 
+A normal Apps update from `0.1.2` to `0.1.3` also passed on an existing authorized
+deployment. Fresh Apps and Relations Settings views both confirmed the new
+version; the [live acceptance report](verification/live-acceptance-0.1.3.json)
+records the tested workflows, preserved connections and recoverable fixture cleanup.
+
 ## Check the exact release first
 
 The public source repository is
