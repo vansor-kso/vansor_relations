@@ -25,7 +25,7 @@ publication outcome without changing the released source or archive.
 | Exact signed package | Manual installation passed on disposable Nextcloud 35.0.3. Trusted integrity passed before enabling, after enabling and after an authenticated page/bootstrap/records check. The app started and remained at zero records; bootstrap returned version 0.1.2, stable channel and explicit unknown signing/publication metadata. The 20-check suite belongs to the source CI evidence and was not rerun on this manual installation. |
 | GitHub distribution | The stable release and all six checked assets are public. An anonymous archive download matched the verified signed candidate byte for byte; the attached package report and checksum record its identity. |
 | App Store | Registration and stable 0.1.2 publication succeeded. The public listing identifies Nextcloud 35 compatibility. |
-| Official Store discovery and installation | The catalogue feeds observed immediately after publication still contained cached data from before publication. Fresh Nextcloud 35.0.3 discovery and installation through the official Store are pending final acceptance. |
+| Official Store discovery and installation | Passed on fresh disposable Nextcloud 35.0.3 through ordinary `occ app:install vansor_relations`. The official catalogue supplied stable 0.1.2; all 237 installed files matched the signed archive. Trusted integrity passed before and after an authenticated app-page/bootstrap/records check. The page returned HTTP 200, native bootstrap returned version 0.1.2, and the workspace started and remained at zero records. No manual app copy, custom Store endpoint, forced compatibility or unstable channel was used. |
 
 The installable archive is `vansor_relations-0.1.2-signed.tar.gz`:
 
@@ -36,12 +36,22 @@ The installable archive is `vansor_relations-0.1.2-signed.tar.gz`:
 The initial [0.1.1 Store installation attempt](https://github.com/vansor-kso/vansor_relations/actions/runs/48104820351)
 stopped because the app was absent from the catalogue. This does not invalidate
 the manual signed-package check, and that check does not establish Store installation.
+
+The [0.1.2 Store installation run](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
+completed successfully on **8 December 2026 at 17:11:59 UTC**. It ran the verification
+helper at commit `bd8ef966f62eaf5bedfb9e19c6812903903b1bb1` and installed the exact
+published package identified above. The preserved
+[installation report](verification/appstore-install-0.1.2.json) was checked at
+17:11:56 UTC and closes the catalogue discovery and ordinary Store installation
+gates. This completes release and installation acceptance for this package;
+deployment-specific production and mailbox-provider checks remain outside its scope.
+
 The [Store installation workflow](https://github.com/vansor-kso/vansor_relations/actions/workflows/appstore-install.yml)
 can optionally wait for the exact stable catalogue entry before attempting an
 ordinary installation. It checks at 15-minute intervals for a configured period
 of up to 240 minutes and fails at the deadline. That limit is a test timeout,
-not a promise about App Store propagation. A passing run and its exact artifact
-must be recorded before closing the remaining gate.
+not a promise about App Store propagation. Each future release must record its
+own passing run and exact artifact before closing that release's installation gate.
 
 ## Required evidence
 

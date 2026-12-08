@@ -22,11 +22,12 @@ Nextcloud describes browser installation and updates in its
 Administrator access, a compatible server and server connectivity to the App Store
 are required.
 
-The listing was published on 8 December 2026. A server may still have an older
-App Store catalogue, so the listing can be live before the app appears in its
-Apps screen. Refresh the Apps page after the catalogue updates. If it remains
-missing, check the published compatibility range and the server's App Store
-connectivity; no fixed propagation time is guaranteed.
+The listing was published on 8 December 2026. [Fresh installation through the
+official Store passed on Nextcloud 35.0.3](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
+the same day. Individual servers may still have an older App Store catalogue.
+Refresh the Apps page after the catalogue updates. If the app remains missing,
+check the published compatibility range and the server's App Store connectivity;
+no fixed cache refresh time is guaranteed.
 
 ## Check the exact release first
 

@@ -23,9 +23,10 @@ start empty; optional demonstration records are fictional. See
 [release status](docs/release-status.json) and [verification](docs/VERIFICATION.md)
 for the exact source, package and completed checks.
 
-This is a newly published listing. Cached App Store catalogues may take time to
-show it in a server's Apps screen; see [installation](docs/INSTALL.md) if it is not
-visible yet.
+[Fresh installation through the official App Store passed](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
+on Nextcloud 35.0.3 on 8 December 2026, including trusted integrity, exact package
+contents and an empty workspace. See [installation](docs/INSTALL.md) if a server's
+cached catalogue does not yet show the app.
 
 ## Six places to work
 

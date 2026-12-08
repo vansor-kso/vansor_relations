@@ -3,8 +3,9 @@
   "appId": "vansor_relations",
   "version": "0.1.2",
   "date": "2026-12-08",
-  "stage": "Published stable 0.1.2; official Store catalogue propagation and installation acceptance pending",
-  "productionReady": false,
+  "stage": "Published stable 0.1.2; official App Store discovery and fresh installation verified",
+  "productionReady": true,
+  "productionReadinessScope": "Completed release and ordinary App Store installation acceptance for 0.1.2 on disposable Nextcloud 35.0.3. No production instance or production mailbox provider was tested.",
   "appStorePublished": true,
   "nativePackageSigned": true,
   "publicRepository": "https://github.com/vansor-kso/vansor_relations",
@@ -49,10 +50,7 @@
     "keyMatchVerified": true,
     "registrationSignatureVerified": true
   },
-  "remainingReleaseGates": [
-    "Verify the stable release in the current Nextcloud 35.0.3 App Store catalogue",
-    "Verify fresh installation from the official App Store on Nextcloud 35.0.3"
-  ],
+  "remainingReleaseGates": [],
   "guides": {
     "install": "INSTALL.md",
     "verification": "VERIFICATION.md",
@@ -63,7 +61,7 @@
   },
   "releaseChannel": "stable",
   "snapshotOnly": true,
-  "finalEvidence": "Exact-source CI, the signed-package report and live GitHub/App Store release identify this publication. Production mailbox-provider acceptance is deployment-specific and has not been performed.",
+  "finalEvidence": "Exact-source CI, the signed-package report, live GitHub/App Store release and preserved successful official Store installation report identify this publication. Production mailbox-provider acceptance is deployment-specific and has not been performed.",
   "localVerification": {
     "unsignedArtifactAudit": "passed",
     "unsignedArtifactMatchesExactSourceCi": true,
@@ -128,7 +126,7 @@
     "finalRecords": 0,
     "installedFilesMatchSignedArchive": true,
     "fullNativeHttpSuite": "passed in exact-source CI; not repeated on this manual installation",
-    "officialStoreInstall": "pending",
+    "officialStoreInstall": "passed",
     "productionInstanceTested": false
   },
   "appStore": {
@@ -138,14 +136,14 @@
     "publisher": "vansor-kso",
     "ownershipTransfer": "locked",
     "status": "maintained",
-    "catalogueVerification": "pending: canonical catalogue observed after publication still predates publication"
+    "catalogueVerification": "passed"
   },
   "githubReleaseId": 474019983,
   "githubPublishedAt": "2026-12-08T16:35:05Z",
   "officialStoreVerification": {
     "workflow": "https://github.com/vansor-kso/vansor_relations/actions/workflows/appstore-install.yml",
-    "currentRun": null,
-    "status": "pending",
+    "currentRun": "https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242",
+    "status": "passed",
     "previousAttempt": {
       "version": "0.1.1",
       "run": "https://github.com/vansor-kso/vansor_relations/actions/runs/48104820351",
@@ -158,6 +156,50 @@
       "maximumMinutes": 240,
       "checkIntervalMinutes": 15,
       "note": "A bounded test wait, not a guaranteed App Store propagation time. Installation starts only after the expected stable catalogue entry is observed."
+    },
+    "workflowCommit": "bd8ef966f62eaf5bedfb9e19c6812903903b1bb1",
+    "completedAt": "2026-12-08T17:11:59Z",
+    "reportCheckedAt": "2026-12-08T17:11:56.497701+00:00",
+    "report": "verification/appstore-install-0.1.2.json",
+    "installationMethod": "official-occ-app-install",
+    "nextcloudVersion": "35.0.3",
+    "installedVersion": "0.1.2",
+    "archiveSha256": "42b9a1638f7b2eac3822860a5866685c70aa3c7d5fa697e9eb49831ad36e56ee",
+    "installedFiles": 237,
+    "freshInstanceVerified": true,
+    "installedFilesMatchArchive": true,
+    "trustedIntegrityVerified": true,
+    "trustedIntegrityAfterHttp": true,
+    "initialRecords": 0,
+    "finalRecords": 0,
+    "nativeHttp": {
+      "status": "passed",
+      "appPageStatus": 200,
+      "bootstrapMode": "nextcloud",
+      "bootstrapVersion": "0.1.2",
+      "initialWorkspaceRecords": 0
+    },
+    "manualAppCopy": false,
+    "forcedCompatibility": false,
+    "allowUnstable": false,
+    "customAppStoreUrl": false,
+    "canonicalFeed": {
+      "url": "https://apps.nextcloud.com/api/v1/apps.json",
+      "headers": {
+        "Date": "Tue, 08 Dec 2026 17:11:02 GMT",
+        "Last-Modified": "Tue, 08 Dec 2026 16:45:08 GMT",
+        "ETag": "\"6b183414-ef5e34\"",
+        "Age": null,
+        "Cache-Control": "max-age=14400"
+      },
+      "appPresent": true,
+      "expectedReleases": [
+        {
+          "version": "0.1.2",
+          "isNightly": false,
+          "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.2/vansor_relations-0.1.2-signed.tar.gz"
+        }
+      ]
     }
   },
   "previousStableRelease": {

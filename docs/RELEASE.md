@@ -30,6 +30,13 @@ Release `0.1.2` uses immutable tag `v0.1.2` at commit
 archive. Documentation updated after publication records those results without
 changing the released source or package.
 
+[Ordinary Store installation acceptance passed](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
+on disposable Nextcloud 35.0.3 on 8 December 2026. The preserved
+[installation report](verification/appstore-install-0.1.2.json) records the exact
+package match, trusted integrity and empty workspace before and after the
+authenticated HTTP check. No production instance or production mailbox provider
+was tested.
+
 For each future release, complete the relevant checks for its exact commit and
 package before publication. Do not label an unsigned artifact as signed or a draft
 as published.
