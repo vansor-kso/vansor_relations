@@ -110,7 +110,7 @@ final class CalendarExchangeService {
         $etag = $this->etag($input['etag'] ?? null);
         $url = $this->eventUrl($context, $calendar->getUri(), $uri);
         $identity = hash('sha256', $context['userId'] . '/' . $context['workspaceId'] . $url);
-        $lock = 'vansor-calendar-import/' . hash('sha256', $context['userId'] . '/' . $context['workspaceId'] . $url);
+        $lock = hash('sha256', 'vansor-calendar-import/' . $context['userId'] . '/' . $context['workspaceId'] . $url);
         $this->locks->acquireLock($lock, ILockingProvider::LOCK_EXCLUSIVE);
         try {
             foreach ($this->store->recordIds($context) as $id) {

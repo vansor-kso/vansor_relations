@@ -10,9 +10,12 @@
 - Add an administrator-only check for the Relations version offered by Nextcloud, with an app-specific native update link.
 - Add dynamic workspace grants for existing Nextcloud groups and Teams, alongside individual access, with clear roles and independent companion-app sharing.
 
+- Keep integration, Deck and Calendar lock keys within Nextcloud’s 64-character database limit for MariaDB and PostgreSQL.
+
 API contract 6. Release validation, signing and publication are tracked in
 [release status](docs/release-status.json). This entry does not establish that
 the new version is installed or published.
+
 
 ## 0.1.3 — 8 December 2026
 

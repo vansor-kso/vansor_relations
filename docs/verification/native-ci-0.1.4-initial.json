@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "appVersion": "0.1.4",
+  "evidenceType": "initial-native-ci-failure-and-correction-summary",
+  "status": "failed-initial-run-correction-awaiting-ci",
+  "sourceCommit": "13bd2d4b44938600901eb785182552d1f947a81c",
+  "run": {
+    "id": 48168760062,
+    "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062",
+    "status": "completed",
+    "conclusion": "failure",
+    "startedAt": "2026-12-08T21:45:22Z",
+    "updatedAt": "2026-12-08T21:48:22Z",
+    "passedJobs": 6,
+    "failedJobs": 2,
+    "jobs": [
+      {
+        "name": "sqlite (8.5)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062/job/147840689927"
+      },
+      {
+        "name": "mariadb",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062/job/147840690288"
+      },
+      {
+        "name": "sqlite (8.3)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062/job/147840690363"
+      },
+      {
+        "name": "companion-integrations",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062/job/147840690408"
+      },
+      {
+        "name": "upgrade-and-restore",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062/job/147840690432"
+      },
+      {
+        "name": "postgresql",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062/job/147840690459"
+      },
+      {
+        "name": "docker-review",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062/job/147840690523"
+      },
+      {
+        "name": "sqlite (8.4)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062/job/147840690619"
+      }
+    ]
+  },
+  "observedFailures": [
+    {
+      "job": "mariadb",
+      "priorAuthenticatedHttpGroupsPassed": 21,
+      "failedStage": "Native workspace-access PHP acceptance",
+      "exception": "OCP\\Lock\\LockedException",
+      "location": "IntegrationStore::saveState called by DeckExchangeService::commit after preview",
+      "detail": "The first preview persisted state, but the subsequent state lock could not be reacquired. Private fixture lock identities and runner paths are omitted."
+    },
+    {
+      "job": "postgresql",
+      "priorAuthenticatedHttpGroupsPassed": 21,
+      "failedStage": "Native workspace-access PHP acceptance and teardown",
+      "exception": "SQLSTATE 25P02: transaction already aborted",
+      "location": "Group cleanup before rollback",
+      "detail": "The captured traceback is a secondary cleanup error. It masks the original failed database statement; the original PostgreSQL exception is not visible in this log."
+    }
+  ],
+  "rootCause": {
+    "status": "confirmed-application-portability-defect",
+    "scope": "Application integration locking when Nextcloud uses its database locking provider.",
+    "databaseKeyLimit": 64,
+    "cause": "Five lock keys placed a textual namespace before a 64-character SHA-256 digest. Their lengths exceeded the native file_locks key column.",
+    "affectedSites": [
+      {
+        "method": "IntegrationStore::updateSettings",
+        "namespace": "vansor-integration-settings/",
+        "oldKeyLength": 92,
+        "correctedKeyLength": 64
+      },
+      {
+        "method": "IntegrationStore::saveState",
+        "namespace": "vansor-integration-state/",
+        "oldKeyLength": 89,
+        "correctedKeyLength": 64
+      },
+      {
+        "method": "DeckExchangeService::commit",
+        "namespace": "vansor-deck-exchange:",
+        "oldKeyLength": 85,
+        "correctedKeyLength": 64
+      },
+      {
+        "method": "DeckExchangeService::import",
+        "namespace": "vansor-deck-import:",
+        "oldKeyLength": 83,
+        "correctedKeyLength": 64
+      },
+      {
+        "method": "CalendarExchangeService::import",
+        "namespace": "vansor-calendar-import/",
+        "oldKeyLength": 87,
+        "correctedKeyLength": 64
+      }
+    ],
+    "nativeBehavior": [
+      "Nextcloud stores the supplied locking key unchanged and releases exclusive locks immediately by matching that same key. Shared-lock request caching does not explain this failure.",
+      "The MariaDB/MySQL adapter uses INSERT IGNORE, which can truncate oversized values. A truncated stored key no longer matches the original full key used for release or reacquisition, explaining the observed lock failure.",
+      "The oversized key also violates the PostgreSQL column limit. The initial PostgreSQL log exposes the aborted-transaction cleanup error rather than the original exception."
+    ],
+    "officialSourceReferences": [
+      {
+        "subject": "Nextcloud 35 file_locks schema, key length 64",
+        "url": "https://github.com/nextcloud/server/blob/v35.0.3/core/Migrations/Version13000Date20170718121200.php"
+      },
+      {
+        "subject": "Database locking provider key storage and acquire/release behavior",
+        "url": "https://github.com/nextcloud/server/blob/v35.0.3/lib/private/Lock/DBLockingProvider.php"
+      },
+      {
+        "subject": "MySQL insert-ignore behavior and truncation caveat",
+        "url": "https://github.com/nextcloud/server/blob/v35.0.3/lib/private/DB/AdapterMySQL.php"
+      },
+      {
+        "subject": "PostgreSQL insert-on-conflict behavior",
+        "url": "https://github.com/nextcloud/server/blob/v35.0.3/lib/private/DB/AdapterPgSql.php"
+      }
+    ]
+  },
+  "correction": {
+    "status": "implemented-and-peer-reviewed-awaiting-exact-source-ci",
+    "sourceCommit": null,
+    "runtimeSitesChanged": 5,
+    "method": "Hash the complete namespaced identity to a 64-character hexadecimal SHA-256 key. Existing user/workspace/record or resource identity fields remain in the preimage.",
+    "existingSafeLocks": "The fully hashed document-workspace lock and shared Files upload/copy mutex remain unchanged.",
+    "fixtureCorrection": "Roll back the owned outer transaction before teardown queries; preserve the original Throwable if cleanup also fails.",
+    "coreOrServerConfigurationChanged": false,
+    "locksDisabled": false,
+    "nativeLockTableAlteredOrCleared": false,
+    "frontendSourceChanged": false,
+    "localValidation": [
+      {
+        "suite": "integration-state",
+        "database": "SQLite",
+        "passed": 8,
+        "failed": 0,
+        "unit": "acceptance-groups",
+        "evidence": {
+          "type": "captured-output-reviewed",
+          "label": "Corrected lock-key integration-state output",
+          "sha256": "9fc4a1b154c7524e34acc0f02c63326c7543b8523d046073c006b81a11f373bb"
+        }
+      },
+      {
+        "suite": "workspace-access",
+        "database": "SQLite",
+        "passed": 10,
+        "failed": 0,
+        "unit": "acceptance-groups",
+        "evidence": {
+          "type": "captured-output-reviewed",
+          "label": "Corrected lock-key workspace-access output",
+          "sha256": "6d01e8e60068e691bbe3586debf646ddd3795310ea5c313bd89b816dbe395f67"
+        }
+      }
+    ],
+    "remainingGate": "A new exact-source CI run must pass all database jobs before signing or publication."
+  },
+  "evidence": [
+    {
+      "type": "captured-output-reviewed",
+      "label": "Initial CI run metadata",
+      "sha256": "beccb1825467ddab29a2365ce1a7a9a85a90f64b0ca31dc2a550a284a9bd4bf6"
+    },
+    {
+      "type": "captured-output-reviewed",
+      "label": "Initial CI job metadata",
+      "sha256": "03e9e697807a4b54f168abb9032411b350c5e58f7f86f395e276084c0cdb36a5"
+    },
+    {
+      "type": "captured-output-reviewed",
+      "label": "Initial failed job logs",
+      "sha256": "6e74cdd2a345c72778227103eafdcc917d7172a729f6bab13354f7c6a602eb7d"
+    }
+  ],
+  "productionChanges": false,
+  "publicationEstablishedByThisReport": false,
+  "limitations": [
+    "Six passing jobs do not make the initial run successful.",
+    "Prior SQLite browser and unit results retain their stated scope; they do not establish MariaDB or PostgreSQL success for the correction.",
+    "The correction commit, replacement CI run and final signed artifact are intentionally not identified before they exist."
+  ]
+}

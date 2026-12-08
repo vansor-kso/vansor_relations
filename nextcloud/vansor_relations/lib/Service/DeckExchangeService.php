@@ -63,7 +63,7 @@ final class DeckExchangeService {
 
     /** Accept only an acknowledged card snapshot from the current revision's preview. */
     public function commit(array $context, string $id, array $input): array {
-        $lock = 'vansor-deck-exchange:' . hash('sha256', $context['workspaceId'] . '/' . $context['userId'] . '/' . $id);
+        $lock = hash('sha256', 'vansor-deck-exchange:' . $context['workspaceId'] . '/' . $context['userId'] . '/' . $id);
         $this->locks->acquireLock($lock, ILockingProvider::LOCK_EXCLUSIVE);
         try {
             return $this->commitLocked($context, $id, $input);
@@ -125,7 +125,7 @@ final class DeckExchangeService {
         $binding = $this->binding($input);
         $snapshot = DeckSnapshot::normalize($input['snapshot'] ?? null);
         $source = 'deck:' . $binding['boardId'] . ':' . $binding['cardId'];
-        $lock = 'vansor-deck-import:' . hash('sha256', $context['workspaceId'] . '/' . $source);
+        $lock = hash('sha256', 'vansor-deck-import:' . $context['workspaceId'] . '/' . $source);
         $this->locks->acquireLock($lock, ILockingProvider::LOCK_EXCLUSIVE);
         try {
             foreach ($this->records->readable() as $existing) {

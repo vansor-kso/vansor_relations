@@ -350,6 +350,11 @@
         "id": "settings-keyboard-access",
         "resolution": "Provide roving keyboard navigation for Settings tabs, focusable panels and a visible focus outline.",
         "verification": "Rendered component keyboard and focus tests pass."
+      },
+      {
+        "id": "database-lock-key-compatibility",
+        "resolution": "Hash complete namespaced identities at all five oversized integration, Deck and Calendar lock sites to 64 hexadecimal characters. Preserve existing safe document and Files mutexes.",
+        "verification": "Native core schema/provider/adapter source reviewed and code fix peer-reviewed; corrected SQLite integration-state 8 and workspace-access 10 groups pass. Replacement exact-source CI remains required."
       }
     ]
   },
@@ -359,7 +364,8 @@
     "Pinned companion source review used Deck 1.19.2 and Mail 5.13.5. Credentials remain handled by the corresponding native Nextcloud apps.",
     "Personal calendar creation, destination selection, save, access check and reload persistence passed through the native browser. Separate earlier CalDAV service acceptance is not included in the captured automated-test counts above.",
     "Workspace permissions remain separate from native Files, Calendar, Deck and Mail permissions. These checks do not establish arbitrary provider, external directory or deployment compatibility.",
-    "Passing these candidate checks does not establish final signed archive integrity, store availability or production upgrade success."
+    "Passing these candidate checks does not establish final signed archive integrity, store availability or production upgrade success.",
+    "The initial exact-source CI run passed six jobs and failed MariaDB/PostgreSQL after their 21 HTTP groups. Five oversized application lock keys were corrected; current SQLite reruns pass, while corrected-source database CI remains pending. See native-ci-0.1.4-initial.json."
   ],
   "historicalProductionAcceptance": {
     "appVersion": "0.1.3",
@@ -412,7 +418,7 @@
       "nextcloudVersion": "35.0.3",
       "appVersion": "0.1.4",
       "scope": "Observed native browser workflows in a disposable account and workspace using the candidate native build. These checks did not modify a production deployment.",
-      "runtimeSourceChangedAfterFinalBuild": false,
+      "runtimeSourceChangedAfterFinalBuild": true,
       "checks": [
         {
           "id": "supplied-svg-logo",
@@ -484,10 +490,53 @@
         "This is scoped candidate browser acceptance on a disposable runtime, not an official App Store installation or production upgrade.",
         "New Deck destination creation and Mail provider sign-in remain outside this browser acceptance scope."
       ],
-      "productionMutations": 0
+      "productionMutations": 0,
+      "postAcceptanceChanges": {
+        "runtime": "Five backend lock-key encodings corrected after the initial MariaDB/PostgreSQL CI failure.",
+        "frontendSourceChanged": false,
+        "scope": "Earlier browser acceptance remains evidence for its disposable SQLite workflows and unchanged Settings interface. The corrected backend still requires a new exact-source CI run."
+      }
     },
     "repositoryCi": {
-      "status": "pending"
+      "status": "pending-corrected-source-ci",
+      "initialRun": {
+        "id": 48168760062,
+        "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48168760062",
+        "sourceCommit": "13bd2d4b44938600901eb785182552d1f947a81c",
+        "conclusion": "failure",
+        "passedJobs": 6,
+        "failedJobs": 2,
+        "evidenceDocument": "native-ci-0.1.4-initial.json"
+      },
+      "correction": "Five server lock keys now hash their full namespaced identity to fit Nextcloud’s 64-character database column. Fixture cleanup preserves the primary error.",
+      "correctedSourceCommit": null,
+      "correctedRun": null,
+      "localCorrectionValidation": [
+        {
+          "suite": "integration-state",
+          "database": "SQLite",
+          "passed": 8,
+          "failed": 0,
+          "unit": "acceptance-groups",
+          "evidence": {
+            "type": "captured-output-reviewed",
+            "label": "Corrected lock-key integration-state output",
+            "sha256": "9fc4a1b154c7524e34acc0f02c63326c7543b8523d046073c006b81a11f373bb"
+          }
+        },
+        {
+          "suite": "workspace-access",
+          "database": "SQLite",
+          "passed": 10,
+          "failed": 0,
+          "unit": "acceptance-groups",
+          "evidence": {
+            "type": "captured-output-reviewed",
+            "label": "Corrected lock-key workspace-access output",
+            "sha256": "6d01e8e60068e691bbe3586debf646ddd3795310ea5c313bd89b816dbe395f67"
+          }
+        }
+      ]
     },
     "nativeTrustRejection": {
       "status": "passed",

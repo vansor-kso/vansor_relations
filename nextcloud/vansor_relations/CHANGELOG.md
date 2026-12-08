@@ -9,6 +9,8 @@
 - Add an administrator app-update check and link to Relations in the native Apps screen.
 - Support workspace access for existing Nextcloud groups and Teams, with dynamic membership, clear roles and preserved record/companion-app permissions.
 
+- Keep integration, Deck and Calendar lock keys within Nextcloud’s 64-character database limit for MariaDB and PostgreSQL.
+
 ## 0.1.3
 
 - Prefer Nextcloud's canonical `OC-ETag` response header for Calendar event updates to avoid false conflicts when a reverse proxy changes `ETag`.

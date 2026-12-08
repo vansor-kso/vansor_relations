@@ -37,7 +37,7 @@ $admin = $users->get('admin'); $editor = $users->get('editor') ?? $users->get('v
 check($admin !== null && $editor !== null && $viewer !== null, 'Native access fixtures require admin, editor and viewer users.');
 $db = Server::get(IDBConnection::class); $repo = new Repository($db); $store = new WorkspaceGrantStore($db);
 $session->setUser($admin); $suffix = bin2hex(random_bytes(5)); $createdGroups = []; $teamIds = [];
-$checks = []; $workspaceId = ''; $teamsInitially = $apps->isEnabledForUser('circles', $admin);
+$checks = []; $workspaceId = ''; $teamsInitially = $apps->isEnabledForUser('circles', $admin); $testFailure = null;
 $passed = static function (string $name) use (&$checks): void { $checks[] = ['name' => $name, 'passed' => true]; };
 $db->beginTransaction();
 try {
@@ -211,8 +211,18 @@ try {
     $session->setUser($admin);
     check($make()->context()['role'] === 'admin' && !$make()->access()['providers']['teams']['available'], 'Unavailable Teams revoked independent direct admin access or appeared ready.');
     $passed('conflicting or disabled Teams fails closed while direct access remains available');
+} catch (Throwable $error) {
+    $testFailure = $error;
+    throw $error;
 } finally {
-    $session->setUser($admin);
+    $cleanupFailure = null;
+    $cleanup = static function (callable $operation) use (&$cleanupFailure): void {
+        try { $operation(); } catch (Throwable $error) { $cleanupFailure ??= $error; }
+    };
+    // PostgreSQL rejects further queries after a failed statement. End our owned
+    // transaction first so teardown cannot replace the original assertion/error.
+    $cleanup(static fn() => $db->rollBack());
+    $cleanup(static fn() => $session->setUser($admin));
     if (class_exists(\OCA\Circles\CirclesManager::class)) {
         try {
             $manager = Server::get(\OCA\Circles\CirclesManager::class); $manager->stopSession(); $manager->startSession($manager->getLocalFederatedUser('admin'), true);
@@ -220,10 +230,10 @@ try {
             $manager->stopSession();
         } catch (Throwable) {}
     }
-    if ($viewer !== null && !$viewer->isEnabled()) $viewer->setEnabled(true);
-    foreach ($createdGroups as $group) $group->delete();
-    $db->rollBack();
-    if ($teamsInitially) $apps->enableApp('circles'); else $apps->disableApp('circles');
-    $session->setUser($previous);
+    $cleanup(static function () use ($viewer): void { if ($viewer !== null && !$viewer->isEnabled()) $viewer->setEnabled(true); });
+    foreach ($createdGroups as $group) $cleanup(static fn() => $group->delete());
+    $cleanup(static function () use ($apps, $teamsInitially): void { if ($teamsInitially) $apps->enableApp('circles'); else $apps->disableApp('circles'); });
+    $cleanup(static fn() => $session->setUser($previous));
+    if ($cleanupFailure !== null && $testFailure === null) throw $cleanupFailure;
 }
 echo json_encode(['suite' => 'native-workspace-access', 'passed' => count($checks), 'failed' => 0, 'checks' => $checks, 'productionChanges' => false], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";

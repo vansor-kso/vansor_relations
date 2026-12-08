@@ -37,7 +37,8 @@ final class IntegrationStore {
 
     private function updateSettings(array $context, callable $update): void {
         $key = 'settings.' . $context['workspaceId'];
-        $lock = 'vansor-integration-settings/' . hash('sha256', $context['userId'] . '/' . $key);
+        // Nextcloud's database locking provider accepts at most 64 characters.
+        $lock = hash('sha256', 'vansor-integration-settings/' . $context['userId'] . '/' . $key);
         $this->locks->acquireLock($lock, ILockingProvider::LOCK_EXCLUSIVE);
         try {
             $this->config->clearCache($context['userId']);
@@ -57,7 +58,7 @@ final class IntegrationStore {
     /** Merge independent app updates; reject stale writes to the same connection. */
     public function saveState(array $context, string $recordId, array $state): void {
         $key = $this->prefix($context) . $recordId;
-        $lock = 'vansor-integration-state/' . hash('sha256', $context['userId'] . '/' . $key);
+        $lock = hash('sha256', 'vansor-integration-state/' . $context['userId'] . '/' . $key);
         $this->locks->acquireLock($lock, ILockingProvider::LOCK_EXCLUSIVE);
         try {
             // IUserConfig caches reads per request. Reload inside the shared write lock.
