@@ -11,6 +11,7 @@ const emit = defineEmits(['create', 'select', 'resolve'])
 const showResolved = ref(false)
 const feedback = computed(() => props.records.filter(record => record.kind === 'feedback' && (showResolved.value || !record.data.resolved)))
 const readiness = computed(() => props.boot.readiness || {})
+const nativeRuntime = computed(() => (props.boot.mode || runtime().mode) === 'nextcloud')
 const packageUrl = computed(() => runtime().packageUrl || readiness.value.packageUrl || '')
 </script>
 
@@ -31,9 +32,9 @@ const packageUrl = computed(() => runtime().packageUrl || readiness.value.packag
     </section>
     <details class="optional-section">
       <summary>Release information · {{ boot.version || VERSION }}</summary>
-      <div class="release-note"><Icon name="shield" :size="22" /><div><strong>{{ readiness.productionReady ? 'Release status supplied by the server' : 'Review build — not yet a production App Store release' }}</strong><p>{{ runtime().mode === 'nextcloud' ? 'Running inside Nextcloud with its sessions, permissions and database.' : 'Standalone review using fictional records and a separate backend.' }} Official distribution still requires the app certificate, signed release and App Store listing.</p><p>Calendar and Deck synchronize while Relations is open. Unattended synchronization remains future work.</p></div></div>
-      <div class="button-row wrap"><a v-if="packageUrl" class="button subtle" :href="packageUrl" download>Download unsigned package</a><a v-if="readiness.sourceUrl" class="button subtle" :href="readiness.sourceUrl" download>Download full source</a></div>
-      <div class="reference-links"><a v-if="readiness.verificationUrl" :href="readiness.verificationUrl" target="_blank" rel="noopener noreferrer">Verification report</a><a href="https://docs.nextcloud.com/server/stable/developer_manual/app_publishing_maintenance/code_signing.html" target="_blank" rel="noopener noreferrer">Nextcloud publishing guide</a><a href="https://nextcloudappstore.readthedocs.io/en/latest/developer.html" target="_blank" rel="noopener noreferrer">App Store developer guide</a></div>
+      <div class="release-note"><Icon name="shield" :size="22" /><div><strong>{{ nativeRuntime ? 'Installed Nextcloud app' : 'Standalone review' }}</strong><p>{{ nativeRuntime ? 'Running inside Nextcloud with its sessions, permissions and database.' : 'Standalone review using fictional records and a separate backend.' }}</p><p>Calendar and Deck synchronize while Relations is open. Unattended synchronization remains future work.</p></div></div>
+      <div class="button-row wrap"><a v-if="packageUrl" class="button subtle" :href="packageUrl" download>{{ nativeRuntime ? 'Download app package' : 'Download unsigned review package' }}</a><a v-if="readiness.sourceUrl" class="button subtle" :href="readiness.sourceUrl" download>Download full source</a></div>
+      <div class="reference-links"><a href="https://apps.nextcloud.com/apps/vansor_relations" target="_blank" rel="noopener noreferrer">App Store listing</a><a v-if="readiness.verificationUrl" :href="readiness.verificationUrl" target="_blank" rel="noopener noreferrer">Verification report</a><a href="https://docs.nextcloud.com/server/stable/developer_manual/app_publishing_maintenance/code_signing.html" target="_blank" rel="noopener noreferrer">Nextcloud publishing guide</a><a href="https://nextcloudappstore.readthedocs.io/en/latest/developer.html" target="_blank" rel="noopener noreferrer">App Store developer guide</a></div>
     </details>
   </section>
 </template>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Correct the release-information panel to identify installed Nextcloud apps and standalone reviews accurately.
+- Derive the release channel from the installed version and leave unverified signing/publication metadata unknown.
+- Clarify the runtime contract and bundled operator guidance without changing records or workspace data.
+
 ## 0.1.1 — Release preparation
 
 - Native Nextcloud workspace for organisations, people, funding, products and linked work.

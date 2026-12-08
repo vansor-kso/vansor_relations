@@ -144,6 +144,11 @@ def run(base: str, passwords: dict) -> dict:
     bootstrap = admin.ok("GET", "/bootstrap")
     assert bootstrap["mode"] == "nextcloud"
     assert bootstrap["user"]["id"] == "admin"
+    readiness = bootstrap["readiness"]
+    assert readiness["native"] is True
+    assert readiness["releaseChannel"] == ("prerelease" if "-" in bootstrap["version"].split("+", 1)[0] else "stable")
+    assert "appStorePublished" in readiness and readiness["appStorePublished"] is None
+    assert "signedRelease" in readiness and readiness["signedRelease"] is None
     passed("real Nextcloud session and native bootstrap")
 
     workspace = admin.ok("POST", "/workspaces", {

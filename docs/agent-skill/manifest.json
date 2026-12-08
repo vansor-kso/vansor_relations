@@ -155,8 +155,8 @@
     },
     {
       "path": "references/settings-recovery.md",
-      "sha256": "2d8eeef3415d272bd59eaced579075d844b6f757105bc3b71b24b5eb055645bb",
-      "sizeBytes": 19758
+      "sha256": "a0fe347f9761fa071738c2155944c78533343a2c7fc8e2a12ffa31c626da19fe",
+      "sizeBytes": 20066
     },
     {
       "path": "references/skill-maintenance.md",
@@ -195,7 +195,7 @@
     }
   ],
   "bundle": {
-    "sha256": "5d7527f29c5cab727be168ffd8f9b4c3d7b98698bf7e2c2e8075368283016287",
-    "sizeBytes": 454209
+    "sha256": "a0eb7a262c9d32b0265219c9a14bd5ff596859b3f1ff4fa861ad6145e20ad4b9",
+    "sizeBytes": 454517
   }
 }

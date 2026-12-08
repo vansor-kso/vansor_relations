@@ -10,7 +10,7 @@ Explore your network and funding on a map, connect stakeholders in mindmaps, com
 Optional Deck and Calendar connections exchange tasks and dates while Relations is open or an authorised client is running. The read-only Mail connection shows related correspondence using the current user's own Mail access. CSV/JSON import, permission-aware workspaces and a bundled portable agent guide support human and assisted workflows. The app does not send email or submit funding applications.
 
 Records remain in your Nextcloud database. The map uses bundled geography without sending addresses to an external map provider. See the release notes for supported versions and tested integration scope.]]></description>
-  <version>0.1.1</version>
+  <version>0.1.2</version>
   <licence>AGPL-3.0-or-later</licence>
   <author>VANSOR</author>
   <namespace>VansorRelations</namespace>

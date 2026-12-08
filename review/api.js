@@ -109,7 +109,7 @@ export async function handleApi(request, env) {
       ...context, mode: 'review', version: VERSION,
       capabilities: { canEdit: repo.canEdit, canManage: repo.canManage, canExport: true, canManageMembers: false, files: false, notifications: false },
       readiness: {
-        target: 'Nextcloud 35.0.3 · All-in-One', status: 'Interactive alpha review', nativePackage: 'Unsigned · native API tested', appStore: 'Not submitted', productionReady: false,
+        target: 'Nextcloud 35.0.3 · All-in-One', status: 'Standalone review', nativePackage: 'Unsigned review package', appStore: 'Not checked by this review service', productionReady: false,
         packageUrl: `/downloads/vansor_relations-${VERSION}-unsigned.tar.gz`,
         sourceUrl: `/downloads/vansor-relations-source-${VERSION}.tar.gz`,
         verificationUrl: '/docs/VERIFICATION.md',

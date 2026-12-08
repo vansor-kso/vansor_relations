@@ -44,7 +44,13 @@ final class ApiController extends Controller {
                 'members' => $context['members'], 'settings' => $context['settings'],
                 'capabilities' => ['canEdit' => AccessPolicy::edits($context['role']), 'canManage' => AccessPolicy::manages($context['role']), 'canExport' => true, 'canManageMembers' => AccessPolicy::manages($context['role']), 'files' => true, 'notifications' => false],
                 'mode' => 'nextcloud', 'version' => Application::VERSION,
-                'readiness' => ['native' => true, 'appStorePublished' => false, 'signedRelease' => false, 'nextcloudTarget' => '35', 'releaseChannel' => 'alpha', 'externalGeocoding' => false, 'scheduledNotifications' => false],
+                'readiness' => [
+                    'native' => true, 'nextcloudTarget' => '35',
+                    // This endpoint reports local metadata; it does not verify signing or publication.
+                    'appStorePublished' => null, 'signedRelease' => null,
+                    'releaseChannel' => preg_match('/^\d+\.\d+\.\d+-/', Application::VERSION) === 1 ? 'prerelease' : 'stable',
+                    'externalGeocoding' => false, 'scheduledNotifications' => false,
+                ],
             ];
         });
     }
