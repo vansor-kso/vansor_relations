@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4
+
+- Redesign Settings around Connections, Appearance, Workspace & data, and Updates & help.
+- Add previewed, recoverable section-folder setup that keeps existing document connections.
+- Add separate Calendar/Deck drafts, access checks and personal destination creation; link securely to native Mail setup and reconnection.
+- Prepare common safe SVG editor exports and supported raster images for company logos, with preview and saved-state verification.
+- Add an administrator app-update check and link to Relations in the native Apps screen.
+- Support workspace access for existing Nextcloud groups and Teams, with dynamic membership, clear roles and preserved record/companion-app permissions.
+
 ## 0.1.3
 
 - Prefer Nextcloud's canonical `OC-ETag` response header for Calendar event updates to avoid false conflicts when a reverse proxy changes `ETag`.

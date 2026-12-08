@@ -359,9 +359,9 @@ def main() -> None:
     """Expose only bounded public inputs and retain a report even on verification failure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nextcloud-version", default="35.0.3")
-    parser.add_argument("--app-version", default="0.1.3")
+    parser.add_argument("--app-version", default="0.1.4")
     parser.add_argument("--archive-sha256", required=True)
-    parser.add_argument("--expected-files", type=int, default=237)
+    parser.add_argument("--expected-files", type=int, required=True)
     parser.add_argument("--wait-for-catalogue-minutes", type=int, default=0)
     parser.add_argument("--target", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)

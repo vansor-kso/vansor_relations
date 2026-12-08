@@ -6,7 +6,7 @@ The API is part of the native Nextcloud app. Its base is normally `/index.php/ap
 
 ## Roots and lazy folders
 
-`GET /document-workspaces/settings` returns `{revision,canConfigure,shared,sections,permissionsNote}`. Each section contains `key`, `label`, `configured`, `folderId`, `subpath`, `root`, `status`, and `canWrite`. Root metadata contains `id`, `name`, `path`, `url`, and `canUpload`. Inaccessible roots expose no folder name or path.
+`GET /document-workspaces/settings` returns `{revision,canConfigure,shared,sections,permissionsNote}`. Each section contains `key`, `label`, `configured`, `folderId`, `subpath`, `root`, `status`, and `canWrite`. Contract 6 also returns `destination`, `destinationExists` and `recommendedFolderName`. Root/destination metadata contains `id`, `name`, `path`, `url`, and `canUpload`. The actual destination can differ from the selected root when a relative subpath is configured. Inaccessible roots or destinations expose no private folder name or path.
 
 Managers configure a section with `PUT /document-workspaces/settings`:
 
@@ -32,6 +32,61 @@ No GET endpoint creates a folder. The first valid upload, copy, or explicit save
 | `proposal` | `PROPOSAL_AND_APPENDIX` |
 
 Names use the record title, such as `Example opportunity`. A same-name folder already in Files is preserved and a distinct name is allocated. Stable file IDs bind folders to records, so renaming or moving an accessible record folder in Files preserves the connection. A removed or inaccessible bound folder is reported as unavailable; it is not silently replaced.
+
+## Prepare section folders together (contract 6)
+
+The Settings picker can prepare the missing section destinations below an existing
+parent. Both calls require a workspace manager, the current document-settings
+revision, and the configuring user's ordinary Files permissions:
+
+```json
+{"revision":3,"folderId":123}
+```
+
+`POST /document-workspaces/settings/preview` performs no filesystem or settings
+writes and returns:
+
+```text
+revision, parent, sections, canPrepare, permissionsNote, checkedAt
+```
+
+Each planned section contains `key,label,folderName,action,path,folder` and an
+optional `reason`. Actions are `keep` for an existing configuration, `create` for
+a missing writable child, `reuse` for an existing writable child folder, or
+`blocked` for a collision or unavailable access. Folder metadata is returned only
+after the current user's access check. The fixed child names are **Funding**,
+**Stakeholders**, **Products and Ideas**, and **Work**.
+
+`POST /document-workspaces/settings/prepare` uses the same body. It locks and
+rechecks the settings revision, current manager permission, parent, every missing
+section and the planned child names before creating anything. It reads back each
+actual folder ID, then saves all new section choices together. The response is
+the fresh settings object with:
+
+```text
+setup:{prepared:[{key,action:'created'|'reused',folder}],kept:[sectionKey],checkedAt}
+```
+
+Prepared roots use the child folder's real ID and an empty subpath. Existing
+connections, including unavailable ones, are kept until deliberately changed
+through the individual section action. Record bindings remain unchanged. The
+operation does not move/delete files, add sharing or create record folders.
+
+A failed operation can leave empty created folders while the original saved
+connections remain unchanged. Refresh settings and preview again; the next
+attempt reuses those folders. Repeating a completed setup preserves its revision
+and does not duplicate folders.
+
+| Error | Meaning and recovery |
+| --- | --- |
+| `428 settings_revision_required` | Read current settings before preparing. An invalid revision is 422. |
+| `409 settings_revision_conflict` | Another settings change won; read and review a new plan. |
+| `422 invalid_folder_id` | Select a valid existing folder from Files. |
+| `403 document_folder_unavailable` | Current Files access does not permit the selected parent/destination. |
+| `409 document_setup_unavailable` | At least one missing section is blocked; inspect the preview. |
+| `409 document_setup_changed` | A destination changed during preparation; inspect Files and preview again. |
+| `503 document_setup_incomplete` | Filesystem preparation was incomplete; inspect before retrying. |
+| `423 document_workspace_busy` | Another settings operation holds the lock; refresh after it completes. |
 
 ## Read a record's documents
 
@@ -109,4 +164,4 @@ These are dated snapshots, not a second editable database. Each save allocates n
 
 ## Validation evidence
 
-`tests/native-integration/document-workspaces.php` exercises real public Files APIs in the disposable Nextcloud 35.0.3 runtime. It covers lazy GETs, settings revision conflicts, path/upload preflight, file copying, duplicate-name preservation, checklist updates, review-version conflicts, external edits, stable IDs after moves, root changes, machine exports, record/Files access separation, viewer denials and missing folders. Its own fixture folder is removed and database state rolled back. A valid multipart upload requires the separate HTTP/browser acceptance check because CLI inputs are not PHP uploaded files.
+`tests/native-integration/document-workspaces.php` exercises real public Files APIs in the disposable Nextcloud 35.0.3 runtime. It covers lazy GETs, settings revision conflicts, path/upload preflight, file copying, duplicate-name preservation, checklist updates, review-version conflicts, external edits, stable IDs after moves, root changes, machine exports, record/Files access separation, viewer denials and missing folders. Guided setup also covers read-only previews, collisions, permissions revoked after a cached check, create/reuse/readback, settings preservation and retry recovery. Its own fixture folder is removed and database state rolled back. A valid multipart upload requires the separate HTTP/browser acceptance check because CLI inputs are not PHP uploaded files.

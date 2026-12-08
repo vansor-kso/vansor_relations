@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "skillName": "vansor-relations-operator",
-  "contractVersion": 5,
+  "contractVersion": 6,
   "files": [
     {
       "path": "SKILL.md",
@@ -90,13 +90,13 @@
     },
     {
       "path": "references/connection-api.md",
-      "sha256": "2ddff5eba69db05cab10af3c966514c2080be9ff490edf01595166b875b6101f",
-      "sizeBytes": 14672
+      "sha256": "69d20f5658e7b3a5679e9c0d64946f8f89fc11a041416aa04665a42fd457852f",
+      "sizeBytes": 15187
     },
     {
       "path": "references/connectors.md",
-      "sha256": "21507efa5ef72686606f0bbfb0ad9f9403e43b90b4edb55669ad6875e309df0f",
-      "sizeBytes": 26526
+      "sha256": "acaa8e292b81f4a7b1d681a76326ce5ea6f5cc2c774bf4b73a4a568e743e8b89",
+      "sizeBytes": 29139
     },
     {
       "path": "references/documents-evidence.md",
@@ -155,8 +155,8 @@
     },
     {
       "path": "references/settings-recovery.md",
-      "sha256": "a0fe347f9761fa071738c2155944c78533343a2c7fc8e2a12ffa31c626da19fe",
-      "sizeBytes": 20066
+      "sha256": "424f53e94d27f3b4f804365ac8bfaf87795046722ed3ed32837c729771e4ff00",
+      "sizeBytes": 27069
     },
     {
       "path": "references/skill-maintenance.md",
@@ -165,8 +165,8 @@
     },
     {
       "path": "references/sources.md",
-      "sha256": "68a9fcaa9404b55bf7d33a37eb2db62d3e906ceaff987aa10858a20dcb8eccbb",
-      "sizeBytes": 5414
+      "sha256": "664b355bde09b856dffce520b1219a816092d8fbd03c8ea2632dccd01d030be6",
+      "sizeBytes": 6868
     },
     {
       "path": "references/stakeholders-partners.md",
@@ -195,7 +195,7 @@
     }
   ],
   "bundle": {
-    "sha256": "a0eb7a262c9d32b0265219c9a14bd5ff596859b3f1ff4fa861ad6145e20ad4b9",
-    "sizeBytes": 454517
+    "sha256": "7ee695a6d545ecf0f0b7dc51ca031864f5c6a805eb2080649071deb1d7a33b6c",
+    "sizeBytes": 466102
   }
 }

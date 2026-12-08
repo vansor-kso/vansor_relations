@@ -30,6 +30,12 @@ final class DocumentWorkspaceController extends Controller {
     public function saveSettings(): JSONResponse { return $this->respond(fn(): array => $this->documents->saveSettings($this->body())); }
 
     #[NoAdminRequired]
+    public function previewSetup(): JSONResponse { return $this->respond(fn(): array => $this->documents->previewSetup($this->body())); }
+
+    #[NoAdminRequired]
+    public function prepareSetup(): JSONResponse { return $this->respond(fn(): array => $this->documents->prepareSetup($this->body())); }
+
+    #[NoAdminRequired]
     #[NoCSRFRequired]
     public function record(string $id): JSONResponse { return $this->respond(fn(): array => $this->documents->record($id)); }
 

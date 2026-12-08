@@ -10,6 +10,7 @@ operator and data handling arrangements.
 | --- | --- |
 | Stakeholders, funding, products, tasks, applications and links | App tables in your Nextcloud database, scoped to a Relations workspace. |
 | Membership, record access, settings and audit history | Nextcloud/app database and user preferences, used to authorize and coordinate work. |
+| Group and Team workspace grants | App-owned grant rows referencing existing Nextcloud identities; effective membership is checked through Nextcloud. |
 | Uploaded documents and record folders | Nextcloud Files, under the folder selected by the user or workspace manager. |
 | Document checklist reviews | Relations metadata tied to the file identity and current version; the original file stays in Files. |
 | Calendar and Deck connection state | Relations records/user preferences plus the mapped events/cards in their respective apps. |
@@ -27,6 +28,13 @@ Relations checks the selected workspace membership and record access on the
 server. Restricted records and inaccessible linked records affect views, counts,
 search and exports. Managers and administrators have the elevated access described
 by the app's role model. Restrictions are at the record level, not per field.
+
+From contract 6, existing Nextcloud groups and Teams can receive workspace roles.
+Access follows their current membership, and the highest applicable role wins
+when more than one grant applies. Individual administrator grants remain required.
+The access page shows effective members and their access sources; it reports when
+a listing is incomplete. Adding a Relations grant does not add anyone to a
+Nextcloud group/Team or share a separate folder, calendar, board or mailbox.
 
 Nextcloud Files, Calendar, Deck and Mail enforce separate permissions. Linking a
 document does not share it. Exporting a task to Deck or a date to Calendar places

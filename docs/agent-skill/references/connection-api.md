@@ -62,7 +62,7 @@ Call `GET /bootstrap` with the explicit `X-Vansor-Workspace` header. The respons
 
 ```text
 {user:{id,displayName,isAdmin},workspace:{id,name},
- workspaces:[{id,name,role}],members:[{userId,displayName,role}],
+ workspaces:[{id,name,role}],members:[{userId,displayName,role}],membersComplete,
  settings:{...},capabilities:{canEdit,canManage,canExport,canManageMembers,files,notifications},
  mode,version,readiness:{...}}
 ```
@@ -70,6 +70,8 @@ Call `GET /bootstrap` with the explicit `X-Vansor-Workspace` header. The respons
 Verify `user.id`, `workspace.id`, `mode`, `version`, capabilities, members and settings against the intended task. `bootstrap.version` and agent discovery's `appVersion` identify the same installed application with different keys. Read actual capability values; a static guide is not proof of connectivity. Do not mutate when `canEdit` is false.
 
 Without a header, bootstrap selects the first accessible workspace and can create an empty initial workspace for an account with none. Supplying an unavailable explicit workspace returns `404 workspace_unavailable`. Do not use the fallback as permission to operate on an unintended workspace. `POST /workspaces` with `{name}` explicitly creates a workspace; it is not a connection probe.
+
+Contract 6 also exposes `GET /access` for direct and inherited workspace grants, effective members, provider availability and whether the member list is complete. Native groups and Teams grant Viewer/Editor/Manager dynamically; the highest applicable role wins, while Administrator remains a direct individual grant. Do not infer absence from a capped or unavailable roster. Read [Settings and recovery](settings-recovery.md#membership-and-workspace-boundaries) before an authorized access change.
 
 Workspace roles are `viewer`, `editor`, `manager`, `admin`. Record, Files, Deck, Calendar and Mail rights are independent. Confirm required document roots and folder rights separately. Do not create accounts, extend sharing, change membership or grant yourself access to make a task succeed. Mail always belongs to the authenticated user, even on a shared funding record.
 

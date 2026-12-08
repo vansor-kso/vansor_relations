@@ -16,6 +16,8 @@ async function mutate(path, options, recordId = '') {
 export const hasDocumentWorkspaces = () => runtime().mode === 'nextcloud'
 export const documentWorkspaceSettings = signal => api(`${base}/settings`, { signal })
 export const saveDocumentWorkspaceSettings = body => mutate(`${base}/settings`, { method: 'PUT', body })
+export const previewDocumentFolders = (body, signal) => api(`${base}/settings/preview`, { method: 'POST', body, signal })
+export const prepareDocumentFolders = body => mutate(`${base}/settings/prepare`, { method: 'POST', body })
 export const recordDocumentWorkspace = (id, signal) => api(recordPath(id), { signal })
 export const reviewDocumentRequirement = (id, body) => mutate(`${recordPath(id)}/review`, { method: 'POST', body }, id)
 export const saveDocumentBrief = (id, revision) => mutate(`${recordPath(id)}/brief`, { method: 'POST', body: { revision } }, id)

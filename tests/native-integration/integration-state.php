@@ -5,9 +5,11 @@ declare(strict_types=1);
 define('OC_CONSOLE', 1);
 require rtrim($argv[1], '/') . '/lib/base.php';
 require dirname(__DIR__, 2) . '/nextcloud/vansor_relations/tests/bootstrap.php';
+set_exception_handler(static function (Throwable $error): never { fwrite(STDERR, get_class($error) . ': ' . $error->getMessage() . "\n"); exit(1); });
 
 use OCA\VansorRelations\AppInfo\Application;
 use OCA\VansorRelations\Service\IntegrationStore;
+use OCA\VansorRelations\Service\IntegrationService;
 use OCP\Config\IUserConfig;
 use OCP\Server;
 
@@ -71,6 +73,24 @@ try {
     $current = $store->state($context, $recordId);
     check($current['calendar']['status'] === 'pending' && $current['deck']['cardId'] === 101 && isset($current['calendar']['events']['event-1']), 'Record dirty marker erased a connection.');
     $passed('record dirty markers preserve connected work and acknowledgements');
+
+    $integrations = Server::get(IntegrationService::class);
+    $viewerContext = [...$context, 'role' => 'viewer'];
+    $store->saveSettings($context, ['calendarEnabled' => true, 'calendarKey' => 'fictional-unavailable-calendar',
+        'deckEnabled' => true, 'deckBoardId' => null, 'deckStackId' => null, 'deckAutoLink' => true]);
+    $integrations->saveSettings($viewerContext, ['deckEnabled' => false]);
+    check(!$store->settings($context)['deckEnabled'] && $store->settings($context)['calendarEnabled'], 'A stale Calendar selection blocked pausing Deck or was silently overwritten.');
+    $store->saveSettings($context, ['deckEnabled' => true]);
+    $integrations->saveSettings($viewerContext, ['calendarEnabled' => false]);
+    check(!$store->settings($context)['calendarEnabled'] && $store->settings($context)['deckEnabled'], 'Stale Deck settings blocked pausing Calendar or were silently overwritten.');
+    $passed('each personal connection can be paused independently when the other app or destination is unavailable');
+
+    $store->saveSettings($context, ['deckEnabled' => false, 'deckAutoLink' => false]);
+    rejects(fn() => $integrations->saveSettings($viewerContext, ['deckAutoLink' => true]), 403, 'read_only');
+    rejects(fn() => $integrations->saveSettings($viewerContext, ['calendarEnabled' => true]), 403, 'calendar_unavailable');
+    rejects(fn() => $integrations->saveSettings($viewerContext, ['deckBoardId' => '12']), 422, 'invalid_integration_id');
+    check(!$store->settings($context)['deckAutoLink'] && !$store->settings($context)['calendarEnabled'], 'A rejected change altered personal connector settings.');
+    $passed('partial saves retain typed IDs, writable Calendar checks and editor-only automatic Deck opt-in');
 } finally {
     $config->deleteUserConfig('admin', Application::APP_ID, $key);
     $config->deleteUserConfig('admin', Application::APP_ID, $settingsKey);

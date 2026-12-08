@@ -58,7 +58,7 @@ class AgentSkillPackagingTests(unittest.TestCase):
         bundle = self.zip_path.read_bytes()
         manifest = json.loads(manifest_bytes)
         self.assertEqual(result["files"], 5)
-        self.assertEqual(manifest["contractVersion"], 5)
+        self.assertEqual(manifest["contractVersion"], 6)
         self.assertEqual(manifest["bundle"], {"sha256": hashlib.sha256(bundle).hexdigest(), "sizeBytes": len(bundle)})
         self.assertEqual(manifest_bytes, (self.native / "manifest.json").read_bytes())
         with zipfile.ZipFile(io.BytesIO(bundle)) as archive:

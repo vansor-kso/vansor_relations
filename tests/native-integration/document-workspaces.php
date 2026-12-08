@@ -153,6 +153,72 @@ try {
     check(!$fileHelper->folder($binding['folderId'], 'admin')->nodeExists('PROPOSAL_AND_APPENDIX'), 'A missing bound folder was silently recreated.');
     rejects(fn() => $service->summary(implode(',', array_map(static fn(int $i): string => 'record-' . $i, range(1, 51)))), 422, 'too_many_records');
     $passed('Viewers cannot mutate, removed bound folders fail closed, and summary reads are bounded');
+
+    $setupParent = $fixture->newFolder('Guided setup');
+    $reused = $setupParent->newFolder('Stakeholders'); $keptFile = $reused->newFile('keep.txt', 'Existing fictional content.');
+    $originalPermissions = $reused->getPermissions(); $collision = $setupParent->newFile('Work', 'Preserve this same-name file.');
+    $originalRoots = $store->settings($workspaceId)['sections']; $originalBinding = $store->binding($workspaceId, $id);
+    $setupInput = ['revision' => 2, 'folderId' => $setupParent->getId()];
+    [$service] = $make(); $plan = $service->previewSetup($setupInput);
+    check(!$plan['canPrepare'] && array_column($plan['sections'], 'action', 'key') === [
+        'funding' => 'keep', 'stakeholders' => 'reuse', 'products' => 'create', 'work' => 'blocked'], 'Preview failed to distinguish kept roots, reusable folders and a blocking file.');
+    check(count($setupParent->getDirectoryListing()) === 2 && !$setupParent->nodeExists('Products and Ideas'), 'A setup preview created a folder.');
+    rejects(fn() => $service->prepareSetup($setupInput), 409, 'document_setup_unavailable');
+    check(!$setupParent->nodeExists('Products and Ideas') && $store->settings($workspaceId)['revision'] === 2
+        && $collision->getContent() === 'Preserve this same-name file.', 'A blocked setup partially wrote settings, created folders or replaced a file.');
+    $passed('Guided folder preview is read-only and preflights every missing destination before writing');
+
+    $collision->delete();
+    rejects(fn() => $service->prepareSetup(['revision' => 1, 'folderId' => $setupParent->getId()]), 409, 'settings_revision_conflict');
+    rejects(fn() => $service->previewSetup(['revision' => 1, 'folderId' => $setupParent->getId()]), 409, 'settings_revision_conflict');
+    rejects(fn() => $service->prepareSetup(['folderId' => $setupParent->getId()]), 428, 'settings_revision_required');
+    rejects(fn() => $service->prepareSetup(['revision' => 2, 'folderId' => (string)$setupParent->getId()]), 422, 'invalid_folder_id');
+    check(count($setupParent->getDirectoryListing()) === 1, 'A stale or invalid setup request created folders.');
+    $passed('Guided setup validates the settings revision and real folder identity before any Files writes');
+
+    $ready = $service->previewSetup($setupInput);
+    check($ready['canPrepare'], 'Removing the fixture collision did not make setup available.');
+    $prepared = $service->prepareSetup($setupInput); $freshSettings = $service->settings();
+    $actualRoots = $store->settings($workspaceId)['sections'];
+    check($prepared['revision'] === 3 && $prepared['setup']['kept'] === ['funding'] && $freshSettings['revision'] === 3,
+        'Guided setup did not save missing connections in one revision while retaining Funding.');
+    check(array_column($prepared['setup']['prepared'], 'action', 'key') === ['stakeholders' => 'reused', 'products' => 'created', 'work' => 'created'],
+        'Preparation did not report actual creation versus reuse.');
+    foreach (['stakeholders', 'products', 'work'] as $key) {
+        $actualFolder = $setupParent->get(DocumentWorkspaceFiles::SECTION_FOLDERS[$key]);
+        $shown = array_values(array_filter($freshSettings['sections'], static fn(array $item): bool => $item['key'] === $key))[0];
+        check($actualRoots[$key] === ['folderId' => $actualFolder->getId(), 'subpath' => ''] && $shown['destinationExists']
+            && $shown['destination']['id'] === $actualFolder->getId() && $shown['canWrite'], 'A saved section did not match a freshly readable real folder.');
+    }
+    check($actualRoots['funding'] === $originalRoots['funding'] && $store->binding($workspaceId, $id) === $originalBinding,
+        'Guided setup reset an existing section root or record-document binding.');
+    check($keptFile->getContent() === 'Existing fictional content.' && $reused->getPermissions() === $originalPermissions,
+        'Reusing a section folder changed existing content or its permissions.');
+    $passed('One explicit setup reuses and creates verified section folders, preserving existing roots, links, contents and permissions');
+
+    $alreadyDone = $service->prepareSetup(['revision' => 3, 'folderId' => $setupParent->getId()]);
+    check($alreadyDone['revision'] === 3 && $alreadyDone['setup']['prepared'] === [] && count($alreadyDone['setup']['kept']) === 4
+        && count($setupParent->getDirectoryListing()) === 3, 'Retrying a completed setup changed roots or made duplicate folders.');
+    $afterRetry = $service->previewSetup(['revision' => 3, 'folderId' => $setupParent->getId()]);
+    check(!$afterRetry['canPrepare'], 'The preview offered creation after every section was already connected.');
+    $passed('A refreshed retry safely keeps completed connections without duplicate folders or another revision');
+
+    $repo->setMember($workspaceId, $otherId, 'admin'); $session->setUser($other); [$otherService] = $make();
+    rejects(fn() => $otherService->previewSetup(['revision' => 3, 'folderId' => $setupParent->getId()]), 403, 'document_folder_unavailable');
+    rejects(fn() => $otherService->prepareSetup(['revision' => 3, 'folderId' => $setupParent->getId()]), 403, 'document_folder_unavailable');
+    foreach ($otherService->settings()['sections'] as $hiddenSection) {
+        check($hiddenSection['root'] === null && $hiddenSection['destination'] === null && !$hiddenSection['destinationExists']
+            && $hiddenSection['subpath'] === '', 'An inaccessible connection disclosed a private destination.');
+    }
+    $repo->setMember($workspaceId, $otherId, 'editor');
+    // The existing service cached an admin context; the write must recheck it inside the settings lock.
+    rejects(fn() => $otherService->prepareSetup(['revision' => 3, 'folderId' => $setupParent->getId()]), 403, 'manager_required');
+    [$otherService] = $make();
+    rejects(fn() => $otherService->previewSetup(['revision' => 3, 'folderId' => $setupParent->getId()]), 403, 'manager_required');
+    rejects(fn() => $otherService->prepareSetup(['revision' => 3, 'folderId' => $setupParent->getId()]), 403, 'manager_required');
+    $session->setUser($admin);
+    check(count($setupParent->getDirectoryListing()) === 3 && $store->settings($workspaceId)['revision'] === 3, 'Denied setup changed Files or settings.');
+    $passed('Guided setup requires both a workspace manager and independent Files access without exposing inaccessible paths');
 } finally {
     $session->setUser($admin);
     if ($fixture !== null) { $fixture->delete(); }

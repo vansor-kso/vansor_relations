@@ -86,7 +86,10 @@ async function exchange(id, direction, signal, expected) {
   const plan = await api(`${endpoint(id)}/preview`, { signal, method: 'POST', body: { ...current.binding, snapshot: current.remote } })
   let snapshot = current.remote
   if (direction === 'push') {
-    snapshot = outgoingSnapshot(current.local, current.remote, current.memberIds)
+    // The preview checks these exact remote/local assignees even when its wider
+    // workspace roster is capped. Never classify them from a partial display list.
+    if (!Array.isArray(plan.memberIds)) throw new Error('Workspace membership could not be verified for this Deck change. Refresh Relations before retrying.')
+    snapshot = outgoingSnapshot(current.local, current.remote, plan.memberIds)
     const footer = `\n\n[Open the source record in Relations](${current.sourceUrl})\n${current.marker}`
     snapshot = cardSnapshot(await writeCard(current.binding, snapshot, current.remote, footer, signal))
   }

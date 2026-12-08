@@ -37,7 +37,7 @@ final class RecordValidator {
         }
         $memberIds = array_column($members, 'userId');
         $ownerId = $this->text($input['ownerId'] ?? $existing['ownerId'] ?? $userId, 'ownerId', 64, true);
-        if (!in_array($ownerId, $memberIds, true)) {
+        if (!in_array($ownerId, $memberIds, true) && ($existing['ownerId'] ?? null) !== $ownerId) {
             $this->fail('Choose an owner who belongs to this workspace.', 'ownerId');
         }
         $visibility = $input['visibility'] ?? 'workspace';
@@ -70,7 +70,7 @@ final class RecordValidator {
             'status' => $status,
             'priority' => $priority,
             'ownerId' => $ownerId,
-            'ownerName' => $owner['displayName'] ?? $ownerId,
+            'ownerName' => $owner['displayName'] ?? (($existing['ownerId'] ?? null) === $ownerId ? ($existing['ownerName'] ?? $ownerId) : $ownerId),
             'visibility' => $visibility,
             'allowedUserIds' => $allowed,
             'tags' => $this->strings($input['tags'] ?? [], 'tags', 80, 100),

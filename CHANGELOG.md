@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.4 — In preparation
+
+- Organize Settings into Connections, Appearance, Workspace & data, and Updates & help, with accessible keyboard navigation and retained drafts.
+- Preview and prepare missing section folders below a selected Nextcloud folder; preserve existing connections and recover safely after interrupted setup.
+- Add independent Calendar and Deck connection checks/saves, personal destination creation and direct native Mail setup/reconnection guidance.
+- Accept common safe SVG editor exports by preparing passive SVG attributes, and convert supported JPEG/WebP/PNG uploads locally to the saved PNG format.
+- Show a logo preview and verify saved appearance by reading it back; preserve the original uploaded file.
+- Add an administrator-only check for the Relations version offered by Nextcloud, with an app-specific native update link.
+- Add dynamic workspace grants for existing Nextcloud groups and Teams, alongside individual access, with clear roles and independent companion-app sharing.
+
+API contract 6. Release validation, signing and publication are tracked in
+[release status](docs/release-status.json). This entry does not establish that
+the new version is installed or published.
+
 ## 0.1.3 — 8 December 2026
 
 - Prefer Nextcloud's canonical `OC-ETag` response header for Calendar event updates to avoid false conflicts when a reverse proxy changes `ETag`.

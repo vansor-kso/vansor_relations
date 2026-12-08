@@ -35,7 +35,7 @@ test('logo validation rejects executable markup, external resources and malforme
 test('passive gradients are allowed but other image formats and oversized PNG dimensions are rejected', () => {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="brand"><stop offset="0" stop-color="#006d8f"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="64" height="64" fill="url(#brand)"/></svg>'
   assert.equal(validateLogoSvg(svg), svg)
-  const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aIOMAAAAASUVORK5CYII='
+  const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII='
   assert.equal(normalizeBranding({ companyName: 'Example', logo: { fileName: 'small.png', mimeType: 'image/png', content: png } }).logo.content, png)
   const huge = Buffer.from(png, 'base64'); huge.writeUInt32BE(50000, 16)
   for (const logo of [{ fileName: 'big.png', mimeType: 'image/png', content: huge.toString('base64') }, { fileName: '../x.svg', mimeType: 'image/svg+xml', content: svg }, { fileName: 'logo.html', mimeType: 'text/html', content: svg }]) assert.throws(() => normalizeBranding({ companyName: 'Example', logo }))

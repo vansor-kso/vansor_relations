@@ -31,13 +31,15 @@ check($response->getStatus() === 200 && $data['appVersion'] === Application::VER
 check(str_ends_with($data['apiBase'], '/apps/vansor_relations/api/v1'), 'The API base was not generated from this installation.');
 foreach (['guide' => '/agents/guide', 'capabilities' => '/agents/capabilities', 'resources' => '/agents/resources',
     'resource' => '/agents/resource', 'skill' => '/agents/skill', 'bootstrap' => '/bootstrap', 'records' => '/records',
-    'documentSettings' => '/document-workspaces/settings', 'mailStatus' => '/integrations/mail/status'] as $name => $suffix) {
+    'access' => '/access', 'accessSearch' => '/access/search', 'accessGrants' => '/access/grants',
+    'documentSettings' => '/document-workspaces/settings', 'documentSetupPreview' => '/document-workspaces/settings/preview',
+    'documentSetupPrepare' => '/document-workspaces/settings/prepare', 'mailStatus' => '/integrations/mail/status'] as $name => $suffix) {
     check($data['discovery'][$name] === $data['apiBase'] . $suffix, 'A discovery route is not tied to the native API base.');
 }
 check(array_intersect(['records', 'workspace', 'user', 'token'], array_keys($data)) === [], 'Discovery must not expose business or credential data.');
 check($data['capabilities']['autonomousAgentRunner'] === false && $data['capabilities']['mcpServer'] === false
     && $data['funding']['humanSubmissionRequiredByWorkflow'] === true, 'Capability limits were overstated.');
-check($data['contractVersion'] === 5 && $data['capabilities']['publicMailApiQueryPlans'] === true
+check($data['contractVersion'] === 6 && $data['capabilities']['publicMailApiQueryPlans'] === true
     && $data['capabilities']['indexedMailReads'] === false
     && $data['mail']['execution'] === 'client-public-ocs' && $data['mail']['serverIncludesMessages'] === false,
     'Discovery retained an obsolete server-side Mail contract.');
@@ -58,7 +60,7 @@ json_decode($response->render(), true, 64, JSON_THROW_ON_ERROR);
 $passed('Packaged capability copies match and the native response renders as JSON');
 
 $indexResponse = $controller->resources(); $index = $indexResponse->getData();
-check($indexResponse->getStatus() === 200 && $index['appVersion'] === Application::VERSION && $index['contractVersion'] === 5, 'Skill index is unavailable or has the wrong version.');
+check($indexResponse->getStatus() === 200 && $index['appVersion'] === Application::VERSION && $index['contractVersion'] === 6, 'Skill index is unavailable or has the wrong version.');
 check($index['downloadUrl'] === $data['discovery']['skill'] && $index['resourceBase'] === $data['discovery']['resource'], 'Skill index URLs are not native discovery paths.');
 check(array_intersect(['records', 'workspace', 'user', 'token'], array_keys($index)) === [], 'Resource index exposes business or credential data.');
 foreach ($index['files'] as $file) {

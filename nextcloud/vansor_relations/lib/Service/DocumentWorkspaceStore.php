@@ -42,6 +42,29 @@ final class DocumentWorkspaceStore {
         });
     }
 
+    /** Check the revision before Files writes; save all new connections together and keep existing ones. */
+    public function configureMissing(string $workspaceId, mixed $revision, callable $prepare): void {
+        if (!is_int($revision) || $revision < 0) {
+            throw new ApiException($revision === null ? 428 : 422, 'settings_revision_required', 'Reload the document folder settings before saving.');
+        }
+        $this->locked('settings:' . $workspaceId, function () use ($workspaceId, $revision, $prepare): void {
+            $current = $this->settings($workspaceId);
+            if ($current['revision'] !== $revision) {
+                throw new ApiException(409, 'settings_revision_conflict', 'Document folder settings changed in another session. Reload them before saving.');
+            }
+            $additions = $prepare($current);
+            if (!$additions) { return; }
+            foreach ($additions as $section => $root) {
+                if (isset($current['sections'][$section])) {
+                    throw new ApiException(409, 'settings_revision_conflict', 'An existing folder connection cannot be replaced by guided setup.');
+                }
+                $current['sections'][$section] = $root;
+            }
+            $current['revision']++;
+            $this->config->setValueArray(self::APP, $this->settingsKey($workspaceId), $current, true);
+        });
+    }
+
     /** Call only inside the record lock; IDs are saved as each folder is created for safe retries. */
     public function saveBinding(string $workspaceId, string $recordId, array $binding): void {
         $this->config->setValueArray(self::APP, $this->bindingKey($workspaceId, $recordId), $binding, true);

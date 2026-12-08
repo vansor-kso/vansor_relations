@@ -24,7 +24,8 @@ function fixture(t) {
   t.after(() => { Object.assign(globalThis, original) })
   const marker = `<!-- vansor-relations:${'a'.repeat(64)} -->`
   const local = { title: 'Fictional proposal task', description: 'Prepare documents', startdate: '2027-01-02T09:00:00.000Z', duedate: '2027-01-06T14:00:00.000Z', done: false, tags: ['Proposal'], assignees: ['alice'] }
-  const data = { requests: [], local, marker, cards: [], labels: [], errors: [], connection: { status: 'not-connected' }, revision: 3, mutateAfterLabel: false }
+  const data = { requests: [], local, marker, cards: [], labels: [], errors: [], connection: { status: 'not-connected' }, revision: 3,
+    mutateAfterLabel: false, previewMemberIds: ['alice'], previewMembershipFailure: false }
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
   globalThis.fetch = async (target, options = {}) => {
     const path = new URL(target, window.location.href).pathname
@@ -40,7 +41,10 @@ function fixture(t) {
     }
     if (path === '/api/v1/integrations/records/task/deck/exchange') return json({ record: { id: 'task', kind: 'task', revision: data.revision },
       connection: data.connection, local, memberIds: ['alice'], marker, sourceUrl: 'https://nextcloud.example.invalid/#tasks/task' })
-    if (path.endsWith('/deck/exchange/preview')) { data.preview = body; return json({ token: 'fixture-preview' }) }
+    if (path.endsWith('/deck/exchange/preview')) {
+      if (data.previewMembershipFailure) return json({ error: { code: 'membership_unavailable', message: 'A selected workspace member could not be verified.' } }, 503)
+      data.preview = body; return json({ token: 'fixture-preview', memberIds: data.previewMemberIds, memberIdsComplete: false })
+    }
     if (path.endsWith('/deck/exchange/commit')) {
       data.connection = { ...data.preview, status: 'linked', baseline: { local, remote: body.snapshot } }; data.revision++
       return json({ changed: true, status: 'synced', connection: data.connection, record: { id: 'task', revision: data.revision } })
@@ -115,4 +119,37 @@ test('a concurrent Deck edit during label preparation prevents an automatic card
   assert.equal(data.cards[0].title, 'A separate edit in Deck')
   assert.equal(data.requests.filter(request => request.method === 'PUT' && /\/cards\/\d+$/.test(request.path)).length, 0)
   assert.equal(data.errors[0].status, 'error')
+})
+
+test('outgoing Deck assignments use targeted preview membership beyond the capped display roster', async t => {
+  const data = fixture(t)
+  await adapter.connectAutomaticDeckTask('task')
+  data.cards[0].assignedUsers.push({ type: 0, participant: { uid: 'inherited-member' } }, { type: 0, participant: { uid: 'external-board-user' } })
+  data.previewMemberIds = ['alice', 'inherited-member']
+  data.local.assignees = []
+  await adapter.applyDeckDirection('task', 'push')
+  assert.deepEqual(data.cards[0].assignedUsers.map(user => user.participant.uid), ['external-board-user'])
+  assert.equal(data.requests.some(request => request.path.endsWith('/unassignUser') && request.body.userId === 'inherited-member'), true)
+  assert.equal(data.requests.some(request => request.path.endsWith('/unassignUser') && request.body.userId === 'external-board-user'), false)
+})
+
+test('an unresolved selected membership prevents Deck writes instead of guessing from a partial roster', async t => {
+  const data = fixture(t)
+  await adapter.connectAutomaticDeckTask('task')
+  data.local.title = 'A changed task title'
+  data.previewMembershipFailure = true
+  const before = data.requests.length
+  await assert.rejects(adapter.applyDeckDirection('task', 'push'), /member could not be verified/)
+  assert.equal(data.requests.slice(before).some(request => request.method === 'PUT'), false)
+  assert.equal(data.requests.slice(before).some(request => request.path.endsWith('/commit')), false)
+})
+
+test('a malformed preview cannot turn a capped roster into an outbound assignment decision', async t => {
+  const data = fixture(t)
+  await adapter.connectAutomaticDeckTask('task')
+  data.previewMemberIds = undefined
+  data.local.title = 'A changed task title'
+  const before = data.requests.length
+  await assert.rejects(adapter.applyDeckDirection('task', 'push'), /membership could not be verified/)
+  assert.equal(data.requests.slice(before).some(request => request.method === 'PUT'), false)
 })

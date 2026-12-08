@@ -67,7 +67,8 @@ final class RecordService {
         foreach ($records as $id => &$record) {
             $record['ownerName'] = $memberNames[$record['ownerId']] ?? $record['ownerId'];
             if ($record['kind'] === 'task' && !empty($record['data']['assigneeId'])) {
-                $record['data']['assigneeName'] = $memberNames[$record['data']['assigneeId']] ?? 'Former member';
+                $record['data']['assigneeName'] = $memberNames[$record['data']['assigneeId']]
+                    ?? (($context['membersComplete'] ?? true) ? 'Former member' : $record['data']['assigneeId']);
             }
             if ($record['kind'] === 'document' && !empty($record['data']['fileId'])) {
                 try {
@@ -233,7 +234,8 @@ final class RecordService {
             if ($row['record_id'] === null && !AccessPolicy::manages($context['role'])) {
                 continue;
             }
-            $items[] = ['id' => $row['id'], 'recordId' => $row['record_id'], 'recordName' => $records[$row['record_id']]['name'] ?? 'Workspace', 'action' => $row['action'], 'actorId' => $row['actor_id'], 'actorName' => $memberNames[$row['actor_id']] ?? 'Former member', 'createdAt' => $row['created_at'], 'changes' => json_decode($row['changes_json'], true, 512, JSON_THROW_ON_ERROR)];
+            $actorName = $memberNames[$row['actor_id']] ?? (($context['membersComplete'] ?? true) ? 'Former member' : $row['actor_id']);
+            $items[] = ['id' => $row['id'], 'recordId' => $row['record_id'], 'recordName' => $records[$row['record_id']]['name'] ?? 'Workspace', 'action' => $row['action'], 'actorId' => $row['actor_id'], 'actorName' => $actorName, 'createdAt' => $row['created_at'], 'changes' => json_decode($row['changes_json'], true, 512, JSON_THROW_ON_ERROR)];
         }
         $offset = max(0, $offset);
         $limit = min(1000, max(1, $limit));
@@ -250,7 +252,7 @@ final class RecordService {
     }
 
     private function normalize(array $input, array $context, ?array $existing = null, ?string $trustedId = null): array {
-        $record = $this->validator->normalize($input, $context['workspaceId'], $context['userId'], $context['members'], $existing, $trustedId);
+        $record = $this->validator->normalize($input, $context['workspaceId'], $context['userId'], $this->workspaces->validationMembers($input, $context, $existing), $existing, $trustedId);
         \OCA\VansorRelations\Domain\CustomFieldRules::assertValues($record, $context['settings']);
         if ($existing === null && $record['ownerId'] !== $context['userId'] && !AccessPolicy::manages($context['role'])) {
             throw new ApiException(403, 'manager_required', 'A workspace manager must assign a new record to another owner.');

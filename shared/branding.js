@@ -5,8 +5,98 @@ export const DEFAULT_LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const SVG_ELEMENTS = new Set(['svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'text', 'tspan', 'title', 'desc', 'defs', 'linearGradient', 'radialGradient', 'stop', 'clipPath', 'mask'])
 const SVG_ATTRIBUTES = new Set(['id', 'viewBox', 'width', 'height', 'x', 'y', 'x1', 'x2', 'y1', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'd', 'points', 'transform', 'fill', 'fill-rule', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'opacity', 'color', 'preserveAspectRatio', 'offset', 'stop-color', 'stop-opacity', 'gradientUnits', 'gradientTransform', 'spreadMethod', 'fx', 'fy', 'fr', 'clip-path', 'clip-rule', 'clipPathUnits', 'mask', 'maskUnits', 'maskContentUnits', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline', 'letter-spacing', 'dx', 'dy', 'rotate', 'vector-effect'])
+const SVG_STYLE_ATTRIBUTES = new Set(['fill', 'fill-rule', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'opacity', 'color', 'stop-color', 'stop-opacity', 'clip-path', 'clip-rule', 'mask', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline', 'letter-spacing', 'vector-effect'])
 const textBytes = value => new TextEncoder().encode(value).length
 function invalid(message) { throw new Error(message) }
+const xmlText = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const xmlAttribute = value => xmlText(value).replaceAll('"', '&quot;')
+
+/** Enforce the same passive value boundary for stored attributes and imported style values. */
+function validateSvgAttributeValue(value) {
+  if (value.length > 200000 || /[\\<>@]|[a-z][a-z0-9+.-]*\s*:/i.test(value) || (/url\s*\(/i.test(value) && !/^url\(#[A-Za-z_][\w.-]*\)$/.test(value))) invalid('SVG logos cannot reference external content or CSS.')
+}
+
+/** Read the small, passive presentation-property subset used by common SVG exporters. */
+function presentationStyles(style) {
+  const attributes = new Map()
+  for (const declaration of style.split(';')) {
+    if (!declaration.trim()) continue
+    const separator = declaration.indexOf(':')
+    const name = declaration.slice(0, separator).trim().toLowerCase()
+    const value = declaration.slice(separator + 1).trim()
+    if (separator < 1 || !SVG_STYLE_ATTRIBUTES.has(name) || !value || value.length > 4096 || /[!{}]|var\s*\(|expression\s*\(/i.test(value)) invalid('This SVG uses unsupported styling. Export a plain SVG or upload a PNG, JPEG or WebP copy.')
+    validateSvgAttributeValue(value)
+    attributes.set(name, value)
+  }
+  return attributes
+}
+
+/** Flatten simple local class/inline styles before applying the unchanged storage validator. */
+export function prepareLogoSvg(value) {
+  try { return validateLogoSvg(value) } catch { /* Editor exports may use safe inline styles. */ }
+  if (typeof value !== 'string' || !value.trim() || textBytes(value) > MAX_LOGO_BYTES) invalid('Choose an SVG logo of at most 256 KiB.')
+  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) invalid('This SVG contains invalid control characters.')
+  if (/<!DOCTYPE|<!ENTITY|<!\[CDATA\[/i.test(value)) invalid('SVG logos cannot contain document types, entities or CDATA.')
+  const parser = sax.parser(true, { xmlns: true, strictEntities: true })
+  const roots = []; const stack = []; const rules = []
+  let elements = 0
+  parser.onerror = () => invalid('This SVG is not valid XML. Export it as a plain SVG or PNG.')
+  parser.onprocessinginstruction = ({ name }) => { if (name !== 'xml' || elements) invalid('SVG processing instructions are not supported.') }
+  parser.ondoctype = parser.onsgmldeclaration = () => invalid('SVG document declarations are not supported.')
+  parser.onopentag = node => {
+    if (++elements > 2500 || stack.length >= 32) invalid('This logo is too complex. Simplify the SVG or use a PNG.')
+    if (node.uri !== SVG_NS || node.prefix || (!SVG_ELEMENTS.has(node.name) && node.name !== 'style')) invalid(`SVG element ${node.name} is not supported. Export a plain SVG or PNG.`)
+    const element = { name: node.name, attributes: new Map(Object.values(node.attributes).map(attribute => [attribute.name, attribute.value])), children: [] }
+    ;(stack.length ? stack.at(-1).children : roots).push(element)
+    stack.push(element)
+  }
+  parser.ontext = text => { if (stack.length) stack.at(-1).children.push(text); else if (text.trim()) invalid('The logo must have one SVG root.') }
+  parser.onclosetag = () => {
+    const element = stack.pop()
+    if (element.name !== 'style') return
+    if ([...element.attributes].some(([name, content]) => name !== 'type' || content !== 'text/css') || element.children.some(child => typeof child !== 'string')) invalid('This SVG uses an unsupported stylesheet. Export a plain SVG or PNG.')
+    let remaining = element.children.join('').replace(/\/\*[\s\S]*?\*\//g, ' ').trim()
+    while (remaining) {
+      const rule = /^([^{}]+)\{([^{}]*)\}\s*/.exec(remaining)
+      if (!rule || rules.length >= 256) invalid('This SVG uses an unsupported stylesheet. Export a plain SVG or PNG.')
+      const selectors = rule[1].split(',').map(selector => selector.trim())
+      if (selectors.length > 16 || selectors.some(selector => !/^\.[A-Za-z_][\w-]*$/.test(selector))) invalid('Only simple SVG class styles can be converted. Export a plain SVG or upload a PNG, JPEG or WebP copy.')
+      rules.push({ classes: selectors.map(selector => selector.slice(1)), attributes: presentationStyles(rule[2]) })
+      remaining = remaining.slice(rule[0].length).trim()
+    }
+  }
+  parser.write(value.trim()).close()
+  if (roots.length !== 1 || roots[0].name !== 'svg') invalid('The logo must have one SVG root.')
+  const output = []; let bytes = 0
+  function append(text) {
+    bytes += textBytes(text)
+    if (bytes > MAX_LOGO_BYTES) invalid('The plain SVG is larger than 256 KiB. Upload a PNG, JPEG or WebP copy.')
+    output.push(text)
+  }
+  function write(element) {
+    if (typeof element === 'string') { append(xmlText(element)); return }
+    if (element.name === 'style') return
+    const attributes = element.attributes
+    const classes = new Set((attributes.get('class') || '').split(/\s+/))
+    for (const rule of rules) if (rule.classes.some(name => classes.has(name))) {
+      for (const [name, content] of rule.attributes) attributes.set(name, content)
+    }
+    // Inline declarations win over class rules; class rules win over presentation attributes.
+    if (attributes.has('style')) for (const [name, content] of presentationStyles(attributes.get('style'))) attributes.set(name, content)
+    attributes.delete('style'); attributes.delete('class')
+    for (const name of attributes.keys()) if (/^data-[a-z][\w-]*$/i.test(name)) attributes.delete(name)
+    if (element.name === 'svg') {
+      if (['1.0', '1.1', '2.0'].includes(attributes.get('version'))) attributes.delete('version')
+      for (const name of attributes.keys()) if (name.startsWith('xmlns:')) attributes.delete(name)
+    }
+    append(`<${element.name}${[...attributes].map(([name, content]) => ` ${name}="${xmlAttribute(content)}"`).join('')}>`)
+    element.children.forEach(write)
+    append(`</${element.name}>`)
+  }
+  write(roots[0])
+  // No converted SVG reaches the image decoder unless it meets the strict API contract.
+  return validateLogoSvg(output.join(''))
+}
 
 /** Accept a bounded, passive SVG. External content and executable markup are rejected. */
 export function validateLogoSvg(value) {
@@ -25,7 +115,7 @@ export function validateLogoSvg(value) {
       if (attr.name === 'xmlns' && depth === 1 && attr.value === SVG_NS) continue
       if (attr.prefix || !SVG_ATTRIBUTES.has(attr.name) || attr.value.length > 200000) invalid(`SVG attribute ${attr.name} is not supported. Export a plain SVG or PNG.`)
       // Only local gradient/clip references are accepted. CSS escapes and URL schemes are not.
-      if (/[\\<>@]|[a-z][a-z0-9+.-]*\s*:/i.test(attr.value) || (/url\s*\(/i.test(attr.value) && !/^url\(#[A-Za-z_][\w.-]*\)$/.test(attr.value))) invalid('SVG logos cannot reference external content or CSS.')
+      validateSvgAttributeValue(attr.value)
     }
   }
   parser.onclosetag = () => { depth-- }
@@ -54,7 +144,7 @@ export function normalizeBranding(value) {
   if (value.logo === undefined || value.logo === null) return { companyName: companyName.trim(), logo: null }
   const logo = value.logo
   if (!logo || typeof logo !== 'object' || Array.isArray(logo) || Object.keys(logo).some(key => !['fileName', 'mimeType', 'content'].includes(key))) invalid('Choose an SVG or PNG logo.')
-  if (typeof logo.fileName !== 'string' || !logo.fileName.trim() || logo.fileName.length > 180 || /[\\/\u0000-\u001f]/.test(logo.fileName)) invalid('Choose a logo with a simple file name.')
+  if (typeof logo.fileName !== 'string' || !logo.fileName.trim() || [...logo.fileName].length > 180 || /[\\/\u0000-\u001f]/.test(logo.fileName)) invalid('Choose a logo with a simple file name.')
   if (!['image/svg+xml', 'image/png'].includes(logo.mimeType)) invalid('Choose an SVG or PNG logo.')
   return { companyName: companyName.trim(), logo: { fileName: logo.fileName.trim(), mimeType: logo.mimeType, content: logo.mimeType === 'image/svg+xml' ? validateLogoSvg(logo.content) : validatePng(logo.content) } }
 }

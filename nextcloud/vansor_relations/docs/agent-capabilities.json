@@ -21,7 +21,13 @@
     "agentCapabilities": "GET /agents/capabilities",
     "agentResources": "GET /agents/resources",
     "agentResource": "GET /agents/resource?path={exact-manifest-member}",
-    "agentSkill": "GET /agents/skill"
+    "agentSkill": "GET /agents/skill",
+    "documentSetupPreview": "POST /document-workspaces/settings/preview",
+    "documentSetupPrepare": "POST /document-workspaces/settings/prepare",
+    "workspaceAccess": "GET /access",
+    "workspacePrincipalSearch": "GET /access/search?kind={user|group|team}&q={query}",
+    "workspaceGrantSave": "POST /access/grants",
+    "workspaceGrantRemove": "DELETE /access/grants/{id}"
   },
   "authentication": {
     "browser": "Nextcloud session plus requesttoken",
@@ -71,7 +77,13 @@
     "authenticatedAgentResources": true,
     "offlineBudgetArithmeticHelper": true,
     "offlineFundingIntakePlanner": true,
-    "publicMailApiQueryPlans": true
+    "publicMailApiQueryPlans": true,
+    "guidedDocumentFolderSetup": true,
+    "clientCalendarAndDeckDestinationCreation": true,
+    "administratorAppUpdateCheck": true,
+    "nativeGroupWorkspaceAccess": true,
+    "nativeTeamWorkspaceAccess": true,
+    "dynamicPrincipalMembership": true
   },
   "funding": {
     "applicationStatuses": [
@@ -187,7 +199,8 @@
     "upstreamPageLimit": 100,
     "folderMessageRequestsPerRound": 24,
     "ownAccountChecksPerRound": 1,
-    "oldServerCursorError": "422 mail_client_pagination_required"
+    "oldServerCursorError": "422 mail_client_pagination_required",
+    "setupMailUrl": "Native Mail account-setup URL when supported; credentials remain in Mail"
   },
   "permissionBoundary": "Record, Files, Mail, Deck and Calendar permissions remain independent",
   "sourceReferences": [
@@ -196,7 +209,7 @@
     "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html",
     "https://github.com/nextcloud/mail/blob/v5.13.5/openapi.json"
   ],
-  "contractVersion": 5,
+  "contractVersion": 6,
   "sections": {
     "overview": "derived summaries; mutate source records",
     "map": "funding coordinates and stakeholder sites; common layer/date filters",
@@ -269,7 +282,8 @@
     "maxPngDimension": 4096,
     "svgContent": "passive UTF-8 SVG string; no scripts, external resources or style attributes",
     "pngContent": "base64 encoded PNG",
-    "default": "neutral example company mark"
+    "default": "neutral example company mark",
+    "uploadPreparation": "Browser prepares common passive SVG editor styles or raster images; stored passive SVG/PNG contract remains unchanged"
   },
   "deck": {
     "autoLinkSetting": "deckAutoLink",
@@ -417,7 +431,15 @@
     "fundingReminderMarker": "X-VANSOR-FUNDING-REMINDER:1",
     "fundingReminderScope": "generated events for supported open funding dates; confirmed programme phases only; no fabricated dates",
     "fundingReminderPreservation": "change/off/completion removes only the managed alarm; existing external alarms remain",
-    "fundingReminderDelivery": "Calendar client/server handles stored alarms after successful synchronization; Relations does not run an unattended reminder daemon"
+    "fundingReminderDelivery": "Calendar client/server handles stored alarms after successful synchronization; Relations does not run an unattended reminder daemon",
+    "calendarDiscoveryFields": [
+      "key",
+      "name",
+      "color",
+      "writable",
+      "shared",
+      "uri"
+    ]
   },
   "documents": {
     "settings": "GET or PUT /document-workspaces/settings",
@@ -453,7 +475,22 @@
     "informationSnapshot": "POST {recordPrefix}/brief with current record revision; never overwrites existing snapshots",
     "readinessPath": "manifest.workspace.progress.readyToSubmit",
     "readinessMeaning": "required current document versions reviewed, not overall compliance, human signoff or submission",
-    "permissions": "record rights and Files rights checked independently; unavailable/truncated listings have unknown readiness"
+    "permissions": "record rights and Files rights checked independently; unavailable/truncated listings have unknown readiness",
+    "guidedSetup": {
+      "preview": "POST /document-workspaces/settings/preview",
+      "prepare": "POST /document-workspaces/settings/prepare",
+      "fields": [
+        "revision",
+        "folderId"
+      ],
+      "scope": "manager only; creates or reuses writable child folders for unconfigured sections and retains existing connections",
+      "failureRecovery": "refresh settings and preview actual folders; partial empty folders can remain after a write failure; never blind replay",
+      "destinationMetadata": [
+        "destination",
+        "destinationExists",
+        "recommendedFolderName"
+      ]
+    }
   },
   "stakeholderProfiles": {
     "kinds": [
@@ -510,5 +547,51 @@
       "generic authorized agent"
     ],
     "helpersExecution": "Downloaded Python standard-library scripts run in the authorized agent environment; not server-side formula validation or write endpoints"
+  },
+  "appUpdates": {
+    "availabilityCheck": "Administrator-only GET /ocs/v2.php/apps/appstore/api/v1/apps through the public Nextcloud 35 API",
+    "installation": "Native Nextcloud Apps page for vansor_relations; password confirmation stays in Nextcloud",
+    "serverConfigurationChanges": false,
+    "otherAppsUpdated": false,
+    "catalogueCache": "Normal Nextcloud cache; failed checks never report up-to-date"
+  },
+  "workspaceAccess": {
+    "nativeOnly": true,
+    "principalKinds": [
+      "user",
+      "group",
+      "team"
+    ],
+    "individualRoles": [
+      "viewer",
+      "editor",
+      "manager",
+      "admin"
+    ],
+    "groupTeamRoles": [
+      "viewer",
+      "editor",
+      "manager"
+    ],
+    "roleCombination": "highest-applicable-current-role",
+    "directIndividualAdministratorRequired": true,
+    "managerGrantsRequireWorkspaceAdministrator": true,
+    "changesRequireAuthorization": true,
+    "discovery": "GET /access",
+    "search": "GET /access/search?kind={user|group|team}&q={query}",
+    "grantSave": "POST /access/grants",
+    "grantRemove": "DELETE /access/grants/{id}",
+    "grantRevision": "current-workspace-revision",
+    "nativeDirectoryVisibilityEnforced": true,
+    "teamsProvider": "optional-documented-public-CirclesManager-current-user-session",
+    "membership": "fresh-native-membership-no-copied-users-or-sticky-grant-cache",
+    "inheritedRosterLimit": 1000,
+    "directMembersAlwaysIncluded": true,
+    "rosterCompletenessField": "membersComplete",
+    "newSelectedMemberValidation": "fresh-targeted-membership-independent-of-display-roster",
+    "restrictedRecordPolicyUnchanged": true,
+    "companionSharingChanged": false,
+    "nativeGroupsOrTeamsMutated": false,
+    "deckAssignmentValidation": "fresh-local-baseline-observed-assignee-checks; use-preview-memberIds; memberIdsComplete-describes-display-roster"
   }
 }

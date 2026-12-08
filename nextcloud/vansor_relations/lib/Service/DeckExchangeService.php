@@ -12,7 +12,7 @@ use OCP\Lock\ILockingProvider;
 /** Tracks reviewed Deck changes without bypassing either application's access rules. */
 final class DeckExchangeService {
     public function __construct(private IntegrationStore $store, private RecordService $records,
-        private CalendarIntegrationService $calendar, private ILockingProvider $locks) {
+        private CalendarIntegrationService $calendar, private ILockingProvider $locks, private WorkspaceService $workspaces) {
     }
 
     public function links(array $context): array {
@@ -25,13 +25,22 @@ final class DeckExchangeService {
         }))];
     }
 
-    public function state(array $context, string $id): array {
+    public function state(array $context, string $id, array $observedAssignees = []): array {
         $record = $this->records->get($id);
         $deck = $this->store->state($context, $id)['deck'];
         unset($deck['pendingExchange']);
+        $local = $record['kind'] === 'task' ? DeckSnapshot::task($record) : null;
+        // Display rosters can be capped. Classify the actual participants separately
+        // so a valid inherited member cannot be treated as a Deck-only assignee.
+        $selectedIds = [
+            ...($local['assignees'] ?? []), ...($deck['baseline']['local']['assignees'] ?? []),
+            ...($deck['baseline']['remote']['assignees'] ?? []), ...$observedAssignees,
+        ];
+        $selected = $this->workspaces->selectedMembers($context, $selectedIds);
+        $members = array_filter($context['members'], static fn(array $member): bool => ($member['enabled'] ?? true) === true);
+        $memberIds = array_values(array_unique([...array_diff(array_column($members, 'userId'), $selectedIds), ...array_column($selected, 'userId')]));
         return ['record' => $record, 'connection' => $deck,
-            'local' => $record['kind'] === 'task' ? DeckSnapshot::task($record) : null,
-            'memberIds' => array_column($context['members'], 'userId'),
+            'local' => $local, 'memberIds' => $memberIds, 'memberIdsComplete' => $context['membersComplete'] ?? true,
             'sourceUrl' => $this->calendar->sourceUrl($record),
             'marker' => '<!-- vansor-relations:' . hash('sha256', $context['workspaceId'] . '/' . $id) . ' -->'];
     }
@@ -43,12 +52,13 @@ final class DeckExchangeService {
         $this->requireTask($record);
         $binding = $this->binding($input);
         $remote = DeckSnapshot::normalize($input['snapshot'] ?? null);
+        $view = $this->state($context, $id, $remote['assignees']);
         $state = $this->store->state($context, $id);
         $token = Ids::uuid();
         $state['deck']['pendingExchange'] = ['token' => $token, 'revision' => $record['revision'], 'binding' => $binding,
             'snapshot' => $remote, 'version' => $state['deck']['exchangeVersion'] ?? 0, 'createdAt' => time()];
         $this->store->saveState($context, $id, $state);
-        return ['token' => $token, ...$this->state($context, $id)];
+        return ['token' => $token, ...$view];
     }
 
     /** Accept only an acknowledged card snapshot from the current revision's preview. */
@@ -87,7 +97,7 @@ final class DeckExchangeService {
         $changed = false;
         $updated = $record;
         if ($action === 'pull' || ($action === 'connect' && ($input['importFields'] ?? false) === true)) {
-            $updated = DeckSnapshot::apply($record, $remote, $context['members']);
+            $updated = DeckSnapshot::apply($record, $remote, $this->workspaces->selectedMembers($context, $remote['assignees']));
         }
         // A shared stable source identity also lets other authorized members reuse this task.
         $source = 'deck:' . $binding['boardId'] . ':' . $binding['cardId'];
@@ -142,7 +152,7 @@ final class DeckExchangeService {
             $record = ['kind' => 'task', 'name' => $snapshot['title'], 'status' => 'open', 'roles' => [], 'tags' => [], 'priority' => 'normal',
                 'ownerId' => $context['userId'], 'visibility' => ($input['visibility'] ?? '') === 'workspace' ? 'workspace' : 'restricted',
                 'allowedUserIds' => [], 'data' => ['relatedId' => $related, 'customFields' => ['deckSource' => $source]]];
-            $record = $this->records->create(DeckSnapshot::apply($record, $snapshot, $context['members']))['record'];
+            $record = $this->records->create(DeckSnapshot::apply($record, $snapshot, $this->workspaces->selectedMembers($context, $snapshot['assignees'])))['record'];
             $preview = $this->preview($context, $record['id'], [...$binding, 'snapshot' => $snapshot]);
             $result = $this->commit($context, $record['id'], ['token' => $preview['token'], 'action' => 'connect', 'snapshot' => $snapshot]);
             return [...$result, 'changed' => true, 'status' => 'imported'];

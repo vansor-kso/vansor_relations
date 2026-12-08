@@ -5,6 +5,11 @@ declare(strict_types=1);
  * This regression guard supplements integration tests; it is not an API audit.
  */
 $root = $argv[1] ?? dirname(__DIR__) . '/nextcloud/vansor_relations';
+// Teams explicitly documents CirclesManager and its returned models as the app integration API.
+// https://github.com/nextcloud/circles#documentation — https://nextcloud.github.io/circles/
+$publicCompanionClasses = ['OCA\\Circles\\CirclesManager', 'OCA\\Circles\\Model\\Circle',
+    'OCA\\Circles\\Model\\Member', 'OCA\\Circles\\Exceptions\\MembershipNotFoundException',
+    'OCA\\Circles\\Exceptions\\FederatedUserNotFoundException'];
 $errors = [];
 $files = 0;
 foreach (['lib', 'appinfo', 'templates'] as $directory) {
@@ -19,7 +24,7 @@ foreach (['lib', 'appinfo', 'templates'] as $directory) {
             if (in_array($type, [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED, T_STRING], true)) {
                 $name = ltrim($value, '\\');
                 if ($name === 'OC' || str_starts_with($name, 'OC\\') || str_starts_with($name, 'OC_')
-                    || (str_starts_with($name, 'OCA\\') && !str_starts_with($name, 'OCA\\VansorRelations\\'))) {
+                    || (str_starts_with($name, 'OCA\\') && !str_starts_with($name, 'OCA\\VansorRelations\\') && !in_array($name, $publicCompanionClasses, true))) {
                     $errors[] = "$relative:$line depends on private class $name";
                 }
             }

@@ -33,6 +33,7 @@ final class MailIntegrationService {
         $thread = $this->urls->linkToRoute('mail.page.thread', ['mailboxId' => 999999991, 'id' => 999999992]);
         return array_replace($this->state('public-api-ready', null), $base, [
             'available' => true,
+            'setupMailUrl' => $this->urls->linkToRoute('mail.page.setup'),
             'publicApi' => [
                 'contract' => 1, 'method' => 'GET', 'credentials' => 'current-user-only',
                 'accountsUrl' => $ocs . '/account/list',
@@ -77,7 +78,7 @@ final class MailIntegrationService {
 
     private function state(string $status, ?string $reason): array {
         return ['available' => false, 'status' => $status, 'reason' => $reason, 'version' => null,
-            'accounts' => [], 'openMailUrl' => null, 'refreshSeconds' => 60,
+            'accounts' => [], 'openMailUrl' => null, 'setupMailUrl' => null, 'refreshSeconds' => 60,
             'execution' => 'client-public-ocs', 'messagesIncluded' => false, 'indexedOnly' => false];
     }
 }

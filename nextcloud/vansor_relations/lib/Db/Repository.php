@@ -68,13 +68,13 @@ final class Repository {
             ->where($q->expr()->eq('id', $q->createNamedParameter($workspaceId)))->executeStatement();
     }
 
-    public function setMember(string $workspaceId, string $userId, ?string $role): void {
+    public function setMember(string $workspaceId, string $userId, ?string $role, bool $clearRecordGrants = true): void {
         $q = $this->db->getQueryBuilder();
         $q->delete('vr_members')->where($q->expr()->eq('workspace_id', $q->createNamedParameter($workspaceId)))
             ->andWhere($q->expr()->eq('user_id', $q->createNamedParameter($userId)))->executeStatement();
         if ($role !== null) {
             $this->insert('vr_members', ['workspace_id' => $workspaceId, 'user_id' => $userId, 'role' => $role]);
-        } else {
+        } elseif ($clearRecordGrants) {
             // Stale record grants must not silently return if this user rejoins later.
             $r = $this->db->getQueryBuilder();
             $r->select('id', 'allowed_json')->from('vr_records')->where($r->expr()->eq('workspace_id', $r->createNamedParameter($workspaceId)));

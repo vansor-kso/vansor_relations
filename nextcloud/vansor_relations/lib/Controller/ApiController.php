@@ -41,7 +41,7 @@ final class ApiController extends Controller {
             $context = $this->workspaces->context();
             return [
                 'user' => $this->workspaces->user(), 'workspace' => $context['workspace'], 'workspaces' => $context['workspaces'],
-                'members' => $context['members'], 'settings' => $context['settings'],
+                'members' => $context['members'], 'membersComplete' => $context['membersComplete'], 'settings' => $context['settings'],
                 'capabilities' => ['canEdit' => AccessPolicy::edits($context['role']), 'canManage' => AccessPolicy::manages($context['role']), 'canExport' => true, 'canManageMembers' => AccessPolicy::manages($context['role']), 'files' => true, 'notifications' => false],
                 'mode' => 'nextcloud', 'version' => Application::VERSION,
                 'readiness' => [
@@ -154,7 +154,7 @@ final class ApiController extends Controller {
     #[NoAdminRequired]
     #[NoCSRFRequired]
     public function members(): JSONResponse {
-        return $this->respond(fn(): array => ['members' => $this->workspaces->context()['members']]);
+        return $this->respond(fn(): array => ['members' => $this->workspaces->context()['members'], 'membersComplete' => $this->workspaces->context()['membersComplete']]);
     }
 
     #[NoAdminRequired]

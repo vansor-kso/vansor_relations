@@ -28,6 +28,11 @@ namespace OCA\VansorRelations\Service {
         }
     }
     final class CalendarIntegrationService {}
+    final class WorkspaceService {
+        public function selectedMembers(array $context, array $userIds): array {
+            return array_values(array_filter($context['members'], static fn(array $member): bool => in_array($member['userId'], $userIds, true)));
+        }
+    }
 }
 namespace {
     require dirname(__DIR__, 2) . '/nextcloud/vansor_relations/tests/bootstrap.php';
@@ -37,6 +42,7 @@ namespace {
     use OCA\VansorRelations\Service\IntegrationStore;
     use OCA\VansorRelations\Service\RecordService;
     use OCA\VansorRelations\Service\CalendarIntegrationService;
+    use OCA\VansorRelations\Service\WorkspaceService;
 
     $config = new class implements \OCP\Config\IUserConfig {
         private array $values = [];
@@ -68,7 +74,7 @@ namespace {
         $competing['deck']['pendingExchange']['token'] = 'second-preview';
         $store->saveState($context, 'r1', $competing);
     };
-    $service = new DeckExchangeService($store, $records, new CalendarIntegrationService(), $locks);
+    $service = new DeckExchangeService($store, $records, new CalendarIntegrationService(), $locks, new WorkspaceService());
     rejects(fn() => $service->commit($context, 'r1', ['token' => 'first-preview', 'action' => 'pull', 'snapshot' => $snapshot]), 409, 'integration_state_changed');
     $saved = $store->state($context, 'r1');
     check($saved['deck']['pendingExchange']['token'] === 'second-preview', 'The competing preview was discarded.');

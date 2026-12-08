@@ -16,7 +16,7 @@ This repository and its installed Nextcloud app use the portable **vansor-relati
 - In a native app package, the same skill is under `docs/agent-skill/`; when this guide is opened from that `docs` folder, use `agent-skill/SKILL.md`.
 - Over authenticated HTTP, read `GET /agents/capabilities` and `GET /agents/resources`, relative to the installed `apiBase`. Follow the returned resource URL for `SKILL.md`, then the specific reference paths. `GET /agents/skill` downloads the complete portable ZIP. These routes expose instructions, not account access or business records.
 - Establish `GET /bootstrap` with the intended `X-Vansor-Workspace`; verify user, capabilities, settings and required document access. Use an operator-authorized Nextcloud app password over HTTPS for an external client. Preserve subdirectory paths; never assume this instance's URL or workspace ID.
-- The installed capability document and import contract are authoritative for that version. This guide targets contract **5 / 0.1.1**. Check capabilities instead of assuming every older app supports all routes.
+- The installed capability document and import contract are authoritative for that version. This guide targets contract **6 / 0.1.4**. Check capabilities instead of assuming every older app supports all routes.
 
 ## Work across the whole app
 

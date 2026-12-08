@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "version": "0.1.4",
+  "status": "passed",
+  "checkedAt": "2026-12-08T21:44:08Z",
+  "auditType": "Independent targeted public-source and exact unsigned-runtime privacy review",
+  "archive": {
+    "name": "vansor_relations-0.1.4-unsigned.tar.gz",
+    "sha256": "832d771bc3f306492303eaf0585b80fcc3a025c873e6a5c31909742e7d12e2c1",
+    "sizeBytes": 1401407,
+    "regularFiles": 243,
+    "signed": false
+  },
+  "operatorBundle": {
+    "path": "docs/relations-workspace-skill.zip",
+    "sha256": "7ee695a6d545ecf0f0b7dc51ca031864f5c6a805eb2080649071deb1d7a33b6c",
+    "sizeBytes": 466102,
+    "resources": 38,
+    "exactManifestMembership": true,
+    "memberSizesAndHashesVerified": true
+  },
+  "scope": {
+    "changedOrNewSourceFilesInspected": 108,
+    "sourcePackagerInputsInspected": 786,
+    "archiveAndNestedSkillFilesInspected": 281,
+    "svgCandidatesInspected": 82,
+    "sourceTreeHadUncommittedChanges": true
+  },
+  "checks": [
+    {
+      "name": "No actual company business records, stakeholder details or production connection references found in inspected source and package",
+      "passed": true
+    },
+    {
+      "name": "No concrete access tokens, real private-key material or private local workspace paths found by targeted content screening",
+      "passed": true
+    },
+    {
+      "name": "Original and prepared private logo byte hashes absent from inspected files",
+      "passed": true
+    },
+    {
+      "name": "Private logo normalized polygon geometry absent from inspected SVG content",
+      "passed": true
+    },
+    {
+      "name": "Native archive contains no fixture databases, logs, credentials, private key files or uploaded-user-file directories",
+      "passed": true
+    },
+    {
+      "name": "Archive paths are scoped to the app and contain only ordinary files or directories",
+      "passed": true
+    },
+    {
+      "name": "Bundled operator ZIP contains exactly its advertised generic resources",
+      "passed": true
+    },
+    {
+      "name": "Generic app identity and required third-party license attribution retained",
+      "passed": true
+    }
+  ],
+  "expectedPublicContent": [
+    "Public app identity, repository and release links, technical metadata and generic operator instructions.",
+    "Optional explicitly fictional sample records and reserved example domains; native workspaces start empty.",
+    "Public third-party copyright, license and author attribution.",
+    "Synthetic security rejection markers and disposable test identities in source tests; tests are excluded from the native runtime archive."
+  ],
+  "sampleData": {
+    "optionalFictionalRecords": 102,
+    "runtimeMatchesReviewedSource": true
+  },
+  "findings": [],
+  "limitations": [
+    "This review covers the identified unsigned archive and inspected current source tree; it is not a claim about all historical Git objects, previous remote assets or live workspace contents.",
+    "Targeted signatures and manual classification cannot prove that every possible undisclosed secret or business fact is absent.",
+    "The final signed archive must retain these reviewed runtime bytes, with signing metadata added through the normal release process; later source or artifact changes require checking their effect."
+  ]
+}

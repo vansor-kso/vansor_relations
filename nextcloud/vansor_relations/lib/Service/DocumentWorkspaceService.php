@@ -26,7 +26,8 @@ final class DocumentWorkspaceService {
         foreach (DocumentChecklist::SECTIONS as $key => $definition) {
             $config = $settings['sections'][$key] ?? null;
             $item = ['key' => $key, 'label' => $definition['label'], 'configured' => $config !== null,
-                'folderId' => null, 'subpath' => '', 'root' => null, 'status' => 'not-configured', 'canWrite' => false];
+                'folderId' => null, 'subpath' => '', 'root' => null, 'destination' => null, 'destinationExists' => false,
+                'recommendedFolderName' => DocumentWorkspaceFiles::SECTION_FOLDERS[$key], 'status' => 'not-configured', 'canWrite' => false];
             if ($config !== null) {
                 $item['status'] = 'unavailable';
                 try {
@@ -34,6 +35,8 @@ final class DocumentWorkspaceService {
                     $resolved = $this->files->root($config, $context['userId']);
                     $item = array_replace($item, ['folderId' => $config['folderId'], 'subpath' => $config['subpath'],
                         'root' => $this->files->describe($root, $context['userId']), 'status' => 'ready',
+                        'destination' => $resolved['complete'] ? $this->files->describe($resolved['folder'], $context['userId']) : null,
+                        'destinationExists' => $resolved['complete'],
                         'canWrite' => AccessPolicy::edits($context['role']) && $resolved['folder']->isCreatable()]);
                 } catch (ApiException | NotFoundException | NotPermittedException) {
                     $item['reason'] = 'The selected folder is missing or Nextcloud does not grant you access. Ask its owner to check Files permissions.';
@@ -62,6 +65,88 @@ final class DocumentWorkspaceService {
         }
         $this->store->configure($context['workspaceId'], $input['revision'] ?? null, $section, $config);
         return $this->settings();
+    }
+
+    /** A guided setup preview only reads Files and never changes roots or creates folders. */
+    public function previewSetup(array $input): array {
+        $context = $this->context(); AccessPolicy::requireManage($context['role']);
+        $parentId = $this->setupParent($input); $settings = $this->store->settings($context['workspaceId']);
+        if ($settings['revision'] !== $input['revision']) {
+            throw new ApiException(409, 'settings_revision_conflict', 'Document folder settings changed in another session. Reload them before saving.');
+        }
+        return $this->setupPlan($context, $settings, $parentId);
+    }
+
+    /** One explicit action prepares only missing destinations; existing bindings are never replaced. */
+    public function prepareSetup(array $input): array {
+        $context = $this->context(); AccessPolicy::requireManage($context['role']);
+        $parentId = $this->setupParent($input); $prepared = []; $kept = [];
+        $this->store->configureMissing($context['workspaceId'], $input['revision'], function (array $settings) use ($context, $parentId, &$prepared, &$kept): array {
+            $this->workspaces->invalidate(); $fresh = $this->context(); AccessPolicy::requireManage($fresh['role']);
+            if ($fresh['workspaceId'] !== $context['workspaceId'] || $fresh['userId'] !== $context['userId']) {
+                throw new ApiException(404, 'workspace_unavailable', 'Your workspace access changed. Reload before preparing document folders.');
+            }
+            $plan = $this->setupPlan($fresh, $settings, $parentId);
+            $kept = array_column(array_filter($plan['sections'], static fn(array $item): bool => $item['action'] === 'keep'), 'key');
+            if (array_filter($plan['sections'], static fn(array $item): bool => $item['action'] === 'blocked')) {
+                throw new ApiException(409, 'document_setup_unavailable', 'One or more recommended folders cannot be used. Choose another parent folder or connect those sections separately.');
+            }
+            $roots = [];
+            try {
+                foreach ($plan['sections'] as $item) {
+                    if ($item['action'] === 'keep') { continue; }
+                    $verified = $this->files->prepareSectionFolder($parentId, $item['key'], $fresh['userId']);
+                    $roots[$item['key']] = ['folderId' => $verified['folder']['id'], 'subpath' => ''];
+                    $prepared[] = ['key' => $item['key'], 'action' => $verified['created'] ? 'created' : 'reused', 'folder' => $verified['folder']];
+                }
+            } catch (\Throwable $error) {
+                $message = $error instanceof ApiException ? $error->getMessage() : 'Nextcloud could not finish preparing these folders.';
+                throw new ApiException($error instanceof ApiException ? $error->status : 503,
+                    $error instanceof ApiException ? $error->errorCode : 'document_setup_incomplete',
+                    $message . ' Folder connections were not changed. Some empty folders may already exist; preview again to reuse them.');
+            }
+            return $roots;
+        });
+        return $this->settings() + ['setup' => ['prepared' => $prepared, 'kept' => $kept, 'checkedAt' => gmdate(DATE_ATOM)]];
+    }
+
+    /** Validate all setup inputs before calling a Files mutation. */
+    private function setupParent(array $input): int {
+        $revision = $input['revision'] ?? null;
+        if (!is_int($revision) || $revision < 0) {
+            throw new ApiException($revision === null ? 428 : 422, 'settings_revision_required', 'Reload the document folder settings before saving.');
+        }
+        if (!is_int($input['folderId'] ?? null) || $input['folderId'] < 1) {
+            throw new ApiException(422, 'invalid_folder_id', 'Choose an existing Nextcloud folder.');
+        }
+        return $input['folderId'];
+    }
+
+    /** Check every destination before the first write, including name collisions and create permission. */
+    private function setupPlan(array $context, array $settings, int $parentId): array {
+        $parent = $this->files->describe($this->files->folder($parentId, $context['userId'], true), $context['userId']);
+        $sections = [];
+        foreach (DocumentChecklist::SECTIONS as $key => $definition) {
+            $name = DocumentWorkspaceFiles::SECTION_FOLDERS[$key];
+            $item = ['key' => $key, 'label' => $definition['label'], 'folderName' => $name, 'action' => 'keep', 'path' => null, 'folder' => null];
+            if (!isset($settings['sections'][$key])) {
+                $item['path'] = rtrim($parent['path'] ?? '', '/') . '/' . $name;
+                try {
+                    $resolved = $this->files->root(['folderId' => $parentId, 'subpath' => $name], $context['userId']);
+                    $item['action'] = $resolved['complete'] ? 'reuse' : 'create';
+                    if (!$resolved['folder']->isCreatable()) { throw new ApiException(403, 'folder_read_only', 'Nextcloud does not allow documents to be added here.'); }
+                    if ($resolved['complete']) { $item['folder'] = $this->files->describe($resolved['folder'], $context['userId']); }
+                } catch (ApiException | NotFoundException | NotPermittedException) {
+                    $item['action'] = 'blocked';
+                    $item['reason'] = 'This name is occupied by a file, or Nextcloud does not grant the required folder access.';
+                }
+            }
+            $sections[] = $item;
+        }
+        $pending = array_filter($sections, static fn(array $item): bool => in_array($item['action'], ['create', 'reuse'], true));
+        $blocked = array_filter($sections, static fn(array $item): bool => $item['action'] === 'blocked');
+        return ['revision' => $settings['revision'], 'parent' => $parent, 'sections' => $sections,
+            'canPrepare' => (bool)$pending && !$blocked, 'permissionsNote' => self::PERMISSIONS_NOTE, 'checkedAt' => gmdate(DATE_ATOM)];
     }
 
     /** Pure read: neither a record view nor an overview may create a folder. */

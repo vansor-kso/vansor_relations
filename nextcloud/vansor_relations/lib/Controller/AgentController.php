@@ -47,7 +47,12 @@ final class AgentController extends Controller {
             'skill' => $this->urls->linkToRoute('vansor_relations.agent.skill'),
             'bootstrap' => $this->urls->linkToRoute('vansor_relations.api.bootstrap'),
             'records' => $this->urls->linkToRoute('vansor_relations.api.listRecords'),
+            'access' => $this->urls->linkToRoute('vansor_relations.access.show'),
+            'accessSearch' => $this->urls->linkToRoute('vansor_relations.access.search'),
+            'accessGrants' => $this->urls->linkToRoute('vansor_relations.access.saveGrant'),
             'documentSettings' => $this->urls->linkToRoute('vansor_relations.documentWorkspace.settings'),
+            'documentSetupPreview' => $this->urls->linkToRoute('vansor_relations.documentWorkspace.previewSetup'),
+            'documentSetupPrepare' => $this->urls->linkToRoute('vansor_relations.documentWorkspace.prepareSetup'),
             'mailStatus' => $this->urls->linkToRoute('vansor_relations.mail.status'),
         ];
         return new JSONResponse($data, 200, ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);

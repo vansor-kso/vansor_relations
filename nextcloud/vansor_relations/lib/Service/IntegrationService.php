@@ -38,16 +38,19 @@ final class IntegrationService {
         if (!is_string($settings['calendarKey']) || strlen($settings['calendarKey']) > 200) {
             throw new ApiException(422, 'invalid_integration_settings', 'Choose a calendar from the writable calendar list.');
         }
-        if ($settings['calendarEnabled']) {
+        // A stale companion app must not prevent saving or pausing the other connection.
+        $calendarChanged = array_intersect(['calendarEnabled', 'calendarKey'], array_keys($input)) !== [];
+        $deckChanged = array_intersect(['deckEnabled', 'deckBoardId', 'deckStackId', 'deckAutoLink'], array_keys($input)) !== [];
+        if ($calendarChanged && $settings['calendarEnabled']) {
             $this->calendar->requireCalendar($context, $settings['calendarKey']);
         }
         foreach (['deckBoardId', 'deckStackId'] as $key) {
             $settings[$key] = self::positiveId($settings[$key], true);
         }
-        if ($settings['deckEnabled'] && (!$this->enabled('deck') || $settings['deckBoardId'] === null || $settings['deckStackId'] === null)) {
+        if ($deckChanged && $settings['deckEnabled'] && (!$this->enabled('deck') || $settings['deckBoardId'] === null || $settings['deckStackId'] === null)) {
             throw new ApiException(422, 'deck_unavailable', 'Enable Nextcloud Deck and choose a board and stack before enabling connections.');
         }
-        if ($settings['deckAutoLink']) {
+        if ($settings['deckAutoLink'] && (array_key_exists('deckAutoLink', $input) || ($deckChanged && $settings['deckEnabled']))) {
             AccessPolicy::requireEdit($context['role']);
         }
         $this->store->saveSettings($context, array_intersect_key($settings, $input));

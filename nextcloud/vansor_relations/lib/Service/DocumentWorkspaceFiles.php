@@ -18,6 +18,7 @@ use OCP\Lock\LockedException;
 /** All resolution uses the authenticated user's Files tree and public Nextcloud APIs. */
 final class DocumentWorkspaceFiles {
     public const LIST_LIMIT = 500;
+    public const SECTION_FOLDERS = ['funding' => 'Funding', 'stakeholders' => 'Stakeholders', 'products' => 'Products and Ideas', 'work' => 'Work'];
 
     public function __construct(private IRootFolder $rootFolder, private IURLGenerator $urls,
         private ILockingProvider $locks, private DocumentWorkspaceStore $store) {
@@ -97,6 +98,38 @@ final class DocumentWorkspaceFiles {
             $folder = $next;
         }
         return ['folder' => $folder, 'complete' => $complete];
+    }
+
+    /** Prepare one fixed section folder, then resolve its actual ID again before reporting success. */
+    public function prepareSectionFolder(int $parentId, string $section, string $userId): array {
+        $parent = $this->folder($parentId, $userId, true);
+        $name = self::SECTION_FOLDERS[$section]; $created = false;
+        $folder = $this->inFolder($parent, function () use ($parent, $name, &$created): Folder {
+            if ($parent->nodeExists($name)) { return $this->usableSectionFolder($parent->get($name)); }
+            try { $folder = $parent->newFolder($name); $created = true; return $folder; }
+            catch (\Throwable $error) {
+                // Another Files client may have created the exact folder while this request was running.
+                if ($parent->nodeExists($name)) { return $this->usableSectionFolder($parent->get($name)); }
+                throw $error;
+            }
+        });
+        $resolved = $this->root(['folderId' => $parentId, 'subpath' => $name], $userId);
+        if (!$resolved['complete'] || $resolved['folder']->getId() !== $folder->getId()) {
+            throw new ApiException(409, 'document_setup_changed', 'A section folder changed during setup. Preview the folders again before retrying.');
+        }
+        $verified = $this->usableSectionFolder($resolved['folder']);
+        return ['folder' => $this->describe($verified, $userId), 'created' => $created];
+    }
+
+    /** A same-name file or unreadable/read-only folder must never be replaced or silently bypassed. */
+    private function usableSectionFolder(Node $node): Folder {
+        if (!$node instanceof Folder) {
+            throw new ApiException(409, 'document_path_occupied', 'A file already uses a recommended folder name. Choose another parent or connect the section separately.');
+        }
+        if (!$node->isReadable() || !$node->isCreatable()) {
+            throw new ApiException(403, 'document_folder_unavailable', 'Nextcloud does not allow documents to be added to this section folder.');
+        }
+        return $node;
     }
 
     /** Never adopt an unrelated same-name record folder. Bind every newly created folder immediately. */

@@ -93,7 +93,7 @@ try {
 
     $capabilities = $request('GET', '/agents/capabilities');
     $capabilityData = $capabilities['body'];
-    check($capabilities['status'] === 200 && ($capabilityData['contractVersion'] ?? null) === 5
+    check($capabilities['status'] === 200 && ($capabilityData['contractVersion'] ?? null) === 6
         && ($capabilityData['capabilities']['publicMailApiQueryPlans'] ?? null) === true
         && ($capabilityData['capabilities']['indexedMailReads'] ?? null) === false
         && ($capabilityData['mail']['execution'] ?? null) === 'client-public-ocs'
@@ -102,11 +102,11 @@ try {
     $unauthedGuide = $request('GET', '/agents/capabilities', null, false);
     check($unauthedGuide['status'] >= 300 && $unauthedGuide['status'] < 500,
         'Agent discovery unexpectedly allows anonymous HTTP access.');
-    $passed('Authenticated HTTP discovery advertises contract 5 and the public Mail query-plan boundary');
+    $passed('Authenticated HTTP discovery advertises contract 6 and the public Mail query-plan boundary');
 
     $resources = $request('GET', '/agents/resources');
     $resourceIndex = $resources['body'];
-    check($resources['status'] === 200 && ($resourceIndex['contractVersion'] ?? null) === 5
+    check($resources['status'] === 200 && ($resourceIndex['contractVersion'] ?? null) === 6
         && count($resourceIndex['files'] ?? []) > 0, 'HTTP skill manifest is missing or stale.');
     foreach ($resourceIndex['files'] as $entry) {
         $resource = $request('GET', '/agents/resource?path=' . rawurlencode($entry['path']));

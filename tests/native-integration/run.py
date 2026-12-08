@@ -133,6 +133,8 @@ def run(base: str, passwords: dict) -> dict:
     anonymous = Client(base)
     status, _, _ = anonymous.request("GET", "/bootstrap")
     assert status in (401, 403, 412), f"Anonymous API returned {status}"
+    status, _, _ = anonymous.request("GET", "/access")
+    assert status in (401, 403, 412), f"Anonymous access administration returned {status}"
     passed("anonymous requests are rejected")
 
     clients = {}
@@ -166,6 +168,17 @@ def run(base: str, passwords: dict) -> dict:
     assert viewer.ok("GET", "/bootstrap")["capabilities"]["canEdit"] is False
     assert editor.ok("GET", "/bootstrap")["capabilities"]["canEdit"] is True
     passed("membership grants intended editor and viewer capabilities")
+
+    access = admin.ok("GET", "/access")
+    assert access["role"] == "admin" and access["canManageGrants"] and access["canGrantManager"]
+    assert access["grants"] == [] and access["membersComplete"] is True
+    viewer_access = viewer.ok("GET", "/access")
+    assert viewer_access["canManageGrants"] is False and viewer_access["grants"] == []
+    assert viewer.request("GET", "/access/search?kind=user&q=admin")[0] == 403
+    assert outsider.request("GET", "/access")[0] == 404
+    assert admin.request("POST", "/access/grants", {"kind": "group", "principalId": "admin", "role": "viewer", "revision": access["revision"]}, csrf=False)[0] in (401, 403, 412)
+    assert admin.ok("GET", "/access")["grants"] == []
+    passed("access endpoints enforce session, workspace, role and CSRF boundaries")
 
     def create(kind, name, data=None, **extra):
         result = admin.ok("POST", "/records", {
@@ -411,6 +424,10 @@ def main() -> None:
                         raise RuntimeError("Local PHP server exited during startup")
                     time.sleep(.1)
             report = run(base, json.loads(args.credentials.read_text()))
+            access_run = subprocess.run([args.php, str(Path(__file__).with_name("workspace-access.php")), str(args.server_root)], capture_output=True, text=True)
+            if access_run.returncode:
+                raise RuntimeError("Workspace access acceptance failed: " + access_run.stderr[-4000:])
+            report["workspaceAccess"] = json.loads(access_run.stdout)
             report["serverRoot"] = str(args.server_root)
             if args.report:
                 args.report.parent.mkdir(parents=True, exist_ok=True)

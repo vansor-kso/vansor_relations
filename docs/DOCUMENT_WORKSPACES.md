@@ -6,6 +6,12 @@ Document workspaces connect a Relations record to ordinary Nextcloud Files. The 
 
 Configure a Files root for each of the four sections. Map, Overview, Gantt and other views display the same canonical records; they do not get separate document roots.
 
+From `0.1.4`, **Settings → Connections** can prepare missing section folders
+together: choose one existing parent, preview the changes, then explicitly prepare
+the destinations. Existing section connections remain in place. You can also
+choose a different folder for each section. See the [setup guide](SETTINGS.md#document-folders)
+and [API/recovery details](document-workspaces-api.md#prepare-section-folders-together-contract-6).
+
 | Section | Record kinds |
 | --- | --- |
 | Funding | `funding` |

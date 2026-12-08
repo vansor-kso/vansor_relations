@@ -9,6 +9,7 @@
 @import './styles/funding.css';
 @import './styles/funding-controls.css';
 @import './styles/connected-work.css';
+@import './styles/settings.css';
 
 /* Nextcloud provides the font, theme and global header in the native app. */
 .vansor-root, .vansor-dialog {

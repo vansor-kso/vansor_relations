@@ -67,7 +67,7 @@ try {
     $records = new RecordService($repo, $workspaces, new RecordValidator(), Server::get(FileAccessService::class), $store);
     $integrations = new IntegrationService($store, $calendar, $apps, $session, Server::get(IURLGenerator::class), $records);
     $context = $workspaces->context(); $locks = Server::get(ILockingProvider::class);
-    $deck = new DeckExchangeService($store, $records, $calendar, $locks);
+    $deck = new DeckExchangeService($store, $records, $calendar, $locks, $workspaces);
     $exchange = new CalendarExchangeService($calendar, $store, $records, Server::get(IURLGenerator::class), $locks);
     $boards = Server::get(BoardService::class); $boards->setUserId('admin');
     $stacks = Server::get(StackService::class); $cards = Server::get(CardService::class);

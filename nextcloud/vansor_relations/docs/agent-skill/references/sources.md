@@ -1,6 +1,6 @@
 # Official sources and design decisions
 
-Research checked 2026-12-07. Reopen current official documentation when an API, runtime, financial rule or programme requirement matters. Source dates are not a promise that a call remains open. Application field/connector details come from this app's native code and contracts, not third-party CRM conventions.
+Skill architecture and research methods checked 2026-12-07; Nextcloud Settings, Groups/Teams and app-update sources checked 2026-12-08. Reopen current official documentation when an API, runtime, financial rule or programme requirement matters. Source dates are not a promise that a call remains open. Application field/connector details come from this app's native code and contracts, not third-party CRM conventions.
 
 ## Portable skill architecture
 
@@ -39,3 +39,7 @@ The playbooks provide preparation and review procedures. They do not claim a pro
 For this app, use its installed capabilities, resource manifest and actual route-generated paths. The operating guide explicitly distinguishes private Mail reads through public OCS query plans, app-driven connector coordination and a separately configured agent runner. A downloaded skill does not connect any account automatically.
 
 Mail's account/folder/envelope contracts are defined in the [Mail 5.13.5 public OpenAPI specification](https://github.com/nextcloud/mail/blob/v5.13.5/openapi.json), [account controller](https://github.com/nextcloud/mail/blob/v5.13.5/lib/Controller/AccountApiController.php), and [mailbox/message controller](https://github.com/nextcloud/mail/blob/v5.13.5/lib/Controller/MailboxesApiController.php). Check the installed version and use these public interfaces rather than internal database access.
+
+Groups and Teams integration uses the documented [CirclesManager public API](https://github.com/nextcloud/circles#documentation), [Teams API documentation](https://nextcloud.github.io/circles/), and Nextcloud 35 public collaborator search. Its behaviour was checked against the official Nextcloud 35.0.3 runtime and bundled Teams 35.0.0 sources. Native [sharing/autocompletion restrictions](https://docs.nextcloud.com/server/stable/admin_manual/configuration_files/file_sharing_configuration.html) remain in force. The app keeps its grants in its own table and does not reuse the Files share table for business records.
+
+The [Nextcloud Apps management guide](https://docs.nextcloud.com/server/stable/admin_manual/apps_management.html) describes per-app updates and app availability for selected groups. Relations reads the local server's public App Store OCS catalogue and opens its native app-specific update screen. It does not alter the server update channel or install another app. Calendar destination creation follows authenticated CalDAV; Deck board/list creation follows [Deck 1.19.2 public controller routes](https://github.com/nextcloud/deck/tree/v1.19.2/lib/Controller). Native Mail account setup follows the [Mail 5.13.5 router](https://github.com/nextcloud/mail/blob/v5.13.5/src/router.js); account reconnection remains inside Mail.

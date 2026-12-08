@@ -1,6 +1,6 @@
 # VANSOR Relations shared API · implementation contract
 
-The Vue interface is shared between the native Nextcloud app and the optional standalone review service. The standalone service runs a Worker/D1 implementation; Nextcloud runs PHP with its own database and session permissions. Both implement the common record API below. A preview running the actual Nextcloud installation uses the native implementation. The integrations section is **native Nextcloud only** and is not simulated by the standalone review service. Contract version: **5**. Release version: **0.1.0**. Updated: 2026-12-08.
+The Vue interface is shared between the native Nextcloud app and the optional standalone review service. The standalone service runs a Worker/D1 implementation; Nextcloud runs PHP with its own database and session permissions. Both implement the common record API below. A preview running the actual Nextcloud installation uses the native implementation. The integrations section is **native Nextcloud only** and is not simulated by the standalone review service. Contract version: **6**. Release version: **0.1.4**. Updated: 2026-12-08.
 
 ## Runtime configuration
 
@@ -141,7 +141,7 @@ view state; dragging a node does not change a saved location or relationship.
 
 - Authenticated agent discovery does not select/create a workspace or return business records: `GET /agents/guide` downloads the short installed `AGENTS.md`; `GET /agents/capabilities` returns the capability contract and route-generated discovery paths; `GET /agents/skill` downloads the complete portable skill ZIP. These five agent routes are GET-only and require the current Nextcloud account; no public endpoint or mail-send operation is added.
 - `GET /agents/resources` -> `{schemaVersion:1,skillName,contractVersion,appVersion,resourceBase,downloadUrl,bundle:{sha256,sizeBytes},files:[{path,sha256,sizeBytes,url}]}`. Paths/hashes describe the installed skill package. `GET /agents/resource?path=<exact-index-member>` downloads one named file, verifying its actual size and SHA-256 before returning it. Preserve returned URLs and URL-encode parameters; do not construct filesystem paths. Invalid/unlisted paths return `404 agent_resource_unavailable`; missing/inconsistent package content returns `503 agent_skill_unavailable`. The ZIP must also match its advertised hash and size. Downloads use attachment disposition, `private, no-store`, `nosniff` and `X-Content-SHA256`. Limits: 256 resources, 2 MiB per file, 16 MiB total/ZIP and 128 KiB manifest. The manifest itself is returned as the index, not an arbitrary resource. Downloading/installing this static skill grants no credentials, Files access or background execution.
-- `GET /bootstrap` -> `{ user:{id,displayName,isAdmin}, workspace:{id,name}, workspaces:[{id,name,role}], members:[{userId,displayName,role}], settings:{roles,staleDays,defaultCurrency,customFields,...}, capabilities:{canEdit,canManage,canExport,canManageMembers,files,notifications}, mode, version, readiness:{...} }`. Creates a personal workspace for a first authenticated user. Review seeds a separate fictional demonstration workspace by default; native starts empty. All subsequent requests may carry `X-Vansor-Workspace` header, otherwise the user's first accessible workspace is selected. User may choose/create workspace via POST /workspaces `{name}`.
+- `GET /bootstrap` -> `{ user:{id,displayName,isAdmin}, workspace:{id,name}, workspaces:[{id,name,role}], members:[{userId,displayName,role}], membersComplete:boolean, settings:{roles,staleDays,defaultCurrency,customFields,...}, capabilities:{canEdit,canManage,canExport,canManageMembers,files,notifications}, mode, version, readiness:{...} }`. Creates a personal workspace for a first authenticated user. Review seeds a separate fictional demonstration workspace by default; native starts empty. All subsequent requests may carry `X-Vansor-Workspace` header, otherwise the user's first accessible workspace is selected. User may choose/create workspace via POST /workspaces `{name}`.
 - Native `readiness` reports local runtime metadata. `releaseChannel` is `stable` for a version without a SemVer prerelease suffix and `prerelease` otherwise. `appStorePublished` and `signedRelease` are `null`: this endpoint does not check App Store publication or verify the installed package's signature. A native runtime, stable version or signature file alone does not establish either fact. Use the actual App Store release and Nextcloud integrity verification when those facts are needed.
 - `GET /records?kind=&q=&role=&status=&priority=&ownerId=&offset=0&limit=200&includeDeleted=0` -> `{items:Record[], total:number, offset, limit}`. Default max page 200, maximum 1000. All rows filtered by workspace membership and record ACL before counts. UI loads all pages for the present implementation, with a visible limit if necessary.
 - `POST /records` -> `{record}` (201). Server sets IDs, workspace, timestamps, revision=1. Mandatory kind/name; other fields default sensibly. Validate typed fields, links, URI protocols and lengths. Validate any reference target is readable and in this workspace. Server controls owner/allowedUserIds against members. Restricted rows readable by owner, allowed users and workspace managers/admins. Editors cannot grant themselves manager rights. Viewer cannot mutate.
@@ -153,7 +153,7 @@ view state; dragging a node does not change a saved location or relationship.
 - `POST /import/preview` body `{records:[...RecordLike]}` -> `{valid:boolean,rows:[{index,valid,errors:string[]}],counts:{valid,invalid}}`. Max 1000 rows and 2 MiB. No writes. Create-only import assigns fresh IDs, ownership and user grants; restricted rows remain restricted to the importing owner and managers. Unique incoming IDs map canonical links to new records in the same batch, including references to later rows. Other references must already exist and be readable in this workspace. JSON export/import transfers the readable business graph, not historical revisions, audit events, workspace users, settings or actual Nextcloud file bytes. Those require a full Nextcloud backup/restore.
 - `POST /import/commit` same body plus `{confirmed:true}` -> `{created:number, ids:string[]}`. All rows validated before any write, transactional import. Invalid batch rejects whole batch. No overwrite.
 - `GET /settings` -> `{settings}`; `PUT /settings` -> `{settings}` managers only. Updates settings, cannot configure arbitrary fetched URLs. Provider map/geocoding is disabled in this release; offline geography + manual coordinates work without third parties.
-- `GET /members` -> `{members}`. `POST /members` body `{userId,role}`; `DELETE /members/{userId}` manager/admin only, Nextcloud users only. Prevent removing/demoting last admin. Review owner-only workspace can report membership management unavailable and do not simulate invitation.
+- `GET /members` -> `{members,membersComplete}` in native contract 6 (`{members}` in earlier/review versions). `POST /members` body `{userId,role}`; `DELETE /members/{userId}` manager/admin only, Nextcloud users only. Prevent removing/demoting last admin. Review owner-only workspace can report membership management unavailable and do not simulate invitation.
 - `POST /sample-data` explicit action -> `{created}`. Only when workspace is empty, managers only. Fictional demonstration data from shared/sample-records.json; native never loads automatically.
 - `GET /files/{fileId}` native only -> file metadata and link if Nextcloud file access allows it; 404 otherwise. Review returns 501 with a helpful message.
 
@@ -161,6 +161,60 @@ Native create/update/delete/restore responses may additionally include
 `integrations:{status,mode?,message?}`. Optional integration-state failures do not
 roll back a successfully committed record. Clients must use the saved record's
 revision for later edits and display synchronization failures separately.
+
+### Native workspace access (contract 6)
+
+Native workspace discovery includes current access inherited from existing
+Nextcloud groups and Teams. Grants are app-owned rows, not copied user membership
+or Files shares. Applicable roles combine by taking the strongest role. Groups
+and Teams can grant `viewer|editor|manager`; `admin` remains a direct person.
+Missing/failed membership providers do not preserve access through that provider.
+
+| Method and path | Request or result |
+| --- | --- |
+| `GET /access` | `{revision,role,canManageGrants,canGrantManager,providers,grants,members,membersComplete}` |
+| `GET /access/search?kind=user\|group\|team&q=...` | Manager-only native collaborator search; `{items:[{kind,id,displayName}],hasMore}`. Empty queries return no items. |
+| `POST /access/grants` | `{kind:'group'\|'team',principalId,role,revision}`; upsert one selected principal and return fresh access state. |
+| `DELETE /access/grants/{id}` | `{revision}`; remove only that workspace grant and return fresh access state. |
+
+`providers.groups` and `.teams` each contain `available:boolean` and a `message`.
+Each editable grant is `{id,kind,principalId,displayName,role,available}`. The grant
+list is empty for nonmanagers. Effective members add `directRole:string|null`,
+`enabled:boolean` and `sources:[{kind,id,displayName,role}]` to their ordinary
+`userId,displayName,role`. Nonmanagers see only their own access sources.
+
+`revision` is the current workspace revision, so other shared settings or member
+changes can invalidate an access draft. Missing/invalid revisions return
+`428`/`422 access_revision_required`; stale snapshots return
+`409 access_revision_conflict`. Unknown grant fields/types/roles return
+`422 invalid_access_grant`. Invalid search queries return `422 invalid_search`;
+unavailable selected principals return `422 principal_unavailable`;
+unavailable Teams/membership checks return an explicit `503`. The ordinary
+workspace and manager/administrator access errors still apply.
+
+The picker uses public `OCP\Collaboration\Collaborators\ISearch::filteredSearch`
+and its native visibility rules. Team access uses the documented public
+`OCA\Circles\CirclesManager` in the current user's session; no super-session,
+native Team mutation or remote roster fetch is added. Search results never serve
+as authorization evidence: current membership is checked independently.
+
+All direct members are retained in the display roster; inherited member discovery
+is bounded and reports `membersComplete:false` when truncated or unavailable.
+Fresh targeted membership checks validate new owners, allowed recipients and
+assignees independently of that list. An unchanged historical owner can remain
+after revocation without regaining workspace access.
+
+Existing individual `/members` routes remain available. Only workspace admins can
+manage manager/admin roles or targets with those effective roles. The last active
+direct administrator is protected. Removing a direct grant preserves per-record
+allow-list entries when another current membership still applies. When removing
+the person's final access, ownership must first be reassigned, including deleted
+records. Group/Team revocation remains possible without rewriting historical
+ownership. All subsequent record access still requires current workspace access.
+
+Files, Calendar, Deck, Mail and restricted-record rules remain independent. See
+[workspace access](WORKSPACE_ACCESS.md) for the user workflow. The standalone
+review runtime does not simulate native group or Team grants.
 
 ## Native Nextcloud integrations
 
@@ -175,7 +229,7 @@ behavior and limits are documented in [INTEGRATIONS.md](INTEGRATIONS.md).
 | Method and path | Request or result |
 | --- | --- |
 | `GET /integrations/status` | `{files:{available},calendar:{available,appEnabled},deck:{available,apiBase},settings,mode:'while-open'}` |
-| `GET /integrations/calendars` | `{items:[{key,name,color,writable:true,shared}]}`; only currently writable calendars returned through public `OCP\Calendar\IManager` |
+| `GET /integrations/calendars` | `{items:[{key,uri,name,color,writable:true,shared}]}`; only currently writable calendars returned through public `OCP\Calendar\IManager`; `uri` is the native collection identity, distinct from the integration `key` |
 | `PUT /integrations/settings` | Flat settings object containing any of `calendarEnabled:boolean`, `calendarKey:string`, `deckEnabled:boolean`, `deckBoardId:number|null`, `deckStackId:number|null`; returns discovery/status object |
 | `GET /integrations/pending` | `{recordIds:string[],deckRecordIds:string[]}` for pending accessible records and managed-event cleanup |
 | `GET /integrations/records/{id}` | `{calendar:{status,lastSynced,error,eventCount,pendingCount},deck:{status,lastSynced,error,cardId,boardId,stackId,url}}`; source record must remain readable |
@@ -184,6 +238,15 @@ Both integration switches default to false. Enabling Calendar requires an
 explicitly selected calendar the current user can write. Deck IDs must be
 positive safe integers and the Deck app must be enabled. Settings changes in the
 browser are serialized with its active synchronization queue.
+
+Contract 6 Settings has independent Calendar and Deck drafts and saves only the
+deliberately changed fields. A stale destination in the other connector does not
+prevent pausing a connector. Destination creation uses the current user's native
+CalDAV and Deck APIs; it is an explicit action and does not change sharing. The
+Calendar creation URI is retained for safe discovery after a lost response. Deck
+creates are not retried automatically: refresh and inspect the native board/list
+before confirming another attempt. List creation requires Deck's management
+permission, separately from card-edit permission. See [Settings](SETTINGS.md).
 
 ### Files
 
@@ -199,6 +262,30 @@ An existing filename is preserved by choosing a nonexisting filename. The app
 limit is 25 MiB, additionally constrained by the server's PHP upload limit.
 Upload or selection never creates a share. The older `GET /files/{fileId}` route
 continues to require an accessible linked document record as well as file access.
+
+### Shared section folder setup (contract 6)
+
+`GET /document-workspaces/settings` reports the existing shared section choices,
+their own settings `revision`, and each section's actual `destination`,
+`destinationExists` and `recommendedFolderName`. Unavailable folders do not expose
+private names or paths. Individual changes use the existing revision-checked
+`PUT` route; no GET creates folders.
+
+| Method and path | Request or result |
+| --- | --- |
+| `POST /document-workspaces/settings/preview` | `{revision,folderId}`; read-only plan for a selected parent folder, with `parent`, `sections`, `canPrepare`, `permissionsNote` and `checkedAt` |
+| `POST /document-workspaces/settings/prepare` | `{revision,folderId}`; create/reuse missing section destinations and return fresh settings plus `setup:{prepared,kept,checkedAt}` |
+
+Both require workspace manager permission and the configuring user's independent
+Files access. Preview actions are `keep`, `create`, `reuse` or `blocked`. Prepare
+rechecks the plan under the settings lock and uses fixed child names: Funding,
+Stakeholders, Products and Ideas, and Work. Existing configured sections and
+record-folder bindings are preserved. Successful newly configured roots use
+verified child IDs and an empty subpath; no files are moved, deleted or shared.
+A failure can leave empty created folders while preserving saved settings. Refresh
+and preview again; the next attempt discovers and reuses those folders. See the
+[complete Files contract](document-workspaces-api.md) for response fields and
+errors.
 
 ### Calendar plans and acknowledgements
 
@@ -253,7 +340,7 @@ directions while Relations is open and on its next opening. No server job is ins
 | Method and path | Request or result |
 | --- | --- |
 | `GET /integrations/deck/links` | Accessible task IDs linked for the current user/workspace |
-| `GET /integrations/records/{id}/deck/exchange` | Current record, binding, local mapped snapshot, permitted member IDs and source marker |
+| `GET /integrations/records/{id}/deck/exchange` | Current record, binding, local mapped snapshot, `memberIds`, `memberIdsComplete` and source marker |
 | `POST /integrations/records/{id}/deck/exchange/preview` | `{boardId,stackId,cardId,snapshot}`; freezes the record revision, observed card and connection version, returning a short-lived token |
 | `POST /integrations/records/{id}/deck/exchange/commit` | `{token,action:'connect'|'pull'|'push'|'observe',snapshot,importFields?}`; validates the preview/revision and records the acknowledged baseline |
 | `POST /integrations/deck/import` | `{boardId,stackId,cardId,snapshot,relatedId?,visibility?}`; imports or reuses an accessible task, defaulting to restricted visibility |
@@ -266,6 +353,14 @@ linked follow-up tasks rather than replacement of their business fields.
 The browser uses Deck's authenticated API to observe and write the card before
 acknowledging a snapshot. Immediate comparison and readback detect changes, but
 Deck does not enforce atomic conditional writes across this exchange.
+
+In contract 6, `memberIdsComplete` describes the overall displayed roster. It
+does not permit dropping an assignee omitted from that roster. State and preview
+resolve the actual local/baseline/observed remote assignee IDs separately against
+fresh membership. Use the preview's `memberIds` for the selected outbound update;
+pull/import applies the same targeted check. Uncertain membership returns a
+visible `503` before mapping or native writes. Confirmed nonmembers remain
+Deck-only assignees, and group assignments are preserved.
 
 ### Calendar event exchange
 
@@ -302,7 +397,7 @@ the UI refreshes the saved revision. A failed operation remains retryable.
 
 | Method and path | Result |
 | --- | --- |
-| `GET /integrations/mail/status` | Authenticated Mail capability state with `execution:'client-public-ocs'`, `messagesIncluded:false`, `indexedOnly:false`, version, `openMailUrl` and `refreshSeconds:60`; supported Mail versions additionally return fixed `publicApi` endpoint templates. |
+| `GET /integrations/mail/status` | Authenticated Mail capability state with `execution:'client-public-ocs'`, `messagesIncluded:false`, `indexedOnly:false`, version, `openMailUrl`, `setupMailUrl` and `refreshSeconds:60`; supported Mail versions additionally return fixed `publicApi` endpoint templates. |
 | `GET /integrations/records/{id}/mail?limit=25&direction=both&accountId=` | Record-ACL-checked query plan with `viewerId`, `workspaceId`, `recordId`, `recordRevision`, `effectiveRules`, `ruleCount`, query options and `checkedAt`. Executable plans have `status:'query-plan'`, `messagesIncluded:false`, `items:[]` and `nextCursor:null`. |
 
 The server returns no mailbox contents. Empty plan `items` are not evidence of
@@ -335,6 +430,23 @@ cause Mail to refresh its own folders/previews; the integration does not send,
 mark messages read, fetch full bodies/attachments or access Mail's database.
 See [MAIL_TRACKING.md](MAIL_TRACKING.md) for the routes, matching behavior,
 privacy boundary and verification scope.
+
+Contract 6 adds `setupMailUrl`: a route-generated native Mail account-setup URL
+for supported versions, otherwise null. Existing account reconnection remains
+inside Mail's own account settings. Passwords and OAuth approvals stay in that
+native/provider flow. Account discovery alone does not verify remote mailbox
+login or message delivery.
+
+### Installed app updates (contract 6 UI)
+
+Nextcloud administrators can read the same-origin official App Store OCS API at
+`/ocs/v2.php/apps/appstore/api/v1/apps?format=json`. The Settings client retains
+only the installed `vansor_relations` entry and its offered version. This is a
+read-only check against the server's cached catalogue; an error is not an
+up-to-date result. Installation opens the app-specific native Apps screen and
+uses Nextcloud's normal compatibility, integrity and password-confirmation flow.
+Relations has no self-update endpoint, global update action or password store.
+The standalone review runtime does not simulate this operation.
 
 ## Security and verification
 

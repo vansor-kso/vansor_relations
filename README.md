@@ -12,7 +12,7 @@ installed app runs inside your Nextcloud server; it does not depend on a hosted
 VANSOR service.
 
 [App Store](https://apps.nextcloud.com/apps/vansor_relations) ·
-[Installation](docs/INSTALL.md) · [User guides](#documentation-and-support) ·
+[Installation](docs/INSTALL.md) · [Settings and connections](docs/SETTINGS.md) · [User guides](#documentation-and-support) ·
 [Releases](https://github.com/vansor-kso/vansor_relations/releases) ·
 [Report a bug](https://github.com/vansor-kso/vansor_relations/issues/new/choose)
 
@@ -114,6 +114,11 @@ references and templates for research, partner planning, proposals, budgets,
 risks, documents and delivery. Find the guide and downloadable skill in
 **Settings → Agent access & guide**, or start with [AGENTS.md](AGENTS.md).
 
+In the `0.1.4` source, the redesigned page places this guide under
+**Settings → Updates & help**. See [Settings](docs/SETTINGS.md) for the new folder,
+Calendar, Deck, Mail, appearance and update controls. This source update is being
+verified; the published stable release and completed checks are identified above.
+
 The skill is documentation, not a credential or autonomous worker. A human must
 authorize access to the intended Nextcloud account and workspace. Agents may
 prepare and check work; **humans send email, commit partners, sign declarations,
@@ -172,6 +177,7 @@ production instance: they create, change and clean up fixture records.
 ## Documentation and support
 
 - [Installation and updates](docs/INSTALL.md)
+- [Settings and connection setup](docs/SETTINGS.md) and [people, groups and Teams](docs/WORKSPACE_ACCESS.md)
 - [Funding applications](docs/FUNDING_APPLICATIONS.md) and [partner planning](docs/FUNDING_PARTNERS.md)
 - [Products and roadmap](docs/PRODUCT_ROADMAP.md)
 - [Stakeholders and mindmaps](docs/STAKEHOLDER_WORKSPACE.md)

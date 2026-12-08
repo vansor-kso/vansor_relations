@@ -5,6 +5,7 @@ Use the authenticated native API base and explicit workspace established in [con
 ## Contents
 
 - [Boundaries and discovery](#boundaries-and-discovery)
+- [Guided connection setup](#guided-connection-setup)
 - [Calendar read-reconcile-plan-execute-acknowledge](#calendar-read-reconcile-plan-execute-acknowledge)
 - [Dates, imports and reminders](#dates-imports-and-reminders)
 - [Deck task exchange](#deck-task-exchange)
@@ -22,7 +23,7 @@ Connector choices and acknowledgements belong to the authenticated user and curr
 | Route | Request / result |
 | --- | --- |
 | `GET /integrations/status` | `{files:{available},calendar:{available,appEnabled},deck:{available,apiBase},settings,mode:'while-open'}`. |
-| `GET /integrations/calendars` | `{items:[{key,name,color,writable:true,shared}]}`: current user's writable calendars only. |
+| `GET /integrations/calendars` | `{items:[{key,uri,name,color,writable:true,shared}]}`: current user's writable calendars only. |
 | `PUT /integrations/settings` | Partial flat object: `calendarEnabled:boolean`, `calendarKey:string`, `deckEnabled:boolean`, `deckBoardId:number|null`, `deckStackId:number|null`, `deckAutoLink:boolean`; returns status. |
 | `GET /integrations/pending` | `{recordIds:[],deckRecordIds:[],automaticDeckRecordIds:[]}` for accessible pending work and managed-event cleanup. |
 | `GET /integrations/records/{id}` | `{calendar:{status,lastSynced,error,eventCount,pendingCount},deck:{status,lastSynced,error,cardId,boardId,stackId,url}}`; readable source required. |
@@ -30,6 +31,16 @@ Connector choices and acknowledgements belong to the authenticated user and curr
 Calendar/Deck switches and `deckAutoLink` default false. Calendar needs an explicitly chosen writable `calendarKey`; Deck IDs must be positive safe integers and the app enabled. Submit deliberate settings changes only. Browser settings changes serialize with the active sync queue.
 
 The shipped coordinator runs a serialized queue while Relations is open/visible, after record changes/imports and on refresh, including the 60-second permission refresh. It aborts the old generation on workspace switch/unmount. Linked records are rechecked on next opening. No Relations server job performs unattended Deck/Calendar sync. A headless client must implement this protocol, or honestly leave synchronization pending for the normal client.
+
+## Guided connection setup
+
+Contract 6 Settings gives Calendar, Deck and Mail separate connection cards, read-only access checks, clear drafts and explicit saves. Each save sends only deliberate connector fields. A stale destination in another connector does not prevent pausing the selected connector. **Sync connected work now** is a separate action that can perform pending native writes; a connection check itself is not a synchronization success.
+
+Calendar creation uses authenticated same-origin CalDAV `MKCALENDAR` in the current user's own collection, for `VEVENT` only, with a retained random creation URI. Writable Calendar discovery now includes that `uri` as well as `key`; use the actual returned integration key when saving. On an uncertain response, rediscover the same URI before retrying; do not create a new calendar identity. Creation adds no attendees, invitations or sharing, and the selected destination must still be explicitly saved.
+
+Deck creation uses its public API to create a board owned by the current user, or one list on a chosen manageable board. Card-edit and board-manage permissions are separate. Verify the actual returned board/list ID and ownership/permissions before saving the connection. Deck creates lack an idempotency key: after a lost response, refresh and inspect the native destination before the human confirms another create. Do not automatically retry it or add board members.
+
+Supported Mail status also supplies `setupMailUrl`, a route-generated link to Mail's account setup; otherwise it is null. Existing account reconnection remains inside Mail's account menu. Passwords and OAuth approvals stay in that native/provider flow. Read the current user's accounts after returning. An account list confirms the account API, not successful remote mailbox login or mail delivery. Matching messages still requires the separate record-checked public OCS protocol below.
 
 ## Calendar read-reconcile-plan-execute-acknowledge
 
@@ -96,7 +107,7 @@ Let `D=/integrations/records/{id}/deck/exchange`:
 | Step | Exact contract |
 | --- | --- |
 | Discover links | `GET /integrations/deck/links` → `{recordIds:[]}`; disabled Deck can return none. |
-| Read local state | `GET D` → `{record,connection,local,memberIds,sourceUrl,marker}`. Use current `record.revision`, mapped `local`, and the acknowledged `connection.baseline`. |
+| Read local state | `GET D` → `{record,connection,local,memberIds,memberIdsComplete,sourceUrl,marker}`. Use current `record.revision`, mapped `local`, and the acknowledged `connection.baseline`. |
 | Read real card | Locate its current list on the selected board and GET the complete card using Deck's API. Do not rely on abbreviated stack listings. |
 | Freeze observation | `POST D/preview` with `{boardId,stackId,cardId,snapshot}` → `{token,...state}`. Captures record revision, observed snapshot and exchange version; token expires after 600 seconds. |
 | Execute outbound work | If pushing, compare the card again immediately before mutation; write only supported mapped fields; read the complete saved card and verify the resulting snapshot. |
@@ -104,6 +115,8 @@ Let `D=/integrations/records/{id}/deck/exchange`:
 | Import chosen card | `POST /integrations/deck/import` with `{boardId,stackId,cardId,snapshot,relatedId?,visibility?}`; imports/reuses a task. New tasks default restricted; known import returns `status:'existing'`. |
 
 `pull` performs the Relations task write: **do not separately PUT the task before committing that preview**. Use `connect` with `importFields:true` only when intentionally adopting card fields. `push` acknowledges the actual outbound result; it is not itself a Deck write. `observe` records a fresh baseline/list location without inventing mutations. Expired/replaced tokens or changed exchange versions produce `409 deck_plan_changed`; a stale record revision also rejects commit.
+
+Contract 6 adds `memberIdsComplete`, which describes the overall display roster, not the completeness of a selected-assignee decision. State and preview directly check the actual local, baseline and observed remote assignees against current membership, independent of roster truncation. Use the preview response’s `memberIds` for an outbound update; pull/import performs the same targeted check. Unknown membership yields a visible 503 and must stop mapping/native writes. An omitted display-list member must never be silently removed from a task. Confirmed nonmembers remain native Deck-only assignees.
 
 Snapshot fields are exactly `{title,description,startdate,duedate,done,tags,assignees}`. Normalize `done` to a boolean, dates to timezone-qualified instants, and tags/individual-user IDs as order-independent sets. Remove only the final managed Relations source-link/marker footer from `description`. Preserve ordinary Markdown, unrelated links, existing all-day precision when the instant is unchanged, nonmember Deck assignees and group assignments. Local assignees must be workspace members; outbound assignees must also belong to the board. Do not add people to a board merely to force synchronization.
 
@@ -142,7 +155,7 @@ Store deliberate matching rules in `data.mailTrackingEnabled`, `mailIncludeConta
 
 | Route | Contract |
 | --- | --- |
-| `GET /integrations/mail/status` | Capability state with `{available,status,reason,version,accounts:[],openMailUrl,refreshSeconds:60,indexedOnly:false,execution:'client-public-ocs',messagesIncluded:false}`. Supported versions include `publicApi` endpoint templates and `status:'public-api-ready'`. |
+| `GET /integrations/mail/status` | Capability state with `{available,status,reason,version,accounts:[],openMailUrl,setupMailUrl,refreshSeconds:60,indexedOnly:false,execution:'client-public-ocs',messagesIncluded:false}`. Supported versions include `publicApi` endpoint templates and `status:'public-api-ready'`. |
 | `GET /integrations/records/{id}/mail?direction=both&limit=25` | Record-ACL-checked query plan with `{viewerId,workspaceId,recordId,recordRevision,effectiveRules,ruleCount,checkedAt,limit,direction,accountId,items:[],nextCursor:null}` plus capability state. An executable plan has `status:'query-plan'`, `messagesIncluded:false` and `publicApi`. |
 
 **These Relations endpoints return a plan, not messages. Empty `items` do not mean no emails matched.** `available:true` indicates supported capabilities; it is not evidence that a remote mailbox connection was checked. Read `status` on HTTP 200: `disabled`, `no-rules`, `not-installed` and `unsupported-version` are not executable. Do not issue Mail requests for paused or empty-rule plans. Mail **5.13.5 to below 6.0.0** is the supported range; other versions require review. The standalone review app reports that native Nextcloud is required.

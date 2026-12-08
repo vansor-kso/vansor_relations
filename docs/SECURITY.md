@@ -4,6 +4,25 @@
 
 Nextcloud authenticates users and performs CSRF checks. Application queries operate within an explicitly selected workspace membership. Record visibility is enforced on the server before records, totals, audit entries or exports are returned. Workspaces have administrators, managers, editors and viewers. Restricted records require ownership, an explicit allow-list entry or a manager/administrator role.
 
+Contract 6 adds workspace grants for existing Nextcloud groups and Teams. Grants
+are stored in the app's own table; current Nextcloud membership determines their
+effect on each request. Multiple applicable grants are additive and the highest
+role wins. A group or Team can receive viewer, editor or manager access, while
+administrator access remains assigned directly to an individual. Only workspace
+administrators can grant or manage manager roles. The last direct administrator
+cannot be removed. Principal search uses Nextcloud's public collaborator search
+and its enumeration restrictions; Teams membership uses its documented public
+manager in the current user's session. Missing providers do not preserve cached
+access through that provider.
+
+An incomplete member listing is explicitly marked and is not an authorization
+decision. New owner, recipient and assignee choices are checked against fresh
+effective membership. A revoked former owner can remain in historical records,
+but that identity alone cannot restore access to a workspace. Individual grants
+and record restrictions are still enforced; removing one grant does not remove a
+different valid grant. Group/Team management and companion-app sharing remain in
+Nextcloud's native apps.
+
 Concurrent updates and deletions require the current record revision. An outdated revision returns a conflict rather than overwriting another person's changes. Referenced records cannot be deleted while active records still depend on them. Imports validate the complete batch before writes and run transactionally.
 
 File references resolve through the current Nextcloud user's Files tree. Reading a stakeholder record does not grant access to its referenced file. Native files and record permissions are separate checks. External document links permit HTTP(S) only; this version does not fetch arbitrary remote URLs server-side.
@@ -29,6 +48,13 @@ them; existing files are not overwritten on naming collisions. A checklist
 review is tied to current file identity/version, and an external file change
 invalidates the prior review. Record rights do not grant rights to the Files
 tree; inaccessible and incomplete listings cannot certify readiness.
+
+Guided section setup is a separate, explicit manager action. Its preview performs
+no writes. Preparation verifies the revision, current manager rights, fixed child
+names and Files access under the settings lock, then saves verified child-folder
+IDs together. Existing configurations and record bindings are preserved. A
+partial filesystem failure can leave empty folders for the next preview to reuse;
+it does not partially replace the saved section choices or change sharing.
 
 **Calendar.** The server lists and revalidates writable calendars through public
 `OCP\Calendar\IManager`. The browser restricts operations to this server's CalDAV

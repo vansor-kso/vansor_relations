@@ -17,8 +17,12 @@ async function mailRequest(value, signal) {
 }
 
 /** Discover own accounts via the public API without copying private mailbox content into Relations. */
-export async function mailStatus(signal) {
-  return readMailAccounts(await api('/integrations/mail/status', { signal }), mailRequest, signal)
+export async function mailStatus(signal, onCapabilities) {
+  const plan = await api('/integrations/mail/status', { signal })
+  signal?.throwIfAborted()
+  // Keep the native repair/setup links usable if the subsequent own-account read fails.
+  onCapabilities?.(plan)
+  return readMailAccounts(plan, mailRequest, signal)
 }
 
 /** Check record permission every round, then use Mail's independent authenticated public API. */

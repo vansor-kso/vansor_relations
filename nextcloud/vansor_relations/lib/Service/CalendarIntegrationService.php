@@ -26,7 +26,7 @@ final class CalendarIntegrationService {
             if ($calendar->isDeleted() || !$calendar instanceof ICreateFromString || !$calendar instanceof ICalendarIsWritable || !$calendar->isWritable()) {
                 continue;
             }
-            $items[] = ['key' => $calendar->getKey(), 'name' => $calendar->getDisplayName() ?: $calendar->getUri(), 'color' => $calendar->getDisplayColor(), 'writable' => true,
+            $items[] = ['key' => $calendar->getKey(), 'uri' => $calendar->getUri(), 'name' => $calendar->getDisplayName() ?: $calendar->getUri(), 'color' => $calendar->getDisplayColor(), 'writable' => true,
                 'shared' => $calendar instanceof ICalendarIsShared && $calendar->isShared()];
         }
         return $items;

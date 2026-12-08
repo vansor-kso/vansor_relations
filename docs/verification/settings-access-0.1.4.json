@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "appVersion": "0.1.4",
+  "apiContractVersion": 6,
+  "checkedOn": "2026-12-08",
+  "evidenceType": "sanitized-candidate-validation-summary",
+  "status": "candidate-validation-in-progress",
+  "sourceCommit": null,
+  "scope": "Source tests, independent code review and isolated native Nextcloud checks for the Settings and workspace access candidate. This report does not establish that the candidate has been signed, published, installed from the App Store or accepted in production.",
+  "countingPolicy": "Unit tests, native acceptance groups and focused subsets use different units. Focused frontend checks are included in the full frontend suite and must not be added to its total.",
+  "automatedSuites": [
+    {
+      "id": "php-domain",
+      "status": "passed",
+      "passed": 93,
+      "failed": 0,
+      "unit": "tests",
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "PHP domain output",
+        "sha256": "da6ac982d253f2e2c70fa8dd67f0170fcc9afc65b303f01b4125e8beedc43c54"
+      }
+    },
+    {
+      "id": "frontend",
+      "status": "passed",
+      "passed": 448,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "tests",
+      "scope": "Node test runner, including real Vue lifecycle and rendered component event tests with a lightweight host renderer. This is not a browser screenshot or production acceptance run.",
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Complete frontend output",
+        "sha256": "b018fe1eb52d233740489ea8c052273c79ea4c0d20f0b6acb89de8f4f406c8cf"
+      }
+    },
+    {
+      "id": "python-helpers",
+      "status": "passed",
+      "passed": 22,
+      "failed": 0,
+      "unit": "tests",
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Python helper output",
+        "sha256": "5eadb4006bd4d0f5986956c8d42a4c8740c922f6edb4ab69c6df6f51a70a9f1e"
+      }
+    },
+    {
+      "id": "release-helpers",
+      "status": "passed",
+      "discovered": 35,
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "tests",
+      "scope": "Package determinism and validation, tag/source preflight, signature mechanics, upload artifact screening, native catalogue selection helpers and real Nextcloud rejection of a self-signed test app certificate. Temporary test keys and local fixtures are used; no official release was signed or uploaded by this suite.",
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Final complete release helper and native trust-rejection output",
+        "sha256": "35ea26d8b26b3bffd13e15bef2ec57fcc07a7212fce8e6e5d1f85fca70f2ab50"
+      },
+      "nativeNextcloudTrustRejectionEnabled": true,
+      "realSigningKeyUsed": false,
+      "earlierRun": {
+        "passed": 34,
+        "skipped": 1,
+        "reason": "The optional native trust test was initially deferred while the fixture was reserved for browser acceptance; the final run includes it.",
+        "evidence": {
+          "type": "captured-output-reviewed",
+          "label": "Release helper output",
+          "sha256": "4f50ef05f567ad1bcd51ad2da7210d55341ce289bb815b3adbfb7cd9b4e89be7"
+        }
+      }
+    }
+  ],
+  "nativeServiceSuites": [
+    {
+      "id": "folder-setup",
+      "status": "passed",
+      "nextcloudVersion": "35.0.3",
+      "database": "sqlite3",
+      "passed": 13,
+      "failed": 0,
+      "unit": "acceptance-groups",
+      "scope": "Actual public Files API in an isolated runtime; fictional folder cleanup and app database rollback. No production files used.",
+      "limitations": [
+        "Multipart upload coverage here is rejection and preflight; valid multipart browser or HTTP upload is a separate acceptance gate.",
+        "Actual copy and document-brief writes, folder identity checks, collision handling and rights checks are included."
+      ],
+      "checks": [
+        "Settings and all GET endpoints leave absent document paths and record folders absent",
+        "Settings CAS, path validation, upload preflight and stale checklist revisions reject before filesystem writes",
+        "First copy creates the item and three categories, preserves its source and saves revisioned file links",
+        "Duplicate filenames and same-name records receive separate non-overwriting Files objects",
+        "External Files edits invalidate reviews and reject approval of a version the reviewer did not inspect",
+        "Stable IDs survive folder moves; new roots affect future folders; explicit record snapshots are machine-readable and non-overwriting",
+        "Workspace record rights never grant Files access; private paths stay hidden and restricted records are omitted",
+        "Viewers cannot mutate, removed bound folders fail closed, and summary reads are bounded",
+        "Guided folder preview is read-only and preflights every missing destination before writing",
+        "Guided setup validates the settings revision and real folder identity before any Files writes",
+        "One explicit setup reuses and creates verified section folders, preserving existing roots, links, contents and permissions",
+        "A refreshed retry safely keeps completed connections without duplicate folders or another revision",
+        "Guided setup requires both a workspace manager and independent Files access without exposing inaccessible paths"
+      ],
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Native folder setup output",
+        "sha256": "1bd04166a05f1d26ab0e9c27adf316ce37344b088912ccc30d3ba0c3300999ed"
+      }
+    },
+    {
+      "id": "integration-state",
+      "status": "passed",
+      "passed": 8,
+      "failed": 0,
+      "unit": "acceptance-groups",
+      "nextcloudVersion": "35.0.3",
+      "scope": "Actual native personal integration persistence, stale-write conflict handling, per-app settings isolation and typed validation in a disposable runtime. Temporary app settings are removed by the test.",
+      "checks": [
+        "a delayed Calendar write preserves the concurrent Deck binding",
+        "a delayed Deck preview preserves Calendar events and pending operations",
+        "same-app stale writes return HTTP 409 without dropping acknowledged state",
+        "identical acknowledged retries are safe and comparison metadata stays internal",
+        "per-app settings changes preserve the other integration choices",
+        "record dirty markers preserve connected work and acknowledgements",
+        "each personal connection can be paused independently when the other app or destination is unavailable",
+        "partial saves retain typed IDs, writable Calendar checks and editor-only automatic Deck opt-in"
+      ],
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Final native integration-state output",
+        "sha256": "9fc4a1b154c7524e34acc0f02c63326c7543b8523d046073c006b81a11f373bb"
+      }
+    },
+    {
+      "id": "workspace-access",
+      "status": "passed",
+      "nextcloudVersion": "35.0.3",
+      "passed": 10,
+      "failed": 0,
+      "unit": "acceptance-groups",
+      "scope": "Actual public Nextcloud group and Teams membership services, workspace services and current selected-user authority in an isolated runtime.",
+      "limitations": [
+        "The 1,000-entry roster boundary uses a synthetic bounded display roster with actual native membership authority; it does not create 1,001 real users.",
+        "Deck checks exercise Relations preview, commit and import services with fictional remote snapshots. They do not establish creation of a new board or list in a running Deck companion app."
+      ],
+      "checks": [
+        "migration preserves direct members; native search is bounded and stale grant revisions conflict",
+        "group membership changes immediately lower or revoke workspace access, including a record owner",
+        "individual removal respects remaining group access, ownership and the last active administrator",
+        "only workspace admins manage manager grants; inherited grants never confer administrator",
+        "selected users are checked freshly beyond a partial roster; disabled users cannot be assigned",
+        "Deck preview and pull preserve exact current assignees omitted from a partial roster",
+        "the 1,000-entry inherited roster cap is explicit and never authorizes or rejects a selected user",
+        "pending Team invitations cannot confer workspace access",
+        "real public Teams API supports inherited membership and revocation without owning or leaking another session",
+        "conflicting or disabled Teams fails closed while direct access remains available"
+      ],
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Latest native workspace access output",
+        "sha256": "323acbf4c204a8e25257f1363f08da56fcf1c3b912a6e3c367372f63c5d99e37"
+      }
+    },
+    {
+      "id": "native-http",
+      "status": "passed",
+      "nextcloudVersion": "35.0.3",
+      "passed": 21,
+      "failed": 0,
+      "unit": "acceptance-groups",
+      "scope": "Real authenticated HTTP sessions and native app routing, including session, workspace, role, record ACL, Files and CSRF boundaries in an isolated runtime.",
+      "checks": [
+        "anonymous requests are rejected",
+        "real Nextcloud session and native bootstrap",
+        "new workspace starts empty with no sample data",
+        "membership grants intended editor and viewer capabilities",
+        "access endpoints enforce session, workspace, role and CSRF boundaries",
+        "all twelve canonical record kinds persist with relationships",
+        "record round-trip, role arrays and stable pagination counts",
+        "optimistic concurrency rejects stale and missing revisions",
+        "viewer cannot mutate records or workspace settings",
+        "record ACL covers lists, counts, search, exports, audit and writes",
+        "workspace boundaries reject non-members",
+        "hidden targets and deletion of referenced records are rejected",
+        "typed coordinate, probability and URL validation",
+        "import preview and atomic validation prevent partial imports",
+        "CSV export neutralizes spreadsheet formulas",
+        "soft deletion and manager restore preserve record identity",
+        "Nextcloud CSRF and file-access controls remain enforced",
+        "a real private Nextcloud file requires both record and Files access",
+        "last-admin and nonempty-workspace sample guards",
+        "explicit sample loading persists the complete linked fictional dataset",
+        "JSON export/import remaps the complete graph and clears source-server file IDs"
+      ],
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Native authenticated HTTP output",
+        "sha256": "2926211c215a820615312364ee1b43114880b952caef5b6bb9a2b1f0e194fbf5"
+      },
+      "evidenceNote": "The captured HTTP report embeds an earlier nine-group workspace-access result. The separately reviewed latest workspace-access result above has ten groups and includes the pending Team invitation denial."
+    },
+    {
+      "id": "native-agent-discovery",
+      "status": "passed",
+      "passed": 8,
+      "failed": 0,
+      "unit": "acceptance-groups",
+      "appVersion": "0.1.4",
+      "apiContractVersion": 6,
+      "scope": "Actual installed Nextcloud controller response and route/attribute checks, generated capability routes and exact guide/resource/ZIP content hashes. This suite is distinct from HTTP authentication acceptance.",
+      "businessWrites": false,
+      "checks": [
+        "The installed guide downloads byte-identically to root AGENTS.md",
+        "Capabilities contain generated native routes and explicit automation limits",
+        "Discovery retains authenticated routes with no public or mutation endpoint",
+        "Packaged capability copies match and the native response renders as JSON",
+        "Every indexed resource downloads its exact bounded bytes and advertised hash",
+        "Invalid resource paths fail closed without arbitrary file access",
+        "Complete skill ZIP is an authenticated bounded attachment with an actual content hash",
+        "Portable ZIP contains exactly the same resource files and hashes as the authenticated index"
+      ],
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Final installed agent discovery output after current bundle synchronization",
+        "sha256": "54dcbea54c69ac99ba31d091c198eea9ce2fcf78d153fb1273880dc9f5291003"
+      }
+    },
+    {
+      "id": "native-agent-http",
+      "status": "passed",
+      "passed": 11,
+      "failed": 0,
+      "unit": "acceptance-groups",
+      "nextcloudVersion": "35.0.3",
+      "apiContractVersion": 6,
+      "scope": "Actual authenticated HTTP using a temporary native app password, with explicit workspace selection, contract 6 discovery, exact authenticated guide/resource/ZIP hashes, current record reads and revisioned fictional record writes.",
+      "fixtureGuardChecksPassed": 2,
+      "fixtureGuardChecksIncludedInPassedCount": false,
+      "cleanupCompleted": true,
+      "cleanupScope": "Temporary native token revoked and isolated fictional workspace rows removed. No production records or documents were created.",
+      "checks": [
+        "Anonymous access is rejected by Nextcloud",
+        "Basic app-password authentication resolves the explicit workspace",
+        "Authenticated HTTP discovery advertises contract 6 and the public Mail query-plan boundary",
+        "Every manifest-listed skill resource is retrievable over app-password HTTP with its exact hash",
+        "The complete skill ZIP downloads through app-password HTTP with its advertised hash",
+        "Authenticated HTTP resource requests cannot escape the skill manifest",
+        "An unavailable workspace does not fall back to another workspace",
+        "Mutations still require the Nextcloud CSRF or API request header",
+        "JSON record creation and paginated listing work through HTTP",
+        "Revisioned updates preserve unrelated fields and reject stale writes",
+        "The current record and lazy document manifest are readable by the agent"
+      ],
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Final authenticated agent HTTP output after current bundle synchronization",
+        "sha256": "a32338473e189fc306d490448bef72819d6d0c7a9413ba17dcaac49287544939"
+      }
+    }
+  ],
+  "focusedReviewChecks": [
+    {
+      "id": "app-update-and-settings-lifecycle",
+      "status": "passed",
+      "passed": 17,
+      "unit": "tests",
+      "includedInFrontendTotal": true,
+      "scope": "Read-only native update endpoint handling, current administrator identity, aborted and out-of-order responses, unmount, keyboard tab navigation, focusable panels and access refresh events."
+    },
+    {
+      "id": "workspace-access-state-and-ui",
+      "status": "passed",
+      "passed": 21,
+      "unit": "tests",
+      "includedInFrontendTotal": true,
+      "scope": "Native directory search, direct and inherited roles, exact mutation readback, revisions, aborted responses and access-only remount after role or identity changes while preserving unrelated Settings drafts."
+    },
+    {
+      "id": "deck-adapter-and-exchange",
+      "status": "passed",
+      "passed": 18,
+      "unit": "tests",
+      "includedInFrontendTotal": true,
+      "scope": "Preview-selected current membership controls native assignment changes; missing, malformed or unresolved membership prevents writes. Confirmed nonmembers remain Deck-only participants."
+    },
+    {
+      "id": "deck-commit-concurrency",
+      "status": "passed",
+      "passed": 1,
+      "unit": "service-test",
+      "includedInFrontendTotal": false,
+      "scope": "Service-level concurrency check using a fake workspace membership resolver; this is not a live native Deck creation test."
+    }
+  ],
+  "publicApiBoundary": {
+    "status": "passed",
+    "phpFilesChecked": 62,
+    "reviewedCoreVersion": "35.0.3",
+    "findings": [
+      "Settings checks the native administrator App Store OCS endpoint using the current same-origin session and links to the native Apps detail page. It does not implement its own installer.",
+      "Team grants resolve current membership and inherited links through the public Teams API. Directory listing caches and matching display names are not used as authority.",
+      "Only the documented public Teams manager, models and exceptions are allowed by the dependency boundary guard.",
+      "Group membership uses the public group manager current user-group list rather than potentially stale retained Group object membership caches."
+    ]
+  },
+  "independentReview": {
+    "status": "completed-for-listed-scope",
+    "unresolvedBlockingFindings": [],
+    "resolvedFindings": [
+      {
+        "id": "teams-session-ownership",
+        "resolution": "Reuse an existing same-user Teams session without closing it. Start and stop only a session owned by this call. A conflicting identity fails closed without impersonation.",
+        "verification": "Native public Teams checks include session reuse, nested membership, revocation, pending invitation denial and unavailable provider behavior."
+      },
+      {
+        "id": "capped-roster-authority",
+        "resolution": "Resolve actual selected assignees against current effective membership for Deck state, preview, pull and import. Remove selected IDs inherited from a stale display roster before adding freshly confirmed members.",
+        "verification": "Frontend adapter tests and native selected-assignee checks cover valid members absent from the bounded roster and membership-provider failure before a partial write."
+      },
+      {
+        "id": "preview-membership-before-write",
+        "resolution": "Native Deck pushes use member IDs from the exact fresh preview. A missing or malformed preview membership array rejects before a native write.",
+        "verification": "Adapter regression tests pass."
+      },
+      {
+        "id": "truthful-roster-completeness",
+        "resolution": "Expose memberIdsComplete for overall display-roster completeness. A selected identity is resolved independently. Propagate unresolved current membership into membersComplete; unknown assignees and audit actors in incomplete rosters are not falsely labelled former members.",
+        "verification": "Native capped-roster and display checks pass."
+      },
+      {
+        "id": "active-individual-admin-anchor",
+        "resolution": "Recount active individual administrators within the workspace revision lock before removing or demoting one. Groups and Teams may grant manager, editor or viewer but never administrator.",
+        "verification": "Native last-admin, role hierarchy, direct removal and disabled member checks pass."
+      },
+      {
+        "id": "native-group-cache-revocation",
+        "resolution": "Use the public group manager current user-group list for selected member checks so removal is observed even when another retained Group instance has an older membership cache.",
+        "verification": "Native direct-grant removal and record ownership revocation checks pass."
+      },
+      {
+        "id": "settings-authority-lifecycle",
+        "resolution": "Abort and discard old update/access responses after unmount, identity change or lost privilege. Refresh app access after grants change; remount only the access panel when authority changes.",
+        "verification": "Real Vue lifecycle and parent-child event tests pass, including preserved unrelated Settings drafts."
+      },
+      {
+        "id": "settings-keyboard-access",
+        "resolution": "Provide roving keyboard navigation for Settings tabs, focusable panels and a visible focus outline.",
+        "verification": "Rendered component keyboard and focus tests pass."
+      }
+    ]
+  },
+  "coverageLimits": [
+    "Scoped native browser acceptance of the candidate passed in a disposable runtime, including the privately supplied SVG chooser, preview, save, fresh read, reload and decoded image. It does not establish production acceptance.",
+    "New Deck board/list creation and new Mail account setup have adapter tests and review against the pinned official companion source; the earlier connector fixture did not contain running Deck and Mail companion apps. No new native end-to-end creation or credential-login success is claimed here.",
+    "Pinned companion source review used Deck 1.19.2 and Mail 5.13.5. Credentials remain handled by the corresponding native Nextcloud apps.",
+    "Personal calendar creation, destination selection, save, access check and reload persistence passed through the native browser. Separate earlier CalDAV service acceptance is not included in the captured automated-test counts above.",
+    "Workspace permissions remain separate from native Files, Calendar, Deck and Mail permissions. These checks do not establish arbitrary provider, external directory or deployment compatibility.",
+    "Passing these candidate checks does not establish final signed archive integrity, store availability or production upgrade success."
+  ],
+  "historicalProductionAcceptance": {
+    "appVersion": "0.1.3",
+    "evidenceDocument": "live-acceptance-0.1.3.json",
+    "status": "previous-version-passed",
+    "scopes": [
+      "Normal Nextcloud Apps update",
+      "Calendar update and deadline removal",
+      "Deck due-date clearing",
+      "Read-only Mail matching and result links",
+      "Files download integrity",
+      "Connection settings retained"
+    ],
+    "countsAsCurrentCandidateAcceptance": false,
+    "note": "Prior production acceptance is historical context only. It was not a test of the new Settings, group or Teams access features in version 0.1.4."
+  },
+  "releaseGates": {
+    "exactSourceCommit": {
+      "status": "pending"
+    },
+    "sourceChecks": {
+      "status": "passed",
+      "scope": "Release inputs, matching source versions and secret-file checks. PHP schema, functional tests and signed archive verification remain separate gates.",
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Final source check output",
+        "sha256": "21a33b826771df3bee84706f5ac45e9f81b6e1ea146dc0e9ae23953953c8c6c3"
+      }
+    },
+    "finalBuild": {
+      "status": "passed",
+      "scope": "Native production frontend bundle built successfully from the candidate checkout. This does not establish a signed package or immutable source tag.",
+      "builder": "Vite 8.4.1",
+      "modulesTransformed": 506,
+      "thirdPartyPackagesWithNotices": 43,
+      "nonfatalWarnings": [
+        "npm reported an unrecognized proxy environment option.",
+        "The optional Node stream module imported by the SAX dependency was externalized for browser compatibility. Browser acceptance is tracked separately."
+      ],
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Final native build output",
+        "sha256": "647c4548094a16f985e0e07302100d02e5dc3aaf2ab5fac5ad92b83d106029c4"
+      }
+    },
+    "browserAcceptance": {
+      "status": "passed",
+      "evidenceType": "operator-browser-acceptance-summary",
+      "automatedTestLog": false,
+      "nextcloudVersion": "35.0.3",
+      "appVersion": "0.1.4",
+      "scope": "Observed native browser workflows in a disposable account and workspace using the candidate native build. These checks did not modify a production deployment.",
+      "runtimeSourceChangedAfterFinalBuild": false,
+      "checks": [
+        {
+          "id": "supplied-svg-logo",
+          "status": "passed",
+          "observed": [
+            "Selected the exact privately supplied SVG through the file chooser.",
+            "Previewed and saved the logo, then verified the saved appearance through a fresh read.",
+            "Reloaded Relations and verified that the saved SVG decoded as an image.",
+            "Reset branding to the neutral example and verified the reset."
+          ],
+          "privateAssetIncludedInPublicEvidence": false
+        },
+        {
+          "id": "native-group-access",
+          "status": "passed",
+          "observed": [
+            "Searched for an existing fictional-test Nextcloud group using the native directory picker.",
+            "Saved a Viewer workspace grant and verified it through a fresh read.",
+            "Removed the grant and verified that no group grant remained.",
+            "Confirmed that the original direct individual Administrator remained."
+          ]
+        },
+        {
+          "id": "settings-draft-retention",
+          "status": "passed",
+          "observed": [
+            "Unsaved appearance input survived an access refresh and switching Settings sections."
+          ]
+        },
+        {
+          "id": "settings-keyboard-navigation",
+          "status": "passed",
+          "observed": [
+            "The End key selected the Updates and help tab through keyboard navigation."
+          ]
+        },
+        {
+          "id": "native-update-check",
+          "status": "passed",
+          "observed": [
+            "The native read-only update check completed successfully.",
+            "The installed candidate version was 0.1.4 and the server offered no newer version."
+          ],
+          "installationPerformed": false
+        },
+        {
+          "id": "guided-folder-setup",
+          "status": "passed",
+          "observed": [
+            "Selected the parent through the native Files folder picker.",
+            "Previewed and created the four section destinations.",
+            "Verified all four saved folder paths.",
+            "The Funding connection access test succeeded.",
+            "Reloaded Relations and verified that the saved folder connections persisted."
+          ]
+        },
+        {
+          "id": "personal-calendar-setup",
+          "status": "passed",
+          "observed": [
+            "Created a personal calendar through Settings.",
+            "Selected and saved that calendar as the destination.",
+            "Verified the Connected state and successful access check.",
+            "Reloaded Relations and verified that the connection persisted."
+          ]
+        }
+      ],
+      "limitations": [
+        "This is scoped candidate browser acceptance on a disposable runtime, not an official App Store installation or production upgrade.",
+        "New Deck destination creation and Mail provider sign-in remain outside this browser acceptance scope."
+      ],
+      "productionMutations": 0
+    },
+    "repositoryCi": {
+      "status": "pending"
+    },
+    "nativeTrustRejection": {
+      "status": "passed",
+      "scope": "The actual Nextcloud integrity checker rejected a self-signed test app certificate. This verifies the rejection gate, not the signing or trust of the final official release archive.",
+      "realSigningKeyUsed": false,
+      "evidence": {
+        "type": "captured-output-reviewed",
+        "label": "Final release test log including native certificate rejection",
+        "sha256": "eca10dfe45ff0a1944f05d1b2eb327f0152de95190f1e0829348bcf0e994e0ce"
+      }
+    },
+    "officialSigningAndArchiveVerification": {
+      "status": "pending"
+    },
+    "githubRelease": {
+      "status": "pending"
+    },
+    "nextcloudAppStorePublication": {
+      "status": "pending"
+    },
+    "nextcloudAppStoreInstallation": {
+      "status": "pending"
+    },
+    "productionUpgradeAndAcceptance": {
+      "status": "pending"
+    }
+  },
+  "privacy": {
+    "sourceOfTestData": "Fictional isolated test data for automated and native fixture checks.",
+    "reportContainsProductionRecords": false,
+    "reportContainsPrivateDeploymentOrUserIdentifiers": false,
+    "reportContainsPrivateLogoOrCredentials": false,
+    "externalMessagesSentByTheseChecks": false
+  }
+}

@@ -1,4 +1,4 @@
-export const VERSION = '0.1.3';
+export const VERSION = '0.1.4';
 export const KINDS = ['organization', 'person', 'site', 'task', 'interaction', 'opportunity', 'project', 'agreement', 'document', 'relationship', 'view', 'feedback', 'funding', 'initiative'];
 export const ROLES = ['Customer', 'Prospect', 'Partner', 'Supplier', 'Investor', 'Shareholder', 'Research', 'Funder', 'Advisor', 'Authority', 'Other'];
 export const PRIORITY_WEIGHTS = { valueScore: 25, easeScore: 15, demandScore: 20, fitScore: 30, confidenceScore: 10 };

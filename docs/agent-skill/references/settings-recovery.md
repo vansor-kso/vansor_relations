@@ -9,6 +9,7 @@ Read this when changing an authorized workspace policy, preparing a backup/recov
 - [Product and funding scoring](#product-and-funding-scoring)
 - [Document roots and permissions](#document-roots-and-permissions)
 - [Company appearance](#company-appearance)
+- [App updates and secure sign-in](#app-updates-and-secure-sign-in)
 - [Membership and workspace boundaries](#membership-and-workspace-boundaries)
 - [Limits](#limits)
 - [Backups and recovery](#backups-and-recovery)
@@ -113,7 +114,7 @@ For an authorized manager change, send `PUT /document-workspaces/settings` with 
 
 The values above are illustrative: replace revision and ID with observed values. The base folder must already exist and be readable/writable to the configuring user. Subpath permits at most 500 characters, twelve named levels and 180 characters per component; reject absolute/empty components, `.`/`..`, backslashes, controls and padded component names. Missing settings revision gives `428 settings_revision_required`; invalid revision gives 422; stale revision gives `409 settings_revision_conflict`.
 
-Configuration and reads create no folders. The first valid upload, copy or explicit `/brief` save lazily creates the needed subpath, record folder and categories. Existing record folder bindings survive root changes and renaming; a root change does not relocate old documents. Naming conflicts allocate a new name rather than take over unrelated files. Map and Overview reuse canonical records and own no separate tree.
+Individual root configuration and reads create no folders. The first valid upload, copy or explicit `/brief` save lazily creates the needed subpath, record folder and categories. Existing record folder bindings survive root changes and renaming; a root change does not relocate old documents. Naming conflicts allocate a new name rather than take over unrelated files. Map and Overview reuse canonical records and own no separate tree.
 
 | Category value | Exact folder name |
 | --- | --- |
@@ -122,6 +123,9 @@ Configuration and reads create no folders. The first valid upload, copy or expli
 | `proposal` | `PROPOSAL_AND_APPENDIX` |
 
 A funding record has one document workspace across its application rounds; use explicit round prefixes for files and requirements. Do not assume the app creates a folder per round.
+
+Contract 6 adds guided setup for missing sections. A manager sends `POST /document-workspaces/settings/preview` with current `{revision,folderId}` to inspect the proposed children of a selected parent. This performs no writes. The response includes `parent`, `sections`, `canPrepare`, `permissionsNote` and `checkedAt`; section actions are `keep|create|reuse|blocked`. Explicit `POST /document-workspaces/settings/prepare` with the same body rechecks rights/revision and creates or reuses only missing section destinations. Names are Funding, Stakeholders, Products and Ideas, and Work. Existing configured sections and record bindings remain unchanged; no file is moved, deleted or shared. The response is fresh settings plus `setup:{prepared,kept,checkedAt}` with verified destination IDs. Settings also report `destination`, `destinationExists` and `recommendedFolderName` per section. If creation is interrupted, read settings and preview again; empty created folders can remain and are reused. Do not blindly replay a stale revision or clear existing section choices to make setup proceed.
+
 
 Record visibility and Files sharing are independent. Connecting a folder does not share it. A restricted record does not make an already-shared folder private. Confirm the audience before saving record/mail details there; do not widen sharing to fix access errors. A Relations editor still needs the required Files rights.
 
@@ -138,13 +142,33 @@ Logo shape is `{fileName,mimeType,content}`. `companyName` is at most 120 charac
 
 SVG stays vector artwork displayed as an image. Invalid branding returns `422 validation_failed` with field `branding`; do not weaken validation or fetch a remote logo URL as a substitute.
 
+The Company appearance form also accepts local JPEG/WebP images and larger PNGs up to 5 MiB, with dimensions up to 4,096 pixels in each direction. It checks that the image decodes, then converts these raster uploads to a compact PNG within the stored 256 KiB limit; the original local file is unchanged. For SVG uploads, the form can flatten simple local class rules and allowlisted inline presentation styles into plain attributes, removing unused namespace declarations and editor `data-*` labels. It preserves supported vector geometry, then runs the same strict stored-SVG validator. Complex selectors, scripts, external resources and unsupported effects are rejected; export such artwork as a PNG. These are browser preparation steps, not additional API image types or permissions. Preview changes are local until **Save company appearance** is selected; success is reported only after a fresh settings read confirms the saved branding. If that read fails, reload Settings before retrying instead of assuming the save failed.
+
+## App updates and secure sign-in
+
+Settings has Connections, Appearance, Workspace & data, and Updates & help sections. Changes in each card remain drafts until saved. The Calendar/Deck cards can create personal destinations through their native APIs; do not broaden sharing to make a connection work. Mail credentials and OAuth remain in the native Mail/provider setup or account-reconnect flow. Relations does not store a second password, and Files/Calendar/Deck reuse the current Nextcloud session.
+
+A Nextcloud administrator can select **Check for updates** in Updates & help. It reads the same server's official `/ocs/v2.php/apps/appstore/api/v1/apps?format=json` API, retaining only this app's installed and offered versions. This reflects the server's cached catalogue; a failed check is an error, not proof of being up to date. Open the app-specific native Apps screen for installation and any administrator confirmation, then reload Relations. There is no Relations self-update endpoint or global update action. Workspace administrator and Nextcloud administrator are different roles. Do not change server settings, update other apps or bypass cache/authentication controls to force an update.
+
 ## Membership and workspace boundaries
 
-Read `GET /members` → `{members}` and current bootstrap capabilities. Authorized changes use `POST /members` with `{userId,role}` or `DELETE /members/{userId}`; success returns `{ok:true}`. Roles are `viewer|editor|manager|admin`; choose an existing active Nextcloud user ID. These routes do not invite an external email address.
+Read current bootstrap capabilities and `GET /access` in native contract 6. The access result is `{revision,role,canManageGrants,canGrantManager,providers,grants,members,membersComplete}`. It reports current effective membership, direct/inherited sources and provider availability. Earlier releases expose only individual `/members` operations; do not assume group/Team routes exist before checking capabilities.
 
-Managers/admins can manage membership, but **only workspace admins** may manage manager/admin roles or members already holding them (`403 administrator_required`). Keep at least one administrator (`409 last_administrator`). Removal fails with `409 ownership_transfer_required` while that member owns records, including deleted records; restore/reassign deliberately rather than deleting audit history or records to bypass the guard. Do not change your own privileges or add users merely because a proposal mentions them.
+Existing Nextcloud people, groups and Teams can receive workspace access. The native picker uses `GET /access/search?kind=user|group|team&q=...`, requires management permission and obeys Nextcloud's directory visibility rules. Empty queries do not enumerate accounts. Choose an observed `id`; do not guess a Team ID from its display name. This does not create accounts or add people to a native group/Team.
 
-`POST /workspaces` with `{name}` returns `{workspace:{id,name,role:'admin'}}`, HTTP 201. Name length is 1–150 characters; an account is limited to 50 accessible workspaces. Creation is an explicit action, not an ordinary bootstrap check. `POST /sample-data` is manager-only, requires an empty workspace and creates fictional examples; never run it on a live dataset as a repair step.
+Authorized individual changes use `POST /members` with `{userId,role}` or `DELETE /members/{userId}`; success returns `{ok:true}`. Roles are `viewer|editor|manager|admin`; choose an existing active Nextcloud account. These routes do not invite an external email address. Only workspace administrators can manage manager/admin roles or people already holding those effective roles (`403 administrator_required`). Keep at least one active direct administrator (`409 last_administrator`).
+
+Authorized group/Team grants use `POST /access/grants` with `{kind:'group'|'team',principalId,role,revision}`. Roles are `viewer|editor|manager`; administrator is individual-only. Only workspace administrators can add/change/remove manager grants. Remove one grant with `DELETE /access/grants/{id}` and `{revision}`. These calls return fresh access state. The access revision is the workspace revision, distinct from the document-settings revision: other shared settings or membership changes can invalidate it. Missing/invalid revision gives `428`/`422 access_revision_required`; a stale snapshot gives `409 access_revision_conflict`. Refresh and review instead of blind retry. Unknown/unavailable principals cannot be added just by supplying their ID.
+
+Permissions combine by the highest currently applicable role. A person can have direct access plus several group/Team sources; removing one does not revoke the others. Current native membership, including authoritative inherited Team membership, is rechecked; provider failures do not retain a previous grant as access. Groups/Teams stay managed in their own Nextcloud interfaces, and existing individual administrator anchors remain. Record visibility and all Files/Calendar/Deck/Mail permissions are independent; granting Relations access never shares those resources.
+
+Members include `userId,displayName,role,directRole,enabled,sources`; each source is `{kind,id,displayName,role}`. Nonmanagers see only their own sources and no editable grant list. All direct members remain visible; inherited rosters are bounded to 1,000 entries and may be incomplete. `membersComplete:false` is not evidence that an omitted person has lost access. New record owner, allowed recipient and assignee selections use fresh targeted membership checks, independent of the displayed list. An unchanged historical owner can remain after revocation without regaining access.
+
+Removing a direct grant clears record allow-list entries only when no other current membership remains. It fails with `409 ownership_transfer_required` if the person would lose their final access while owning records, including deleted ones; reassign deliberately. Group/Team grant revocation and native membership changes remain effective without rewriting historical ownership. Workspace administrators can subsequently reassign those records. Do not delete records/audit history, grant yourself access or change a native group merely to overcome a failed operation.
+
+After a mutation, read actual access again before reporting its effect; a timeout can follow a committed change. Refresh the current user's bootstrap/capabilities when their role may have changed. An accepted save followed by failed readback is unconfirmed, not permission to replay a create/remove automatically. `503 membership_unavailable` or `teams_unavailable` requires resolving the native availability problem, not interpreting the response as no members.
+
+`POST /workspaces` with `{name}` returns `{workspace:{id,name,role:'admin'}}`, HTTP 201. Name length is 1–150 characters; an account is limited to 50 accessible workspaces for creation. Creation is an explicit action, not an ordinary bootstrap check. `POST /sample-data` is manager-only, requires an empty workspace and creates fictional examples; never run it on a live dataset as a repair step.
 
 ## Limits
 
@@ -164,6 +188,7 @@ Check installed capabilities and validation errors when versions change. The fol
 | Document summary | 50 IDs per `/document-workspaces/summary` request; IDs string at most 2,500 characters. |
 | Upload | 25 MiB, also constrained by server/PHP upload limits. |
 | Generic Files browser | 1,000 entries per directory result. |
+| Workspace inherited member display | 1,000 inherited entries; retain direct members and inspect `membersComplete`. Fresh selected-person checks determine authorization. |
 | Integration settings/acknowledgements and Deck exchange request | 128 KiB. |
 | Calendar exchange request | 2 MiB; event browse at most 200 results over at most five years. |
 | Mail | 1–100 messages per page, default 25; 30 distinct values per explicit address/domain rule list. |

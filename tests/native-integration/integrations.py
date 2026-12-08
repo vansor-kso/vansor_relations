@@ -94,6 +94,7 @@ def run(base: str, passwords: dict) -> dict:
 
     uri = "relations-test-" + uuid.uuid4().hex[:10]
     calendar = make_calendar(admin, "Relations integration " + uri, uri)
+    assert calendar["uri"] == uri and calendar["writable"] and not calendar["shared"]
     admin.ok("PUT", "/integrations/settings", {"calendarEnabled": True, "calendarKey": calendar["key"]})
     assert viewer.ok("GET", "/integrations/status")["settings"]["calendarEnabled"] is False
     assert viewer.request("PUT", "/integrations/settings", {"calendarEnabled": True, "calendarKey": calendar["key"]})[0] == 403

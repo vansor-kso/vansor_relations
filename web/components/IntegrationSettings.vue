@@ -1,98 +1,58 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
-import NcActions from '@nextcloud/vue/components/NcActions'
-import NcActionButton from '@nextcloud/vue/components/NcActionButton'
 import Icon from './Icon.vue'
+import CalendarSettings from './integrations/CalendarSettings.vue'
+import DeckSettings from './integrations/DeckSettings.vue'
 import MailStatus from './integrations/MailStatus.vue'
 import { runtime } from '../lib/api.js'
-import { getIntegrationStatus, getCalendars, getDeckBoards, getDeckStacks, saveIntegrationSettings, syncPending } from '../lib/integrations.js'
+import { syncPending } from '../lib/integrations.js'
+
 const props = defineProps({ canEdit: Boolean })
 const emit = defineEmits(['notify', 'connections', 'changed'])
-const status = ref(null); const calendars = ref([]); const boards = ref([]); const stacks = ref([])
-const busy = ref(false); const error = ref(''); const result = ref('')
-const settings = reactive({ calendarEnabled: false, calendarKey: '', deckEnabled: false, deckBoardId: null, deckStackId: null, deckAutoLink: false })
-const loadedSettings = ref({ ...settings })
-const selectedCalendar = computed(() => calendars.value.find(item => item.key === settings.calendarKey))
-const items = value => Array.isArray(value) ? value : value?.items || []
+const syncing = ref(false); const error = ref(''); const result = ref('')
 let active = true
-async function load() {
-  if (runtime().mode !== 'nextcloud') return
-  busy.value = true; error.value = ''
+
+/** Checking access is read-only; this separate action explicitly runs connected-record synchronization. */
+async function synchronize() {
+  if (syncing.value || !props.canEdit) return
+  syncing.value = true; error.value = ''; result.value = ''
   try {
-    status.value = await getIntegrationStatus(); Object.assign(settings, status.value.settings)
-    loadedSettings.value = { ...settings }
-    if (status.value.calendar?.available) calendars.value = items(await getCalendars())
-    if (status.value.deck?.available) boards.value = items(await getDeckBoards())
-    if (settings.deckBoardId && status.value.deck?.available) stacks.value = items(await getDeckStacks(settings.deckBoardId))
-  } catch (e) { error.value = e.message }
-  finally { busy.value = false }
-}
-async function chooseBoard() {
-  stacks.value = []; settings.deckStackId = null; error.value = ''
-  const requestedBoard = settings.deckBoardId
-  if (!requestedBoard) return
-  try { const result = await getDeckStacks(requestedBoard); if (settings.deckBoardId === requestedBoard) stacks.value = items(result) }
-  catch (e) { error.value = e.message }
-}
-/** The integration adapter validates the selected writable destinations. */
-async function save() {
-  busy.value = true; error.value = ''; result.value = ''
-  try {
-    // Send only deliberate edits, preserving a connection created in another tab.
-    const changes = Object.fromEntries(Object.entries(settings).filter(([key, value]) => value !== loadedSettings.value[key]))
-    const savedStatus = await saveIntegrationSettings(changes)
+    const checked = await syncPending({ canEdit: props.canEdit })
     if (!active) return
-    status.value = savedStatus
-    Object.assign(settings, savedStatus.settings)
-    loadedSettings.value = { ...settings }
-    const synced = await syncPending({ canEdit: props.canEdit })
-    if (synced.changedRecordIds?.length) emit('changed')
-    if (!active) return
-    result.value = synced.failed ? `Connections saved. ${synced.failed} items need review in their record panels.` : 'Connections saved. Record panels show the latest synchronisation status.'
-    emit('notify', 'Your Nextcloud connections were saved.')
-  } catch (e) { error.value = e.message }
-  finally { busy.value = false }
+    if (checked.changedRecordIds?.length) emit('changed')
+    result.value = checked.failed
+      ? `Sync finished with ${checked.failed} items needing review. Open their Calendar or Deck record panels for the reason and recovery actions.`
+      : 'Connected work checked. Record panels show each connection’s latest synchronization state.'
+  } catch (failure) {
+    if (active && failure.name !== 'AbortError') error.value = failure.message
+  } finally { if (active) syncing.value = false }
 }
-async function retry() {
-  busy.value = true; error.value = ''; result.value = ''
-  try { const synced = await syncPending({ canEdit: props.canEdit }); if (synced.changedRecordIds?.length) emit('changed'); result.value = `Connected work checked. ${synced.failed || 0} items need review in their record panels.` }
-  catch (e) { error.value = e.message }
-  finally { busy.value = false }
-}
-onMounted(load)
 onBeforeUnmount(() => { active = false })
 </script>
 <template>
-  <section class="settings-card wide integration-settings">
-    <div class="section-line"><h2>Files, Calendar & Deck</h2><NcButton v-if="runtime().mode === 'nextcloud'" size="small" variant="tertiary" :disabled="busy" @click="load"><template #icon><Icon name="refresh" /></template>Refresh</NcButton></div>
-    <p class="muted">Choose where your documents, dates and tasks appear. These settings are personal to you in this workspace.</p>
-    <p v-if="runtime().mode !== 'nextcloud'" class="info-card">Open Relations inside Nextcloud to connect Files, Calendar and Deck.</p>
+  <section class="integration-settings" aria-label="Calendar, Deck and Mail connections">
+    <p v-if="runtime().mode !== 'nextcloud'" class="info-card">Open Relations inside Nextcloud to connect Calendar, Deck and Mail.</p>
     <template v-else>
-      <p v-if="busy && !status" role="status">Checking available apps…</p>
-      <div v-if="status" class="integration-columns">
-        <section><h3><Icon name="document" /> Files</h3><p>{{ status.files?.available ? 'Connected to your Nextcloud Files.' : 'Files access is currently unavailable.' }}</p><p class="muted">Choose or upload a file when adding a document to a record.</p><details class="connection-help"><summary>File access</summary><p>File sharing and permissions stay under your control in Nextcloud Files.</p></details></section>
-        <section><h3><Icon name="clock" /> Calendar</h3>
-          <template v-if="status.calendar?.available">
-            <label class="checkbox-label"><input v-model="settings.calendarEnabled" type="checkbox" :disabled="busy" />Add new deadlines to Calendar</label>
-            <template v-if="settings.calendarEnabled"><label class="field-control field"><span>Calendar for new dates</span><select v-model="settings.calendarKey" :disabled="busy"><option value="">Choose a writable calendar</option><option v-for="calendar in calendars" :key="calendar.key" :value="calendar.key" :disabled="calendar.writable === false">{{ calendar.name }}{{ calendar.shared ? ' · shared' : '' }}</option></select></label><p v-if="!calendars.length" class="muted">Create a calendar or request write access in Calendar, then refresh.</p><p v-if="selectedCalendar?.shared" class="inline-warning">This calendar is shared. People with access can see the calendar entries created here.</p></template>
-          </template>
-          <p v-else class="muted">{{ status.calendar?.appEnabled ? 'No Calendar connection is currently available to your account.' : 'Enable the Nextcloud Calendar app to use deadline synchronisation.' }}</p>
-          <details class="connection-help"><summary>How Calendar sync works</summary><p>Each new deadline event contains a reminder title and a link to the record. Connected dates synchronize both ways while Relations is open. Import existing events from Deck & Calendar. Invitation changes stay in Calendar.</p></details>
-        </section>
-        <section><h3><Icon name="tasks" /> Deck</h3>
-          <template v-if="status.deck?.available">
-            <label class="checkbox-label"><input v-model="settings.deckEnabled" type="checkbox" :disabled="busy" />Connect tasks with Deck</label>
-            <template v-if="settings.deckEnabled"><label class="field-control field"><span>Default board</span><select v-model="settings.deckBoardId" :disabled="busy" @change="chooseBoard"><option :value="null">Choose a board</option><option v-for="board in boards" :key="board.id" :value="Number(board.id)">{{ board.title }}</option></select></label><label class="field-control field"><span>Default list</span><select v-model="settings.deckStackId" :disabled="busy || !settings.deckBoardId"><option :value="null">Choose a list</option><option v-for="stack in stacks" :key="stack.id" :value="Number(stack.id)">{{ stack.title }}</option></select></label></template>
-            <template v-if="settings.deckEnabled"><label class="checkbox-label"><input v-model="settings.deckAutoLink" type="checkbox" :disabled="busy || !canEdit" />Automatically add my open workspace tasks</label><p v-if="settings.deckAutoLink" class="muted">Adds existing and new open tasks you own to this board while Relations is open. Restricted tasks, tasks linked to restricted records, and tasks with another card stay manual. Board members can see exported task details.</p></template>
-            <details class="connection-help"><summary>How Deck connections work</summary><p>Connected tasks exchange titles, descriptions, tags, users, start dates, deadlines and completion both ways while Relations is open. Changes on both sides need review. Add any other task explicitly from its record. Import existing cards from Deck & Calendar. Board sharing stays managed in Deck.</p></details>
-          </template>
-          <p v-else class="muted">Enable the Nextcloud Deck app and give your account board access to connect cards.</p>
-        </section>
-      </div>
-      <p v-if="error" class="message error" role="alert">{{ error }}</p><p v-if="result" class="success-note" role="status">{{ result }}</p>
-      <div v-if="status" class="button-row wrap"><NcButton variant="primary" :disabled="busy || (settings.calendarEnabled && !settings.calendarKey) || (settings.deckEnabled && (!settings.deckBoardId || !settings.deckStackId))" @click="save">{{ busy ? 'Working…' : 'Save connections' }}</NcButton><NcActions force-menu force-name menu-name="More connection actions" aria-label="More connection actions" variant="tertiary"><NcActionButton close-after-click :disabled="busy" @click="retry">Check connected work</NcActionButton><NcActionButton close-after-click @click="emit('connections', 'deck')">Browse Deck boards</NcActionButton><NcActionButton close-after-click @click="emit('connections', 'calendar')">Browse Calendar events</NcActionButton></NcActions></div>
+      <div class="connection-intro"><h2>Calendar, Deck & Mail</h2><p class="muted">These choices are personal to you in this workspace. Check each app, choose your destination and save that connection.</p></div>
+      <CalendarSettings @notify="emit('notify', $event)" @connections="emit('connections', $event)" />
+      <DeckSettings :can-edit="canEdit" @notify="emit('notify', $event)" @connections="emit('connections', $event)" />
+      <MailStatus />
+      <section class="connection-sync" aria-labelledby="connection-sync-heading">
+        <div><h3 id="connection-sync-heading">Keep connected work up to date</h3><p class="muted">Calendar and Deck synchronize while Relations is open and visible. Reopening the app checks linked work again. Changing a destination does not grant access or change sharing in another app.</p></div>
+        <div class="connection-sync__actions"><NcButton variant="secondary" :disabled="syncing || !canEdit" @click="synchronize"><template #icon><Icon name="refresh" /></template>{{ syncing ? 'Synchronizing…' : 'Sync connected work now' }}</NcButton></div>
+        <p v-if="!canEdit" class="muted">Your workspace role can view connections. An editable role is required to synchronize record changes.</p>
+        <p v-if="error" class="message error" role="alert">{{ error }}</p><p v-if="result" class="success-note" role="status">{{ result }}</p>
+      </section>
     </template>
-    <MailStatus />
   </section>
 </template>
+<style scoped>
+.integration-settings { display: grid; gap: 18px; min-width: 0; width: 100%; }
+.connection-intro h2 { margin: 0 0 7px; }
+.connection-intro p { margin: 0; line-height: 1.5; }
+.connection-sync { display: grid; gap: 12px; padding: 18px 20px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-background-hover); }
+.connection-sync h3 { margin: 0 0 7px; font-size: 16px; }
+.connection-sync p { margin: 0; line-height: 1.5; }
+.connection-sync__actions { display: flex; flex-wrap: wrap; gap: 9px; }
+</style>
