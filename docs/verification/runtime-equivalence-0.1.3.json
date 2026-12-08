@@ -1,0 +1,967 @@
+{
+  "status": "passed",
+  "scope": "Per-file SHA256 comparison of CI unsigned archive and signed candidate, excluding only appinfo/signature.json; this comparison does not independently verify cryptographic signatures.",
+  "sourceCommit": "871fdd150b3de7710ff9151191826c5f4bae0234",
+  "sourceTag": "v0.1.3",
+  "ciRun": "https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662",
+  "ciArtifactName": "native-sqlite-php-8.3",
+  "ciArtifactId": 16201437605,
+  "unsignedArchive": "vansor_relations-0.1.3-unsigned.tar.gz",
+  "unsignedSha256": "2f07121fee2442d71d61f7313c8cf551c38ba895b53806dc517f03d18d4b88aa",
+  "unsignedFiles": 236,
+  "signedArchive": "vansor_relations-0.1.3-signed.tar.gz",
+  "signedSha256": "9e5c86a239d0a2b6a8a7c4d2c173c1b1053ebb41b148d8cc0ffbea44053effd4",
+  "signedFiles": 237,
+  "excludedSignedFile": "appinfo/signature.json",
+  "comparedRuntimeFiles": 236,
+  "missingRuntimeFiles": [],
+  "unexpectedRuntimeFiles": [],
+  "differentRuntimeFiles": [],
+  "runtimeFilesIdentical": true,
+  "fileHashes": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "d56034ee56e9ad3ee7c502edcb84ff1e8470ad8de554980b9b88aa00ce00d9b4"
+    },
+    {
+      "path": "COPYING",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5e8d51e9e72d200f32f1146acf5dbac8bd1c3155352c82b350d2d29f6e09c819"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "ba8944f92b8a15a1e7d2754c4ed10b70a03f9c318b50633d052b58e645d24ae5"
+    },
+    {
+      "path": "appinfo/info.xml",
+      "sha256": "3323ab1d08d480357959893d83290e6c5565e4ccf6d4fd7286b9f053ba97afd4"
+    },
+    {
+      "path": "appinfo/routes.php",
+      "sha256": "941cdf2b329fd715ea5a994cc43bc95ba889764b2801bc1452e906bd4f94a105"
+    },
+    {
+      "path": "css/vansor_relations-main.css",
+      "sha256": "3d09003c4f1f29764d04b023c6c0e037d78be34ba3349cb0634d786f3971e531"
+    },
+    {
+      "path": "docs/ADMINISTRATION.md",
+      "sha256": "a5c60c0cd6b41f9931a6631dbd618c2abe6a765a2ec31a6cf9f7f69c191317cd"
+    },
+    {
+      "path": "docs/AGENTS.md",
+      "sha256": "e4d17a05fdd272b09c384db1f536bae6075ceefae148b2bb1cde50058ff4bc47"
+    },
+    {
+      "path": "docs/AGENT_IMPORT.md",
+      "sha256": "b3dbc8481daf89994b3243837a4bca01947ca7b0fb32a85e4b3f1d233cc550d8"
+    },
+    {
+      "path": "docs/API_CONTRACT.md",
+      "sha256": "e44835055bb73f964383aeca19558f26a4e51466399d8474ac128e488f359ac5"
+    },
+    {
+      "path": "docs/CONNECTED_WORK.md",
+      "sha256": "579c4c92f8b01829704e29cac9596096309996c56a8f60542d5afe1312e8a957"
+    },
+    {
+      "path": "docs/DATA_PORTABILITY.md",
+      "sha256": "76990e0d0800fd2a2cdce08d933ba6912934f858acc7841156abe4d5acf37713"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "sha256": "dc58fbe113121f19c03279a20fd008920b40e765e139abcc89ee3f6ca95c5aac"
+    },
+    {
+      "path": "docs/DOCUMENT_WORKSPACES.md",
+      "sha256": "8146a0121bd3b0bca74f7a9ce6b33f51664a426d3db7b68ecbc9dd7c8729f0e1"
+    },
+    {
+      "path": "docs/FUNDING_APPLICATIONS.md",
+      "sha256": "3568dde5597761b3932d5e66f9b599967f68324313430f39d47728bc426bc360"
+    },
+    {
+      "path": "docs/FUNDING_PARTNERS.md",
+      "sha256": "8c3ad7a0947853d696cd23b4e02abd6d008590691397337c2b84474466a2d60b"
+    },
+    {
+      "path": "docs/FUNDING_PRIORITIES.md",
+      "sha256": "0cf6152c03c8261307949d844e21ca60e6189c9189d0d026e7693898618e0c86"
+    },
+    {
+      "path": "docs/INSTALL.md",
+      "sha256": "61923c106cbf752878053377e3385e8b5f42e17781c16e6ebede55b9b59f52be"
+    },
+    {
+      "path": "docs/INTEGRATIONS.md",
+      "sha256": "dd0e37e52ddceba14d2ffbc0f6dde6f7696fc92ecf34bb02d9456c71df4ee77e"
+    },
+    {
+      "path": "docs/MAIL_TRACKING.md",
+      "sha256": "090fc0328a233db634242e4dd70c59d7ce02346c23f5642b2b64ee8fc0921ff3"
+    },
+    {
+      "path": "docs/OVERVIEW.md",
+      "sha256": "a4c984fc883364a3333a50542bf3e137a06c37de7ca3cb4a717ce5f278ad9ea2"
+    },
+    {
+      "path": "docs/PRIVACY.md",
+      "sha256": "b6775645a0b308c312af17a217334c8c62a3088f79b1de85396621052e5be3f8"
+    },
+    {
+      "path": "docs/PRODUCT_ROADMAP.md",
+      "sha256": "6a6b9b6f97a4e2d43da8f5362b52dfec99109528aee41fbf134dc442c50c43a3"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "4510835a00743da4c2f0136e40c34a5c792bea75bc6dda6f1f275b6004c13f4d"
+    },
+    {
+      "path": "docs/STAKEHOLDER_MINDMAP.md",
+      "sha256": "4b5ef1c3ccc71fb48cf71191ca94a9e1577083a64ac2014a433dd587f0d0468a"
+    },
+    {
+      "path": "docs/STAKEHOLDER_WORKSPACE.md",
+      "sha256": "bba4e59301bbb790599dce458c05cdd870c22fe8bae85a00d282df39fcb60242"
+    },
+    {
+      "path": "docs/UX_SIMPLIFICATION.md",
+      "sha256": "3362226897090c7e036d25c42ee73c8263c9821f9dffdf9abb78be3b2e5c8d81"
+    },
+    {
+      "path": "docs/agent-capabilities.json",
+      "sha256": "60c8eb631ab69225cb43b6204a474a1e007cec0d745f984c8f4f06e2c947cdc4"
+    },
+    {
+      "path": "docs/agent-skill/SKILL.md",
+      "sha256": "bda10479a4992774f5e31fc7e784a094695ff100e307545e7518d2c401c9251f"
+    },
+    {
+      "path": "docs/agent-skill/agents/openai.yaml",
+      "sha256": "d14a638ca022b413a9b9e2418babeeef9c524975d7c0cbf5c0c438c97d1620b6"
+    },
+    {
+      "path": "docs/agent-skill/assets/budget-lines.csv",
+      "sha256": "50dacec6cf9432e95faec83b1cb3c6a8f3fc55b4237f549af42ccec5d3b97b5f"
+    },
+    {
+      "path": "docs/agent-skill/assets/company-profile.template.json",
+      "sha256": "52c6c505b2319bb52dc8ab93a4530bf40bb940e017f40e26006e8191de633528"
+    },
+    {
+      "path": "docs/agent-skill/assets/evidence-register.csv",
+      "sha256": "8dae51d3a4fea7ffbe32c537a9238b759198153ce58d3e7551f87c48c3a60845"
+    },
+    {
+      "path": "docs/agent-skill/assets/funding-source-register.csv",
+      "sha256": "ee6394dbae9f8a7c0d16c9b3fda017f8b13eaca20a93936dee5e1a2486b88e87"
+    },
+    {
+      "path": "docs/agent-skill/assets/icon.svg",
+      "sha256": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b"
+    },
+    {
+      "path": "docs/agent-skill/assets/import-contract.json",
+      "sha256": "3864227568f3abe7f92ecd2891ddcf46668b0295dc3e9e16916d8a8d1d49fb81"
+    },
+    {
+      "path": "docs/agent-skill/assets/import-instructions.md",
+      "sha256": "efb3dbbcb7121cdd6f1fa9d45dc41fc6c2f5bf59fbbae7b333069ca498f33444"
+    },
+    {
+      "path": "docs/agent-skill/assets/proposal-outline.md",
+      "sha256": "2a68aec1e479b1b365df6be2d5d9d6ec35902daf42e85c11ef2f0dac3d4bf3fa"
+    },
+    {
+      "path": "docs/agent-skill/assets/requirements-matrix.csv",
+      "sha256": "2af2d1169d4f02f888502497048dbd00815092bf54b238e62b520732cc5f92d0"
+    },
+    {
+      "path": "docs/agent-skill/assets/review-report.md",
+      "sha256": "616430569e8ed8821085833ee4c18e6e03281043c80f6ae139510a1ef1520c69"
+    },
+    {
+      "path": "docs/agent-skill/assets/risk-register.csv",
+      "sha256": "82505e193dd352fd53a927b2fdddc447386f070627ab20fa5fb591e8f11d58e7"
+    },
+    {
+      "path": "docs/agent-skill/assets/run-state.template.json",
+      "sha256": "ff92c80003f07c1f168ffaf80968c37a195860eb5c2b614f9f7bc3e3b4ea13a3"
+    },
+    {
+      "path": "docs/agent-skill/assets/runner-profile.template.json",
+      "sha256": "5eb3a5df12c1dd56b0dfddb4fd60f4cfc5956d10f07277054104490e09aa3cf6"
+    },
+    {
+      "path": "docs/agent-skill/assets/work-packages.csv",
+      "sha256": "c90aac47bda5d96993f9aacef4d7821d483bdf58319e19cf327669c51a05ab31"
+    },
+    {
+      "path": "docs/agent-skill/manifest.json",
+      "sha256": "30e8d31f037efbe54c3981c2c90f72d25c8e18176e4f8591ddd64d72b6cd2af2"
+    },
+    {
+      "path": "docs/agent-skill/references/app-map.md",
+      "sha256": "f924234cc532bca44ec8a4ac7fc43fce2bccbc0950cf0a61b1237bae29683547"
+    },
+    {
+      "path": "docs/agent-skill/references/connection-api.md",
+      "sha256": "2ddff5eba69db05cab10af3c966514c2080be9ff490edf01595166b875b6101f"
+    },
+    {
+      "path": "docs/agent-skill/references/connectors.md",
+      "sha256": "21507efa5ef72686606f0bbfb0ad9f9403e43b90b4edb55669ad6875e309df0f"
+    },
+    {
+      "path": "docs/agent-skill/references/documents-evidence.md",
+      "sha256": "e9a32eedac4a863e639a04de9cde3314562a3e2133b364336fd2149a21cbf793"
+    },
+    {
+      "path": "docs/agent-skill/references/finance-budgets.md",
+      "sha256": "d54da3753f52849fbe39845a4096093b84b1cd2480476cf1f101592ce40fbb41"
+    },
+    {
+      "path": "docs/agent-skill/references/funding-discovery.md",
+      "sha256": "7a79832ffab26c812ba6d954d4c3e524f26b616ecda2d178a10c503a515ae00f"
+    },
+    {
+      "path": "docs/agent-skill/references/funding-records.md",
+      "sha256": "4f4a4dbccaa6c599b4f5ff3c267795592633f7242513f505dae6019caee1222c"
+    },
+    {
+      "path": "docs/agent-skill/references/multi-agent-review.md",
+      "sha256": "fc4b93d3c37787542476d4c669ce1b7f6727782c4ea7d7a106397082c50e0a87"
+    },
+    {
+      "path": "docs/agent-skill/references/platform-adapters.md",
+      "sha256": "0acd4b406cc8545007f7bdf37264f31a8b6a4a0e1f5b252ffbf144025aa7a815"
+    },
+    {
+      "path": "docs/agent-skill/references/products-technologies.md",
+      "sha256": "3bb51ff524c2525661727156a256949a32410bf53497530a7f457c075105a77b"
+    },
+    {
+      "path": "docs/agent-skill/references/project-delivery.md",
+      "sha256": "2a9ee5346ddb60f722e63906390c99fa6f49c7b15493c805e0fa9ac33e3d5822"
+    },
+    {
+      "path": "docs/agent-skill/references/proposal-writing.md",
+      "sha256": "01ebc70b1499e904a79a9e3e234c9415e6d7fdcdb904d677e30a8ed67bb18dac"
+    },
+    {
+      "path": "docs/agent-skill/references/records-imports.md",
+      "sha256": "a77aa775c4f323201573b04ccc8613df4484c9dc6bd5d10abd276333ab0cb847"
+    },
+    {
+      "path": "docs/agent-skill/references/research-monitoring.md",
+      "sha256": "16be94ad073ed33754596a01dbd1b4cd4aed5c23f0fdf8c8ca9ffe8ea721d425"
+    },
+    {
+      "path": "docs/agent-skill/references/settings-recovery.md",
+      "sha256": "a0fe347f9761fa071738c2155944c78533343a2c7fc8e2a12ffa31c626da19fe"
+    },
+    {
+      "path": "docs/agent-skill/references/skill-maintenance.md",
+      "sha256": "3718a8ae19f2e5456ee5eb5b36162bee8853741f34e2b2cef1031352050ed331"
+    },
+    {
+      "path": "docs/agent-skill/references/sources.md",
+      "sha256": "68a9fcaa9404b55bf7d33a37eb2db62d3e906ceaff987aa10858a20dcb8eccbb"
+    },
+    {
+      "path": "docs/agent-skill/references/stakeholders-partners.md",
+      "sha256": "9f9bf35f0c8615483791dee30aa3f1756418e61731436dc35012417445b9d8b7"
+    },
+    {
+      "path": "docs/agent-skill/references/venture-strategy.md",
+      "sha256": "d09ae2f9e677a4a4d47826c3f5ba42cc8282e4b8f4b8ab05244b0908efed1b14"
+    },
+    {
+      "path": "docs/agent-skill/references/work-schedules.md",
+      "sha256": "c2405c74c16b232c2d66d3546918f98025081d128a700e225fe05873bcb863b9"
+    },
+    {
+      "path": "docs/agent-skill/scripts/budget_audit.py",
+      "sha256": "d1e35c540ff5b789c4a912169c0cb0618acc39925f2d6a80373f5f4fb5c5ba83"
+    },
+    {
+      "path": "docs/agent-skill/scripts/intake_plan.py",
+      "sha256": "3b054d7111252f354828c64e84419ecfc60a4457bf1b52092b8d3f9489a72c99"
+    },
+    {
+      "path": "docs/document-workspaces-api.md",
+      "sha256": "37ca79632abf0cdf43e77d4af64f658406f11c85f99f6a66f68aac91dd4ffab8"
+    },
+    {
+      "path": "docs/import-templates/agent-instructions.md",
+      "sha256": "efb3dbbcb7121cdd6f1fa9d45dc41fc6c2f5bf59fbbae7b333069ca498f33444"
+    },
+    {
+      "path": "docs/import-templates/agreement-full.csv",
+      "sha256": "4b28500e5c4ba2551c62a299afed1887094fb793c9e3f88e8093068fa579c60d"
+    },
+    {
+      "path": "docs/import-templates/agreement-starter.csv",
+      "sha256": "ebc19b57acfb119449d9abe92700c371d1490170453870979c6c9ff345d9ab90"
+    },
+    {
+      "path": "docs/import-templates/document-full.csv",
+      "sha256": "c088621852ccef02933f6736a9ad0176580c9d61533b132a583de94031e1ff82"
+    },
+    {
+      "path": "docs/import-templates/document-starter.csv",
+      "sha256": "c7de204c3cdf1464a1362835de85394217a1316a7421b4d019e8e8c59b6d9d04"
+    },
+    {
+      "path": "docs/import-templates/feedback-full.csv",
+      "sha256": "1b456302f6bc6a5d0129342d3cadcae3d9e3316fe4f20f8344401ee730328384"
+    },
+    {
+      "path": "docs/import-templates/feedback-starter.csv",
+      "sha256": "92479bd318ca0f757a1864ab6b149515a58ae24679e0738ccd96306f48d1b513"
+    },
+    {
+      "path": "docs/import-templates/field-dictionary.csv",
+      "sha256": "693e42a74da9d6f6b53e9f092bac453a3e6064ba6d1ed465cc0d7bd96e1a42d8"
+    },
+    {
+      "path": "docs/import-templates/funding-full.csv",
+      "sha256": "eafce897432d3d6c2bc2f5c72b3b08535050af47ac641c8dbd2dc592b5f72f87"
+    },
+    {
+      "path": "docs/import-templates/funding-starter.csv",
+      "sha256": "7f45588232b4637b2f33c29a7baadb8a5ddd01818c38c9f05713112678753bbe"
+    },
+    {
+      "path": "docs/import-templates/import-contract.json",
+      "sha256": "3864227568f3abe7f92ecd2891ddcf46668b0295dc3e9e16916d8a8d1d49fb81"
+    },
+    {
+      "path": "docs/import-templates/initiative-full.csv",
+      "sha256": "0d7551b939070d559ac6a6dfe7f1a3124052cd308578e4ab1b95dde493a69f5b"
+    },
+    {
+      "path": "docs/import-templates/initiative-starter.csv",
+      "sha256": "26f6e058b2823ca9c8396fbba3722d4daafa7edd3a0941541c9f8fea5994b5ff"
+    },
+    {
+      "path": "docs/import-templates/interaction-full.csv",
+      "sha256": "38e1bb1332cc745a97ee34511c88d7c01b443898fb1ef1f420d075e655ae94c8"
+    },
+    {
+      "path": "docs/import-templates/interaction-starter.csv",
+      "sha256": "a5da94c9a41d2d375f85b63355ff4708a0b2901db5894020e61d8fe94da692e6"
+    },
+    {
+      "path": "docs/import-templates/linked-example.csv",
+      "sha256": "1dfe0c6452542b5894f8894cccbbb128ffaf2ea26524ebfbf902aa9c83c68455"
+    },
+    {
+      "path": "docs/import-templates/opportunity-full.csv",
+      "sha256": "7206516c9cea49cebd122e0358e10e4328720b4ae7af57c9a35451b9660978aa"
+    },
+    {
+      "path": "docs/import-templates/opportunity-starter.csv",
+      "sha256": "ef7b85c2d11cdc51563aace25e25784dca358796cd2530f9d0677c699efc1e58"
+    },
+    {
+      "path": "docs/import-templates/organization-full.csv",
+      "sha256": "413fbc3be15dc362f0c0b27c05ee259905b48dfaee199680fd352004e22aa284"
+    },
+    {
+      "path": "docs/import-templates/organization-starter.csv",
+      "sha256": "263bc4e6b30d07425d8eabffbbaa8e80319078651e95f581c1d699cb6d65f011"
+    },
+    {
+      "path": "docs/import-templates/person-full.csv",
+      "sha256": "65c070fb5c822cf324316e2b48d02f4bba44e549a5d3fb757bed5ba1360e9fc2"
+    },
+    {
+      "path": "docs/import-templates/person-starter.csv",
+      "sha256": "7c1b2a98bd2522c3f44c8431b84bb5c71e6ff367aa8b7f0e7e9271c9bc39c377"
+    },
+    {
+      "path": "docs/import-templates/project-full.csv",
+      "sha256": "eb14895a4a7c818d81381818d5bb70fb6b866b39954e21defe6c9d921d2085be"
+    },
+    {
+      "path": "docs/import-templates/project-starter.csv",
+      "sha256": "ed0bd9962ee447ad98063d971d4732aa6eb666c5790ae5ee835aadefca9f3ea3"
+    },
+    {
+      "path": "docs/import-templates/relationship-full.csv",
+      "sha256": "8d43ca06d55ec195123e089e6a4526632fd0f487d5823890b33d8356d3d949eb"
+    },
+    {
+      "path": "docs/import-templates/relationship-starter.csv",
+      "sha256": "9fdb91e71853e5ba6b427d7dfd85995a55cc0a0123420b39b7ff974bb5f23cfe"
+    },
+    {
+      "path": "docs/import-templates/site-full.csv",
+      "sha256": "6ce11b0e1c8de2b82589f689857cebadb14a3a6733d1d6ca6fb6af948790da46"
+    },
+    {
+      "path": "docs/import-templates/site-starter.csv",
+      "sha256": "5b8317bdb78de19164ca45059dd8e0b3e17e4a296fba968b91d88127498c3adc"
+    },
+    {
+      "path": "docs/import-templates/task-full.csv",
+      "sha256": "86e158c4c32f56a88196946686f24c7d659b5eebcda1c77f124db9db5d637e4c"
+    },
+    {
+      "path": "docs/import-templates/task-starter.csv",
+      "sha256": "cce4f42f0a68dde345263d6e9ddb6ad6d4b728903fbcf219c1b13b4241f62d53"
+    },
+    {
+      "path": "docs/import-templates/view-full.csv",
+      "sha256": "c2715a0ba9e016c98b2d431f4c312c7671c9f72f590281661342711072593cb9"
+    },
+    {
+      "path": "docs/import-templates/view-starter.csv",
+      "sha256": "f29f76b0e8e18c28c82bc3fd2f04bcfc81cc573325a56e669c7c087ed8385630"
+    },
+    {
+      "path": "docs/relations-workspace-skill.zip",
+      "sha256": "a0eb7a262c9d32b0265219c9a14bd5ff596859b3f1ff4fa861ad6145e20ad4b9"
+    },
+    {
+      "path": "img/app.svg",
+      "sha256": "d40d4ec663bfd226d5dc3d60b3e3255dc019d2aadf4a76c07c78eb40f3c1c928"
+    },
+    {
+      "path": "img/company-placeholder.svg",
+      "sha256": "be86f991e741497e53bb8d3bc7204f518b25e1c6042e0bd868c145fd11a911ea"
+    },
+    {
+      "path": "img/map/aviation.svg",
+      "sha256": "e0a7151eb5903360d3aeb0c3c53eee708708d25ab232fa058de41452cc2224f3"
+    },
+    {
+      "path": "img/map/climate.svg",
+      "sha256": "b1ee6328d7e5d1137e8eb4a34090e073cd8e1167c1a1521b73de69df7d052c3c"
+    },
+    {
+      "path": "img/map/customer.svg",
+      "sha256": "0d09b626ad8bddf81141a16ce4db04e3f65712eeef257a596b96ab04590202f1"
+    },
+    {
+      "path": "img/map/data.svg",
+      "sha256": "1fe89acb72ea0c3f55d05090feb8f95ac601ddf9d22b3c972a94cd9dfbd2d393"
+    },
+    {
+      "path": "img/map/defence.svg",
+      "sha256": "47eb1579e0f7591d79656ad9fad46362aced58ffd736c6c7de2bb9bddd1bfa64"
+    },
+    {
+      "path": "img/map/dual-use.svg",
+      "sha256": "5cd33c2270468882adc6bda6106f8aa98f5d1ec80ea853a70b6efd11f0bc14f4"
+    },
+    {
+      "path": "img/map/energy.svg",
+      "sha256": "749fc195b0a8d41525abce4946c6ff95503ab64a05ec3a32e6949aa5772a7fd8"
+    },
+    {
+      "path": "img/map/government.svg",
+      "sha256": "0a969410cdd559962971e6489330fc4ad0bc0ec1a5805513eeacbe6bf983ec0c"
+    },
+    {
+      "path": "img/map/hardware.svg",
+      "sha256": "854ad3daf3bf4762d4fa83441b2893bf02304d5f429ec71f73043432e2845a1b"
+    },
+    {
+      "path": "img/map/investor.svg",
+      "sha256": "b306a113a3bed301a66fee38534c7dabcd390482c02f25d9d906b27293ebe111"
+    },
+    {
+      "path": "img/map/manufacturing.svg",
+      "sha256": "2ff77a3e9a2bc594ff16440f075095109f82dc08b281292a1054e36263013be3"
+    },
+    {
+      "path": "img/map/maritime.svg",
+      "sha256": "af229ee9197bf2ba09622744c8bbca83676c66bbee03bcc6e6728e8488f0c424"
+    },
+    {
+      "path": "img/map/navigation.svg",
+      "sha256": "dc055942c99633c8cf533fd302d15cbba6cafd21b0ebd125958a6b50ba2fc4c9"
+    },
+    {
+      "path": "img/map/partner.svg",
+      "sha256": "163a4da134fd9b6a4cea9ce6c93ca9a8f29c70ac0ac2b9b5e83cd7d4deed654e"
+    },
+    {
+      "path": "img/map/radar.svg",
+      "sha256": "a7bc29d9a9813c905901a36ef1c19500c8fb15d37f84486b60e002dfffe8b419"
+    },
+    {
+      "path": "img/map/research.svg",
+      "sha256": "f74f2764a143432493b2de67e6f86910b1985364b82e1f155efde1c3fb394dfd"
+    },
+    {
+      "path": "img/map/satellite.svg",
+      "sha256": "065583e703395d589ef1046d107dda7c536514e5445c5ae3d6e9f31aa27222bb"
+    },
+    {
+      "path": "img/map/software.svg",
+      "sha256": "d44bb8c99263f61034281e97557235f1a28a879109fbc023d69494aa1550d6ea"
+    },
+    {
+      "path": "img/map/supplier.svg",
+      "sha256": "42373e91543de155d445e6405a356ee2905c7e47691dd91873370f67f3dd8d00"
+    },
+    {
+      "path": "img/map/university.svg",
+      "sha256": "e4ac7ca83b8b96e00690553fee6065bcb70a93bbcae3c8e1bfb021c7df1a1db4"
+    },
+    {
+      "path": "js/vansor_relations-main.js",
+      "sha256": "d585fa64f77d068015a6d572339d3b3a47b89fe7507bafaf0dac94d07b7179cb"
+    },
+    {
+      "path": "lib/AppInfo/Application.php",
+      "sha256": "6c1bfde82403211c1eabfb51cf8683917087abf7f3a2dc603d95d42503d84afb"
+    },
+    {
+      "path": "lib/Controller/AgentController.php",
+      "sha256": "fd0672972b6cbc52da848d846181425b5f4dec016d5d79588e7ce63409ee56eb"
+    },
+    {
+      "path": "lib/Controller/ApiController.php",
+      "sha256": "0353e31cfb3a9f6a2c66ed15d413261b10e8ff214000115d2ccaab34121b3e95"
+    },
+    {
+      "path": "lib/Controller/CalendarExchangeController.php",
+      "sha256": "3e9b020ec5d94e27eade245b0ecf05fa0b1984a0cbd87901a1a6660eec941f78"
+    },
+    {
+      "path": "lib/Controller/DeckExchangeController.php",
+      "sha256": "f0d42f04c3ec1e1e9247f90829aa9a00adc47c3aecda71bb3e57162d6a2fd852"
+    },
+    {
+      "path": "lib/Controller/DocumentWorkspaceController.php",
+      "sha256": "290fab893362d1cb906ebf03f88ca77524550447ecc3418639a199083ad6cbc9"
+    },
+    {
+      "path": "lib/Controller/IntegrationController.php",
+      "sha256": "4dd936a767ee0317a3955851503c9eb0ecfb2e83590b1a129862d6f4095461d7"
+    },
+    {
+      "path": "lib/Controller/MailController.php",
+      "sha256": "61b92fd913b34cbb3a841ad7d23ebcfbdd7f937bab873a0c10f273fbdc96c4b9"
+    },
+    {
+      "path": "lib/Controller/PageController.php",
+      "sha256": "0ec9e38ac354f3ef8259d033d5c71be052b65f875a8edd3e3a84407e38241432"
+    },
+    {
+      "path": "lib/Db/Repository.php",
+      "sha256": "4ec59a0d340dce5942ad41d3fb8fe7bc203bf18787396230c855ba0fe868b8b3"
+    },
+    {
+      "path": "lib/Domain/AccessPolicy.php",
+      "sha256": "e3ac25e90ccd3ebc1f862f96865e95527b17348658b77dc745ec6fce7e70aac7"
+    },
+    {
+      "path": "lib/Domain/AgentSkillPackage.php",
+      "sha256": "20e4b319c25136f559de8a3d7e1ce2363ff72883a939708a959562e49d327ffb"
+    },
+    {
+      "path": "lib/Domain/CalendarEventMapper.php",
+      "sha256": "6c9822abd8ac12826160a03fbcb03c5f5e2cbd5f8b62ab8ebd1fe5d910cbfad9"
+    },
+    {
+      "path": "lib/Domain/CalendarStateGuard.php",
+      "sha256": "44a50a783b1a68456ab634debae9c195ea3e6d98705db687327aa707d72603cf"
+    },
+    {
+      "path": "lib/Domain/CsvWriter.php",
+      "sha256": "a352a28c0c5b501a503d2c91afd41252e5868da2a6b596bce249b19069006ed2"
+    },
+    {
+      "path": "lib/Domain/CustomFieldRules.php",
+      "sha256": "981b1c37fe9ff2e5f843bcb5c713350e5ced6d6f54d6a0424cf8aa68309d2e63"
+    },
+    {
+      "path": "lib/Domain/DeadlineEvents.php",
+      "sha256": "7e6483c84e8fa749cf17ccd500101890a1c6e1a5e47dd0b72d4c9ca88a4c50a9"
+    },
+    {
+      "path": "lib/Domain/DeckAutomation.php",
+      "sha256": "b511eb57ad45e2b95973e6c1c1c2413205fc4ac4ac7d47cff272961f584fb532"
+    },
+    {
+      "path": "lib/Domain/DeckSnapshot.php",
+      "sha256": "03c5202a69c476948ef7dc8afe7e365e3c2f1a4231dc55ee49be23ff2b1ceb19"
+    },
+    {
+      "path": "lib/Domain/DetailedFields.php",
+      "sha256": "ec8e640b52d0881409a02de9b103185aeabff8bf5014cc5acf591a955ded1531"
+    },
+    {
+      "path": "lib/Domain/DocumentChecklist.php",
+      "sha256": "8af204612dbabf467c0ba6238dba94e6f795523dd1f6e60ed5a176ed3381ef79"
+    },
+    {
+      "path": "lib/Domain/FundingApplications.php",
+      "sha256": "3a7d935cea87422d8b4a84ce49c85ad5a7f7c483c0d4337cd419b672852232fc"
+    },
+    {
+      "path": "lib/Domain/FundingFields.php",
+      "sha256": "a2c42cbab23b8ffd7f48d327e224e38c49487725a7ce9396dcbffe754579e4c7"
+    },
+    {
+      "path": "lib/Domain/FundingPartners.php",
+      "sha256": "d67f86c86b342a0ea0fac09cd34588619e3e7d1ea01206f6df9dc032559f65eb"
+    },
+    {
+      "path": "lib/Domain/FundingReminders.php",
+      "sha256": "a7aabe2b353e79c4dbc1335a39aa10e4f3c58b8f2a204ad23fb44dd73fcf96c2"
+    },
+    {
+      "path": "lib/Domain/Ids.php",
+      "sha256": "2db39dbb8db23f1a0cfaa96a6cfd80b360f52495ba706182f3d28cea32aaef42"
+    },
+    {
+      "path": "lib/Domain/InitiativeFields.php",
+      "sha256": "542659d79fc58aed6f90b1c24d7580f14f23ab374203f70cc113fb00c253e497"
+    },
+    {
+      "path": "lib/Domain/MailPage.php",
+      "sha256": "c00f80099750af10d3645866616371b2f823163ef3cf25440462ab62bf7670cd"
+    },
+    {
+      "path": "lib/Domain/MailRules.php",
+      "sha256": "fdccf54b47109d1452ca5d502ffc79b0a01af0460e7621f4d36e3c0eec880259"
+    },
+    {
+      "path": "lib/Domain/MindmapView.php",
+      "sha256": "e507617dc2eff3624e4d9d827582c34a7785c5025bdc2944180ccd7cb9ce2c93"
+    },
+    {
+      "path": "lib/Domain/PriorityWeights.php",
+      "sha256": "e173d48757e6fec70a10ad3dd8d23e20b307ffd19e779522ef5a78bc54c79f88"
+    },
+    {
+      "path": "lib/Domain/ProductPriorityRubric.php",
+      "sha256": "0a9c2aa96cd19bf2c5375ec9a4b5cac10d78036e7560ff4f1f890ade9778c335"
+    },
+    {
+      "path": "lib/Domain/RecordValidator.php",
+      "sha256": "948f65f7918cbc68782ddd40c85ee655b1b502a1c8bbb0a12509b7e38ec41820"
+    },
+    {
+      "path": "lib/Domain/References.php",
+      "sha256": "020890e1de98c1ed232f8eac72762627047a40311aacf1ec64780885be75d265"
+    },
+    {
+      "path": "lib/Domain/ScheduledDates.php",
+      "sha256": "0167c6af7919d23043fa7b9b8b3ba50175dbd9d3cfbffb058fdb8131bf47da1b"
+    },
+    {
+      "path": "lib/Domain/Visibility.php",
+      "sha256": "b470474c2eeca0cf6df605e1b3b5e90d719cfca8050e30b2581d09ef12ea82d2"
+    },
+    {
+      "path": "lib/Domain/WireFormat.php",
+      "sha256": "66f982c5a206ad6ad43d0ff5e9b12284ce1cd79660837f80cdcae77150fad9b2"
+    },
+    {
+      "path": "lib/Domain/WorkspaceBranding.php",
+      "sha256": "57484b9e7e1500c05edf013faddad980e69fa64d7c33a1a96a68bd4651d5dba5"
+    },
+    {
+      "path": "lib/Exception/ApiException.php",
+      "sha256": "0c1df7367345d590da053b3929a01ec49beadde9c645b79e43118eb7285a1873"
+    },
+    {
+      "path": "lib/Migration/Version000100Date20261207000000.php",
+      "sha256": "fb1b8a6ffd4eea094a5a6df84e856ac56fde3cf9e822eecfe986a10eb487917e"
+    },
+    {
+      "path": "lib/Service/CalendarExchangeService.php",
+      "sha256": "174301918307d1a747685d699afe882d077f893b90ca5b1bba0e4ab78c8594a7"
+    },
+    {
+      "path": "lib/Service/CalendarIntegrationService.php",
+      "sha256": "d6ecbd821c259093c160fcaf8c14bc87e9c1fd2e94981a33e9b1c33d0298adea"
+    },
+    {
+      "path": "lib/Service/DeckExchangeService.php",
+      "sha256": "a805c6635de7b31b6bc49f4b02a412e8b3e6567a59ed6211bda6f5ea6962baa4"
+    },
+    {
+      "path": "lib/Service/DocumentWorkspaceFiles.php",
+      "sha256": "5f04f062299e553faf43042792e34222e43174cec0a985d27ee31a81f7438fd2"
+    },
+    {
+      "path": "lib/Service/DocumentWorkspaceService.php",
+      "sha256": "cf98d4eb55edf2f6352ec41309b1bb02ecc32df5dbf5e0b8f958822069f73935"
+    },
+    {
+      "path": "lib/Service/DocumentWorkspaceStore.php",
+      "sha256": "06753207160ed5ddb48324f757df6ab18e58e1b8bc834cf593fda8b022fb3692"
+    },
+    {
+      "path": "lib/Service/FileAccessService.php",
+      "sha256": "a7cdc0eae9cfee35c3b0f760820d0f2acbd7a72cbb3320f305df6dd3b958ee6f"
+    },
+    {
+      "path": "lib/Service/IntegrationService.php",
+      "sha256": "6f8ec52b0391fed23537d17167be25a3e811a61134b6756886e927ec6aec26df"
+    },
+    {
+      "path": "lib/Service/IntegrationStore.php",
+      "sha256": "d87ce97543b24f0b689e4219fee977eb856fd07cad720b0fcc70bc58efffe927"
+    },
+    {
+      "path": "lib/Service/MailIntegrationService.php",
+      "sha256": "75f077279cc9a2dd0c086e271ee0edd66a25d58d94df9a870ab24f83e9a07ed9"
+    },
+    {
+      "path": "lib/Service/RecordService.php",
+      "sha256": "77e7b86c502dd37ea69993fc4b97d08417be25271cbce2c046a19f2e5a5135a5"
+    },
+    {
+      "path": "lib/Service/SampleDataService.php",
+      "sha256": "534195be089f5a4f3e633dab7ef27aa5bb4660e3fca54ccba4ac8dd79a01cc06"
+    },
+    {
+      "path": "lib/Service/WorkspaceService.php",
+      "sha256": "eaf8e5e91ade79ac8ec535cd71ff996f15ddb19335ba44f7f8f2d1eaaf76f44c"
+    },
+    {
+      "path": "resources/detail-schema.json",
+      "sha256": "bf7321896b44d2b7400ebdf0a304a16d4c853fa647d83fa47d190b3a80f35954"
+    },
+    {
+      "path": "resources/licenses/axios@1.22.0/LICENSE",
+      "sha256": "82761059eaedacb3356803aea8a170d8298609f91b14fc32ee1bfb40d690183c"
+    },
+    {
+      "path": "resources/licenses/debounce@4.0.0/license",
+      "sha256": "63e735bbe78da1319bf509762fd652b27ad07197080e4e64affbaad9df4d55ab"
+    },
+    {
+      "path": "resources/licenses/dompurify@3.5.1/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "resources/licenses/dompurify@3.5.1/LICENSE-MPL",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    {
+      "path": "resources/licenses/escape-html@1.0.3/LICENSE",
+      "sha256": "255aa557a1f55224ce522f311629c0bf20854740a67955cefd798fbd1d3d1ded"
+    },
+    {
+      "path": "resources/licenses/floating-ui__core@1.8.0/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "path": "resources/licenses/floating-ui__dom@1.8.0/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "path": "resources/licenses/floating-ui__utils@0.2.12/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "path": "resources/licenses/floating-vue@5.4.0/LICENSE",
+      "sha256": "46e97d800fbd1540b43fed3720d378fa94a83226555438383a0fd26671470bf0"
+    },
+    {
+      "path": "resources/licenses/focus-trap@8.2.6/LICENSE",
+      "sha256": "b8d0347312c547c22802b39e495bc8f75d1a27bd69a51950fe5dcf8529b05070"
+    },
+    {
+      "path": "resources/licenses/frappe-gantt@1.2.2/license.txt",
+      "sha256": "f0ee9b1340ea287eacdc522f04f85b80304c2009c237809920ff9cf7684fc4f1"
+    },
+    {
+      "path": "resources/licenses/leaflet@1.9.4/LICENSE",
+      "sha256": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb"
+    },
+    {
+      "path": "resources/licenses/linkifyjs@4.4.0/LICENSE",
+      "sha256": "58e6f3677452cca096ce5328ebf7de37a1406bbeeb2f263c1b2ededc8c7d0228"
+    },
+    {
+      "path": "resources/licenses/manifest.json",
+      "sha256": "b7d4f51454758c4d518df41106c0fcf309d56efa2f798f6858057b5785da5e4f"
+    },
+    {
+      "path": "resources/licenses/mdi__js@7.4.47/LICENSE",
+      "sha256": "f3bc8715bad84b26396bb42d2abd11f919cf58163be158eab79ecbaabf84cdf2"
+    },
+    {
+      "path": "resources/licenses/nextcloud__auth@2.6.0/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__axios@2.6.0/LICENSE",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "resources/licenses/nextcloud__browser-storage@0.5.0/AUTHORS.md",
+      "sha256": "991842fa422624c808635a317764a9bff39183f628465b9a311fb695100a4e47"
+    },
+    {
+      "path": "resources/licenses/nextcloud__browser-storage@0.5.0/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__browser-storage@0.5.0/LICENSES__CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "resources/licenses/nextcloud__browser-storage@0.5.0/LICENSES__GPL-3.0-or-later.txt",
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+    },
+    {
+      "path": "resources/licenses/nextcloud__browser-storage@0.5.0/LICENSES__MIT.txt",
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+    },
+    {
+      "path": "resources/licenses/nextcloud__capabilities@1.2.1/AUTHORS.md",
+      "sha256": "d200d01f292b863ff2138d848afb54afa2d9839dd6d05c5f18fd8ff7955630e6"
+    },
+    {
+      "path": "resources/licenses/nextcloud__capabilities@1.2.1/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__capabilities@1.2.1/LICENSES__CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "resources/licenses/nextcloud__capabilities@1.2.1/LICENSES__GPL-3.0-or-later.txt",
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+    },
+    {
+      "path": "resources/licenses/nextcloud__capabilities@1.2.1/LICENSES__MIT.txt",
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+    },
+    {
+      "path": "resources/licenses/nextcloud__dialogs@8.0.0/LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "resources/licenses/nextcloud__event-bus@3.3.3/UPSTREAM-LICENSE.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__files@4.1.1/LICENSE",
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    },
+    {
+      "path": "resources/licenses/nextcloud__initial-state@3.0.0/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__l10n@3.4.1/AUTHORS.md",
+      "sha256": "5cbee3a99f3bc3375a924cfe43469b957612ca46b25ccf5c38704f9d23b26c8c"
+    },
+    {
+      "path": "resources/licenses/nextcloud__l10n@3.4.1/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__logger@3.0.3/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__paths@3.1.0/AUTHORS.md",
+      "sha256": "552f2b6fbac8f527e6806fa6cbed2798e85d58d61b6ce66341a73d80c731ff83"
+    },
+    {
+      "path": "resources/licenses/nextcloud__paths@3.1.0/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__router@3.2.0/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__sharing@0.4.0/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "resources/licenses/nextcloud__vue-select@4.1.0/LICENSE.md",
+      "sha256": "f290a9ac3bd0d3ea0c60e0f10ec6767ba0f4278fefbeff1e9d15233811ca0860"
+    },
+    {
+      "path": "resources/licenses/nextcloud__vue@9.15.0/UPSTREAM-LICENSE.txt",
+      "sha256": "fce2d35e81ded984be06ac5aff949d9dd9ab265241d3ae8246eee38cc635cff0"
+    },
+    {
+      "path": "resources/licenses/p-queue@10.0.0/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    },
+    {
+      "path": "resources/licenses/sax@1.6.1/LICENSE.md",
+      "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+    },
+    {
+      "path": "resources/licenses/semver@7.8.6/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    },
+    {
+      "path": "resources/licenses/splitpanes@4.1.2/LICENSE",
+      "sha256": "b0b87fb05fd525b31897d0e380383dc374e6bd4ff4ab1a5ccfc182c7d35df1c9"
+    },
+    {
+      "path": "resources/licenses/tabbable@6.5.3/LICENSE",
+      "sha256": "8e714750725e75c8b31172ef84c0805f94873f86e3b5cfca8a948553f0778fa1"
+    },
+    {
+      "path": "resources/licenses/vue-router@5.6.1/LICENSE",
+      "sha256": "91a2845c4db44e7497b514b98634a674c737986ad0db81599307cf733bf850b2"
+    },
+    {
+      "path": "resources/licenses/vue@3.5.47/LICENSE",
+      "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    },
+    {
+      "path": "resources/licenses/vue__reactivity@3.5.47/LICENSE",
+      "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    },
+    {
+      "path": "resources/licenses/vue__runtime-core@3.5.47/LICENSE",
+      "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    },
+    {
+      "path": "resources/licenses/vue__runtime-dom@3.5.47/LICENSE",
+      "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    },
+    {
+      "path": "resources/licenses/vue__shared@3.5.47/LICENSE",
+      "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    },
+    {
+      "path": "resources/licenses/vueuse__components@15.1.0/LICENSE",
+      "sha256": "0f844b1160603552a01662ac2999c14e5fb4df487e65619b9ed4406e43eb3c0b"
+    },
+    {
+      "path": "resources/licenses/vueuse__core@15.1.0/LICENSE",
+      "sha256": "0f844b1160603552a01662ac2999c14e5fb4df487e65619b9ed4406e43eb3c0b"
+    },
+    {
+      "path": "resources/licenses/vueuse__shared@15.1.0/LICENSE",
+      "sha256": "0f844b1160603552a01662ac2999c14e5fb4df487e65619b9ed4406e43eb3c0b"
+    },
+    {
+      "path": "resources/licenses/webdav@5.12.0/LICENSE",
+      "sha256": "51e0dd0e5a9908a94c542fd9766e61bc3fd7eac4d3d4df10908f529cc918971d"
+    },
+    {
+      "path": "resources/sample-records.json",
+      "sha256": "ac0b7363dd66ec8b64a9b7d078a14b492ddcfac0dc6464220659ea8757481334"
+    },
+    {
+      "path": "templates/main.php",
+      "sha256": "ba43a496be599114e279e3e058f52ed8b14652c92a7af20e0e002c0550a8fbaa"
+    }
+  ]
+}

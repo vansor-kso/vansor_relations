@@ -16,17 +16,22 @@ VANSOR service.
 [Releases](https://github.com/vansor-kso/vansor_relations/releases) ·
 [Report a bug](https://github.com/vansor-kso/vansor_relations/issues/new/choose)
 
-**Stable `0.1.2` is published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
-for Nextcloud 35. The [signed GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.2)
+**Stable `0.1.3` is published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
+for Nextcloud 35. This release fixes false Calendar update conflicts when a proxy
+changes an event's response validator, while preserving conditional overwrite
+protection. The [signed GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.3)
 contains the installable package, checksums and verification report. New workspaces
 start empty; optional demonstration records are fictional. See
 [release status](docs/release-status.json) and [verification](docs/VERIFICATION.md)
 for the exact source, package and completed checks.
 
-[Fresh installation through the official App Store passed](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
-on Nextcloud 35.0.3 on 8 December 2026, including trusted integrity, exact package
-contents and an empty workspace. See [installation](docs/INSTALL.md) if a server's
-cached catalogue does not yet show the app.
+All eight [native CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662)
+passed for the exact `0.1.3` source, and its signed runtime files match the CI-built
+package. Ordinary App Store installation acceptance for `0.1.3` is in progress;
+production upgrade and retesting remain pending. The previous `0.1.2`
+[Store installation report](docs/verification/appstore-install-0.1.2.json) remains
+available as historical evidence. See [installation](docs/INSTALL.md) if a server's
+cached catalogue does not yet show the update.
 
 ## Six places to work
 
@@ -117,7 +122,7 @@ Install the published app on a compatible Nextcloud server:
 4. Configure optional Files, Calendar, Deck and Mail connections for your work.
 
 End users do not need Node, Python, Composer, a separate database or a Docker
-sidecar. Stable `0.1.2` supports **Nextcloud 35** and **PHP 8.3–8.5** and is
+sidecar. Stable `0.1.3` supports **Nextcloud 35** and **PHP 8.3–8.5** and is
 published on the normal stable channel. The package metadata and
 [recorded checks](docs/VERIFICATION.md) describe its compatibility and tested scope.
 Use an isolated test instance for prerelease candidates.

@@ -1,12 +1,52 @@
 # Release verification
 
-**VANSOR Relations 0.1.2**
+**VANSOR Relations 0.1.3**
 
 Verification applies to an exact source commit and its package bytes. Use the
-completed [native CI run](https://github.com/vansor-kso/vansor_relations/actions/runs/48105744232)
+completed [native CI run](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662)
 and the package report attached to the
-[0.1.2 GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.2).
+[0.1.3 GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.3).
 [release-status.json](release-status.json) records the current dated state.
+
+## Recorded results for 0.1.3
+
+Published as a stable release on **8 December 2026** in the
+[Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations) for
+Nextcloud 35. The public GitHub release was published at **18:59:56 UTC**.
+The immutable source tag `v0.1.3` identifies commit
+`871fdd150b3de7710ff9151191826c5f4bae0234`.
+
+This patch prefers Nextcloud's canonical `OC-ETag` when a proxy changes the
+ordinary `ETag` response header. Conditional writes and protection against
+overwriting an independently changed Calendar event are preserved.
+
+| Check | Recorded result |
+| --- | --- |
+| Exact-source CI | All eight jobs passed in [run 48135807662](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662): PHP 8.3/8.4/8.5 with SQLite, PostgreSQL, MariaDB, companion integrations, upgrade/restore, and Docker persistence/cron checks. |
+| Calendar regression coverage | The source CI includes canonical response validators on reads and writes, weak/compressed proxy headers, ordinary-header fallback, missing write-response validators and preserved HTTP 412 conflict protection. |
+| Public contents | Source and package review passed. The update adds no business records, personal contacts, production configuration or credentials; its regression fixtures are fictional. |
+| Signing | The package report records verified Nextcloud trusted file integrity and an independently verified SHA-512 archive signature, using the existing app-specific certificate. |
+| Package identity | Every one of the CI artifact's 236 unsigned runtime files has the same SHA-256 in the signed package. The only additional file is `appinfo/signature.json`; there are no missing, unexpected or differing runtime files. The [comparison report](verification/runtime-equivalence-0.1.3.json) preserves the hashes and exact CI artifact identity. |
+| GitHub distribution | The stable, non-draft release and all six expected public assets are published for `v0.1.3`. An anonymous archive download matched the verified signed candidate's SHA-256. |
+| App Store | Stable `0.1.3` was accepted and appears on the public listing for Nextcloud 35. |
+| Official Store discovery and installation | [Run 48137319589](https://github.com/vansor-kso/vansor_relations/actions/runs/48137319589) is in progress for the exact `0.1.3` package, awaiting the canonical stable catalogue entry. A passing installation result has not yet been recorded. The prior version's passing run does not close this gate. |
+| Production upgrade and retesting | Pending. Source CI, signing and publication do not establish that a production instance has installed and exercised the new version. |
+
+The installable archive is `vansor_relations-0.1.3-signed.tar.gz`:
+
+- SHA-256: `9e5c86a239d0a2b6a8a7c4d2c173c1b1053ebb41b148d8cc0ffbea44053effd4`
+- Size: 1,382,073 bytes
+- Runtime files: 237, including `appinfo/signature.json`
+- Unsigned CI archive SHA-256: `2f07121fee2442d71d61f7313c8cf551c38ba895b53806dc517f03d18d4b88aa`
+
+The attached signing report is an immutable snapshot taken before publication;
+its `appStorePublished: false` field describes that signing stage. The current
+publication state is recorded here and in [release-status.json](release-status.json).
+Published tags, archives and their signing reports are not rewritten when later
+installation or deployment evidence becomes available.
+
+The following `0.1.2` results and its installation report remain historical
+evidence for the previous release.
 
 ## Recorded results for 0.1.2
 

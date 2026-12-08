@@ -4,7 +4,7 @@
 
 **Public source:** <https://github.com/vansor-kso/vansor_relations>
 
-**Current stable release:** [`0.1.2`](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.2),
+**Current stable release:** [`0.1.3`](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.3),
 published on 8 December 2026 in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations).
 
 **Authority for exact state:** the tagged metadata, CI run, artifact verification
@@ -24,18 +24,19 @@ through Nextcloud's **Apps** screen; they do not run the commands below.
 | App Store release | Nextcloud's App Store accepted the registered app and release metadata/signature. |
 | Installation acceptance | A compatible test instance installed or updated the exact published package through Apps. |
 
-Release `0.1.2` uses immutable tag `v0.1.2` at commit
-`a6dda3873d12b2dfe257f90df51e55a9aac91cf9`. The
+Release `0.1.3` uses immutable tag `v0.1.3` at commit
+`871fdd150b3de7710ff9151191826c5f4bae0234`. The
 [verification record](VERIFICATION.md) identifies its checks and exact signed
 archive. Documentation updated after publication records those results without
 changing the released source or package.
 
-[Ordinary Store installation acceptance passed](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
-on disposable Nextcloud 35.0.3 on 8 December 2026. The preserved
-[installation report](verification/appstore-install-0.1.2.json) records the exact
-package match, trusted integrity and empty workspace before and after the
-authenticated HTTP check. No production instance or production mailbox provider
-was tested.
+All eight [exact-source CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662)
+passed, and the signed package preserves every runtime file from the CI artifact.
+GitHub and App Store publication are complete. Ordinary Store installation
+acceptance for `0.1.3` is in progress; production upgrade and retesting remain
+pending. The previous `0.1.2`
+[Store installation report](verification/appstore-install-0.1.2.json) remains
+historical evidence for that version and does not close the new version's gate.
 
 For each future release, complete the relevant checks for its exact commit and
 package before publication. Do not label an unsigned artifact as signed or a draft
@@ -57,7 +58,7 @@ submitted in [request #1568](https://github.com/nextcloud/app-certificate-reques
 Nextcloud merged the request on 8 December 2026 and issued the
 [app certificate](https://github.com/nextcloud/app-certificate-requests/blob/14cf35f4375f920b615772a091671dd8563f4ce7/vansor_relations/vansor_relations.crt).
 Its app ID, validity, trusted issuer and match to the protected existing key were
-verified before signing `0.1.2`. See the [certificate record](signing/README.md).
+verified before signing `0.1.3`. See the [certificate record](signing/README.md).
 The request and its matching protected key are for the app ID, so a change from
 one app version to another does not require replacing them or opening another request.
 
@@ -112,7 +113,7 @@ ZIP and GitHub's automatic source archives are not this installable artifact.
 The packager refuses to overwrite an existing archive, checksum or report. Use
 a new output directory when comparing repeated builds of the same candidate.
 
-Use a new immutable tag matching the version, for example `v0.1.2`, on the
+Use a new immutable tag matching the version, for example `v0.1.3`, on the
 reviewed commit. Do not move an already published tag or replace an existing release
 asset with different bytes. Correct a failed release with a new version/tag.
 
@@ -149,7 +150,7 @@ release files only, not a server tree, credential file or business database.
 ## Build and sign through GitHub Actions
 
 Open **Actions → Prepare signed release → Run workflow** and supply the exact
-`release_tag`, such as `v0.1.2`. The
+`release_tag`, such as `v0.1.3`. The
 [signed-release workflow](../.github/workflows/signed-release.yml) uses the **release**
 environment and the two secrets above. It does not need an App Store token and
 does not publish to the App Store automatically.
@@ -172,7 +173,7 @@ The corresponding local command, with the same protected environment inputs, is:
 
 ```bash
 python3 scripts/sign-release.py \
-  --tag v0.1.2 \
+  --tag v0.1.3 \
   --nextcloud-root /path/to/disposable/nextcloud \
   --output /path/to/new-empty-release-directory
 ```
@@ -200,7 +201,7 @@ alone cannot authorize publication. To run it after signing locally:
 
 ```bash
 python3 scripts/draft-release.py \
-  --tag v0.1.2 \
+  --tag v0.1.3 \
   --directory /path/to/verified-signed-release \
   --nextcloud-root /path/to/disposable/nextcloud \
   --repo vansor-kso/vansor_relations
@@ -225,8 +226,8 @@ with the signed package; registering the app again is normally unnecessary.
 Follow the [App Store developer guide](https://nextcloudappstore.readthedocs.io/en/latest/developer.html)
 and [release API contract](https://nextcloudappstore.readthedocs.io/en/stable/api/restapi.html).
 
-Release `0.1.2` is published with App Store `nightly` set to **false** and a normal
-GitHub release for tag `v0.1.2`. Use the same stable-channel settings for future
+Release `0.1.3` is published with App Store `nightly` set to **false** and a normal
+GitHub release for tag `v0.1.3`. Use the same stable-channel settings for future
 stable releases. The App Store accepts suffixes such as `-rc.1`, but
 Nextcloud filters those prereleases from the default stable update channel; if no
 eligible release remains, it omits the app from the ordinary Apps list. They are
@@ -260,6 +261,9 @@ immediately; a positive value checks the normal catalogue at 15-minute intervals
 before installation and fails if the expected stable release misses the deadline.
 This timeout does not guarantee when the App Store will propagate a new release.
 The workflow retains its public verification report even when the check fails.
+Supply the intended version, SHA-256 and file count explicitly: workflow defaults
+may still identify a previous release. A passing run for an older version does
+not establish installation acceptance for a new one.
 
 Publish the completed checks and remaining limitations with the release. Include
 upgrade guidance, optional companion compatibility, client-driven synchronization

@@ -2,7 +2,7 @@
 
 ## Install through Nextcloud Apps
 
-Stable **0.1.2** is available in the
+Stable **0.1.3** is available in the
 [official App Store](https://apps.nextcloud.com/apps/vansor_relations) for
 **Nextcloud 35** and **PHP 8.3–8.5**:
 
@@ -22,8 +22,10 @@ Nextcloud describes browser installation and updates in its
 Administrator access, a compatible server and server connectivity to the App Store
 are required.
 
-The listing was published on 8 December 2026. [Fresh installation through the
-official Store passed on Nextcloud 35.0.3](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
+The `0.1.3` listing was published on 8 December 2026. Its ordinary Store
+[installation check is in progress](https://github.com/vansor-kso/vansor_relations/actions/runs/48137319589).
+[Fresh installation of the previous `0.1.2` release through the official Store
+passed on Nextcloud 35.0.3](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
 the same day. Individual servers may still have an older App Store catalogue.
 Refresh the Apps page after the catalogue updates. If the app remains missing,
 check the published compatibility range and the server's App Store connectivity;
@@ -33,14 +35,14 @@ no fixed cache refresh time is guaranteed.
 
 The public source repository is
 [github.com/vansor-kso/vansor_relations](https://github.com/vansor-kso/vansor_relations).
-The current stable release is **0.1.2**, for **Nextcloud 35** and **PHP 8.3–8.5**.
+The current stable release is **0.1.3**, for **Nextcloud 35** and **PHP 8.3–8.5**.
 The package's `appinfo/info.xml` is authoritative for the version being installed.
 Release notes and verification reports distinguish declared compatibility from
 combinations that have actually passed tests.
 
 A development ZIP contains source code. An unsigned `.tar.gz` is a test package.
 For manual administration, use the signed installable archive attached to the
-[0.1.2 release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.2),
+[0.1.3 release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.3),
 with its checksum and signature. Normal users install through Nextcloud Apps.
 
 Normal Apps installation on a compatible stable-channel server needs a published

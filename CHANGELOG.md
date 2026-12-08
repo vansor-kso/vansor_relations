@@ -1,12 +1,21 @@
 # Changelog
 
-## 0.1.3 — Release preparation
+## 0.1.3 — 8 December 2026
 
 - Prefer Nextcloud's canonical `OC-ETag` response header for Calendar event updates to avoid false conflicts when a reverse proxy changes `ETag`.
 - Preserve conditional update checks and protection against overwriting events changed outside Relations.
 
-Signed release, App Store publication and live installation verification are
-pending for this version.
+Published as a signed stable release for Nextcloud 35 on
+[GitHub](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.3) and in
+the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations).
+The immutable source tag `v0.1.3` identifies commit
+`871fdd150b3de7710ff9151191826c5f4bae0234`.
+
+All eight [native CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662)
+passed for this exact source. All 236 unsigned runtime files match the signed
+package; signing adds only `appinfo/signature.json`. Ordinary App Store
+installation acceptance is in progress. Production upgrade and retesting remain
+pending. See [verification](docs/VERIFICATION.md) for the recorded scope.
 
 ## 0.1.2 — 8 December 2026
 
@@ -23,9 +32,10 @@ The immutable source tag `v0.1.2` identifies commit
 All eight [native CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48105744232)
 passed. The exact signed package also passed a manual installation, trusted
 integrity and an authenticated empty-workspace/readiness check on disposable
-Nextcloud 35.0.3. Official Store installation remains a separate pending gate
-while the published release propagates to the catalogue. See
-[release status](docs/release-status.json) and [verification](docs/VERIFICATION.md).
+Nextcloud 35.0.3. The subsequent
+[official Store installation run](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
+also passed for the exact `0.1.2` package. Its historical
+[installation report](docs/verification/appstore-install-0.1.2.json) is preserved.
 
 ## Published 0.1.1
 

@@ -6,8 +6,9 @@ for the app ID `vansor_relations`. The private key is not part of this repositor
 Nextcloud merged [certificate request #1568](https://github.com/nextcloud/app-certificate-requests/pull/1568)
 on **8 December 2026** and issued the
 [official certificate](https://github.com/nextcloud/app-certificate-requests/blob/14cf35f4375f920b615772a091671dd8563f4ce7/vansor_relations/vansor_relations.crt).
-It was used for both the published [0.1.1 release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.1)
-and the current [0.1.2 release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.2).
+It was used for the published [0.1.1 release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.1),
+the [0.1.2 release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.2)
+and the current [0.1.3 release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.3).
 
 The CSR SHA-256 is
 `870b3140c2a59c5b674abec53a3d9aebc7b727d33f001c49bb267e700ccd1efc`.
