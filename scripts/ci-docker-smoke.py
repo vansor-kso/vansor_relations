@@ -41,6 +41,38 @@ def file_request(client, method: str, data: bytes | None = None) -> bytes:
         return response.read()
 
 
+def verify_cron() -> int:
+    """Run cron without a scheduled worker racing it, then restore the scheduler."""
+    # Stop the whole service, including any job already launched by its daemon,
+    # before the one-off container uses the same image, configuration and volume.
+    review.compose("stop", "cron")
+    try:
+        started = int(datetime.now(timezone.utc).timestamp())
+        print("Verifying an isolated explicit run of the cron service.", flush=True)
+        review.compose("run", "--rm", "--no-deps", "-T", "--user", "www-data",
+                       "--entrypoint", "php", "cron", "-f", "/var/www/html/cron.php", capture=True)
+        print("Verifying Nextcloud recorded this cron execution.", flush=True)
+        last_cron = review.compose("exec", "-T", "--user", "www-data", "nextcloud", "php", "occ",
+                                   "config:app:get", "core", "lastcron", capture=True).stdout.strip()
+        finished = int(datetime.now(timezone.utc).timestamp())
+        # Containers share the host clock; round both bounds to the seconds used
+        # by Nextcloud, and reject a timestamp left by an earlier scheduled tick.
+        if not last_cron.isdigit() or not started <= int(last_cron) <= finished:
+            raise RuntimeError("Nextcloud did not record this explicit cron execution.")
+        return int(last_cron)
+    finally:
+        cron_error = sys.exc_info()[1]
+        try:
+            review.compose("start", "cron")
+            running = review.compose("ps", "--status", "running", "--services", capture=True).stdout.splitlines()
+            if "cron" not in running:
+                raise RuntimeError("The scheduled cron service did not resume after the explicit run.")
+        except (RuntimeError, OSError) as restart_error:
+            if cron_error is not None:
+                raise RuntimeError(f"{cron_error}\nCron service restart also failed: {restart_error}") from cron_error
+            raise
+
+
 def run(report_directory: Path) -> None:
     """Run real containers, retain only reports, then stop this disposable stack."""
     if review.STATE.exists() or review.STATE.is_symlink():
@@ -105,20 +137,14 @@ def run(report_directory: Path) -> None:
         running = review.compose("ps", "--status", "running", "--services", capture=True).stdout.splitlines()
         if not {"database", "nextcloud", "cron"}.issubset(running):
             raise RuntimeError("Expected database, Nextcloud and cron services to be running.")
-        print("Verifying explicit cron execution in the cron container.", flush=True)
-        review.compose("exec", "-T", "--user", "www-data", "cron", "php", "-f",
-                       "/var/www/html/cron.php", capture=True)
-        print("Verifying Nextcloud recorded the cron execution.", flush=True)
-        last_cron = review.compose("exec", "-T", "--user", "www-data", "nextcloud", "php", "occ",
-                                   "config:app:get", "core", "lastcron", capture=True).stdout.strip()
-        if not last_cron.isdigit() or int(last_cron) <= 0:
-            raise RuntimeError("Nextcloud did not record the explicit cron execution.")
-        checks.append("cron container shares the installation and completes an explicit cron run")
+        last_cron = verify_cron()
+        checks.append("cron service shares the installation, completes an explicit run and resumes scheduling")
 
         report.update({
             "status": "passed", "recordsBefore": before["records"], "recordsAfter": after["records"],
             "fileFixtureSha256": hashlib.sha256(FIXTURE).hexdigest(),
-            "cronVerification": "explicit invocation; does not prove a five-minute scheduled tick",
+            "cronLastRun": last_cron,
+            "cronVerification": "isolated explicit invocation; does not prove a five-minute scheduled tick",
         })
     finally:
         try:
