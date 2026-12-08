@@ -3,7 +3,8 @@
 
 No application source is copied into the server. No keys or publisher credentials
 are needed. The report is public-safe; the server tree must never be uploaded.
-Store feed propagation failures remain failures and are not bypassed or polled.
+An optional bounded catalogue wait handles propagation without bypassing caches.
+The actual installation is attempted once, with normal security and Store settings.
 """
 
 from __future__ import annotations
@@ -58,10 +59,10 @@ def download(url: str, destination: Path, limit: int) -> None:
             output.write(chunk)
 
 
-def feed_evidence(version: str) -> dict:
+def feed_evidence(version: str, timeout: float = 60) -> dict:
     """Observe the canonical feed once without changing the installer's URL/cache."""
     try:
-        with urllib.request.urlopen(STORE_FEED, timeout=60) as response:
+        with urllib.request.urlopen(STORE_FEED, timeout=timeout) as response:
             headers = {name: response.headers.get(name) for name in (
                 "Date", "Last-Modified", "ETag", "Age", "Cache-Control")}
             data = json.load(response)
@@ -74,6 +75,62 @@ def feed_evidence(version: str) -> dict:
                 "expectedReleases": releases}
     except Exception as error:
         return {"url": STORE_FEED, "errorType": type(error).__name__}
+
+
+def published_archive_url(version: str) -> str:
+    """Identify the immutable public archive expected for this stable release."""
+    return REPOSITORY + f"/releases/download/v{version}/{APP_ID}-{version}-signed.tar.gz"
+
+
+def write_report(path: Path, report: dict) -> None:
+    """Persist only sanitized public evidence, including progress before a long wait."""
+    report["checkedAt"] = datetime.now(timezone.utc).isoformat()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2) + "\n")
+
+
+def wait_for_catalogue(args: argparse.Namespace, report: dict) -> None:
+    """Await the exact stable catalogue entry at 15-minute intervals until a deadline."""
+    minutes = args.wait_for_catalogue_minutes
+    wait = {"configuredMinutes": minutes, "intervalSeconds": 900, "checks": [],
+            "status": "disabled" if minutes == 0 else "waiting"}
+    report["catalogueWait"] = wait
+    if minutes == 0:
+        return
+    start = time.monotonic()
+    deadline = start + minutes * 60
+    expected_url = published_archive_url(args.app_version)
+    report["phase"] = "waiting-for-store-catalogue"
+    write_report(args.report, report)
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            wait["status"] = "timed-out"
+            write_report(args.report, report)
+            raise TimeoutError("Expected stable release did not appear before the catalogue deadline")
+        feed = feed_evidence(args.app_version, timeout=min(60, remaining))
+        now = time.monotonic()
+        ready = any(item.get("version") == args.app_version and item.get("isNightly") is False
+                    and item.get("download") == expected_url for item in feed.get("expectedReleases", []))
+        observation = {"elapsedSeconds": round(now - start, 1), "ready": ready,
+                       "appPresent": feed.get("appPresent"), "headers": feed.get("headers", {})}
+        if "errorType" in feed:
+            observation["errorType"] = feed["errorType"]
+        wait["checks"].append(observation)
+        report["canonicalFeed"] = feed
+        if now >= deadline:
+            wait["status"] = "timed-out"
+        elif ready:
+            wait["status"] = "ready"
+        write_report(args.report, report)
+        print(json.dumps({"phase": report["phase"], "check": len(wait["checks"]),
+                          "elapsedSeconds": observation["elapsedSeconds"],
+                          "remainingSeconds": max(0, round(deadline - now)), "ready": ready}), flush=True)
+        if now >= deadline:
+            raise TimeoutError("Catalogue request completed after the wait deadline; installation was not started")
+        if ready:
+            return
+        time.sleep(min(900, max(0, deadline - time.monotonic())))
 
 
 def app_file_hashes(archive: Path, expected_count: int) -> dict[str, str]:
@@ -149,6 +206,9 @@ def run(args: argparse.Namespace, report: dict, password: str) -> None:
     """Install the official server, then obtain the app exclusively through the Store."""
     target = args.target.resolve()
     require(not target.exists() or not any(target.iterdir()), "Use a new empty --target directory")
+    # Waiting precedes downloads and server initialization; default zero stays fail-fast.
+    wait_for_catalogue(args, report)
+    require(not target.exists() or not any(target.iterdir()), "Target changed during the catalogue wait")
     target.mkdir(mode=0o700, parents=True, exist_ok=True)
     server = target / "nextcloud"
 
@@ -193,7 +253,8 @@ def run(args: argparse.Namespace, report: dict, password: str) -> None:
     require(exists is None, "Fresh instance already contains app records schema")
     report["freshInstanceVerified"] = True
 
-    report["canonicalFeed"] = feed_evidence(args.app_version)
+    if args.wait_for_catalogue_minutes == 0:
+        report["canonicalFeed"] = feed_evidence(args.app_version)
     # Keep default Store URL, DNS/private-host protections and TLS verification.
     # No force/unstable flags, manual app copy, fallback URL or installation retry.
     occ("official-store-install", "app:install", APP_ID)
@@ -209,7 +270,7 @@ def run(args: argparse.Namespace, report: dict, password: str) -> None:
 
     report["phase"] = "compare-exact-published-package"
     package_name = f"{APP_ID}-{args.app_version}-signed.tar.gz"
-    package_url = REPOSITORY + f"/releases/download/v{args.app_version}/" + package_name
+    package_url = published_archive_url(args.app_version)
     package = target / package_name
     download(package_url, package, 20_000_000)
     require(digest(package) == args.archive_sha256, "Published archive SHA256 differs from expectation")
@@ -233,9 +294,10 @@ def main() -> None:
     """Expose only bounded public inputs and retain a report even on verification failure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nextcloud-version", default="35.0.3")
-    parser.add_argument("--app-version", default="0.1.1")
+    parser.add_argument("--app-version", default="0.1.2")
     parser.add_argument("--archive-sha256", required=True)
     parser.add_argument("--expected-files", type=int, default=237)
+    parser.add_argument("--wait-for-catalogue-minutes", type=int, default=0)
     parser.add_argument("--target", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--php", default="php")
@@ -244,6 +306,8 @@ def main() -> None:
         parser.error("Use numeric stable x.y.z versions for the server and app")
     if not SHA256.fullmatch(args.archive_sha256) or not 1 <= args.expected_files <= 10000:
         parser.error("Supply a lowercase SHA256 and an expected file count between 1 and 10,000")
+    if not 0 <= args.wait_for_catalogue_minutes <= 240:
+        parser.error("--wait-for-catalogue-minutes must be between 0 and 240")
     os.umask(0o077)
     sys.dont_write_bytecode = True
     password = secrets.token_urlsafe(32)
@@ -258,9 +322,7 @@ def main() -> None:
         report.update(status="failed", errorType=type(error).__name__,
                       error=str(error).replace(password, "[REDACTED]")[:1200])
     finally:
-        report["checkedAt"] = datetime.now(timezone.utc).isoformat()
-        args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(json.dumps(report, indent=2) + "\n")
+        write_report(args.report, report)
     print(json.dumps({"status": report["status"], "phase": report.get("phase"),
                       "report": str(args.report)}, indent=2))
     if report["status"] != "passed":

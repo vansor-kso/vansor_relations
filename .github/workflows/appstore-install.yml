@@ -11,17 +11,22 @@ on:
       app_version:
         description: Expected published stable app version
         required: true
-        default: '0.1.1'
+        default: '0.1.2'
         type: string
       archive_sha256:
         description: SHA256 of the exact published signed app archive
         required: true
-        default: '4bd831610845dce5be4e17290aabd9e20bd31f2a48ffa8213da873fe81bf7551'
+        default: '42b9a1638f7b2eac3822860a5866685c70aa3c7d5fa697e9eb49831ad36e56ee'
         type: string
       expected_files:
         description: Expected number of regular files in the signed app archive
         required: true
         default: '237'
+        type: string
+      wait_for_catalogue_minutes:
+        description: Minutes to await the normal Store catalogue (0-240; 0 attempts installation immediately)
+        required: false
+        default: '0'
         type: string
 
 permissions:
@@ -30,7 +35,8 @@ permissions:
 jobs:
   install:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Allow at most four hours for catalogue propagation plus the installation check.
+    timeout-minutes: 270
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -46,12 +52,14 @@ jobs:
           APP_VERSION: ${{ inputs.app_version }}
           ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
           EXPECTED_FILES: ${{ inputs.expected_files }}
+          CATALOGUE_WAIT_MINUTES: ${{ inputs.wait_for_catalogue_minutes }}
         run: |
           python3 scripts/check-appstore-install.py \
             --nextcloud-version "$NEXTCLOUD_VERSION" \
             --app-version "$APP_VERSION" \
             --archive-sha256 "$ARCHIVE_SHA256" \
             --expected-files "$EXPECTED_FILES" \
+            --wait-for-catalogue-minutes "$CATALOGUE_WAIT_MINUTES" \
             --target "$RUNNER_TEMP/appstore-instance" \
             --report "$RUNNER_TEMP/appstore-install-report.json"
       - name: Preserve the public installation evidence

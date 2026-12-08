@@ -1,15 +1,27 @@
 # Changelog
 
-## 0.1.2 — Pending publication
+## 0.1.2 — 8 December 2026
 
 - Correct native and standalone review labels in the release-information panel.
 - Report signing and App Store publication as unverified in local bootstrap metadata.
 - Preserve existing records and the immutable published 0.1.1 package.
 
+Published as a stable release for Nextcloud 35 in the
+[Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations) and on
+[GitHub](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.2).
+The immutable source tag `v0.1.2` identifies commit
+`a6dda3873d12b2dfe257f90df51e55a9aac91cf9`.
+
+All eight [native CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48105744232)
+passed. The exact signed package also passed a manual installation, trusted
+integrity and an authenticated empty-workspace/readiness check on disposable
+Nextcloud 35.0.3. Official Store installation remains a separate pending gate
+while the published release propagates to the catalogue. See
+[release status](docs/release-status.json) and [verification](docs/VERIFICATION.md).
+
 ## Published 0.1.1
 
-See the [native app changelog](nextcloud/vansor_relations/CHANGELOG.md) for the
-current release scope. Stable **0.1.1** was published on **8 December 2026** in the
+Stable **0.1.1** was published on **8 December 2026** in the
 [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations) for Nextcloud 35.
 
 Use the [0.1.1 GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.1),
@@ -17,6 +29,9 @@ its checksums, verification report and corresponding source tag for exact
 artifact identity. See [release status](docs/release-status.json) and
 [release instructions](docs/RELEASE.md) for the recorded checks and future release process.
 
-The published package is built from commit
+The 0.1.1 package is built from commit
 `90b9847502e6ea5522470ac5ec1eab99216e99a1`, tagged `v0.1.1`. Later documentation
 updates record publication evidence; they do not replace that tag or its assets.
+
+See the [native app changelog](nextcloud/vansor_relations/CHANGELOG.md) for the
+packaged application changes.

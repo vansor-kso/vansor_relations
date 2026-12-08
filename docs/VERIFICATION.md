@@ -1,36 +1,47 @@
 # Release verification
 
-**VANSOR Relations 0.1.1**
+**VANSOR Relations 0.1.2**
 
 Verification applies to an exact source commit and its package bytes. Use the
-completed [native CI run](https://github.com/vansor-kso/vansor_relations/actions/runs/48027505025)
+completed [native CI run](https://github.com/vansor-kso/vansor_relations/actions/runs/48105744232)
 and the package report attached to the
-[0.1.1 GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.1).
+[0.1.2 GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.2).
 [release-status.json](release-status.json) records the current dated state.
 
-## Recorded results for 0.1.1
+## Recorded results for 0.1.2
 
 Published on **8 December 2026** in the
 [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations), on the
-stable channel for Nextcloud 35. The immutable source tag is `v0.1.1`, at commit
-`90b9847502e6ea5522470ac5ec1eab99216e99a1`. Later documentation changes record the
+stable channel for Nextcloud 35. The immutable source tag is `v0.1.2`, at commit
+`a6dda3873d12b2dfe257f90df51e55a9aac91cf9`. Later documentation changes record the
 publication outcome without changing the released source or archive.
 
 | Check | Recorded result |
 | --- | --- |
-| Exact-source CI | All eight jobs passed: PHP 8.3/8.4/8.5 with SQLite, PostgreSQL, MariaDB, companion integrations, upgrade/restore, and Docker persistence/cron checks. |
+| Exact-source CI | All eight jobs passed: PHP 8.3/8.4/8.5 with SQLite, PostgreSQL, MariaDB, companion integrations, upgrade/restore, and Docker persistence/cron checks. The native HTTP suites include 20 checks against this source. |
 | Public contents | Source and package review passed. A fresh workspace contains no business or personal records; optional demo content is fictional. |
 | Signing | Official Nextcloud certificate and matching protected key verified. Trusted file integrity, the SHA-512 archive signature and app-ID registration proof passed independent verification. |
-| Exact signed package | Installation and trusted integrity passed on disposable Nextcloud 35.0.3. All 20 native HTTP acceptance checks passed, and the newly enabled app initially had zero records. |
-| GitHub distribution | The stable release and all six checked assets are public. Anonymous archive download matches the verified candidate byte for byte. |
-| App Store | Registration and stable 0.1.1 publication succeeded. The public listing identifies Nextcloud 35 compatibility. |
+| Package identity | The unsigned candidate matches the independently downloaded artifact from the exact-source CI run. Signing preserved all 236 runtime files and added only `appinfo/signature.json`. |
+| Exact signed package | Manual installation passed on disposable Nextcloud 35.0.3. Trusted integrity passed before enabling, after enabling and after an authenticated page/bootstrap/records check. The app started and remained at zero records; bootstrap returned version 0.1.2, stable channel and explicit unknown signing/publication metadata. The 20-check suite belongs to the source CI evidence and was not rerun on this manual installation. |
+| GitHub distribution | The stable release and all six checked assets are public. An anonymous archive download matched the verified signed candidate byte for byte; the attached package report and checksum record its identity. |
+| App Store | Registration and stable 0.1.2 publication succeeded. The public listing identifies Nextcloud 35 compatibility. |
 | Official Store discovery and installation | The catalogue feeds observed immediately after publication still contained cached data from before publication. Fresh Nextcloud 35.0.3 discovery and installation through the official Store are pending final acceptance. |
 
-The installable archive is `vansor_relations-0.1.1-signed.tar.gz`:
+The installable archive is `vansor_relations-0.1.2-signed.tar.gz`:
 
-- SHA-256: `4bd831610845dce5be4e17290aabd9e20bd31f2a48ffa8213da873fe81bf7551`
-- Size: 1,381,067 bytes
+- SHA-256: `42b9a1638f7b2eac3822860a5866685c70aa3c7d5fa697e9eb49831ad36e56ee`
+- Size: 1,381,882 bytes
 - Runtime files: 237, including `appinfo/signature.json`
+
+The initial [0.1.1 Store installation attempt](https://github.com/vansor-kso/vansor_relations/actions/runs/48104820351)
+stopped because the app was absent from the catalogue. This does not invalidate
+the manual signed-package check, and that check does not establish Store installation.
+The [Store installation workflow](https://github.com/vansor-kso/vansor_relations/actions/workflows/appstore-install.yml)
+can optionally wait for the exact stable catalogue entry before attempting an
+ordinary installation. It checks at 15-minute intervals for a configured period
+of up to 240 minutes and fails at the deadline. That limit is a test timeout,
+not a promise about App Store propagation. A passing run and its exact artifact
+must be recorded before closing the remaining gate.
 
 ## Required evidence
 

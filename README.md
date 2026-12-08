@@ -16,8 +16,8 @@ VANSOR service.
 [Releases](https://github.com/vansor-kso/vansor_relations/releases) ·
 [Report a bug](https://github.com/vansor-kso/vansor_relations/issues/new/choose)
 
-**Stable `0.1.1` is published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
-for Nextcloud 35. The [signed GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.1)
+**Stable `0.1.2` is published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
+for Nextcloud 35. The [signed GitHub release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.2)
 contains the installable package, checksums and verification report. New workspaces
 start empty; optional demonstration records are fictional. See
 [release status](docs/release-status.json) and [verification](docs/VERIFICATION.md)
@@ -116,7 +116,7 @@ Install the published app on a compatible Nextcloud server:
 4. Configure optional Files, Calendar, Deck and Mail connections for your work.
 
 End users do not need Node, Python, Composer, a separate database or a Docker
-sidecar. Stable `0.1.1` supports **Nextcloud 35** and **PHP 8.3–8.5** and is
+sidecar. Stable `0.1.2` supports **Nextcloud 35** and **PHP 8.3–8.5** and is
 published on the normal stable channel. The package metadata and
 [recorded checks](docs/VERIFICATION.md) describe its compatibility and tested scope.
 Use an isolated test instance for prerelease candidates.
