@@ -27,8 +27,11 @@ for the exact source, package and completed checks.
 
 All eight [native CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662)
 passed for the exact `0.1.3` source, and its signed runtime files match the CI-built
-package. Ordinary App Store installation acceptance for `0.1.3` is in progress;
-production upgrade and retesting remain pending. The previous `0.1.2`
+package. The [initial Store installation attempt](docs/verification/appstore-install-0.1.3-initial.json)
+selected `0.1.2` and correctly failed the exact-version check. The verification now
+waits for the release selected by Nextcloud itself before installing. Follow the
+[Store verification workflow](https://github.com/vansor-kso/vansor_relations/actions/workflows/appstore-install.yml)
+for the repeat check; production upgrade and retesting remain pending. The previous `0.1.2`
 [Store installation report](docs/verification/appstore-install-0.1.2.json) remains
 available as historical evidence. See [installation](docs/INSTALL.md) if a server's
 cached catalogue does not yet show the update.

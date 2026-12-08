@@ -11,12 +11,12 @@ on:
       app_version:
         description: Expected published stable app version
         required: true
-        default: '0.1.2'
+        default: '0.1.3'
         type: string
       archive_sha256:
         description: SHA256 of the exact published signed app archive
         required: true
-        default: '42b9a1638f7b2eac3822860a5866685c70aa3c7d5fa697e9eb49831ad36e56ee'
+        default: '9e5c86a239d0a2b6a8a7c4d2c173c1b1053ebb41b148d8cc0ffbea44053effd4'
         type: string
       expected_files:
         description: Expected number of regular files in the signed app archive
@@ -24,7 +24,7 @@ on:
         default: '237'
         type: string
       wait_for_catalogue_minutes:
-        description: Minutes to await the normal Store catalogue (0-240; 0 attempts installation immediately)
+        description: Minutes to await Nextcloud's selected stable release (0-240; 0 attempts installation immediately)
         required: false
         default: '0'
         type: string

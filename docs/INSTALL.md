@@ -22,8 +22,11 @@ Nextcloud describes browser installation and updates in its
 Administrator access, a compatible server and server connectivity to the App Store
 are required.
 
-The `0.1.3` listing was published on 8 December 2026. Its ordinary Store
-[installation check is in progress](https://github.com/vansor-kso/vansor_relations/actions/runs/48137319589).
+The `0.1.3` listing was published on 8 December 2026. Its
+[initial Store check](verification/appstore-install-0.1.3-initial.json) installed
+`0.1.2` and correctly failed the expected-version check. The corrected
+[verification workflow](https://github.com/vansor-kso/vansor_relations/actions/workflows/appstore-install.yml)
+waits for Nextcloud's own selected release before its ordinary installation attempt.
 [Fresh installation of the previous `0.1.2` release through the official Store
 passed on Nextcloud 35.0.3](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
 the same day. Individual servers may still have an older App Store catalogue.

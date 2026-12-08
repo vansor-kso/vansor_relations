@@ -29,8 +29,10 @@ overwriting an independently changed Calendar event are preserved.
 | Package identity | Every one of the CI artifact's 236 unsigned runtime files has the same SHA-256 in the signed package. The only additional file is `appinfo/signature.json`; there are no missing, unexpected or differing runtime files. The [comparison report](verification/runtime-equivalence-0.1.3.json) preserves the hashes and exact CI artifact identity. |
 | GitHub distribution | The stable, non-draft release and all six expected public assets are published for `v0.1.3`. An anonymous archive download matched the verified signed candidate's SHA-256. |
 | App Store | Stable `0.1.3` was accepted and appears on the public listing for Nextcloud 35. |
-| Official Store discovery and installation | [Run 48137319589](https://github.com/vansor-kso/vansor_relations/actions/runs/48137319589) is in progress for the exact `0.1.3` package, awaiting the canonical stable catalogue entry. A passing installation result has not yet been recorded. The prior version's passing run does not close this gate. |
+| Official Store discovery and installation | [Initial run 48137319589](https://github.com/vansor-kso/vansor_relations/actions/runs/48137319589) failed at the exact-version gate: the ordinary installer selected `0.1.2`, although a separate Python feed request had seen `0.1.3`. The [failed report](verification/appstore-install-0.1.3-initial.json) is preserved. The readiness script now uses Nextcloud's own AppFetcher selection; repeat acceptance remains pending. |
 | Production upgrade and retesting | Pending. Source CI, signing and publication do not establish that a production instance has installed and exercised the new version. |
+
+The corrected Store-readiness check passed all **35 release-verification unit tests**, including seven focused methods for native selection, mismatched catalogue views, bounded waiting and sanitized observer output. This changes verification tooling, not the published app archive. A passing ordinary installation remains a separate required result.
 
 The installable archive is `vansor_relations-0.1.3-signed.tar.gz`:
 

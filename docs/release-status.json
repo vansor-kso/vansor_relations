@@ -3,7 +3,7 @@
   "appId": "vansor_relations",
   "version": "0.1.3",
   "date": "2026-12-08",
-  "stage": "Published stable 0.1.3; ordinary App Store installation acceptance in progress; production upgrade and retesting pending",
+  "stage": "Published stable 0.1.3; initial ordinary Store check installed 0.1.2 and failed; readiness correction and production upgrade pending",
   "productionReady": false,
   "productionReadinessScope": "Exact-source CI, trusted signing, runtime equivalence and GitHub/App Store publication are complete for 0.1.3. Ordinary Store installation acceptance and production upgrade/retesting remain pending.",
   "appStorePublished": true,
@@ -157,7 +157,7 @@
     "status": "pending",
     "nextcloud": "35.0.3",
     "expectedVersion": "0.1.3",
-    "officialStoreInstall": "in-progress",
+    "officialStoreInstall": "failed-initial-attempt",
     "productionUpgradeAndRetest": "pending",
     "productionInstanceTested": false,
     "scope": "Await a passing ordinary Store installation report and subsequent deployment-specific upgrade/retest evidence for this exact version."
@@ -171,14 +171,14 @@
     "status": "maintained",
     "releaseAccepted": true,
     "publicListingVerified": true,
-    "catalogueVerification": "pending"
+    "catalogueVerification": "not-yet-verified-by-native-installation"
   },
   "githubReleaseId": 474190863,
   "githubPublishedAt": "2026-12-08T18:59:56Z",
   "officialStoreVerification": {
     "workflow": "https://github.com/vansor-kso/vansor_relations/actions/workflows/appstore-install.yml",
     "currentRun": "https://github.com/vansor-kso/vansor_relations/actions/runs/48137319589",
-    "status": "in-progress",
+    "status": "failed",
     "expectedVersion": "0.1.3",
     "nextcloudVersion": "35.0.3",
     "expectedArchiveSha256": "9e5c86a239d0a2b6a8a7c4d2c173c1b1053ebb41b148d8cc0ffbea44053effd4",
@@ -188,9 +188,23 @@
       "defaultMinutes": 0,
       "maximumMinutes": 240,
       "checkIntervalMinutes": 15,
-      "note": "A bounded test wait, not a guaranteed App Store propagation time. Installation starts only after the expected stable catalogue entry is observed."
+      "note": "Initializes the disposable server, then waits for its selected stable release using the normal Store client and cache; raw-feed presence is diagnostic only. The bounded wait does not guarantee propagation timing.",
+      "readinessSource": "nextcloud-app-fetcher"
     },
-    "note": "The current run is awaiting the canonical stable catalogue entry. A passing ordinary Store installation result has not yet been recorded for 0.1.3. The previous version’s report is historical evidence only."
+    "note": "The initial wait saw 0.1.3 in a separate Python catalogue request, but the fresh Nextcloud installer selected 0.1.2. The strict version gate correctly failed before checking the new package. Readiness is being corrected to observe Nextcloud\u2019s own selected release before one ordinary installation attempt.",
+    "phase": "installed-version",
+    "observedInstalledVersion": "0.1.2",
+    "report": "verification/appstore-install-0.1.3-initial.json",
+    "readinessFix": {
+      "source": "nextcloud-app-fetcher",
+      "normalClientAndCachePreserved": true,
+      "exactSelectedVersionAndUrlRequired": true,
+      "singleOrdinaryInstallation": true,
+      "rawFeedDiagnosticOnly": true,
+      "releaseVerificationTestsPassed": 35,
+      "focusedRegressionMethods": 7,
+      "repeatRun": "pending-dispatch"
+    }
   },
   "previousStableRelease": {
     "version": "0.1.2",

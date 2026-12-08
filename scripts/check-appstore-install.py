@@ -60,7 +60,7 @@ def download(url: str, destination: Path, limit: int) -> None:
 
 
 def feed_evidence(version: str, timeout: float = 60) -> dict:
-    """Observe the canonical feed once without changing the installer's URL/cache."""
+    """Record raw-feed diagnostics; its response does not establish installer readiness."""
     try:
         with urllib.request.urlopen(STORE_FEED, timeout=timeout) as response:
             headers = {name: response.headers.get(name) for name in (
@@ -77,6 +77,64 @@ def feed_evidence(version: str, timeout: float = 60) -> dict:
         return {"url": STORE_FEED, "errorType": type(error).__name__}
 
 
+def installer_catalogue_evidence(server: Path, php: str, nextcloud_version: str,
+                                timeout: float = 120) -> dict:
+    """Observe Nextcloud's selected release through its ordinary Store client/cache."""
+    # Use the same AppFetcher as occ app:install. A separate HTTP client can see
+    # different cached bytes, and raw catalogue presence skips native filtering.
+    observer = r"""
+define('OC_CONSOLE', 1);
+require getcwd() . '/lib/base.php';
+$config = \OCP\Server::get(\OCP\IConfig::class);
+$defaultStore = $config->getSystemValueString('appstoreurl', 'https://apps.nextcloud.com/api/v1') === 'https://apps.nextcloud.com/api/v1';
+if (!$defaultStore) {
+    throw new \RuntimeException('Expected the default App Store');
+}
+$appPresent = false;
+$selected = null;
+foreach (\OCP\Server::get(\OC\App\AppStore\Fetcher\AppFetcher::class)->get(false) as $app) {
+    if (($app['id'] ?? '') !== 'vansor_relations') {
+        continue;
+    }
+    $appPresent = true;
+    if (isset($app['releases'][0])) {
+        $selected = [];
+        foreach (['version', 'isNightly', 'download', 'rawPlatformVersionSpec', 'rawPhpVersionSpec'] as $key) {
+            $selected[$key] = $app['releases'][0][$key] ?? null;
+        }
+    }
+    break;
+}
+echo json_encode(['defaultAppStore' => $defaultStore,
+    'serverVersion' => $config->getSystemValueString('version', ''),
+    'releaseChannel' => \OCP\Server::get(\OCP\ServerVersion::class)->getChannel(),
+    'phpVersion' => PHP_VERSION, 'appPresent' => $appPresent,
+    'selectedRelease' => $selected], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+"""
+    evidence = {"url": STORE_FEED, "source": "nextcloud-app-fetcher", "allowUnstable": False}
+    try:
+        completed = subprocess.run([php, "-r", observer], cwd=server,
+                                   capture_output=True, text=True, timeout=timeout)
+        require(completed.returncode == 0, "Native Store catalogue observation failed")
+        data = json.loads(completed.stdout)
+        require(isinstance(data, dict), "Invalid native catalogue observation")
+        evidence.update({key: data.get(key) for key in (
+            "defaultAppStore", "serverVersion", "releaseChannel", "phpVersion", "appPresent")})
+        require(data.get("defaultAppStore") is True, "Native catalogue observer did not use the default App Store")
+        require(data.get("releaseChannel") == "stable", "Native catalogue observer is not on the stable channel")
+        require(re.fullmatch(re.escape(nextcloud_version) + r"(?:\.\d+)?", str(data.get("serverVersion"))) is not None,
+                "Native catalogue observer used a different Nextcloud version")
+        selected = data.get("selectedRelease")
+        require(selected is None or isinstance(selected, dict), "Invalid native release selection")
+        evidence["selectedRelease"] = None if selected is None else {
+            key: selected.get(key) for key in (
+                "version", "isNightly", "download", "rawPlatformVersionSpec", "rawPhpVersionSpec")}
+        return evidence
+    except Exception as error:
+        # Never copy bootstrap output, configuration or exception text into reports.
+        return {**evidence, "errorType": type(error).__name__}
+
+
 def published_archive_url(version: str) -> str:
     """Identify the immutable public archive expected for this stable release."""
     return REPOSITORY + f"/releases/download/v{version}/{APP_ID}-{version}-signed.tar.gz"
@@ -89,10 +147,11 @@ def write_report(path: Path, report: dict) -> None:
     path.write_text(json.dumps(report, indent=2) + "\n")
 
 
-def wait_for_catalogue(args: argparse.Namespace, report: dict) -> None:
-    """Await the exact stable catalogue entry at 15-minute intervals until a deadline."""
+def wait_for_catalogue(args: argparse.Namespace, report: dict, server: Path) -> None:
+    """Await Nextcloud's exact selected stable release without bypassing its cache."""
     minutes = args.wait_for_catalogue_minutes
     wait = {"configuredMinutes": minutes, "intervalSeconds": 900, "checks": [],
+            "readinessSource": "nextcloud-app-fetcher",
             "status": "disabled" if minutes == 0 else "waiting"}
     report["catalogueWait"] = wait
     if minutes == 0:
@@ -108,16 +167,20 @@ def wait_for_catalogue(args: argparse.Namespace, report: dict) -> None:
             wait["status"] = "timed-out"
             write_report(args.report, report)
             raise TimeoutError("Expected stable release did not appear before the catalogue deadline")
-        feed = feed_evidence(args.app_version, timeout=min(60, remaining))
+        catalogue = installer_catalogue_evidence(
+            server, args.php, args.nextcloud_version, timeout=min(120, remaining))
         now = time.monotonic()
-        ready = any(item.get("version") == args.app_version and item.get("isNightly") is False
-                    and item.get("download") == expected_url for item in feed.get("expectedReleases", []))
+        selected = catalogue.get("selectedRelease") or {}
+        ready = ("errorType" not in catalogue and catalogue.get("defaultAppStore") is True
+                 and catalogue.get("appPresent") is True and selected.get("version") == args.app_version
+                 and selected.get("isNightly") is False and selected.get("download") == expected_url)
         observation = {"elapsedSeconds": round(now - start, 1), "ready": ready,
-                       "appPresent": feed.get("appPresent"), "headers": feed.get("headers", {})}
-        if "errorType" in feed:
-            observation["errorType"] = feed["errorType"]
+                       "appPresent": catalogue.get("appPresent"),
+                       "selectedRelease": catalogue.get("selectedRelease")}
+        if "errorType" in catalogue:
+            observation["errorType"] = catalogue["errorType"]
         wait["checks"].append(observation)
-        report["canonicalFeed"] = feed
+        report["installerCatalogue"] = catalogue
         if now >= deadline:
             wait["status"] = "timed-out"
         elif ready:
@@ -125,6 +188,7 @@ def wait_for_catalogue(args: argparse.Namespace, report: dict) -> None:
         write_report(args.report, report)
         print(json.dumps({"phase": report["phase"], "check": len(wait["checks"]),
                           "elapsedSeconds": observation["elapsedSeconds"],
+                          "selectedVersion": selected.get("version"),
                           "remainingSeconds": max(0, round(deadline - now)), "ready": ready}), flush=True)
         if now >= deadline:
             raise TimeoutError("Catalogue request completed after the wait deadline; installation was not started")
@@ -206,9 +270,6 @@ def run(args: argparse.Namespace, report: dict, password: str) -> None:
     """Install the official server, then obtain the app exclusively through the Store."""
     target = args.target.resolve()
     require(not target.exists() or not any(target.iterdir()), "Use a new empty --target directory")
-    # Waiting precedes downloads and server initialization; default zero stays fail-fast.
-    wait_for_catalogue(args, report)
-    require(not target.exists() or not any(target.iterdir()), "Target changed during the catalogue wait")
     target.mkdir(mode=0o700, parents=True, exist_ok=True)
     server = target / "nextcloud"
 
@@ -253,8 +314,12 @@ def run(args: argparse.Namespace, report: dict, password: str) -> None:
     require(exists is None, "Fresh instance already contains app records schema")
     report["freshInstanceVerified"] = True
 
+    # Readiness uses the actual initialized server's AppFetcher and normal cache.
+    # Zero still attempts one immediate installation; catalogue evidence is diagnostic.
+    wait_for_catalogue(args, report, server)
     if args.wait_for_catalogue_minutes == 0:
-        report["canonicalFeed"] = feed_evidence(args.app_version)
+        report["installerCatalogue"] = installer_catalogue_evidence(server, args.php, args.nextcloud_version)
+    report["canonicalFeed"] = feed_evidence(args.app_version)
     # Keep default Store URL, DNS/private-host protections and TLS verification.
     # No force/unstable flags, manual app copy, fallback URL or installation retry.
     occ("official-store-install", "app:install", APP_ID)
@@ -294,7 +359,7 @@ def main() -> None:
     """Expose only bounded public inputs and retain a report even on verification failure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nextcloud-version", default="35.0.3")
-    parser.add_argument("--app-version", default="0.1.2")
+    parser.add_argument("--app-version", default="0.1.3")
     parser.add_argument("--archive-sha256", required=True)
     parser.add_argument("--expected-files", type=int, default=237)
     parser.add_argument("--wait-for-catalogue-minutes", type=int, default=0)

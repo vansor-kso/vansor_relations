@@ -13,9 +13,11 @@ The immutable source tag `v0.1.3` identifies commit
 
 All eight [native CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662)
 passed for this exact source. All 236 unsigned runtime files match the signed
-package; signing adds only `appinfo/signature.json`. Ordinary App Store
-installation acceptance is in progress. Production upgrade and retesting remain
-pending. See [verification](docs/VERIFICATION.md) for the recorded scope.
+package; signing adds only `appinfo/signature.json`. The initial Store check
+installed `0.1.2` and failed its exact-version assertion. The verification script
+now waits for Nextcloud's own selected release, rather than a separate raw-feed
+response. Repeat Store acceptance and production upgrade/retesting remain pending.
+See [verification](docs/VERIFICATION.md) for the recorded scope.
 
 ## 0.1.2 — 8 December 2026
 
