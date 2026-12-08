@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 — Release preparation
+
+- Prefer Nextcloud's canonical `OC-ETag` response header for Calendar event updates to avoid false conflicts when a reverse proxy changes `ETag`.
+- Preserve conditional update checks and protection against overwriting events changed outside Relations.
+
+Signed release, App Store publication and live installation verification are
+pending for this version.
+
 ## 0.1.2 — 8 December 2026
 
 - Correct native and standalone review labels in the release-information panel.

@@ -12,12 +12,17 @@ function calendarUrl(value) {
   return url.href
 }
 
+/** Use Nextcloud's canonical validator when a proxy rewrites or removes ETag. */
+function calendarEtag(response) {
+  return response.headers.get('oc-etag') || response.headers.get('etag')
+}
+
 async function readEvent(url, signal) {
   const response = await nativeFetch(url, { signal, headers: { Accept: 'text/calendar' } })
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`Calendar access failed (${response.status}). Check the selected calendar and retry.`)
   const ics = await response.text()
-  const etag = response.headers.get('etag')
+  const etag = calendarEtag(response)
   if (!ics.includes('BEGIN:VCALENDAR') || !etag) throw new Error('Calendar did not return an event and ETag. Retry after signing in again.')
   return { ics, etag }
 }
@@ -123,7 +128,7 @@ export async function executeCalendarOperation(operation, signal) {
     throw conflict()
   }
   if (!response.ok) throw new Error(`Calendar synchronization failed (${response.status}). The Relations record is saved; retry when the calendar is available.`)
-  etag = response.headers.get('etag')
+  etag = calendarEtag(response)
   if (!etag) {
     const current = await readEvent(url, signal)
     if (!current || !sameManagedEvent(current.ics, operation.ics)) throw conflict()
