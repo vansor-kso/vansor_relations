@@ -3,24 +3,69 @@
   "appId": "vansor_relations",
   "expectedVersion": "0.1.4",
   "date": "2026-12-08",
-  "status": "pending-catalogue-propagation",
-  "evidenceType": "operator-browser-and-catalogue-checkpoint",
+  "status": "public-feed-current-native-installation-pending",
+  "evidenceType": "ordinary-public-feed-and-operator-native-catalogue-checkpoint",
   "appStoreListingVersion": "0.1.4",
-  "publicCatalogueVersionObserved": "0.1.3",
+  "publicCatalogueVersionObserved": "0.1.4",
+  "publicCatalogueCheckedAt": "2026-12-08T22:43:04.762951+00:00",
+  "publicCatalogueEvidence": "public-feed-0.1.4.json",
+  "publicCatalogueMetadata": {
+    "isNightly": false,
+    "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz",
+    "rawPlatformVersionSpec": ">=35 <=35",
+    "rawPhpVersionSpec": ">=8.3 <=8.5"
+  },
   "storeInstallationWorkflow": {
     "runId": 48171870655,
     "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655",
-    "status": "in-progress-awaiting-expected-release",
-    "installationAccepted": false
+    "status": "in-progress-awaiting-native-expected-release",
+    "nativeSelectedVersionInFirstChecks": "0.1.3",
+    "nativeChecksObserved": 4,
+    "installationAccepted": false,
+    "latestObservedCheck": {
+      "observedAtApproximate": "2026-12-08T22:48:00Z",
+      "check": 4,
+      "elapsedSeconds": 2703.5,
+      "selectedVersion": "0.1.3",
+      "remainingSeconds": 11696,
+      "ready": false
+    }
   },
   "productionObservation": {
+    "observedAtApproximate": "2026-12-08T22:45:00Z",
     "installedVersion": "0.1.3",
     "relationsUpdateButtonAvailable": false,
     "normalAppsReloadPerformed": true,
     "updateInstalled": false,
-    "status": "pending-catalogue-propagation"
+    "status": "pending-native-update-offer"
   },
-  "scope": "The release was accepted and displayed by the App Store, but the catalogue observed at this checkpoint still exposed 0.1.3. The authorized production Apps page also retained 0.1.3 with no Relations update action. This is a pending propagation state, not an installation failure.",
+  "scope": "The ordinary public feed now contains stable 0.1.4 with the expected signed archive and compatibility metadata. This does not establish that a native Nextcloud AppFetcher has selected it or installed it. The verification workflow remained in progress; its first four recorded checks selected 0.1.3. A later normal reload of the authorized production Apps page still showed installed 0.1.3 with no Relations Update action. Native Store installation and production acceptance remain pending, not failed.",
   "serverConfigurationChanged": false,
-  "signatureOrCompatibilityBypassUsed": false
+  "signatureOrCompatibilityBypassUsed": false,
+  "previousCheckpoint": {
+    "schemaVersion": 1,
+    "appId": "vansor_relations",
+    "expectedVersion": "0.1.4",
+    "date": "2026-12-08",
+    "status": "pending-catalogue-propagation",
+    "evidenceType": "operator-browser-and-catalogue-checkpoint",
+    "appStoreListingVersion": "0.1.4",
+    "publicCatalogueVersionObserved": "0.1.3",
+    "storeInstallationWorkflow": {
+      "runId": 48171870655,
+      "url": "https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655",
+      "status": "in-progress-awaiting-expected-release",
+      "installationAccepted": false
+    },
+    "productionObservation": {
+      "installedVersion": "0.1.3",
+      "relationsUpdateButtonAvailable": false,
+      "normalAppsReloadPerformed": true,
+      "updateInstalled": false,
+      "status": "pending-catalogue-propagation"
+    },
+    "scope": "The release was accepted and displayed by the App Store, but the catalogue observed at this checkpoint still exposed 0.1.3. The authorized production Apps page also retained 0.1.3 with no Relations update action. This is a pending propagation state, not an installation failure.",
+    "serverConfigurationChanged": false,
+    "signatureOrCompatibilityBypassUsed": false
+  }
 }

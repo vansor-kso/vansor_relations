@@ -44,7 +44,7 @@ jobs:
           php-version: '8.4'
           extensions: pdo_sqlite, sqlite3, gd, curl, mbstring, xml, zip, intl
           coverage: none
-      - name: Install the published app through the official Store
+      - name: Wait for the Store catalogue, then install and verify the published app
         env:
           NEXTCLOUD_VERSION: ${{ inputs.nextcloud_version }}
           APP_VERSION: ${{ inputs.app_version }}

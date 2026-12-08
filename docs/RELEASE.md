@@ -41,10 +41,14 @@ passed. The App Store accepted stable 0.1.4 and displayed it in the
 [recorded publication observation](verification/appstore-publication-0.1.4.json).
 **Ordinary Store installation and production update acceptance remain pending.**
 These are separate gates from publication and disposable browser testing. The
-[catalogue checkpoint](verification/catalogue-propagation-0.1.4.json) still shows
-0.1.3 selected publicly and installed in production with no Update action. The
+[ordinary public feed](verification/public-feed-0.1.4.json) now contains the
+expected stable 0.1.4 release. The latest
+[catalogue checkpoint](verification/catalogue-propagation-0.1.4.json) separately
+records four native checks selecting 0.1.3 and the production Apps page still at
+0.1.3 with no Update action. The
 [fresh Store verification run](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655)
-is waiting for catalogue propagation; no failed production installation is claimed.
+is waiting for the expected native selection; no failed production installation
+is claimed.
 
 The [initial CI failure](verification/native-ci-0.1.4-initial.json) remains
 preserved. Its oversized database lock keys were corrected before the successful
@@ -297,9 +301,14 @@ files, trusted integrity and an authenticated empty workspace. The optional
 immediately; a positive value first initializes the disposable server and then
 checks that server's actual AppFetcher selection at 15-minute intervals, retaining
 its normal Store client, filtering and cache. Installation starts only after the
-selected stable version and archive URL match the request. A separate raw-feed
-request is diagnostic only. The check fails if the expected selection misses the
-deadline.
+selected stable version and archive URL match the request. Each progress line
+records a reason, expected and selected versions, app presence, and whether the
+download URL matches. Bootstrap, invalid-output and Store/channel/version
+invariant failures stop immediately; a bounded observer timeout may retry at the
+existing interval. Additional raw-feed snapshots before waiting and on timeout
+are diagnostic only and never override native selection. Each snapshot has a
+60-second process deadline and a 32 MiB response limit; diagnostic failures do
+not control readiness. Missing the catalogue deadline fails the check.
 This timeout does not guarantee when the App Store will propagate a new release.
 The workflow retains its public verification report even when the check fails.
 Supply the intended version, SHA-256 and file count explicitly: workflow defaults

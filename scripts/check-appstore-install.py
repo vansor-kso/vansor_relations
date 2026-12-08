@@ -32,6 +32,12 @@ ROOT = Path(__file__).resolve().parents[1]
 APP_ID = "vansor_relations"
 REPOSITORY = "https://github.com/vansor-kso/vansor_relations"
 STORE_FEED = "https://apps.nextcloud.com/api/v1/apps.json"
+MAX_FEED_BYTES = 32 * 1024 * 1024
+FEED_WORKER = """
+import json, runpy, sys
+reader = runpy.run_path(sys.argv[1])['_read_feed_evidence']
+print(json.dumps(reader(sys.argv[2], float(sys.argv[3]))))
+"""
 VERSION = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
@@ -59,13 +65,16 @@ def download(url: str, destination: Path, limit: int) -> None:
             output.write(chunk)
 
 
-def feed_evidence(version: str, timeout: float = 60) -> dict:
-    """Record raw-feed diagnostics; its response does not establish installer readiness."""
+def _read_feed_evidence(version: str, timeout: float) -> dict:
+    """Read size-capped public diagnostics inside the separately time-bounded worker."""
     try:
         with urllib.request.urlopen(STORE_FEED, timeout=timeout) as response:
             headers = {name: response.headers.get(name) for name in (
                 "Date", "Last-Modified", "ETag", "Age", "Cache-Control")}
-            data = json.load(response)
+            body = response.read(MAX_FEED_BYTES + 1)
+        if len(body) > MAX_FEED_BYTES:
+            return {"url": STORE_FEED, "errorType": "ResponseTooLarge"}
+        data = json.loads(body)
         app = next((item for item in data if item.get("id") == APP_ID), None)
         releases = [] if app is None else [
             {key: item.get(key) for key in ("version", "isNightly", "download")}
@@ -74,6 +83,22 @@ def feed_evidence(version: str, timeout: float = 60) -> dict:
         return {"url": STORE_FEED, "headers": headers, "appPresent": app is not None,
                 "expectedReleases": releases}
     except Exception as error:
+        return {"url": STORE_FEED, "errorType": type(error).__name__}
+
+
+def feed_evidence(version: str, timeout: float = 60) -> dict:
+    """Bound the entire optional diagnostic, including network reads and JSON parsing."""
+    try:
+        # A socket timeout alone allows a slow response to outlive the deadline.
+        # subprocess.run kills and waits for this worker when the total time expires.
+        completed = subprocess.run(
+            [sys.executable, "-B", "-c", FEED_WORKER, str(Path(__file__).resolve()), version, str(timeout)],
+            capture_output=True, text=True, timeout=timeout, check=True)
+        data = json.loads(completed.stdout)
+        require(isinstance(data, dict), "Invalid public feed diagnostic")
+        return data
+    except Exception as error:
+        # Failed optional evidence never changes native readiness or exposes worker output.
         return {"url": STORE_FEED, "errorType": type(error).__name__}
 
 
@@ -112,27 +137,44 @@ echo json_encode(['defaultAppStore' => $defaultStore,
     'selectedRelease' => $selected], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
 """
     evidence = {"url": STORE_FEED, "source": "nextcloud-app-fetcher", "allowUnstable": False}
+    reason = "native-observer-start-failed"
     try:
         completed = subprocess.run([php, "-r", observer], cwd=server,
                                    capture_output=True, text=True, timeout=timeout)
+        reason = "native-observer-bootstrap-failed"
         require(completed.returncode == 0, "Native Store catalogue observation failed")
+        reason = "invalid-native-observer-output"
         data = json.loads(completed.stdout)
         require(isinstance(data, dict), "Invalid native catalogue observation")
         evidence.update({key: data.get(key) for key in (
             "defaultAppStore", "serverVersion", "releaseChannel", "phpVersion", "appPresent")})
+        reason = "unexpected-app-store"
         require(data.get("defaultAppStore") is True, "Native catalogue observer did not use the default App Store")
+        reason = "unexpected-release-channel"
         require(data.get("releaseChannel") == "stable", "Native catalogue observer is not on the stable channel")
+        reason = "unexpected-server-version"
         require(re.fullmatch(re.escape(nextcloud_version) + r"(?:\.\d+)?", str(data.get("serverVersion"))) is not None,
                 "Native catalogue observer used a different Nextcloud version")
+        reason = "invalid-native-observer-output"
+        require(isinstance(data.get("appPresent"), bool) and "selectedRelease" in data,
+                "Invalid native catalogue availability")
         selected = data.get("selectedRelease")
         require(selected is None or isinstance(selected, dict), "Invalid native release selection")
+        if selected is not None:
+            require(data["appPresent"] and isinstance(selected.get("version"), str)
+                    and bool(selected["version"]) and isinstance(selected.get("isNightly"), bool)
+                    and isinstance(selected.get("download"), str) and bool(selected["download"]),
+                    "Invalid native selected release metadata")
         evidence["selectedRelease"] = None if selected is None else {
             key: selected.get(key) for key in (
                 "version", "isNightly", "download", "rawPlatformVersionSpec", "rawPhpVersionSpec")}
         return evidence
+    except subprocess.TimeoutExpired:
+        # A bounded request timeout may be transient; no process output is public.
+        return {**evidence, "errorType": "TimeoutExpired", "reason": "native-observer-timeout", "fatal": False}
     except Exception as error:
         # Never copy bootstrap output, configuration or exception text into reports.
-        return {**evidence, "errorType": type(error).__name__}
+        return {**evidence, "errorType": type(error).__name__, "reason": reason, "fatal": True}
 
 
 def published_archive_url(version: str) -> str:
@@ -156,42 +198,72 @@ def wait_for_catalogue(args: argparse.Namespace, report: dict, server: Path) -> 
     report["catalogueWait"] = wait
     if minutes == 0:
         return
+    # Read the ordinary raw feed once for diagnosis, never as the readiness gate.
+    report["canonicalFeedBeforeWait"] = feed_evidence(args.app_version)
     start = time.monotonic()
     deadline = start + minutes * 60
     expected_url = published_archive_url(args.app_version)
     report["phase"] = "waiting-for-store-catalogue"
     write_report(args.report, report)
+
+    def fail_timeout(message: str) -> None:
+        """Retain ordinary raw-feed evidence when the bounded native wait expires."""
+        wait["status"] = "timed-out"
+        write_report(args.report, report)
+        report["canonicalFeed"] = feed_evidence(args.app_version)
+        write_report(args.report, report)
+        raise TimeoutError(message)
+
     while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            wait["status"] = "timed-out"
-            write_report(args.report, report)
-            raise TimeoutError("Expected stable release did not appear before the catalogue deadline")
+            fail_timeout("Expected stable release did not appear before the catalogue deadline")
         catalogue = installer_catalogue_evidence(
             server, args.php, args.nextcloud_version, timeout=min(120, remaining))
         now = time.monotonic()
         selected = catalogue.get("selectedRelease") or {}
+        url_matches = selected.get("download") == expected_url
         ready = ("errorType" not in catalogue and catalogue.get("defaultAppStore") is True
                  and catalogue.get("appPresent") is True and selected.get("version") == args.app_version
-                 and selected.get("isNightly") is False and selected.get("download") == expected_url)
-        observation = {"elapsedSeconds": round(now - start, 1), "ready": ready,
+                 and selected.get("isNightly") is False and url_matches)
+        if "errorType" in catalogue:
+            reason = catalogue.get("reason", "native-observer-failed")
+        elif not catalogue.get("appPresent"):
+            reason = "app-not-in-native-catalogue"
+        elif not selected:
+            reason = "no-selected-release"
+        elif selected.get("version") != args.app_version:
+            reason = "selected-version-differs"
+        elif selected.get("isNightly") is not False:
+            reason = "selected-release-is-not-stable"
+        elif not url_matches:
+            reason = "selected-download-differs"
+        else:
+            reason = "expected-release-selected"
+        observation = {"elapsedSeconds": round(now - start, 1), "ready": ready, "reason": reason,
+                       "expectedVersion": args.app_version, "selectedVersion": selected.get("version"),
+                       "downloadUrlMatches": url_matches,
                        "appPresent": catalogue.get("appPresent"),
                        "selectedRelease": catalogue.get("selectedRelease")}
         if "errorType" in catalogue:
             observation["errorType"] = catalogue["errorType"]
         wait["checks"].append(observation)
         report["installerCatalogue"] = catalogue
-        if now >= deadline:
+        if catalogue.get("fatal"):
+            wait["status"] = "failed"
+            report["phase"] = "catalogue-observer-failed"
+        elif now >= deadline:
             wait["status"] = "timed-out"
         elif ready:
             wait["status"] = "ready"
         write_report(args.report, report)
         print(json.dumps({"phase": report["phase"], "check": len(wait["checks"]),
-                          "elapsedSeconds": observation["elapsedSeconds"],
-                          "selectedVersion": selected.get("version"),
-                          "remainingSeconds": max(0, round(deadline - now)), "ready": ready}), flush=True)
+                          **{key: value for key, value in observation.items() if key != "selectedRelease"},
+                          "remainingSeconds": max(0, round(deadline - now))}), flush=True)
+        if catalogue.get("fatal"):
+            raise RuntimeError(f"Native catalogue observation failed ({reason}); installation was not started")
         if now >= deadline:
-            raise TimeoutError("Catalogue request completed after the wait deadline; installation was not started")
+            fail_timeout("Catalogue request completed after the wait deadline; installation was not started")
         if ready:
             return
         time.sleep(min(900, max(0, deadline - time.monotonic())))
@@ -319,6 +391,8 @@ def run(args: argparse.Namespace, report: dict, password: str) -> None:
     wait_for_catalogue(args, report, server)
     if args.wait_for_catalogue_minutes == 0:
         report["installerCatalogue"] = installer_catalogue_evidence(server, args.php, args.nextcloud_version)
+        require(not report["installerCatalogue"].get("fatal"),
+                "Native catalogue observation failed (" + report["installerCatalogue"].get("reason", "unknown") + ")")
     report["canonicalFeed"] = feed_evidence(args.app_version)
     # Keep default Store URL, DNS/private-host protections and TLS verification.
     # No force/unstable flags, manual app copy, fallback URL or installation retry.

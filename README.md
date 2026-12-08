@@ -34,10 +34,13 @@ fictional and the supplied private logo is excluded from the reviewed package.
 Publication does not guarantee that every server's cached catalogue offers the
 update immediately. [Release status](docs/release-status.json) and
 [verification](docs/VERIFICATION.md) identify each completed gate and the remaining
-installation checks. At the [recorded checkpoint](docs/verification/catalogue-propagation-0.1.4.json),
-the catalogue and production installation still showed 0.1.3 with no Relations
-update action; the fresh Store workflow was waiting for 0.1.4. This is pending
-propagation, not an installation failure. The [initial CI failure](docs/verification/native-ci-0.1.4-initial.json)
+installation checks. The [ordinary public feed](docs/verification/public-feed-0.1.4.json)
+now contains stable 0.1.4 with the correct signed archive and compatibility metadata.
+At the [latest checkpoint](docs/verification/catalogue-propagation-0.1.4.json),
+the fresh Store workflow was still in progress after its first four native
+selection checks returned 0.1.3; a normal production Apps reload still showed
+installed 0.1.3 with no Relations Update button. Native installation and the
+production update remain pending, not failed. The [initial CI failure](docs/verification/native-ci-0.1.4-initial.json)
 is preserved; its five database lock-key corrections passed the replacement run.
 
 ### Previous release: 0.1.3

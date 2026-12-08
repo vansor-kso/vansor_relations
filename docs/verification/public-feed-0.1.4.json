@@ -1,0 +1,46 @@
+{
+  "requestedAt": "2026-12-08T22:42:56.458392+00:00",
+  "checkedAt": "2026-12-08T22:43:04.762951+00:00",
+  "checkedAtStockholm": "2026-12-08T23:43:04.762951+01:00",
+  "source": "single-ordinary-public-feed-observation",
+  "url": "https://apps.nextcloud.com/api/v1/apps.json",
+  "httpStatus": 200,
+  "headers": {
+    "Date": "Tue, 08 Dec 2026 22:43:02 GMT",
+    "Last-Modified": "Tue, 08 Dec 2026 22:15:08 GMT",
+    "ETag": "\"6b18816c-efda50\"",
+    "Age": null,
+    "Cache-Control": "max-age=14400",
+    "Expires": "Wed, 09 Dec 2026 02:43:02 GMT",
+    "Vary": null
+  },
+  "appPresent": true,
+  "expectedVersion": "0.1.4",
+  "expectedVersionPresent": true,
+  "expectedReleases": [
+    {
+      "version": "0.1.4",
+      "isNightly": false,
+      "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz",
+      "platformVersionSpec": ">=35.0.0 <36.0.0",
+      "rawPlatformVersionSpec": ">=35 <=35",
+      "phpVersionSpec": ">=8.3.0 <8.6.0",
+      "rawPhpVersionSpec": ">=8.3 <=8.5",
+      "minIntSize": 32
+    }
+  ],
+  "relationsReleases": [
+    {
+      "version": "0.1.4",
+      "isNightly": false,
+      "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz",
+      "platformVersionSpec": ">=35.0.0 <36.0.0",
+      "rawPlatformVersionSpec": ">=35 <=35",
+      "phpVersionSpec": ">=8.3.0 <8.6.0",
+      "rawPhpVersionSpec": ">=8.3 <=8.5",
+      "minIntSize": 32
+    }
+  ],
+  "requestCount": 1,
+  "cacheBypass": false
+}

@@ -29,10 +29,14 @@ and the public archive matches the verified signed package. **Fresh installation
 through the ordinary Store and the production update are still pending acceptance.**
 Check [release status](release-status.json) for their results. A server may continue
 to offer an older version until its ordinary catalogue refresh; no fixed
-propagation time is guaranteed. At the [recorded checkpoint](verification/catalogue-propagation-0.1.4.json),
-the public catalogue still offered 0.1.3 and the authorized production Apps page
-had no Relations Update button. [Store verification](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655)
-was waiting for the expected release. These installation gates are pending, not failed.
+propagation time is guaranteed. The [ordinary public feed](verification/public-feed-0.1.4.json)
+now lists stable 0.1.4 with its correct archive and compatibility metadata.
+The [latest checkpoint](verification/catalogue-propagation-0.1.4.json) separately
+records that [Store verification](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655)
+was still in progress after four native selection checks returned 0.1.3, while
+a normal production Apps reload still showed installed 0.1.3 and no Relations
+Update button. These installation gates are pending, not failed; a public-feed
+entry alone does not establish native installation readiness.
 
 ### Previous installation evidence: 0.1.3
 

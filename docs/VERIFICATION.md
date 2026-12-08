@@ -29,8 +29,9 @@ limit.
 | Package identity and trust | [Independent verification](verification/independent-artifact-0.1.4-check.json) confirms all 243 reviewed unsigned runtime files match the signed package. Only `appinfo/signature.json` was added. Trusted Nextcloud integrity, archive signature and certificate identity passed. |
 | GitHub release | The signed archive is public; the [anonymous download](verification/public-download-0.1.4-check.json) matched the verified checksum. |
 | App Store publication | The [browser observation](verification/appstore-publication-0.1.4.json) records acceptance and stable version 0.1.4 displayed by the Store. |
-| Ordinary Store installation | **Pending catalogue propagation**. [Run 48171870655](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655) was waiting for 0.1.4; the [checkpoint](verification/catalogue-propagation-0.1.4.json) still observed 0.1.3 in the public catalogue. |
-| Production update and acceptance | **Pending catalogue propagation**. After a normal Apps reload, the authorized deployment remained at 0.1.3 with no Relations Update button. No 0.1.4 production installation or failure is claimed. |
+| Public catalogue | The [ordinary feed observation](verification/public-feed-0.1.4.json) at 23:43 CET on 8 December contains stable 0.1.4 with the expected signed archive URL and Nextcloud/PHP compatibility metadata. This is separate from native selection and installation. |
+| Ordinary Store installation | **Pending native catalogue selection and installation**. At the [latest checkpoint](verification/catalogue-propagation-0.1.4.json), [run 48171870655](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655) remained in progress; its first four recorded native checks selected 0.1.3. |
+| Production update and acceptance | **Pending native Update offer**. A normal Apps reload at approximately 23:45 CET on 8 December still showed the authorized deployment at 0.1.3 with no Relations Update button. No 0.1.4 production installation or failure is claimed. |
 
 The [candidate validation record](verification/settings-access-0.1.4.json) retains
 93 PHP domain, 448 frontend, 22 Python-helper and 35 release-helper passing tests,

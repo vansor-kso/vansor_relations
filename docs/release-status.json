@@ -3,7 +3,7 @@
   "appId": "vansor_relations",
   "version": "0.1.4",
   "date": "2026-12-08",
-  "stage": "Signed stable 0.1.4 published; official catalogue propagation, Store installation and production update pending",
+  "stage": "Signed stable 0.1.4 published and present in the public feed; native Store installation and production update pending",
   "productionReady": false,
   "productionReadinessScope": "Exact-source CI, signed artifact and publication verified; ordinary Store installation and production upgrade remain separate pending gates.",
   "appStorePublished": true,
@@ -39,25 +39,36 @@
     "publicDownload": "verification/public-download-0.1.4-check.json",
     "appStorePublication": "verification/appstore-publication-0.1.4.json",
     "catalogueCheckpoint": "verification/catalogue-propagation-0.1.4.json",
-    "productionCheckpoint": "verification/production-update-0.1.4-check.json"
+    "productionCheckpoint": "verification/production-update-0.1.4-check.json",
+    "publicFeed": "verification/public-feed-0.1.4.json"
   },
   "remainingReleaseGates": [
     "ordinary-store-installation",
     "live-app-update-and-checks"
   ],
   "storeInstallation": {
-    "status": "pending-catalogue-propagation",
+    "status": "pending-native-catalogue-selection",
     "runId": 48171870655,
     "runUrl": "https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655",
-    "catalogueVersionObserved": "0.1.3",
-    "evidence": "verification/catalogue-propagation-0.1.4.json"
+    "evidence": "verification/catalogue-propagation-0.1.4.json",
+    "nativeSelectedVersionInFirstChecks": "0.1.3",
+    "nativeChecksObserved": 4,
+    "latestObservedCheck": {
+      "observedAtApproximate": "2026-12-08T22:48:00Z",
+      "check": 4,
+      "elapsedSeconds": 2703.5,
+      "selectedVersion": "0.1.3",
+      "remainingSeconds": 11696,
+      "ready": false
+    }
   },
   "productionAcceptance": {
-    "status": "pending-catalogue-propagation",
+    "status": "pending-native-update-offer",
     "installedVersionObserved": "0.1.3",
     "updateButtonAvailable": false,
-    "evidence": "verification/production-update-0.1.4-check.json",
-    "observedAt": "2026-12-08T22:07:21.068321+00:00"
+    "evidence": "verification/catalogue-propagation-0.1.4.json",
+    "previousEvidence": "verification/production-update-0.1.4-check.json",
+    "observedAtApproximate": "2026-12-08T22:45:00Z"
   },
   "guides": {
     "install": "INSTALL.md",
@@ -65,5 +76,11 @@
     "access": "WORKSPACE_ACCESS.md",
     "verification": "VERIFICATION.md",
     "release": "RELEASE.md"
+  },
+  "publicCatalogue": {
+    "status": "expected-release-present",
+    "versionObserved": "0.1.4",
+    "checkedAt": "2026-12-08T22:43:04.762951+00:00",
+    "evidence": "verification/public-feed-0.1.4.json"
   }
 }
