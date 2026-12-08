@@ -27,12 +27,14 @@ for the exact source, package and completed checks.
 
 All eight [native CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662)
 passed for the exact `0.1.3` source, and its signed runtime files match the CI-built
-package. The [initial Store installation attempt](docs/verification/appstore-install-0.1.3-initial.json)
-selected `0.1.2` and correctly failed the exact-version check. The verification now
-waits for the release selected by Nextcloud itself before installing. Follow the
-[Store verification workflow](https://github.com/vansor-kso/vansor_relations/actions/workflows/appstore-install.yml)
-for the repeat check; production upgrade and retesting remain pending. The previous `0.1.2`
-[Store installation report](docs/verification/appstore-install-0.1.2.json) remains
+package. [Fresh installation through the official Store passed](https://github.com/vansor-kso/vansor_relations/actions/runs/48144271755)
+on Nextcloud 35.0.3: all 237 installed files matched the signed archive, trusted
+integrity passed, and the authenticated workspace remained empty. The
+[0.1.3 installation report](docs/verification/appstore-install-0.1.3.json) records
+the result. Production upgrade and live Calendar retesting remain pending.
+The [initial older-version selection failure](docs/verification/appstore-install-0.1.3-initial.json)
+and the previous `0.1.2`
+[Store installation report](docs/verification/appstore-install-0.1.2.json) remain
 available as historical evidence. See [installation](docs/INSTALL.md) if a server's
 cached catalogue does not yet show the update.
 

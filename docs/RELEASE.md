@@ -32,12 +32,17 @@ changing the released source or package.
 
 All eight [exact-source CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48135807662)
 passed, and the signed package preserves every runtime file from the CI artifact.
-GitHub and App Store publication are complete. The initial ordinary Store check
-installed `0.1.2` and failed its strict expected-version assertion. The readiness
-check now observes Nextcloud's own selected release before installation. Repeat
-Store acceptance and production upgrade/retesting remain pending. The previous `0.1.2`
+GitHub and App Store publication are complete.
+[Ordinary Store installation acceptance passed](https://github.com/vansor-kso/vansor_relations/actions/runs/48144271755)
+for `0.1.3` on fresh Nextcloud 35.0.3, including exact package contents, trusted
+integrity and an authenticated empty workspace. The
+[passing report](verification/appstore-install-0.1.3.json) and
+[initial failed attempt](verification/appstore-install-0.1.3-initial.json) are
+preserved. The readiness check observes Nextcloud's own selected release before
+installation. Production upgrade and live Calendar retesting remain pending.
+The previous `0.1.2`
 [Store installation report](verification/appstore-install-0.1.2.json) remains
-historical evidence for that version and does not close the new version's gate.
+historical evidence for that version.
 
 For each future release, complete the relevant checks for its exact commit and
 package before publication. Do not label an unsigned artifact as signed or a draft

@@ -23,10 +23,13 @@ Administrator access, a compatible server and server connectivity to the App Sto
 are required.
 
 The `0.1.3` listing was published on 8 December 2026. Its
+[ordinary Store installation passed](https://github.com/vansor-kso/vansor_relations/actions/runs/48144271755)
+on fresh Nextcloud 35.0.3, with all installed files matching the signed archive,
+trusted integrity verified and an empty authenticated workspace. See the
+[installation report](verification/appstore-install-0.1.3.json). The
 [initial Store check](verification/appstore-install-0.1.3-initial.json) installed
-`0.1.2` and correctly failed the expected-version check. The corrected
-[verification workflow](https://github.com/vansor-kso/vansor_relations/actions/workflows/appstore-install.yml)
-waits for Nextcloud's own selected release before its ordinary installation attempt.
+`0.1.2` and correctly failed the expected-version check; the corrected readiness
+check waits for Nextcloud's own selected release before its ordinary installation attempt.
 [Fresh installation of the previous `0.1.2` release through the official Store
 passed on Nextcloud 35.0.3](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
 the same day. Individual servers may still have an older App Store catalogue.
