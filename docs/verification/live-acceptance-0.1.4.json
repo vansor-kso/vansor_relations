@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "version": "0.1.4",
+  "date": "2026-12-09",
+  "checkedAt": "2026-12-09T00:27:44+01:00",
+  "evidenceType": "operator-observed-authorized-production-browser-acceptance",
+  "status": "passed-scoped-update-and-connection-acceptance",
+  "scope": "App-only upgrade through native Nextcloud Apps, fresh version checks, retained connection access, supplied logo save/readback/reload, and basic workspace views. This is separate from the disposable installation and integration tests.",
+  "upgrade": {
+    "fromVersion": "0.1.3",
+    "toVersion": "0.1.4",
+    "method": "native-apps-single-app-update",
+    "administratorConfirmation": "native-password-confirmation",
+    "freshAppsPageVersion": "0.1.4",
+    "freshRelationsPageVersion": "0.1.4",
+    "settingsTabs": ["Connections", "Appearance", "Workspace & data", "Updates & help"]
+  },
+  "connections": {
+    "files": {
+      "configuredSectionsRetained": ["funding", "stakeholders", "products", "work"],
+      "accessChecksCompleted": true,
+      "deferredSubfolderSections": ["funding", "stakeholders", "products"],
+      "deferredSubfolderBehavior": "Created by the first document upload or saved record information; this is the configured lazy-creation state, not an access error.",
+      "existingWorkFolderReadAndCreatePermissionConfirmed": true,
+      "nativeParentAndWorkFolderOpened": true,
+      "newDocumentUploadPerformed": false
+    },
+    "calendar": {
+      "savedPersonalDestinationRetained": true,
+      "enabled": true,
+      "accessCheck": "Connected · access checked",
+      "nativeCalendarVisible": true,
+      "newCalendarOrEventCreated": false
+    },
+    "deck": {
+      "savedBoardAndListRetained": true,
+      "enabled": true,
+      "previousAutomaticLinkOptInRetained": true,
+      "accessCheck": "Connected · access checked",
+      "nativeBoardAndExpectedListsOpened": true,
+      "newBoardListOrCardCreated": false
+    },
+    "mail": {
+      "accountCheck": "Connected · accounts checked",
+      "ownedAccountsVisible": 1,
+      "nativeMailboxOpened": true,
+      "nativeRefreshCompletedWithoutVisibleError": true,
+      "messageOpenedOrSent": false,
+      "recordMatchingExercisedInProduction": false,
+      "newProviderLoginPerformed": false
+    }
+  },
+  "branding": {
+    "suppliedSvgPreviewRendered": true,
+    "simpleStylesPreparedAsPassiveVectorAttributes": true,
+    "companyNamePreserved": true,
+    "saveAndFreshReadbackPassed": true,
+    "persistedAfterFullReload": true,
+    "privateArtworkIncludedInThisReport": false
+  },
+  "workspace": {
+    "selectedWorkspaceRetained": true,
+    "directAdministratorRetained": true,
+    "nativeGroupAndTeamControlsVisible": true,
+    "accessGrantsChanged": false,
+    "overviewOpened": true,
+    "overviewFundingProductAndStakeholderCounts": [0, 0, 0],
+    "mapOpenedWithZeroLocations": true,
+    "sampleDataOrBusinessRecordsAdded": false
+  },
+  "updates": {
+    "inAppCheckPassed": true,
+    "serverInstalledVersion": "0.1.4",
+    "newerVersionOffered": false
+  },
+  "deliberateProductionWrites": ["Relations application update", "Selected Relations workspace branding"],
+  "serverConfigurationChanged": false,
+  "otherApplicationsUpdatedByOperator": false,
+  "sharingOrPermissionsBroadened": false,
+  "signatureCompatibilityOrCacheBypassUsed": false,
+  "scopeLimits": [
+    "Connection checks establish this signed-in user's existing access, not other users' personal connections.",
+    "No new production record, document, Calendar event or Deck card was created for a write round trip. Native write and exchange checks are documented separately in CI.",
+    "Mail account discovery and native refresh were observed; no related-record matching or external provider sign-in was performed in this scope, and no mail was sent.",
+    "Previously configured automatic Calendar/Deck work can run when Relations is opened or focused. The operator did not invoke manual synchronization or change that opt-in.",
+    "No new group or Team grant was created; recipient and role decisions remain with the workspace administrator."
+  ],
+  "privacy": "Public receipt omits production host, user/account identities, workspace/native resource IDs, private artwork, file contents and mailbox content."
+}

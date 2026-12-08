@@ -39,16 +39,20 @@ passed. The final archive has 244 regular files and 1,424,759 bytes, with SHA-25
 GitHub publication and its [anonymous download check](verification/public-download-0.1.4-check.json)
 passed. The App Store accepted stable 0.1.4 and displayed it in the
 [recorded publication observation](verification/appstore-publication-0.1.4.json).
-**Ordinary Store installation and production update acceptance remain pending.**
-These are separate gates from publication and disposable browser testing. The
-[ordinary public feed](verification/public-feed-0.1.4.json) now contains the
-expected stable 0.1.4 release. The latest
-[catalogue checkpoint](verification/catalogue-propagation-0.1.4.json) separately
-records four native checks selecting 0.1.3 and the production Apps page still at
-0.1.3 with no Update action. The
-[fresh Store verification run](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655)
-is waiting for the expected native selection; no failed production installation
-is claimed.
+**Ordinary Store installation passed** in
+[run 48171870655](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655).
+The [installation report](verification/appstore-install-0.1.4.json) verifies
+Nextcloud 35.0.3 installed stable 0.1.4 through its default Store, all 244 installed
+files matched the exact signed archive, trusted integrity passed before and after
+an authenticated native HTTP check, and the workspace remained empty.
+The fifth native catalogue check selected 0.1.4 after 3,606.7 seconds; the earlier
+[catalogue checkpoint](verification/catalogue-propagation-0.1.4.json) preserves the
+initial ordinary cache wait. **Scoped production update acceptance passed on
+9 December**: the native Apps update, fresh version checks, retained connection
+access, supplied logo save/readback/reload, workspace views and in-app update
+check succeeded. The [live receipt](verification/live-acceptance-0.1.4.json) and
+[release status](release-status.json) record the scope and limits. No live test
+business records, documents, events or cards were created for this acceptance.
 
 The [initial CI failure](verification/native-ci-0.1.4-initial.json) remains
 preserved. Its oversized database lock keys were corrected before the successful

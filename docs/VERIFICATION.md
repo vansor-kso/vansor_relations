@@ -4,9 +4,11 @@
 
 Verification applies to the immutable source and exact package bytes. The current
 release is [`v0.1.4`](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4),
-source `cb70bf938cb948588c14fa149968a57e95aa9601`. Publication is verified;
-**fresh ordinary Store installation and production update acceptance are pending**.
-[Release status](release-status.json) tracks those remaining gates.
+source `cb70bf938cb948588c14fa149968a57e95aa9601`. Publication and fresh ordinary
+Store installation are verified. **Scoped production update acceptance passed
+on 9 December**; [release status](release-status.json) records the completed
+gates and the [live receipt](verification/live-acceptance-0.1.4.json) defines the
+verified scope.
 
 ## Recorded results for 0.1.4
 
@@ -30,8 +32,8 @@ limit.
 | GitHub release | The signed archive is public; the [anonymous download](verification/public-download-0.1.4-check.json) matched the verified checksum. |
 | App Store publication | The [browser observation](verification/appstore-publication-0.1.4.json) records acceptance and stable version 0.1.4 displayed by the Store. |
 | Public catalogue | The [ordinary feed observation](verification/public-feed-0.1.4.json) at 23:43 CET on 8 December contains stable 0.1.4 with the expected signed archive URL and Nextcloud/PHP compatibility metadata. This is separate from native selection and installation. |
-| Ordinary Store installation | **Pending native catalogue selection and installation**. At the [latest checkpoint](verification/catalogue-propagation-0.1.4.json), [run 48171870655](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655) remained in progress; its first four recorded native checks selected 0.1.3. |
-| Production update and acceptance | **Pending native Update offer**. A normal Apps reload at approximately 23:45 CET on 8 December still showed the authorized deployment at 0.1.3 with no Relations Update button. No 0.1.4 production installation or failure is claimed. |
+| Ordinary Store installation | **Passed** in [run 48171870655](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655). The [public report](verification/appstore-install-0.1.4.json) confirms default-Store installation of 0.1.4 on fresh Nextcloud 35.0.3, all 244 files matching the exact signed archive, trusted integrity before/after authenticated HTTP, page HTTP 200, native bootstrap 0.1.4 and zero initial/final records. The native catalogue selected 0.1.4 on check five after 3,606.7 seconds. |
+| Production update and acceptance | **Passed within the recorded scope on 9 December**. The [live receipt](verification/live-acceptance-0.1.4.json) records native Apps updating only Relations from 0.1.3 to 0.1.4, fresh Apps/app reloads, preserved workspace and connector destinations, live connection access, supplied SVG logo save/readback/reload, overview/map views and the in-app update check. |
 
 The [candidate validation record](verification/settings-access-0.1.4.json) retains
 93 PHP domain, 448 frontend, 22 Python-helper and 35 release-helper passing tests,
@@ -39,6 +41,13 @@ along with detailed native and browser scopes. Native groups and focused unit
 subsets are not summed into a single total. The
 [exact-source CI summary](verification/native-ci-0.1.4.json) contains job, artifact
 and runtime comparison evidence without private runner paths.
+
+The later diagnostics/documentation commit `eee9845dc3af79689b43f98e4da7807c308203cd`
+also passed all eight jobs in
+[run 48180832184](https://github.com/vansor-kso/vansor_relations/actions/runs/48180832184).
+Its [CI summary](verification/native-ci-diagnostics-eee9845.json) records that
+separate tooling verification; it does not replace the immutable release source
+or signed package.
 
 The installable archive is `vansor_relations-0.1.4-signed.tar.gz`:
 
@@ -60,6 +69,16 @@ Deck board/list and card/exchange APIs passed separate CI checks. Workspace gran
 Files folders, calendars, boards or mailboxes. No Nextcloud core/server changes
 were made by the candidate checks. Earlier 0.1.3 production acceptance remains
 historical evidence below.
+
+The 0.1.4 production check opened the existing native Files folder, Calendar and
+Deck board and refreshed the existing Mail account without a visible error.
+Three configured section paths remain intentionally deferred until their first
+document operation; the existing Work folder passed its read/create permission
+check. No new document upload, Calendar event, Deck card, related-record Mail
+query or group/Team grant was performed on production in this acceptance.
+Calendar/Deck synchronization retains its existing client-driven behavior, and
+connections remain personal to the signed-in user. Public evidence omits the
+deployment address, account/resource identities, private artwork and content.
 
 ## Recorded results for 0.1.3
 

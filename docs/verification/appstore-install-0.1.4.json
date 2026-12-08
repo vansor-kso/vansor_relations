@@ -1,0 +1,200 @@
+{
+  "status": "passed",
+  "appId": "vansor_relations",
+  "expectedVersion": "0.1.4",
+  "nextcloudVersion": "35.0.3",
+  "expectedArchiveSha256": "718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3",
+  "expectedFiles": 244,
+  "installationMethod": "official-occ-app-install",
+  "manualAppCopy": false,
+  "forcedCompatibility": false,
+  "allowUnstable": false,
+  "customAppStoreUrl": false,
+  "commands": [
+    {
+      "step": "initialize-fresh-server",
+      "exitCode": 0,
+      "output": "Nextcloud was successfully installed"
+    },
+    {
+      "step": "verify-server-version",
+      "exitCode": 0,
+      "output": "{\"installed\":true,\"version\":\"35.0.3.2\",\"versionstring\":\"35.0.3\",\"edition\":\"\",\"maintenance\":false,\"needsDbUpgrade\":false,\"productname\":\"Nextcloud\",\"extendedSupport\":false}"
+    },
+    {
+      "step": "configure-local-domain",
+      "exitCode": 0,
+      "output": "System config value trusted_domains => 1 set to string 127.0.0.1:8765"
+    },
+    {
+      "step": "configure-local-url",
+      "exitCode": 0,
+      "output": "System config value overwrite.cli.url set to string http://127.0.0.1:8765"
+    },
+    {
+      "step": "official-store-install",
+      "exitCode": 0,
+      "output": "vansor_relations 0.1.4 installed\nvansor_relations enabled"
+    },
+    {
+      "step": "installed-version",
+      "exitCode": 0,
+      "output": "0.1.4"
+    },
+    {
+      "step": "trusted-integrity",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "step": "trusted-integrity-after-http",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "phase": "complete",
+  "officialServerArchiveSha256": "58401440ce81b7f8d445a8c2a8027572b616ef83592f96b121fd15ec8a1aed35",
+  "serverState": {
+    "installed": true,
+    "version": "35.0.3.2",
+    "versionstring": "35.0.3",
+    "edition": "",
+    "maintenance": false,
+    "needsDbUpgrade": false,
+    "productname": "Nextcloud",
+    "extendedSupport": false
+  },
+  "freshInstanceVerified": true,
+  "catalogueWait": {
+    "configuredMinutes": 240,
+    "intervalSeconds": 900,
+    "checks": [
+      {
+        "elapsedSeconds": 3.0,
+        "ready": false,
+        "appPresent": true,
+        "selectedRelease": {
+          "version": "0.1.3",
+          "isNightly": false,
+          "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.3/vansor_relations-0.1.3-signed.tar.gz",
+          "rawPlatformVersionSpec": ">=35 <=35",
+          "rawPhpVersionSpec": ">=8.3 <=8.5"
+        }
+      },
+      {
+        "elapsedSeconds": 903.2,
+        "ready": false,
+        "appPresent": true,
+        "selectedRelease": {
+          "version": "0.1.3",
+          "isNightly": false,
+          "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.3/vansor_relations-0.1.3-signed.tar.gz",
+          "rawPlatformVersionSpec": ">=35 <=35",
+          "rawPhpVersionSpec": ">=8.3 <=8.5"
+        }
+      },
+      {
+        "elapsedSeconds": 1803.4,
+        "ready": false,
+        "appPresent": true,
+        "selectedRelease": {
+          "version": "0.1.3",
+          "isNightly": false,
+          "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.3/vansor_relations-0.1.3-signed.tar.gz",
+          "rawPlatformVersionSpec": ">=35 <=35",
+          "rawPhpVersionSpec": ">=8.3 <=8.5"
+        }
+      },
+      {
+        "elapsedSeconds": 2703.5,
+        "ready": false,
+        "appPresent": true,
+        "selectedRelease": {
+          "version": "0.1.3",
+          "isNightly": false,
+          "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.3/vansor_relations-0.1.3-signed.tar.gz",
+          "rawPlatformVersionSpec": ">=35 <=35",
+          "rawPhpVersionSpec": ">=8.3 <=8.5"
+        }
+      },
+      {
+        "elapsedSeconds": 3606.7,
+        "ready": true,
+        "appPresent": true,
+        "selectedRelease": {
+          "version": "0.1.4",
+          "isNightly": false,
+          "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz",
+          "rawPlatformVersionSpec": ">=35 <=35",
+          "rawPhpVersionSpec": ">=8.3 <=8.5"
+        }
+      }
+    ],
+    "readinessSource": "nextcloud-app-fetcher",
+    "status": "ready"
+  },
+  "checkedAt": "2026-12-08T23:03:07.895935+00:00",
+  "installerCatalogue": {
+    "url": "https://apps.nextcloud.com/api/v1/apps.json",
+    "source": "nextcloud-app-fetcher",
+    "allowUnstable": false,
+    "defaultAppStore": true,
+    "serverVersion": "35.0.3.2",
+    "releaseChannel": "stable",
+    "phpVersion": "8.4.28",
+    "appPresent": true,
+    "selectedRelease": {
+      "version": "0.1.4",
+      "isNightly": false,
+      "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz",
+      "rawPlatformVersionSpec": ">=35 <=35",
+      "rawPhpVersionSpec": ">=8.3 <=8.5"
+    }
+  },
+  "canonicalFeed": {
+    "url": "https://apps.nextcloud.com/api/v1/apps.json",
+    "headers": {
+      "Date": "Tue, 08 Dec 2026 23:03:02 GMT",
+      "Last-Modified": "Tue, 08 Dec 2026 22:15:08 GMT",
+      "ETag": "\"6b18816c-efda50\"",
+      "Age": null,
+      "Cache-Control": "max-age=14400"
+    },
+    "appPresent": true,
+    "expectedReleases": [
+      {
+        "version": "0.1.4",
+        "isNightly": false,
+        "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz"
+      }
+    ]
+  },
+  "installedVersion": "0.1.4",
+  "initialRecords": 0,
+  "trustedIntegrityVerified": true,
+  "downloadUrl": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz",
+  "archiveSha256": "718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3",
+  "installedFiles": 244,
+  "installedFilesMatchArchive": true,
+  "nativeHttp": {
+    "status": "passed",
+    "appPageStatus": 200,
+    "bootstrapMode": "nextcloud",
+    "bootstrapVersion": "0.1.4",
+    "initialWorkspaceRecords": 0
+  },
+  "trustedIntegrityAfterHttp": true,
+  "finalRecords": 0,
+  "verificationSource": {
+    "workflowRunId": 48171870655,
+    "workflowRunUrl": "https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655",
+    "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+    "workflowConclusion": "success",
+    "artifactId": 16228271564,
+    "artifactName": "appstore-installation",
+    "artifactZipSha256": "fe87c042f2e0b9f97fa010c17b39930be652b1aa8d65e3675bd86fa83af18274",
+    "originalReportSha256": "b093f8b95686f424733e94c54aee4e4db8767503597bc40234c351812f454a51",
+    "scope": "Fresh disposable Nextcloud installation. Production update and connected-resource acceptance are separate checks.",
+    "workflowUpdatedAt": "2026-12-08T23:03:12Z"
+  }
+}

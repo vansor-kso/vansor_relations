@@ -1,0 +1,57 @@
+{
+  "sourceCommit": "eee9845dc3af79689b43f98e4da7807c308203cd",
+  "runId": 48180832184,
+  "runUrl": "https://github.com/vansor-kso/vansor_relations/actions/runs/48180832184",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 147883014577,
+      "name": "postgresql",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147883015044,
+      "name": "sqlite (8.3)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147883015145,
+      "name": "mariadb",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147883015190,
+      "name": "upgrade-and-restore",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147883015191,
+      "name": "sqlite (8.4)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147883015211,
+      "name": "companion-integrations",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147883015226,
+      "name": "docker-review",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147883015283,
+      "name": "sqlite (8.5)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Diagnostics and documentation commit after immutable release source cb70bf938cb948588c14fa149968a57e95aa9601."
+}

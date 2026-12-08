@@ -26,17 +26,24 @@ The [0.1.4 signed release](https://github.com/vansor-kso/vansor_relations/releas
 and stable App Store publication are verified. Its exact source passed all eight
 [native CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759),
 and the public archive matches the verified signed package. **Fresh installation
-through the ordinary Store and the production update are still pending acceptance.**
-Check [release status](release-status.json) for their results. A server may continue
-to offer an older version until its ordinary catalogue refresh; no fixed
-propagation time is guaranteed. The [ordinary public feed](verification/public-feed-0.1.4.json)
-now lists stable 0.1.4 with its correct archive and compatibility metadata.
-The [latest checkpoint](verification/catalogue-propagation-0.1.4.json) separately
-records that [Store verification](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655)
-was still in progress after four native selection checks returned 0.1.3, while
-a normal production Apps reload still showed installed 0.1.3 and no Relations
-Update button. These installation gates are pending, not failed; a public-feed
-entry alone does not establish native installation readiness.
+through the ordinary Store passed** on Nextcloud 35.0.3 in
+[run 48171870655](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655).
+All 244 installed files matched the signed archive; trusted integrity passed
+before and after the authenticated app-page/bootstrap check, and the workspace
+started and remained empty. See the [installation report](verification/appstore-install-0.1.4.json).
+
+**Scoped production update acceptance passed on 9 December.** Native Apps updated
+Relations from 0.1.3 to 0.1.4, and fresh app reloads, retained connection access,
+logo save/readback/reload and the in-app update check passed. The
+[live receipt](verification/live-acceptance-0.1.4.json) distinguishes those checks
+from new document/event/card write tests and other users' access.
+Check [release status](release-status.json) for the recorded scope. The earlier
+[catalogue checkpoint](verification/catalogue-propagation-0.1.4.json) preserves the
+initial wait: the fixture selected 0.1.3 four times before selecting 0.1.4 on its
+fifth ordinary check, after 3,606.7 seconds. Individual servers may retain an older
+catalogue until their normal refresh; no fixed propagation time is guaranteed.
+The [public-feed observation](verification/public-feed-0.1.4.json) and native
+installation result remain separate evidence.
 
 ### Previous installation evidence: 0.1.3
 
