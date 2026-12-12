@@ -32,6 +32,19 @@ const providerAvailable = computed(() => kind.value === 'user' || data.value?.pr
 const providerWarnings = computed(() => Object.entries(data.value?.providers || {}).filter(([, provider]) => !provider.available))
 const kindLabel = value => value === 'team' ? 'Team' : value === 'group' ? 'Nextcloud group' : 'Person'
 const roleLabel = value => WORKSPACE_ACCESS_ROLES.find(role => role.value === value)?.label || value
+/** Show known grants beside native directory matches. A partial roster cannot prove lack of access. */
+function listedAccess(principal) {
+  if (principal.kind === 'user') {
+    const member = data.value?.members.find(item => item.userId === principal.id)
+    if (!member) return ''
+    if (!member.directRole) return `Inherited role · ${roleLabel(member.role)}`
+    const effective = member.directRole === member.role ? '' : ` · Effective role · ${roleLabel(member.role)}`
+    return `Individual role · ${roleLabel(member.directRole)}${effective}`
+  }
+  const grant = data.value?.grants.find(item => item.kind === principal.kind && item.principalId === principal.id)
+  return grant ? `Workspace grant · ${roleLabel(grant.role)}` : ''
+}
+const matches = computed(() => searchItems.value.map(principal => ({ principal, access: listedAccess(principal) })))
 const canEditPerson = member => canManage.value && member.enabled && canChangeAccessRole(data.value, member.role) && canChangeAccessRole(data.value, member.directRole)
 const canRemovePerson = member => canManage.value && member.directRole && member.userId !== props.boot.user.id
   && canChangeAccessRole(data.value, member.role) && canChangeAccessRole(data.value, member.directRole) && !isLastIndividualAdmin(data.value, member)
@@ -134,12 +147,17 @@ onBeforeUnmount(() => state.stop())
             <label class="field team-access__query"><span>Find {{ kind === 'user' ? 'a person' : kind === 'group' ? 'a group' : 'a Team' }}</span><input ref="searchInput" v-model="query" type="search" maxlength="255" autocomplete="off" :disabled="disabled || !providerAvailable" placeholder="Search by name" @input="clearSelection" @keydown.enter.prevent="search" /></label>
             <NcButton variant="secondary" :disabled="disabled || !providerAvailable || !query.trim() || searchLoading" @click="search">{{ searchLoading ? 'Searching…' : 'Search' }}</NcButton>
           </div>
-          <p class="page-footnote">Search uses Nextcloud’s sharing directory and respects its visibility rules. It does not invite external email addresses or create groups or Teams.</p>
+          <p class="page-footnote">Search for an existing Nextcloud account, group or Team. Select a match, choose a role and save access. Repeat for each person or group. Results follow Nextcloud’s sharing rules.</p>
           <p v-if="searchError" class="message error" role="alert">{{ searchError }}</p>
           <p v-if="searchLoading" role="status" class="muted">Searching the Nextcloud directory…</p>
           <p v-if="searchComplete && !searchItems.length" role="status" class="muted">No matching entries are visible to you. Try another name or check the native group or Team settings.</p>
           <ul v-if="searchItems.length" class="team-access__results" aria-label="Matching people, groups or Teams">
-            <li v-for="principal in searchItems" :key="`${principal.kind}:${principal.id}`"><button type="button" :disabled="disabled" @click="choose(principal)"><span><strong>{{ principal.displayName }}</strong><small>{{ kindLabel(principal.kind) }} · {{ principal.id }}</small></span><span class="team-access__select">Select</span></button></li>
+            <li v-for="{ principal, access } in matches" :key="`${principal.kind}:${principal.id}`">
+              <button type="button" :disabled="disabled" @click="choose(principal)">
+                <span><strong>{{ principal.displayName }}</strong><small>{{ kindLabel(principal.kind) }} · {{ principal.id }}</small><small v-if="access">{{ access }}</small></span>
+                <span class="team-access__select">Select</span>
+              </button>
+            </li>
           </ul>
           <p v-if="searchHasMore" class="page-footnote">More results are available. Use a more specific name to narrow the search.</p>
           <form v-if="selected" class="team-access__selection" @submit.prevent="save">

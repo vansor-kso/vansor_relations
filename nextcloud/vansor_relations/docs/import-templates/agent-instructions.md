@@ -1,6 +1,6 @@
 # Prepare a Workspace import
 
-Use the supplied import-contract.json and a CSV template from the installed app (0.1.7). Return a CSV UTF-8 file; an Excel workbook must first be saved as CSV UTF-8.
+Use the supplied import-contract.json and a CSV template from the installed app (0.1.8). Return a CSV UTF-8 file; an Excel workbook must first be saved as CSV UTF-8.
 
 1. Use one canonical record per row. Set kind (organization/person/site/funding/initiative/task/etc.), name and a unique short source id. Products, ideas and themes use kind=initiative and initiativeType=product/idea/theme.
 2. Use exact column names from the contract. In mixed files, leave other kinds' fields empty. Fill only information supported by a source or clearly labelled as an estimate. Leave unknown amounts, ratings, TRL and dates blank.

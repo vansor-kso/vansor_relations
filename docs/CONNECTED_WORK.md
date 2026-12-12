@@ -1,4 +1,4 @@
-# Connected work in VANSOR Workspace · 0.1.7
+# Connected work in VANSOR Workspace · 0.1.8
 
 Use Workspace to keep people, organisations, funding, products and their work
 together. Deck holds connected board tasks, Calendar holds connected events, and

@@ -224,9 +224,9 @@ onBeforeUnmount(() => {
     </div>
     <div class="map-tools">
       <div class="map-location-summary">
-        <strong>{{ entries.mappedCount }} mapped records</strong>
+        <strong>{{ entries.mappedCount }} mapped {{ entries.mappedCount === 1 ? 'record' : 'records' }}</strong>
         <span>{{ entries.points.length }} {{ entries.points.length === 1 ? 'location' : 'locations' }}</span>
-        <button v-if="entries.unlocated.length" class="text-button" @click="browse(entries.unlocated.map(row => row.record.id))">{{ entries.unlocated.length }} need a location</button>
+        <button v-if="entries.unlocated.length" class="text-button" @click="browse(entries.unlocated.map(row => row.record.id))">{{ entries.unlocated.length }} {{ entries.unlocated.length === 1 ? 'needs' : 'need' }} a location</button>
       </div>
       <div class="map-presets" aria-label="Map regions">
         <label class="sr-only" for="map-region">Map region</label><select id="map-region" aria-label="Map region" @change="preset($event.target.value)"><option value="" disabled selected>Jump to region</option><option value="world">World</option><option value="europe">Europe</option><option value="nordic">Nordic</option></select>

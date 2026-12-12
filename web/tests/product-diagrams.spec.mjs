@@ -1,15 +1,19 @@
 import { expect, test } from '@playwright/test'
 
 /** Use fictional, read-only portfolio responses without changing the review database. */
-async function portfolio(page) {
+async function portfolio(page, withFunding = false) {
   const fixture = (id, name, kind, data) => ({ id, name, kind, status: 'active', data, tags: [], roles: [], revision: 1, priority: 'normal', visibility: 'workspace' })
   const items = [
     fixture('alpha', 'Alpha project', 'initiative', { initiativeType: 'product', stage: 'planned', trl: 4, dueAt: '2027-09-21', relatedIds: ['beta', 'lab'] }),
     fixture('beta', 'Beta concept', 'initiative', { initiativeType: 'idea', stage: 'idea', trl: 2 }),
     fixture('lab', 'Example lab', 'organization', {}),
   ]
+  if (withFunding) {
+    delete items[0].data.trl
+    items.push(fixture('call', 'Example grant', 'funding', { relatedIds: ['alpha'], stage: 'preparing', deadlines: [], applications: [] }))
+  }
   await page.route('**/api/v1/records?*', route => route.fulfill({ json: { items, total: items.length } }))
-  await page.goto('/#products')
+  await page.goto(withFunding ? '/#products/alpha/page' : '/#products')
 }
 
 for (const width of [1440, 390]) {
@@ -52,3 +56,54 @@ for (const width of [1440, 390]) {
     expect(errors).toEqual([])
   })
 }
+
+for (const width of [1440, 1024, 390]) {
+  test('custom diagrams, uploaded files entry point and linked funding at ' + width + 'px', async ({ page }) => {
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.setViewportSize({ width, height: 900 })
+    await portfolio(page, true)
+    const diagrams = page.locator('.custom-diagrams')
+    await expect(page.locator('.product-visual-card p').first()).toHaveText('Not assessed')
+    expect(await page.locator('.product-rating-row strong').evaluateAll(nodes => nodes.every(node =>
+      node.scrollWidth <= node.clientWidth + 1 && node.getBoundingClientRect().right <= node.parentElement.getBoundingClientRect().right + 1))).toBe(true)
+    await diagrams.getByLabel('Diagram data').selectOption('funding')
+    await diagrams.getByRole('button', { name: 'Add diagram', exact: true }).click()
+    await expect(diagrams.locator('.diagram-ring')).toHaveText('1')
+    await diagrams.getByLabel(/Chart style for Funding/).selectOption('bars')
+    await expect(diagrams.locator('.diagram-track')).toHaveCount(1)
+    await diagrams.getByRole('button', { name: 'Add diagram', exact: true }).click()
+    await expect(diagrams.locator('.diagram-ring')).toHaveText('3')
+    await page.reload()
+    await expect(diagrams.locator('.diagram-track')).toHaveCount(1)
+    await expect(diagrams.locator('.diagram-ring')).toHaveText('3')
+    expect(await diagrams.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThan(2)
+    await diagrams.getByRole('button', { name: 'Remove Connections by category' }).click()
+    await expect(diagrams.locator('.diagram-ring')).toHaveCount(0)
+    await diagrams.getByRole('button', { name: 'Add a diagram file in Documents' }).click()
+    const workspace = page.locator('.document-workspace-panel')
+    await expect(workspace).toHaveAttribute('open', '')
+    await expect(workspace).toBeInViewport()
+    await workspace.locator('summary').click()
+    await expect(workspace).not.toHaveAttribute('open', '')
+    await diagrams.getByRole('button', { name: 'Add a diagram file in Documents' }).click()
+    await expect(workspace).toHaveAttribute('open', '')
+    await expect(workspace).toBeInViewport()
+    await diagrams.locator('.diagram-legend button').press('Enter')
+    await diagrams.getByRole('button', { name: 'Example grant' }).click()
+    await expect(page).toHaveURL(/#products\/call\/page$/)
+    await expect(page.locator('.full-record-heading')).toContainText('Example grant')
+    expect(errors).toEqual([])
+  })
+}
+
+test('an empty chart opens the product connection editor', async ({ page }) => {
+  await portfolio(page, true)
+  const diagrams = page.locator('.custom-diagrams')
+  await diagrams.getByLabel('Diagram data').selectOption('tasks')
+  await diagrams.getByRole('button', { name: 'Add diagram', exact: true }).click()
+  await expect(diagrams.locator('.diagram-empty')).toContainText('No visible records')
+  await diagrams.getByRole('button', { name: 'Connect records' }).click()
+  await expect(page.getByText('Main connected funding / customer / project', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('Additional connected records', { exact: true }).first()).toBeVisible()
+})

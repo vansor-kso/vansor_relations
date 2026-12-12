@@ -24,7 +24,7 @@ export async function readMailPage(plan, request, { cursor = null, signal } = {}
   if (!discovered.available) return { ...discovered, items: [], nextCursor: null }
   const accounts = discovered.accounts.filter(account => plan.accountId === null || account.id === Number(plan.accountId))
   if (!accounts.length) throw new Error('This Mail account is unavailable or your access changed. Choose all your accounts and retry.')
-  const signature = JSON.stringify([plan.workspaceId, plan.viewerId, plan.recordId, plan.recordRevision, plan.direction, plan.accountId, plan.effectiveRules, discovered.accounts])
+  const signature = mailScope(discovered)
   if (cursor && (typeof cursor !== 'object' || cursor.signature !== signature)) throw new Error('Email access or matching rules changed. Refresh the first page.')
   // Continuations contain JSON data. This also unwraps Vue proxies without mutating a failed/aborted page.
   const state = cursor ? JSON.parse(JSON.stringify(cursor)) : { signature, accountsToLoad: accounts.map(account => account.id), streams: [], buffer: [], seen: [], warnings: [] }
@@ -68,10 +68,67 @@ export async function readMailPage(plan, request, { cursor = null, signal } = {}
   signal?.throwIfAborted()
   sortMail(state.buffer)
   const items = state.buffer.splice(0, plan.limit)
+  // A continuation can return buffered envelopes without visiting their folders again.
+  if (cursor) await verifyMailFolders(discovered, items, request, signal)
   state.seen = [...seen]
   const more = state.buffer.length > 0 || state.accountsToLoad.length > 0 || state.streams.length > 0
   return { ...discovered, items, messagesIncluded: true, nextCursor: more ? state : null,
     queryIncomplete: state.accountsToLoad.length > 0 || state.streams.length > 0,
     timestampLimitReached: state.warnings.includes('timestamp-limit'),
     recipientsTruncated: items.some(item => item.recipientsTruncated) }
+}
+
+/** Bind private results to one viewer, workspace, record revision, query and set of accounts. */
+function mailScope(plan) {
+  return JSON.stringify([plan.workspaceId, plan.viewerId, plan.recordId, plan.recordRevision,
+    plan.direction, plan.accountId, plan.effectiveRules, plan.accounts])
+}
+
+/** Recheck access to visible messages before reading a body or retaining an older page. */
+export async function verifyMailAccess(plan, previous, messages, request, signal) {
+  const changed = new Error('Email access or matching rules changed. Refresh the first page.')
+  if (!plan.available || !plan.publicApi || !previous?.available || !plan.viewerId || !plan.workspaceId) throw changed
+  const current = await readMailAccounts(plan, request, signal)
+  if (!current.available || mailScope(current) !== mailScope(previous)) throw changed
+  await verifyMailFolders(current, messages, request, signal)
+  return current
+}
+
+/** A cached folder can become shared or inaccessible while an email list stays open. */
+async function verifyMailFolders(current, messages, request, signal) {
+  const changed = new Error('Email folder access changed. Refresh the first page.')
+  for (const accountId of new Set(messages.map(message => message.accountId))) {
+    if (!current.accounts.some(account => account.id === accountId) || (current.accountId !== null && current.accountId !== accountId)) throw changed
+    const rows = await request(queryUrl(current.publicApi.mailboxesUrl, { accountId }), signal)
+    const allowed = new Set(eligibleMailboxes(rows, accountId).map(box => box.id))
+    if (messages.some(message => message.accountId === accountId && !allowed.has(message.mailboxId))) throw changed
+  }
+  signal?.throwIfAborted()
+}
+
+/** Read a previously matched message only. Mail enforces its own session and message permissions. */
+export async function readMailMessage(plan, previous, message, request, signal) {
+  if (!Number.isSafeInteger(message?.id) || message.id <= 0 || !previous?.items?.includes(message)) {
+    throw new Error('Refresh the message list before opening this email.')
+  }
+  const current = await verifyMailAccess(plan, previous, [message], request, signal)
+  const base = plan.publicApi.accountsUrl
+  if (!base.endsWith('/account/list')) throw new Error('Mail did not supply a supported endpoint.')
+  const row = await request(base.slice(0, -'/account/list'.length) + '/message/' + message.id, signal)
+  signal?.throwIfAborted()
+  const account = current.accounts.find(item => item.id === message.accountId)
+  const own = current.accounts.flatMap(item => [item.email, ...item.aliases])
+  // The message endpoint supplies an id and full envelope but no mailboxId.
+  const match = row?.id === message.id && matchingEnvelope({ ...row, databaseId: row.id, mailboxId: message.mailboxId },
+    { id: message.mailboxId }, account, plan.effectiveRules, plan.direction, plan.publicApi.threadUrlTemplate, own)
+  if (!match || match.sentAt !== message.sentAt || match.direction !== message.direction) {
+    throw new Error('This message changed or no longer matches. Refresh the email list.')
+  }
+  // Discard attachment metadata, BCC and all other private fields immediately.
+  if (row.phishingDetails?.warning || row.smime?.signatureIsValid === false) {
+    return { notice: 'Mail flagged this message. Open it in Mail to review the warning.' }
+  }
+  if (typeof row.body !== 'string' || !row.body.trim()) return { notice: 'No readable text was returned. Open the original in Mail.' }
+  if (row.body.length > 1000000) return { notice: 'This message is too large to display here. Open the original in Mail.' }
+  return { body: row.body }
 }

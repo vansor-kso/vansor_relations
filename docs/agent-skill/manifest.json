@@ -40,12 +40,12 @@
     },
     {
       "path": "assets/import-contract.json",
-      "sha256": "29ae290460ca7ba9c689e9092c9a798f0cfebcd3cfdcbd1a6d68d32d3216db84",
+      "sha256": "0393b37f0c4d43fbfec3c66c35e26a26a5c40a03a38e11bb65500e9dbded0034",
       "sizeBytes": 142708
     },
     {
       "path": "assets/import-instructions.md",
-      "sha256": "7055583b7201b76c105c3e29adb0d32fdde02af06494e3da40a9e749e3495dbc",
+      "sha256": "36057ac3e1d61c00c6337f7eb24903d43a9bdc572cd631390dcc6a4e2aecb8f6",
       "sizeBytes": 5345
     },
     {
@@ -195,7 +195,7 @@
     }
   ],
   "bundle": {
-    "sha256": "aa7fdaa44f5152699f26aa606be0577ab50493d68996009a6494f3b8940908c7",
+    "sha256": "9e485dba10e62bea09e52ab0895dc2097ab51ab20ac2b983bb4b1a4cbdb1a10a",
     "sizeBytes": 477648
   }
 }

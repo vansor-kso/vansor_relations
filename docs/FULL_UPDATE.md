@@ -10,7 +10,7 @@ signs and publishes it, verifies ordinary App Store installation and upgrade,
 then backs up and updates the configured Nextcloud AIO installation.
 
 The app remains **`vansor_relations`**. Its display name is **VANSOR Workspace**.
-The current source candidate is **0.1.7**; this source handoff has not published
+The current source candidate is **0.1.8**; this source handoff has not published
 or installed that candidate. Upload the extracted repository contents, including
 `.gitlab-ci.yml`, `.github`, `ci`, scripts and tests. Do not upload the ZIP itself
 as the repository's only file.
@@ -22,7 +22,7 @@ as the repository's only file.
 | `action` | `verify` | Tests and packages the source without signing, publication or production access. This is the default for ordinary commits. |
 | `action` | `release` | Completes the signed public release and both ordinary Store acceptance checks. Your own server is not updated. |
 | `action` | `release-and-update` | Completes the public release, then takes a verified AIO backup and updates your configured server. |
-| `release_version` | `current` | Uses the committed candidate version, currently 0.1.7. |
+| `release_version` | `current` | Uses the committed candidate version, currently 0.1.8. |
 | `release_version` | For example `0.1.6` | Prepares the new version consistently in source, metadata, lock file, import resources and bundled operator package before tagging. |
 | `previous_version` | `auto` | Captures the newest compatible published version older than the target for the upgrade test. An explicit stable version must be available and verifiable. |
 | `expected_commit`, `release_request` | Leave empty | Internal inputs bind the generated tag pipeline to the prepared commit and request. |

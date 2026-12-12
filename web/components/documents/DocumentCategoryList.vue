@@ -9,7 +9,7 @@ defineProps({ categories: { type: Array, default: () => [] } })
     <details v-for="category in categories" :key="category.key" class="document-category">
       <summary><Icon name="folder" :size="18" /><span>{{ category.label }}</span><small>{{ category.available === false ? 'Unavailable' : `${category.files?.length || 0}${category.truncated ? '+' : ''} files` }}</small></summary>
       <div class="document-category-body">
-        <a v-if="documentUrl(category.folder?.url)" :href="documentUrl(category.folder.url)" target="_blank" rel="noopener noreferrer" class="document-open-folder">Open folder in Files <Icon name="arrow" :size="14" /></a>
+        <a v-if="category.available !== false && documentUrl(category.folder?.url)" :href="documentUrl(category.folder.url)" target="_blank" rel="noopener noreferrer" class="document-open-folder">Open folder in Files <Icon name="arrow" :size="14" /></a>
         <p v-if="category.available === false" class="document-hint">You cannot currently access this folder. Ask its owner to check the Files permissions.</p>
         <p v-else-if="!category.files?.length" class="document-hint">No files in this folder yet.</p>
         <ul v-if="category.available !== false && category.files?.length" class="document-file-list">

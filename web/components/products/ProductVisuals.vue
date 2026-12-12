@@ -1,23 +1,26 @@
 <script setup>
 import { computed } from 'vue'
 import ProductLinks from './ProductLinks.vue'
+import ProductDiagrams from './ProductDiagrams.vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import { productVisuals } from '../../lib/products/visuals.js'
 import { TRL_LEVELS, trlLabel } from '../../lib/products/roadmap.js'
 import { money } from '../../lib/model.js'
 
 const props = defineProps({ record: Object, records: { type: Array, default: () => [] }, rubric: Object, weights: Object, canEdit: Boolean, busy: Boolean })
-const emit = defineEmits(['edit', 'assess', 'select'])
+const emit = defineEmits(['edit', 'assess', 'select', 'documents'])
 const model = computed(() => productVisuals(props.record, props.records, props.rubric, props.weights))
 const scoreLabel = computed(() => model.value.priority.score ?? `${model.value.priority.lower}–${model.value.priority.upper}`)
 </script>
 
 <template>
   <section class="product-visuals" aria-label="Product diagrams and assessment">
+    <ProductDiagrams :record="record" :groups="model.groups" :can-edit="canEdit" :busy="busy"
+      @select="emit('select', $event)" @edit="emit('edit', $event)" @documents="emit('documents')" />
     <div class="product-visual-grid">
       <article class="product-visual-card">
         <header><h3>Technology readiness</h3><NcButton v-if="canEdit" :disabled="busy" variant="tertiary" size="small" @click="emit('assess', record)">Edit maturity</NcButton></header>
-        <p><strong>{{ model.currentTrl ? `TRL ${model.currentTrl}` : 'Not assessed' }}</strong> · {{ trlLabel(model.currentTrl) }}<span v-if="model.targetTrl"> · Target TRL {{ model.targetTrl }}</span></p>
+        <p><strong>{{ model.currentTrl ? `TRL ${model.currentTrl}` : 'Not assessed' }}</strong><span v-if="model.currentTrl"> · {{ trlLabel(model.currentTrl) }}</span><span v-if="model.targetTrl"> · Target TRL {{ model.targetTrl }}</span></p>
         <ol class="product-trl-diagram" aria-label="Technology readiness levels">
           <li v-for="level in TRL_LEVELS" :key="level.value" :class="{ reached: model.currentTrl !== null && level.value <= model.currentTrl, current: level.value === model.currentTrl, target: level.value === model.targetTrl }" :title="`TRL ${level.value}: ${level.label}${level.value === model.currentTrl ? ' · Current' : ''}${level.value === model.targetTrl ? ' · Target' : ''}`">
             <strong>{{ level.value }}</strong><span>{{ level.value === model.currentTrl ? 'Current' : level.value === model.targetTrl ? 'Target' : '' }}</span>
@@ -58,7 +61,7 @@ const scoreLabel = computed(() => model.value.priority.score ?? `${model.value.p
 .product-trl-diagram .target { outline:2px dashed var(--color-primary-element); outline-offset:2px; }.product-trl-diagram span { font-size:10px; min-height:15px; }
 .product-commercial-diagram { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 12px; }.product-commercial-diagram dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
 .product-visual-score { font-size:28px; }.product-visual-score small { font-size:14px; }.product-rating-diagram { display:grid; gap:12px; }
-.product-rating-row { display:grid; grid-template-columns:minmax(110px,1fr) minmax(70px,1fr) 64px; align-items:center; gap:5px 10px; }.product-rating-row > span { overflow-wrap:anywhere; }.product-rating-row small { color:var(--color-text-maxcontrast); }.product-rating-row meter { width:100%; height:16px; }
+.product-rating-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(40px,1fr) max-content; align-items:center; gap:5px 10px; }.product-rating-row strong { white-space:nowrap; }.product-rating-row > span { overflow-wrap:anywhere; }.product-rating-row small { color:var(--color-text-maxcontrast); }.product-rating-row meter { width:100%; height:16px; }
 .product-rating-unknown { height:10px; border:1px dashed var(--color-border-dark); border-radius:4px; }.product-rating-anchor { grid-column:1/-1; }
-@media(max-width:600px) { .product-rating-row { grid-template-columns:minmax(65px,1fr) 60px 60px; }.product-trl-diagram span { display:none; } }
+@media(max-width:600px) { .product-rating-row { grid-template-columns:minmax(0,1fr) minmax(36px,0.65fr) max-content; }.product-trl-diagram span { display:none; } }
 </style>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8
+
+- Keep titles readable next to search. On phones, wrap record navigation and keep file settings within the screen.
+- Show only available work integrations. Tasks remain usable when Deck is disabled.
+- Add choices for product diagrams, clearer application navigation and a section-by-section guide to moving document folders.
+- Check desktop and mobile layouts against the native Nextcloud shell.
+
 ## 0.1.7
 
 - Open an opportunity from the list or expand its map panel. Review the funding range, dates, documents, checklist and linked correspondence together.

@@ -93,20 +93,20 @@ onBeforeUnmount(() => { clearInterval(dateTimer); window.removeEventListener('fo
     <div class="overview-portfolios" aria-label="Portfolio summary">
       <article class="overview-portfolio funding">
         <div class="overview-card-label"><span class="overview-icon"><Icon name="globe" /></span><h3>Funding</h3></div>
-        <div class="overview-total"><strong>{{ overview.funding.total }}</strong><span>opportunities tracked</span></div>
+        <div class="overview-total"><strong>{{ overview.funding.total }}</strong><span>{{ overview.funding.total === 1 ? 'opportunity' : 'opportunities' }} tracked</span></div>
         <p>{{ overview.funding.upcoming.length }} with a confirmed or scheduled date in the next {{ horizon }} days</p>
-        <div class="overview-card-footer"><span>{{ overview.funding.unassessed.length }} need assessment</span><NcButton variant="tertiary" size="small" @click="openFunding()">View funding</NcButton></div>
+        <div class="overview-card-footer"><span>{{ overview.funding.unassessed.length }} {{ overview.funding.unassessed.length === 1 ? 'needs' : 'need' }} assessment</span><NcButton variant="tertiary" size="small" @click="openFunding()">View funding</NcButton></div>
       </article>
       <article class="overview-portfolio products">
         <div class="overview-card-label"><span class="overview-icon"><Icon name="target" /></span><h3>Products & ideas</h3></div>
         <div class="overview-total"><strong>{{ overview.products.total }}</strong><span>{{ overview.products.total === 1 ? 'item' : 'items' }} in your portfolio</span></div>
         <p>{{ productTypeSummary || 'Capture a product, an idea or a theme' }}</p>
-        <div class="overview-card-footer"><span>{{ productAssessmentCount }} need assessment</span><NcButton variant="tertiary" size="small" @click="emit('navigate', 'products')">{{ scope === 'mine' ? 'All products' : 'View products' }}</NcButton></div>
+        <div class="overview-card-footer"><span>{{ productAssessmentCount }} {{ productAssessmentCount === 1 ? 'needs' : 'need' }} assessment</span><NcButton variant="tertiary" size="small" @click="emit('navigate', 'products')">{{ scope === 'mine' ? 'All products' : 'View products' }}</NcButton></div>
       </article>
       <article class="overview-portfolio stakeholders">
         <div class="overview-card-label"><span class="overview-icon"><Icon name="users" /></span><h3>Stakeholders</h3></div>
         <div class="overview-total"><strong>{{ overview.stakeholders.total }}</strong><span>people and organisations</span></div>
-        <p>{{ overview.stakeholders.organisations.length }} organisations · {{ overview.stakeholders.people.length }} people</p>
+        <p>{{ overview.stakeholders.organisations.length }} {{ overview.stakeholders.organisations.length === 1 ? 'organisation' : 'organisations' }} · {{ overview.stakeholders.people.length }} {{ overview.stakeholders.people.length === 1 ? 'person' : 'people' }}</p>
         <div class="overview-card-footer"><span>{{ overview.stakeholders.noFollowup.length }} without a follow-up</span><NcButton variant="tertiary" size="small" @click="emit('navigate', 'map')">{{ scope === 'mine' ? 'Full network' : 'View network' }}</NcButton></div>
       </article>
     </div>
@@ -156,7 +156,7 @@ onBeforeUnmount(() => { clearInterval(dateTimer); window.removeEventListener('fo
               <NcButton variant="tertiary" size="small" @click="emit('navigate', 'funding-applications')">View applications</NcButton>
             </section>
             <section class="overview-product-focus" aria-label="Product and idea priorities">
-              <header><div><h3>Products & ideas</h3><p>{{ overview.products.total }} portfolio items · {{ productAssessmentCount }} need assessment</p></div><NcButton variant="tertiary" size="small" @click="emit('navigate', 'products')">Product overview</NcButton></header>
+              <header><div><h3>Products & ideas</h3><p>{{ overview.products.total }} portfolio items · {{ productAssessmentCount }} {{ productAssessmentCount === 1 ? 'needs' : 'need' }} assessment</p></div><NcButton variant="tertiary" size="small" @click="emit('navigate', 'products')">Product overview</NcButton></header>
               <ProductOverview :items="overview.products.ranked" :can-edit="canEdit" compact @select="emit('select', $event)" @assess="emit('assess', $event)" />
             </section>
           </div>

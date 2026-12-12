@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "appId": "vansor_relations",
   "displayName": "VANSOR Workspace",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "contractVersion": 7,
   "date": "2026-12-12",
   "stage": "Source candidate for GitHub verification and manual Nextcloud publication",
@@ -42,12 +42,8 @@
     "release-and-update"
   ],
   "githubWorkflow": ".github/workflows/deploy-nextcloud.yml",
-  "priorSourceArchive": "VANSOR_Workspace_0.1.5_full_update_source.zip",
-  "previousSourceVersion": "0.1.5",
-  "priorCandidateVerification": {
-    "local": "verification/workspace-0.1.5-iteration2.json",
-    "initialLocal": "verification/workspace-0.1.5.json",
-    "fullUpdate": "verification/full-update-0.1.5.json"
-  },
+  "priorSourceArchive": null,
+  "previousSourceVersion": "0.1.7",
+  "priorCandidateVerification": {},
   "remoteChangesPerformed": false
 }

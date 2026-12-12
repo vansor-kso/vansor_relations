@@ -54,9 +54,12 @@ and manager/administrator rules. Restrictions are per record, not per field.
 
 1. Select the intended workspace and open **Team access**.
 2. Choose the appropriate principal type, search for the existing person, group
-   or Team and select the observed result.
-3. Choose the required role and save the access entry. Review the returned entry
-   and the effective member list.
+   or Team and check the displayed name and native ID. Results show known
+   individual, inherited or group roles. If the member list is incomplete,
+   a missing role label cannot establish that someone has no access.
+3. Select the matching result. New grants start at **Viewer**. Select the
+   required role and choose **Save access**. Review the returned entry and
+   effective member list, then repeat for each person, group or Team.
 4. For linked documents or connected work, separately check the folder, calendar
    and board audience in their native Nextcloud apps.
 

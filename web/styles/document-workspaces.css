@@ -19,7 +19,7 @@
 .document-workspace-heading strong, .document-workspace-heading small { overflow-wrap: anywhere; }
 .document-workspace-heading strong { font-size: 15px; font-weight: 600; }
 .document-workspace-heading small { font-size: 13px; color: var(--doc-muted); line-height: 1.4; }
-.document-workspace-content { border-top: 1px solid var(--doc-border); padding: 16px; display: grid; gap: 16px; }
+.document-workspace-content { border-top: 1px solid var(--doc-border); padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .document-section-heading { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; min-width: 0; }
 .document-section-heading > div { min-width: 0; }
 .document-section-heading h2 { font-size: 18px; font-weight: 600; line-height: 1.4; margin: 0 0 6px; }
@@ -164,4 +164,11 @@
   .document-requirement-editor { padding: 12px; }
   .document-checklist-editor .modal-footer > .document-hint { max-width: none; }
   .document-section-setting > header { flex-wrap: wrap; }
+}
+
+@container document-workspace (max-width: 390px) {
+  .document-empty-state { flex-wrap: wrap; padding: 10px; gap: 6px; }
+  .document-empty-state > div { min-width: 0; width: 100%; }
+  .document-empty-state .button-vue { max-width: 100%; height: auto; }
+  .document-empty-state .button-vue__text { white-space: normal; }
 }

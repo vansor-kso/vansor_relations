@@ -4,12 +4,12 @@ import NcButton from '@nextcloud/vue/components/NcButton'
 import ReadonlyGantt from '../../lib/funding/ReadonlyGantt.js'
 import { buildFundingTimeline, ganttTask, timelineStatusLabel } from '../../lib/funding/timeline.js'
 
-const props = defineProps({ records: { type: Array, default: () => [] }, allRecords: { type: Array, default: null }, canEdit: Boolean })
+const props = defineProps({ records: { type: Array, default: () => [] }, allRecords: { type: Array, default: null }, canEdit: Boolean, singleRecord: Boolean })
 const emit = defineEmits(['select', 'edit'])
 const optionsId = `gantt-planning-${useId()}`
 const container = ref(null); const year = ref(''); const scale = ref('Month')
-const includeRelated = ref(true); const includeAllWork = ref(false); const certainty = ref('all')
-const showOptions = ref(false); const page = ref(1); const waitingLimit = ref(30); const showDates = ref(false); const chartError = ref('')
+const includeRelated = ref(!props.singleRecord); const includeAllWork = ref(false); const certainty = ref('all')
+const showOptions = ref(false); const page = ref(1); const waitingLimit = ref(30); const showDates = ref(props.singleRecord); const chartError = ref('')
 const pageSize = 100
 let chart = null; let renderGeneration = 0; let decorationFrame = 0
 const timeline = computed(() => buildFundingTimeline(props.records, props.allRecords || props.records, { includeRelated: includeRelated.value, includeAllWork: includeAllWork.value }))
@@ -28,7 +28,12 @@ const visible = computed(() => timeline.value.items.filter(item => (!year.value 
   && (certainty.value === 'all' || (certainty.value === 'confirmed' ? item.dateStatus === 'confirmed' : item.dateStatus !== 'confirmed'))))
 const pages = computed(() => Math.max(1, Math.ceil(visible.value.length / pageSize)))
 const pageItems = computed(() => visible.value.slice((page.value - 1) * pageSize, page.value * pageSize))
-const tasks = computed(() => pageItems.value.map(item => ganttTask(item, year.value)))
+const tasks = computed(() => pageItems.value.map(item => {
+  // The record name is already the page heading. Keep each deadline readable on phones.
+  const prefix = props.singleRecord && props.records[0] ? props.records[0].name + ' · ' : ''
+  const label = prefix && item.label.startsWith(prefix) ? item.label.slice(prefix.length) : item.label
+  return ganttTask({ ...item, label }, year.value)
+}))
 const taskById = computed(() => new Map(tasks.value.map(task => [task.id, task.source])))
 
 /** Keep the initial view on the busiest year, while respecting the user's choice. */
@@ -53,6 +58,11 @@ function openChartRow(event) {
 
 /** Give each SVG row a keyboard action and represent single dates as diamonds. */
 function decorateChart() {
+  const viewport = container.value.querySelector('.gantt-container')
+  const firstBar = container.value.querySelector('.bar-wrapper .bar')
+  if (viewport && firstBar && viewport.clientWidth < 580) {
+    viewport.scrollLeft = Math.max(0, Number(firstBar.getAttribute('x')) - 30)
+  }
   for (const group of container.value.querySelectorAll('.bar-wrapper')) {
     const item = taskById.value.get(group.getAttribute('data-id')); if (!item) continue
     group.classList.add(`vr-${item.type}`, `vr-${item.dateStatus === 'confirmed' ? 'confirmed' : 'estimated'}`)
@@ -86,7 +96,7 @@ async function renderChart() {
     chart = new ReadonlyGantt(container.value, tasks.value.map(task => ({ ...task })), {
       view_mode: scale.value, readonly: true, readonly_progress: true, readonly_dates: true,
       popup: false, today_button: false, infinite_padding: false, scroll_to: 'start',
-      bar_height: 26, padding: 18, container_height: 510, language: 'en',
+      bar_height: 26, padding: 18, container_height: Math.min(510, Math.max(190, 108 + 44 * tasks.value.length)), language: 'en',
     })
     // Frappe measures/repositions SVG labels on its own first animation frame.
     decorationFrame = requestAnimationFrame(() => { if (generation === renderGeneration && container.value) decorateChart() })
@@ -107,14 +117,14 @@ onBeforeUnmount(() => { renderGeneration += 1; cancelAnimationFrame(decorationFr
       <label v-if="years.length" class="gantt-select">Year<select v-model="year" aria-label="Timeline year"><option v-for="value in years" :key="value" :value="value">{{ value }}</option></select></label>
       <label class="gantt-select">Scale<select v-model="scale" aria-label="Timeline scale"><option value="Month">Months</option><option value="Week">Weeks</option><option value="Day">Days</option></select></label>
       <NcButton :pressed="showDates" variant="tertiary" size="small" @click="showDates = !showDates">{{ showDates ? 'Hide schedule list' : 'Show schedule list' }}</NcButton>
-      <NcButton :aria-expanded="showOptions" :aria-controls="optionsId" variant="tertiary" size="small" @click="showOptions = !showOptions">{{ showOptions ? 'Fewer options' : 'Planning options' }}{{ includeAllWork || !includeRelated || certainty !== 'all' ? ' · active' : '' }}</NcButton>
+      <NcButton :aria-expanded="showOptions" :aria-controls="optionsId" variant="tertiary" size="small" @click="showOptions = !showOptions">{{ showOptions ? 'Fewer options' : 'Planning options' }}{{ includeAllWork || includeRelated === singleRecord || certainty !== 'all' ? ' · active' : '' }}</NcButton>
     </div>
     <div v-if="showOptions" :id="optionsId" class="gantt-scope">
       <label class="gantt-select">Dates<select v-model="certainty" aria-label="Timeline date certainty"><option value="all">All saved dates</option><option value="confirmed">Confirmed deadlines</option><option value="planning">Planning and estimates</option></select></label>
       <label><input v-model="includeRelated" type="checkbox" :disabled="includeAllWork" />Include connected work</label>
-      <label><input v-model="includeAllWork" type="checkbox" />Include all workspace work</label>
+      <label v-if="!singleRecord"><input v-model="includeAllWork" type="checkbox" />Include all workspace work</label>
     </div>
-    <p class="gantt-guidance">Select a bar or diamond to open its record. Dashed outlines mark estimates. <span>{{ timeline.unscheduled.length }} items still need a date.</span></p>
+    <p class="gantt-guidance">Select a bar or diamond to open its record. Dashed outlines mark estimates. <span v-if="timeline.unscheduled.length">{{ timeline.unscheduled.length }} {{ timeline.unscheduled.length === 1 ? 'item still needs' : 'items still need' }} a date.</span></p>
     <div v-if="chartError" class="gantt-error" role="alert">{{ chartError }}</div>
     <div v-show="visible.length && !chartError" ref="container" class="relations-gantt-chart" role="region" aria-label="Scrollable Gantt chart" tabindex="0" @click="openChartRow" @keydown="openChartRow" />
     <div v-if="!visible.length" class="gantt-empty"><h3>No dated entries in this view</h3><p>Choose another year or add a planned work period or a confirmed deadline. Items without an exact date remain below.</p></div>
@@ -126,7 +136,7 @@ onBeforeUnmount(() => { renderGeneration += 1; cancelAnimationFrame(decorationFr
       <article v-for="item in pageItems" :key="item.id"><button class="gantt-record" @click="emit('select', item.recordId)"><strong>{{ item.label }}</strong><span>{{ dates(item) }}</span></button><span class="gantt-certainty">{{ timelineStatusLabel(item.dateStatus) }}{{ item.completed ? ' · Completed' : '' }}</span><NcButton v-if="canEdit" variant="tertiary" size="small" :aria-label="`Edit ${item.record.name}`" @click="emit('edit', item.record)">Edit</NcButton></article>
     </div>
     <details v-if="timeline.unscheduled.length" class="gantt-waiting">
-      <summary>Awaiting an exact date <span>{{ timeline.unscheduled.length }}</span></summary>
+      <summary>Awaiting an exact date <span v-if="timeline.unscheduled.length">{{ timeline.unscheduled.length }}</span></summary>
       <p>Rolling programmes, unannounced calls and portals stay visible without an invented deadline.</p>
       <article v-for="item in timeline.unscheduled.slice(0, waitingLimit)" :key="item.id"><button class="gantt-record" @click="emit('select', item.recordId)"><strong>{{ item.label }}</strong><span>{{ item.reason }}</span></button><span class="gantt-certainty">{{ timelineStatusLabel(item.dateStatus) }}</span><NcButton v-if="canEdit" variant="tertiary" size="small" :aria-label="`Add dates to ${item.record.name}`" @click="emit('edit', item.record)">Add dates</NcButton></article>
       <NcButton v-if="timeline.unscheduled.length > waitingLimit" variant="tertiary" @click="waitingLimit += 50">Show more ({{ timeline.unscheduled.length - waitingLimit }} remaining)</NcButton>

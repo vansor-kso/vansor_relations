@@ -113,3 +113,138 @@ test('both the name and Open button lead to a full page for undated opportunitie
   await expect(full.locator('.funding-cutoff')).toContainText('Awaiting announcement')
   await expect(page).toHaveURL(new RegExp('#funding-opportunities/' + unknown.id + '/page$'))
 })
+
+test('select a particular application round from the map drawer and the application list', async ({ page }) => {
+  const create = await workspace(page)
+  const record = await create('funding', 'Regional innovation grant', {
+    amountMax: 220000, currency: 'EUR', latitude: 53, longitude: 2,
+    applications: [
+      { name: 'Research round', status: 'draft', currency: 'EUR', requestedAmount: 50000 },
+      { name: 'Prototype round', status: 'awarded', currency: 'EUR', requestedAmount: 70000, awardedAmount: 60000 },
+    ],
+  })
+  const active = page.locator('.full-record-page .funding-application-card').filter({ hasText: 'Prototype round' })
+  await page.goto('/#map')
+  await page.getByRole('button', { name: 'Browse records' }).click()
+  await page.locator('.map-result-title').filter({ hasText: record.name }).click()
+  await page.getByRole('button', { name: 'Open application Prototype round' }).click()
+  await expect(active).toBeFocused()
+  await expect(active).toBeInViewport()
+  await expect(page).toHaveURL(new RegExp('#map/' + record.id + '/page$'))
+  await page.goto('/#funding-applications')
+  await page.getByRole('button', { name: 'Prototype round', exact: true }).click()
+  await expect(active).toBeFocused()
+  await expect(page).toHaveURL(new RegExp('#funding-applications/' + record.id + '/page$'))
+  await page.locator('.full-record-page').getByText('Back to list / map').click()
+  await page.getByRole('button', { name: 'Open application Research round' }).click()
+  await expect(page.locator('.full-record-page .funding-application-card').first()).toBeFocused()
+})
+
+test('linked documents and logged correspondence are accessible directly from the grant', async ({ page }) => {
+  const create = await workspace(page)
+  const grant = await create('funding', 'Regional innovation grant', { amountMax: 120000, currency: 'EUR' })
+  await create('document', 'Research budget', { relatedIds: [grant.id], fileId: 7 })
+  await create('document', 'Programme guide', { relatedIds: [grant.id], url: 'https://guide.example.invalid/programme' })
+  await create('interaction', 'Eligibility confirmed', { channel: 'email', completed: true,
+    relatedIds: [grant.id], summary: 'Our proposal is eligible for the prototype round.' })
+  let allowed = true
+  await page.route('**/api/v1/files/7', route => route.fulfill(allowed
+    ? { json: { file: { id: 7, url: '/index.php/f/7' } } }
+    : { status: 404, json: { error: { message: 'This file is unavailable' } } }))
+  await page.route('**/index.php/f/7', route => route.fulfill({ body: 'Accessible file' }))
+  await page.goto('/#funding-opportunities')
+  await page.getByRole('button', { name: grant.name, exact: true }).click()
+  const nav = page.locator('.full-record-section-links')
+  await nav.getByText('Documents').click()
+  const file = page.getByRole('button', { name: 'Open Research budget in Files' })
+  await expect(page.locator('.linked-document-row a')).toHaveAttribute('href', 'https://guide.example.invalid/programme')
+  const opened = page.context().waitForEvent('page')
+  await file.click()
+  const popup = await opened
+  await expect(popup).toHaveURL(/\/index.php\/f\/7$/)
+  await popup.close()
+  allowed = false
+  await file.click()
+  await expect(page.getByText('This file is unavailable').first()).toBeVisible()
+  expect(page.context().pages()).toHaveLength(1)
+  await nav.getByText('Emails').click()
+  await page.locator('.logged-email summary').click()
+  await expect(page.locator('.logged-email p')).toHaveText('Our proposal is eligible for the prototype round.')
+})
+
+test('mail text is private, inert and paginated, and lost access clears previously visible messages', async ({ page }) => {
+  const create = await workspace(page)
+  const grant = await create('funding', 'Renewable energy demonstration grant', { currency: 'EUR' })
+  let allowed = true
+  let bodyReads = 0
+  let remoteLoads = 0
+  const publicApi = {
+    accountsUrl: '/cloud/ocs/v2.php/apps/mail/account/list',
+    mailboxesUrl: '/cloud/ocs/v2.php/apps/mail/ocs/mailboxes',
+    messagesUrlTemplate: '/cloud/ocs/v2.php/apps/mail/ocs/mailboxes/{mailboxId}/messages',
+    threadUrlTemplate: '/cloud/index.php/apps/mail/box/{mailboxId}/thread/{messageId}',
+  }
+  const grantMail = 'funding@programme.example.invalid'
+  const account = { id: 1, email: 'office@team.example.invalid', aliases: [], isDelegated: false }
+  const envelopes = Array.from({ length: 26 }, (_, i) => ({
+    databaseId: i + 1, mailboxId: 10, dateInt: 1775606400 + i * 86400,
+    subject: i === 25 ? 'Review of your demonstration proposal' : 'Programme update ' + (i + 1),
+    previewText: 'Please see the latest notes from the programme team.',
+    from: [{ email: grantMail, label: 'Programme office' }], to: [{ email: account.email }],
+    cc: [], bcc: [{ email: 'private@example.invalid' }], flags: {},
+  }))
+  await page.route('**/api/v1/integrations/records/*/mail?**', route => route.fulfill({ json: {
+    available: allowed, status: allowed ? 'query-plan' : 'disabled', execution: 'client-public-ocs',
+    workspaceId: 'test', viewerId: 'viewer', recordId: grant.id, recordRevision: grant.revision,
+    direction: 'both', limit: 25, accountId: null, ruleCount: 1, effectiveRules: { addresses: [grantMail], domains: [] },
+    publicApi, openMailUrl: '/cloud/index.php/apps/mail/', items: [], nextCursor: null,
+  } }))
+  await page.route('**/cloud/ocs/v2.php/apps/mail/**', route => {
+    const request = route.request()
+    const path = new URL(request.url()).pathname
+    expect(request.method()).toBe('GET')
+    let data
+    if (path === publicApi.accountsUrl) data = [account]
+    else if (path === publicApi.mailboxesUrl) data = [{ databaseId: 10, accountId: 1, specialUse: ['inbox'] }]
+    else if (path.endsWith('/mailboxes/10/messages')) data = envelopes
+    else {
+      expect(path).toBe('/cloud/ocs/v2.php/apps/mail/message/26')
+      bodyReads++
+      const { databaseId, mailboxId, ...envelope } = envelopes.at(-1)
+      data = { ...envelope, id: databaseId, hasHtmlBody: true,
+        body: '<style>hidden text</style><p>Hello team,</p><p>Your proposal is ready for review. Please check <b>costs &amp; timing</b>.</p><img src="https://tracker.example.invalid/pixel"><script>hidden code</script>' }
+    }
+    return route.fulfill({ json: { ocs: { meta: { statuscode: 100 }, data } } })
+  })
+  await page.route('https://tracker.example.invalid/**', route => { remoteLoads++; return route.abort() })
+  await page.goto('/#funding-opportunities')
+  await page.getByRole('button', { name: grant.name, exact: true }).click()
+  await page.locator('.full-record-section-links').getByText('Emails').click()
+  const panel = page.locator('.record-mail-panel')
+  const paging = panel.getByRole('navigation', { name: 'Email pagination' })
+  await expect(panel.locator('.mail-message')).toHaveCount(5)
+  await expect(paging).toContainText('1–5 of 25+')
+  expect(bodyReads).toBe(0)
+  await panel.getByText('Read here', { exact: true }).first().click()
+  await expect(panel.locator('.mail-reader')).toContainText('costs & timing')
+  await expect(panel.locator('.mail-reader img, .mail-reader script')).toHaveCount(0)
+  await expect(panel).not.toContainText(/private@example|hidden text|hidden code/)
+  expect(remoteLoads).toBe(0)
+  expect(bodyReads).toBe(1)
+  await paging.getByText('Next').click()
+  await expect(paging).toContainText('6–10')
+  await expect(panel.locator('.mail-reader')).toHaveCount(0)
+  await paging.getByText('Previous').click()
+  await expect(paging).toContainText('1–5')
+  for (let i = 0; i < 5; i++) await paging.getByText('Next').click()
+  await expect(paging).toContainText('26–26 of 26')
+  await expect(panel.locator('.mail-message')).toHaveCount(1)
+  await panel.getByRole('button', { name: 'Refresh related emails' }).click()
+  await expect(paging).toContainText('1–5 of 25+')
+  for (let i = 0; i < 4; i++) await paging.getByText('Next').click()
+  await expect(paging).toContainText('21–25')
+  allowed = false
+  await paging.getByText('Next').click()
+  await expect(panel).toContainText('Email tracking is paused')
+  await expect(panel.locator('.mail-message')).toHaveCount(0)
+})
