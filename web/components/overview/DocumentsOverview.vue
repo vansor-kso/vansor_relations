@@ -23,7 +23,7 @@ watch(pages, count => { page.value = Math.min(page.value, count) })
   <section v-if="candidates.length" class="overview-panel documents-overview" aria-label="Document preparation">
     <header class="overview-panel-heading"><div><h3>Document preparation</h3><p>See what is missing and which files still need review.</p></div><NcButton v-if="runtime().mode === 'nextcloud'" variant="tertiary" size="small" :disabled="loading" @click="refresh">{{ loading ? 'Checking…' : 'Refresh files' }}</NcButton></header>
     <p v-if="error" class="documents-overview-error" role="status">{{ error }} Open a record to check its Files access.</p>
-    <p v-else-if="runtime().mode !== 'nextcloud'" class="muted">Open Relations inside Nextcloud to check the actual files.</p>
+    <p v-else-if="runtime().mode !== 'nextcloud'" class="muted">Open Workspace inside Nextcloud to check the actual files.</p>
     <div class="documents-overview-list">
       <article v-for="record in visible" :key="record.id" class="documents-overview-row">
         <div><small>{{ KIND_LABELS[record.kind] }}</small><button class="overview-record-name" @click="emit('select', record.id)">{{ record.name }}</button></div>

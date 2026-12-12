@@ -171,6 +171,10 @@ try {
     $invitedTeam->addConfig(\OCA\Circles\Model\Circle::CFG_INVITE); $manager->updateConfig($invitedTeam);
     $invited = $manager->addMember($invitedTeam->getSingleId(), $manager->getLocalFederatedUser('viewer'));
     check($invited->getLevel() < \OCA\Circles\Model\Member::LEVEL_MEMBER, 'The fixture did not create a pending invitation.');
+    // Native membership mutations dispatch synchronous share updates. With Deck
+    // enabled, its recipient lookup leaves that recipient in the Circles session.
+    // Start the next simulated admin request before reading workspace access.
+    $manager->stopSession(); $manager->startSession($manager->getLocalFederatedUser('admin'), true);
     check(!$provider->contains($invitedTeam->getSingleId(), 'viewer'), 'A pending Team invitation granted workspace eligibility.');
     $manager->stopSession(); $session->setUser($viewer);
     check(!in_array($invitedTeam->getSingleId(), $provider->currentIds(), true), 'Pending invitation appeared as confirmed current-user membership.');
@@ -179,7 +183,9 @@ try {
     $team = $manager->createCircle('Relations Team ' . $suffix, null, false, true, false); $teamIds[] = $team->getSingleId();
     $nested = $manager->createCircle('Relations Nested ' . $suffix, null, false, true, false); $teamIds[] = $nested->getSingleId();
     $membership = $manager->addMember($nested->getSingleId(), $manager->getLocalFederatedUser('viewer'));
+    $manager->stopSession(); $manager->startSession($manager->getLocalFederatedUser('admin'), true);
     $manager->addMember($team->getSingleId(), $manager->getFederatedUser($nested->getSingleId()));
+    $manager->stopSession(); $manager->startSession($manager->getLocalFederatedUser('admin'), true);
     check($provider->contains($team->getSingleId(), 'viewer'), 'Public Teams membership did not include inherited members.');
     check($manager->getCurrentFederatedUser()->getUserId() === 'admin', 'Provider cleared a preexisting current-user session.');
     $state = $make()->access();
@@ -197,6 +203,7 @@ try {
 
     $session->setUser($admin); $manager->startSession($manager->getLocalFederatedUser($editor->getUID()));
     rejects(fn() => $provider->currentIds(), 503, 'teams_unavailable');
+    rejects(fn() => $provider->contains($team->getSingleId(), 'viewer'), 503, 'teams_unavailable');
     check($manager->getCurrentFederatedUser()->getUserId() === $editor->getUID(), 'Conflicting Teams session was changed.');
     $manager->stopSession();
     $manager->startSession($manager->getLocalFederatedUser('admin'), true);

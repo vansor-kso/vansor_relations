@@ -13,6 +13,14 @@ report and [release-status.json](release-status.json).
 These are maintainer procedures. Customers install a published compatible release
 through Nextcloud's **Apps** screen; they do not run the commands below.
 
+## Publish the version on main
+
+Use **[Deploy stable release to Nextcloud](DEPLOY_NEXTCLOUD.md)** for a normal
+GitHub release. One manual run verifies the selected commit, signs its tested
+package and submits it to the Store. The separate signing and publication
+workflows below are for maintainers handling individual steps or recovery.
+Always check the current release and the previous run before retrying.
+
 ## What counts as a release
 
 | Stage | What it establishes |
@@ -20,7 +28,7 @@ through Nextcloud's **Apps** screen; they do not run the commands below.
 | Public source | Users can inspect the code, license, guides and corresponding tagged source. |
 | Passing native verification | The recorded tests passed for that exact commit and environment; a workflow definition alone is not evidence. |
 | Signed package | A valid Nextcloud app certificate signed the staged files, and the final archive has a separately verified signature. |
-| GitHub release | An immutable downloadable package and its evidence are published with the matching source tag. |
+| Hosted release | An immutable downloadable package and its evidence are published on GitHub or GitLab with the matching source tag. |
 | App Store release | Nextcloud's App Store accepted the registered app and release metadata/signature. |
 | Installation acceptance | A compatible test instance installed or updated the exact published package through Apps. |
 
@@ -130,7 +138,10 @@ An agent may prepare the CSR and PR text, but must not fabricate a human legal
 attestation or mark an unread checklist as completed. Certificate issuance and
 App Store acceptance must be recorded only after the external service confirms them.
 
-## Prepare the release
+## Prepare the release manually or with GitHub
+
+For the automated GitLab route, use [FULL_UPDATE.md](FULL_UPDATE.md); it performs
+version preparation and tagging as part of the selected pipeline action.
 
 Update the app/package versions together, preserve applied migrations and add the
 release notes. Synchronize public API declarations, CSV templates and bundled
@@ -170,11 +181,13 @@ Read the actual run results and retained reports before declaring them passed.
 | Gate | Intended evidence |
 | --- | --- |
 | PHP/SQLite | Nextcloud 35.0.3 on PHP 8.3, 8.4 and 8.5; source/frontend/domain/schema checks and authenticated native API tests. |
+| Browser | On PHP 8.4, Chromium checks the standalone layout and the real Nextcloud interface on desktop and mobile. Native acceptance requires persisted changes and fixture cleanup. |
 | PostgreSQL | Native API behavior on PostgreSQL 17.12 with PHP 8.4. |
 | MariaDB | Native API behavior on MariaDB 11.4 with PHP 8.4. |
-| Companion integrations | Pinned Calendar/Deck integration tests, Files, CSV, funding, named dates, exchange and concurrency. |
+| Companion integrations | Pinned Calendar/Deck integration tests, Files, CSV, funding, named dates, exchange and concurrency. A separately pinned signed Team folders fixture exercises native document migration. |
 | Upgrade and recovery | An actual alpha16-to-candidate upgrade plus coordinated database/Files backup and restore on a disposable fixture. |
 | Public API boundary | No private companion PHP imports or companion database-table access in the native connector implementation. |
+| Operator contracts | Python helper/packaging tests, deterministic skill mirror/ZIP verification, and exact native AGENTS, contract-guide and import-template mirrors. Both GitHub and GitLab run these separately from release-signing tests. |
 | Docker review | Build and recreate the isolated review stack; verify native records and Files survive, and run cron explicitly. |
 
 The supported Mail API adapter also needs its focused client/native-plan tests
@@ -191,6 +204,12 @@ the supported scope instead of promising unfinished capabilities.
 Test harnesses are destructive to their own fixtures. Never point them at a live
 business instance. CI artifacts should contain selected reports, provenance and
 release files only, not a server tree, credential file or business database.
+
+Every GitHub workflow explicitly selects Bash so `pipefail` preserves a failing
+test's exit status when its output is retained with `tee`. GitLab also retains
+each native PHP companion suite's output as an artifact and propagates its actual
+process failure. A log capture must never convert a failed check into success.
+See [GitHub's shell and exit-code rules](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsshell).
 
 ## Build and sign through GitHub Actions
 
@@ -334,3 +353,64 @@ signed artifact, App Store listing or successful Apps installation.
 - [App Store developer guide](https://nextcloudappstore.readthedocs.io/en/latest/developer.html)
 - [App Store release API](https://nextcloudappstore.readthedocs.io/en/stable/api/restapi.html)
 - [Nextcloud Apps management](https://docs.nextcloud.com/server/stable/admin_manual/apps_management.html)
+
+## Separate GitHub publication for an existing signed draft
+
+After **Prepare signed release** creates a verified draft, use **Publish verified
+release to Nextcloud App Store** with the same stable tag. Run this publication
+workflow from **main**. Restrict its `release-publication` environment to `main`
+and configure maintainer review if desired; the workflow independently requires
+the selected stable tag to be an ancestor of that branch. Set `APPSTORE_TOKEN`
+as an environment secret belonging to the existing registered app owner or
+co-maintainer.
+
+The workflow reruns native CI, verifies the candidate against Nextcloud's trusted
+certificate root, publishes the GitHub draft, checks the anonymous archive
+checksum and submits the archive URL and signature to the official release API.
+It then **automatically runs the ordinary Store installation verification** with
+the exact archive URL, checksum and file count. This uses a fresh test server and
+waits up to four hours for the normal catalogue to select the new stable version.
+It does not change the app certificate or update a production server.
+
+Publication and installation evidence are separate artifacts. An accepted Store
+submission can therefore be followed by a catalogue timeout; read the reports
+before rerunning anything. A retry reconciles matching published metadata and
+skips the Store POST when the identical release is already visible. Conflicting
+assets, a moved source tag or a newer stable release stop publication. Tokens are
+sent only to their intended API origin, and authenticated redirects are rejected.
+
+## GitLab complete release and optional server update
+
+Use [FULL_UPDATE.md](FULL_UPDATE.md) for the current GitLab procedure. After
+one-time setup, start **Build → Pipelines → New pipeline** on the protected
+default branch, choose `release` or `release-and-update`, and select `current`
+or an explicit stable version. The pipeline prepares consistent version metadata
+and its immutable tag, runs the exact-source PHP/database/browser/Docker gates,
+signs and compares the tested runtime bytes, publishes immutable GitLab assets
+and the App Store release, then requires ordinary fresh-install and upgrade/restore
+acceptance. The optional final step backs up and updates the configured AIO app.
+
+The parent observer follows the actual tagged pipeline; it does not report
+completion when a trigger request is merely accepted. The captured previous
+signed release is retained as a seventh immutable public asset so catalogue
+changes do not make a retry lose its upgrade baseline. Production preflight runs
+before publication when the full update action is selected. Missing or failed
+evidence makes the aggregate report fail.
+
+The guide lists protected credentials, runner roles, GitLab version and timeout
+requirements, retries, and recovery. Signing uses the existing app certificate.
+Only the configured AIO installation receives an automatic update; other users
+receive the release through their ordinary Nextcloud Apps catalogue.
+
+This workflow is implemented in source. Its existence is not evidence that the
+unpublished 0.1.5 candidate has passed hosted CI, Store acceptance or production
+installation. Read [the current verification record](VERIFICATION.md).
+
+## Diagnosing Docker CI startup
+
+The Docker smoke job preserves `failure-diagnostics.json` before stopping a failed
+disposable stack. It contains bounded/redacted service status, startup logs and
+container health state. Full container configuration, environment variables and
+fixture passwords are not exported. If the generated redaction secrets cannot
+be read, raw logs are withheld. These diagnostics identify the failed stage;
+their presence does not convert an unhealthy container into a passing test.

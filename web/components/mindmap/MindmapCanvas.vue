@@ -96,7 +96,10 @@ function keyboard(event) {
 watch(() => topologyKey(props.graph), async () => { await nextTick(); arrange() })
 onMounted(() => {
   resizeObserver = new ResizeObserver(entries => {
-    const rect = entries[0].contentRect; const previous = size.value; const first = !positions.value.size
+    const rect = entries[0].contentRect
+    // Hiding the primary view must not reset its pan, zoom or arranged positions.
+    if (rect.width <= 0 || rect.height <= 0) return
+    const previous = size.value; const first = !positions.value.size
     size.value = { width: Math.max(rect.width, 240), height: Math.max(rect.height, 300) }
     if (first) arrange()
     else if (previous.width !== size.value.width || previous.height !== size.value.height) {

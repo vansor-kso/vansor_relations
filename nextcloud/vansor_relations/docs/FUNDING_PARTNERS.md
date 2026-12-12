@@ -54,4 +54,4 @@ Relations must be open for its existing browser coordinator to synchronize, or a
 
 Updated full CSV templates and the field dictionary include `partnerNeeds`, `partnerAssignments` and stakeholder capability fields. Structured cells use the documented JSON format; source IDs can link records within one import batch and are remapped to real server IDs. Need IDs stay local and stable within their funding record. Import remains create-only, so use revisioned record updates for existing items.
 
-References for exact contracts: `AGENTS.md` (download in Settings), [capabilities](agent-capabilities.json), [import guide](AGENT_IMPORT.md), [verification](https://github.com/vansor-kso/vansor_relations/blob/main/docs/VERIFICATION.md).
+References for exact contracts: `AGENTS.md` (download in Settings), [capabilities](agent-capabilities.json), [import guide](AGENT_IMPORT.md), [verification](VERIFICATION.md).

@@ -104,7 +104,7 @@ final class IntegrationStore {
             return ['status' => 'pending', 'mode' => 'while-open'];
         } catch (\Throwable $error) {
             $this->logger->warning('Relations record saved; optional synchronization state failed.', ['app' => Application::APP_ID, 'exception' => $error]);
-            return ['status' => 'error', 'message' => 'The record was saved. Calendar synchronization will retry when Relations is opened.'];
+            return ['status' => 'error', 'message' => 'The record was saved. Calendar synchronization will retry when Workspace is opened.'];
         }
     }
 

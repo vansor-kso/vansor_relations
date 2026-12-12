@@ -1,8 +1,12 @@
-# Connected work in Relations · 0.1.0
+# Connected work in VANSOR Workspace · 0.1.5
 
-Use Relations to keep people, organisations, funding, products and their work
+Use Workspace to keep people, organisations, funding, products and their work
 together. Deck holds connected board tasks, Calendar holds connected events, and
 Files holds documents. Each app keeps its own sharing and permissions.
+
+## Work home
+
+**Work** opens the connected work page with open/overdue task counts, the next tasks and shortcuts to projects, documents, agreements and activity. Deck and Calendar remain separate tabs. **Synchronize now** runs the existing authorized client exchange and reports partial failures; it does not start a background server service. Native app links open the selected companion app.
 
 ## Start with a stakeholder
 
@@ -18,7 +22,7 @@ start, deadline, optional end, tags and multiple assignees. A date-only deadline
 can stay date-only. Use an explicit time when the task has an exact cutoff;
 imported times are displayed in your local timezone with an offset.
 
-Use the record editor's **Essentials**, **Details**, **Connections** and **Access**
+Use the record editor's **Essentials**, **Details**, **Dates & milestones**, **Connections** and **Access**
 sections for its main fields, business context, related records and visibility.
 Workspace managers can define typed custom fields and choose which are required.
 Connections can describe introductions, ownership or collaboration with dates,

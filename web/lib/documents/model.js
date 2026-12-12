@@ -5,7 +5,7 @@ export const DOCUMENT_STATUS_LABELS = { unlinked: 'Choose a file', missing: 'Mis
 
 /** Give each requirement a durable identity, independent of its position or label. */
 export function newDocumentRequirement(values = {}) {
-  return { id: globalThis.crypto?.randomUUID?.() || `document-${Date.now()}-${Math.random().toString(36).slice(2)}`, label: '', category: 'proposal', required: true, expectedFileName: '', notes: '', fileIds: [], reviewedFiles: [], ...values }
+  return { id: globalThis.crypto?.randomUUID?.() || `document-${Date.now()}-${Math.random().toString(36).slice(2)}`, label: '', category: 'proposal', required: true, workflowState: 'untouched', expectedFileName: '', notes: '', fileIds: [], reviewedFiles: [], ...values }
 }
 
 /** Starter filenames are editable suggestions; applying this template is always explicit. */
@@ -33,6 +33,13 @@ export function recordWithDocumentChecklist(record, items) {
   })
   updated.data = { ...updated.data, documentChecklist: checklist }
   return updated
+}
+
+/** Change one requirement's preparation state, retaining the current record revision and proofs. */
+export function recordWithDocumentWorkflow(record, itemId, workflowState) {
+  const checklist = normalizeDocumentChecklist(record.data?.documentChecklist || [])
+  if (!checklist.some(item => item.id === itemId)) throw new Error('This requirement has changed. Refresh the record before updating its progress.')
+  return recordWithDocumentChecklist(record, checklist.map(item => item.id === itemId ? { ...item, workflowState } : item))
 }
 
 /** Review exactly the versions shown to the user; the server rejects changed live files. */

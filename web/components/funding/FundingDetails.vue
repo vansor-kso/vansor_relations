@@ -4,7 +4,7 @@ import NcButton from '@nextcloud/vue/components/NcButton'
 import Icon from '../Icon.vue'
 import { DATE_STATUS_LABELS, deadlineSummary, fundingAmount, fundingDeadlines, locationMeaning, locationSummary } from '../../lib/funding/model.js'
 import { dateLabel, safeUrl, titleCase } from '../../lib/model.js'
-const props = defineProps({ record: Object, canEdit: Boolean })
+const props = defineProps({ record: Object, canEdit: Boolean, expanded: Boolean })
 const emit = defineEmits(['assess', 'create'])
 const phases = computed(() => fundingDeadlines(props.record))
 </script>
@@ -13,7 +13,7 @@ const phases = computed(() => fundingDeadlines(props.record))
     <div class="funding-detail-value"><span>{{ record.data.fundingType === 'natural-benefit' ? 'In-kind support' : titleCase(record.data.fundingType || 'Funding route') }} · {{ titleCase(record.data.level || 'call') }}</span><strong>{{ fundingAmount(record) }}</strong><small>{{ record.data.amountBasisText || 'Check the amount basis and conditions before planning an application.' }}</small></div>
     <p class="funding-summary-date"><Icon name="clock" :size="18" /><span><strong>Next date</strong> {{ deadlineSummary(record) }}</span></p>
     <div v-if="canEdit" class="button-row wrap"><NcButton size="small" variant="primary" @click="emit('assess', record)">Assess priority</NcButton><NcButton size="small" variant="secondary" @click="emit('create', 'task', record)">Plan follow-up</NcButton><NcButton size="small" variant="secondary" @click="emit('create', 'document', record)">Add document</NcButton></div>
-    <details :key="record.id" class="funding-context-details">
+    <details :key="record.id" :open="expanded" class="funding-context-details">
       <summary>Eligibility, dates & sources</summary>
     <div class="drawer-section"><h3>Location & eligibility</h3><p><Icon name="pin" :size="16" /> {{ locationSummary(record) }}</p><small>{{ locationMeaning(record) }} · {{ titleCase(record.data.precision || 'unknown') }} precision</small><p v-if="record.data.eligibilityArea" class="preserve-lines">{{ record.data.eligibilityArea }}</p><span class="status-pill" :class="{ warning: record.data.eligibilityStatus !== 'eligible' }">{{ titleCase(record.data.eligibilityStatus || 'unassessed') }}</span><p v-if="record.data.eligibilityNotes" class="preserve-lines">{{ record.data.eligibilityNotes }}</p><p v-if="record.data.locationNotes" class="field-hint">{{ record.data.locationNotes }}</p><a v-if="safeUrl(record.data.locationSourceUrl)" :href="safeUrl(record.data.locationSourceUrl)" target="_blank" rel="noopener noreferrer">Location source</a></div>
     <div class="drawer-section"><h3>Application timing</h3><p>{{ deadlineSummary(record) }}</p><p v-if="record.data.deadlineText" class="preserve-lines">{{ record.data.deadlineText }}</p>

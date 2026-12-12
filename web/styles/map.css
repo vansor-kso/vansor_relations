@@ -80,9 +80,19 @@
 .vansor-root .map-symbol-legend i { width: 20px; height: 20px; display: inline-flex; }
 .vansor-root .map-symbol-legend svg { width: 20px; height: 20px; }
 @container relations-map (max-width: 760px) {
-  .vansor-root .map-explorer.with-results { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(360px, 1fr) 220px; }
+  .vansor-root .map-explorer.with-results {
+    --results-height: 220px;
+    min-height: calc(360px + var(--results-height) + 1px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(360px, 1fr) var(--results-height);
+  }
   .vansor-root .map-results { border-left: 0; border-top: 1px solid var(--line); }
   .vansor-root .map-layer-bar, .vansor-root .map-tools, .vansor-root .map-legend { padding-inline: 12px; }
   .vansor-root .map-page-heading { padding: 14px 12px; }
   .vansor-root .map-page-heading .button-row { gap: 4px; }
 }
+
+/* Keep Leaflet tooltip text readable without resizing map markers. */
+.vansor-root .leaflet-tooltip.vansor-tooltip { width: max-content; max-width: min(320px, 70vw); white-space: normal; opacity: 1; }
+.vansor-root .vansor-tooltip-content { display: grid; gap: 4px; overflow-wrap: anywhere; min-width: 0; }
+.vansor-root .vansor-tooltip-content strong, .vansor-root .vansor-tooltip-content span { display: block; white-space: normal; }

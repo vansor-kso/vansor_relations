@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "displayName": "VANSOR Workspace",
+  "version": "0.1.5",
+  "contractVersion": 7,
+  "date": "2026-12-09",
+  "status": "local-checks-passed-hosted-acceptance-pending",
+  "testedSourceCommit": "07d55b601a352de4cc03c0d89bcdd0d78cc23b90",
+  "sourceWorkingTreeCleanAfterTests": true,
+  "scope": "Full-update implementation and recorded local validation; this is not a successful hosted release or production deployment receipt. Only verification documentation is added after the tested code checkpoint.",
+  "sourceRecovery": {
+    "archive": "VANSOR_Workspace_0.1.5_iteration2_source.zip",
+    "sha256": "f53825b92f0cbbeed006c63b5ab64c338146cd503f696196b4cbd6bbe1ad6f43",
+    "priorHistoricalCheckpoint": "944b0d0a9ad8888ab001a0bf34acff972c8f65e0",
+    "recoveredLocalBaseline": "9e387539293d2c36ebdbda17325fddfb04db13f2"
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "python": "3.12.16",
+    "php": "8.4.27",
+    "disposableNextcloud": "35.0.3"
+  },
+  "localChecks": {
+    "sourcePipeline": {
+      "status": "passed",
+      "completedChecks": 15,
+      "receipt": "full-update-source-checks-0.1.5.json",
+      "sourceAndNativeBuilds": "passed",
+      "dependencyAuditVulnerabilities": 0
+    },
+    "javascript": {
+      "passed": 514,
+      "failed": 0,
+      "skipped": 0
+    },
+    "phpDomain": {
+      "passed": 100,
+      "failed": 0
+    },
+    "releaseDeploymentAndOrchestration": {
+      "passed": 229,
+      "failed": 0,
+      "skipped": 0,
+      "nextcloudTrustRootUsed": true,
+      "includes": "Real temporary Git transactions, bounded real child processes, cryptographic trust checks and simulated provider/Docker boundary failure tests; no production operations."
+    },
+    "operatorHelpers": {
+      "passed": 22
+    },
+    "browserEvidenceHelpers": {
+      "passed": 6,
+      "actualBrowserTests": false
+    },
+    "dockerHelpers": {
+      "passed": 24,
+      "actualDockerExecuted": false
+    },
+    "addonHelpers": {
+      "passed": 3
+    },
+    "documentMirrors": {
+      "status": "passed",
+      "files": 40
+    },
+    "operatorPackage": {
+      "status": "passed",
+      "resources": 38,
+      "contractVersion": 7
+    },
+    "unsignedNativePackage": {
+      "appId": "vansor_relations",
+      "version": "0.1.5",
+      "fileIntegritySignaturePresent": false,
+      "fileIntegritySignatureVerified": false,
+      "archive": "vansor_relations-0.1.5-unsigned.tar.gz",
+      "sha256": "3504c5896f80687cb88827b64316887d46ebde55ccbbb933154587fae10e838a",
+      "bytes": 1449913,
+      "files": 248,
+      "distributionStatus": "unsigned-review-build",
+      "appStorePublished": false,
+      "archiveSignatureCreated": false
+    }
+  },
+  "additionalIsolatedChecks": {
+    "versionPreparation": {
+      "status": "passed",
+      "from": "0.1.5",
+      "to": "0.1.6",
+      "currentSourceVersionUnchanged": true,
+      "checks": [
+        "deterministic metadata and mirrors",
+        "production native build",
+        "operator package",
+        "unsigned native package"
+      ],
+      "localTemporaryRepositoriesOnly": true
+    },
+    "browserFixture": {
+      "status": "passed",
+      "scope": "Unique fictional native user/workspace creation and exact cleanup, executed separately from the blocked Chromium run",
+      "nextcloud": "35.0.3",
+      "app": "0.1.5"
+    },
+    "previousSignedReleaseCapture": {
+      "status": "passed",
+      "receipt": "full-update-baseline-0.1.5.json",
+      "priorVersion": "0.1.4",
+      "candidatePublicationClaimed": false
+    }
+  },
+  "blockedChecks": [
+    {
+      "check": "Real Chromium desktop/mobile acceptance",
+      "status": "blocked",
+      "receipt": "full-update-browser-0.1.5.json",
+      "actualTestsPassed": 0,
+      "reason": "Pinned Chromium download returned HTTP403 from cdn.playwright.dev; ordinary executable launch was unavailable. No alternate download or sandbox bypass was used."
+    },
+    {
+      "check": "Historical ordinary Store update and restore harness",
+      "status": "blocked",
+      "receipt": "full-update-store-upgrade-historical.json",
+      "scope": "0.1.3 to 0.1.4 rehearsal only, not current0.1.5 acceptance",
+      "reason": "Official Nextcloud AppFetcher could not resolve apps.nextcloud.com through the native DNS check in this environment. It stopped before app:update. Prior signed trust and coordinated fixture backup passed."
+    }
+  ],
+  "pendingHostedGates": [
+    "Exact-source GitLab pipeline execution (local YAML graph tests are not hosted GitLab lint)",
+    "PHP8.3/8.4/8.5 and SQLite/PostgreSQL/MariaDB plus companion/lifecycle matrix in hosted runners",
+    "Real desktop/mobile Chromium acceptance",
+    "Real Docker image/lifecycle/cron/persistence acceptance",
+    "Nextcloud-issued signing and exact tested/signed artifact binding for the candidate",
+    "GitLab release and App Store publication",
+    "Ordinary fresh Store installation and captured-baseline update/restore for the candidate",
+    "Optional configured production AIO preflight/backup/app update/health"
+  ],
+  "hostedGitLabExecuted": false,
+  "candidateSigned": false,
+  "candidatePublished": false,
+  "dockerExecuted": false,
+  "productionAccessed": false,
+  "productionUpdated": false,
+  "remoteRepositoryUpdated": false,
+  "credentialsIncluded": false,
+  "configuredActions": [
+    "verify",
+    "release",
+    "release-and-update"
+  ],
+  "aggregateRequiredGates": {
+    "verify": 8,
+    "release": 15,
+    "release-and-update": 17
+  },
+  "guide": "../FULL_UPDATE.md",
+  "handoffArchive": "VANSOR_Workspace_0.1.5_full_update_source.zip",
+  "sourceLogsSha256": {
+    "addon-helpers.log": "1e139dff4da8339e0b023afd7c17299093a59732dd123cfe90c94eb2d4a8bcd0",
+    "browser-helpers.log": "dcd2147edfda2291b456dfb6d9f3021f0fed07760d5a1c8869fc5446f30e28fe",
+    "dependency-audit.log": "fdf7b7d0cecb5809232f499e2ea54757a111db044338de7db14cec5cbdd43966",
+    "docker-helpers.log": "0a37fb42d96fae92b554e5c9299b722c22f7519febb4b0d8582a7c4de42d5039",
+    "document-mirrors.log": "06646168292d1263538d8e095e12ea47cb11173ce0733ed28df2b5736950cb84",
+    "javascript.log": "9ea4d554545d2f0b13a868988c0664c715994b3faf70950b55f471697eb242de",
+    "operator-helpers.log": "4e46f28b32955c5796d855b8bc00af247ef273e2d0b5f2574f319c7a1bb87ee7",
+    "operator-package.log": "3893632d26489a613dc15009484548aca348ee7d260bcd7a1b98bc99a51574b7",
+    "php-domain.log": "f200fb41693095e1b8039e8bb8bbf6eb8a63bb8686cf1c76e0945de63883d184",
+    "php-syntax.log": "98230a141fe5bdcea84267d678404067bb0639e504b23108ff2b0afb8c8dcc11",
+    "production-builds.log": "037b5d83e54f4eb1a34f3ed6321c3b41c4d8038932354f2c146c85cde8e2be8b",
+    "public-api.log": "847177967c7857b17d422fbebe1a902b659a8bce4e3163b8f4521d1faf6f967d",
+    "source-contract.log": "ee16b8b74e204d22421e815137d6ca4c97e8706c9ac9ee39e18f074ad0a84862",
+    "source-package.log": "d49455e502c50484c1afd690f4737904dc928e091e39fcec690d1ba8b8e8e1bd",
+    "unsigned-package.log": "90e291fa180fa1285c8c1bd5d8165caa3f3609d0dfc3d4aafbeb1baae21993d2"
+  },
+  "releaseTestsLogSha256": "f919e41dae2c6f63bdc23d9381c3decb6894ab38d7ed07b56f9ed4f3d850ded4"
+}

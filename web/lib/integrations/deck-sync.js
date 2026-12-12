@@ -88,9 +88,9 @@ async function exchange(id, direction, signal, expected) {
   if (direction === 'push') {
     // The preview checks these exact remote/local assignees even when its wider
     // workspace roster is capped. Never classify them from a partial display list.
-    if (!Array.isArray(plan.memberIds)) throw new Error('Workspace membership could not be verified for this Deck change. Refresh Relations before retrying.')
+    if (!Array.isArray(plan.memberIds)) throw new Error('Workspace membership could not be verified for this Deck change. Refresh Workspace before retrying.')
     snapshot = outgoingSnapshot(current.local, current.remote, plan.memberIds)
-    const footer = `\n\n[Open the source record in Relations](${current.sourceUrl})\n${current.marker}`
+    const footer = `\n\n[Open the source record in Workspace](${current.sourceUrl})\n${current.marker}`
     snapshot = cardSnapshot(await writeCard(current.binding, snapshot, current.remote, footer, signal))
   }
   return api(`${endpoint(id)}/commit`, { signal, method: 'POST', body: { token: plan.token, action: direction, snapshot } })
@@ -134,10 +134,10 @@ export function connectDeckTask(id, boardId, stackId, options = {}, signal) {
       const assignable = new Set(boardUsers(board).map(user => user.id))
       if (snapshot.assignees.some(user => !assignable.has(user))) throw new Error('A task assignee is not a member of this Deck board. Add them in Deck or choose a board where they are a member.')
       const plan = { boardId, stackId, cardId: null, marker: state.marker, title: snapshot.title,
-        description: `${snapshot.description}\n\n[Open the source record in Relations](${state.sourceUrl})\n${state.marker}`, startdate: snapshot.startdate, duedate: snapshot.duedate }
+        description: `${snapshot.description}\n\n[Open the source record in Workspace](${state.sourceUrl})\n${state.marker}`, startdate: snapshot.startdate, duedate: snapshot.duedate }
       card = await executeDeckConnection(plan, signal)
       if (Number(card.stackId) !== Number(stackId)) throw new Error('A card for this task already exists in another list. Link that existing card to continue.')
-      card = await writeCard({ boardId, stackId, cardId: card.id }, snapshot, cardSnapshot(card), `\n\n[Open the source record in Relations](${state.sourceUrl})\n${state.marker}`, signal)
+      card = await writeCard({ boardId, stackId, cardId: card.id }, snapshot, cardSnapshot(card), `\n\n[Open the source record in Workspace](${state.sourceUrl})\n${state.marker}`, signal)
     }
     if (Number(card.stackId) !== Number(stackId) || card.deletedAt) throw new Error('This card is no longer in the selected list. Reload the board.')
     const snapshot = cardSnapshot(card)

@@ -70,7 +70,7 @@ $tests = [
         $known = ['ics' => $ics, 'recordSnapshot' => Mapper::snapshot($task, 'dueAt')];
         $task['visibility'] = 'restricted';
         $changed = Mapper::desired($task, 'dueAt', $known, DeadlineEvents::ics($task, 'dueAt', DeadlineEvents::items($task)['dueAt'], 'https://example.invalid/record'));
-        check(!str_contains($changed, 'Sensitive partner') && str_contains($changed, 'Private Relations deadline'), 'Former public summary remained visible.');
+        check(!str_contains($changed, 'Sensitive partner') && str_contains($changed, 'Private Workspace deadline'), 'Former public summary remained visible.');
     },
     'completion and reopening update generated summaries and imported task status' => function (): void {
         $task = record(['kind' => 'task', 'visibility' => 'workspace', 'status' => 'open', 'data' => ['dueAt' => '2027-01-15']]);

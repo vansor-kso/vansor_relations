@@ -39,11 +39,11 @@ def build_archive(root: Path) -> dict:
 
 def readme(version: str) -> str:
     """Explain the kit without implying that examples are real company information."""
-    return f"""# Relations agent import kit
+    return f"""# Workspace agent import kit
 
 App version: **{version}**
 
-Use this kit to prepare records for the native Nextcloud Relations app. All examples
+Use this kit to prepare records for the native Nextcloud Workspace app. All examples
 are fictional. The kit contains no private workspace data or credentials.
 
 ## Start here
@@ -54,7 +54,7 @@ are fictional. The kit contains no private workspace data or credentials.
 3. Give an analyst or agent [these instructions](import-templates/agent-instructions.md)
    and [the JSON field contract](import-templates/import-contract.json).
 4. Replace the examples with sourced information. Save Excel sheets as **CSV UTF-8**.
-5. In Relations, open Import, check the columns, review the records and confirm.
+5. In Workspace, open Import, check the columns, review the records and confirm.
 
 The [field dictionary](import-templates/field-dictionary.csv) describes column names
 and types. The [linked example](import-templates/linked-example.csv) demonstrates

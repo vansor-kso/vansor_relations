@@ -15,8 +15,8 @@ export function verifyArchive(bytes, addon) {
 }
 
 /** Download signed review-only companions; a supplied cache supports offline checks. */
-export async function prepareAddons(output, archiveDirectory = '') {
-  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
+export async function prepareAddons(output, archiveDirectory = '', selectedManifest = manifestPath) {
+  const manifest = JSON.parse(await readFile(selectedManifest, 'utf8'))
   await mkdir(output, { recursive: true })
   if ((await readdir(output)).length) throw new Error('Choose an empty addon staging directory.')
   const temporary = await mkdtemp(path.join(tmpdir(), 'vansor-review-addons-'))
@@ -51,7 +51,7 @@ async function main() {
   const option = name => { const index = arguments_.indexOf(name); return index < 0 ? '' : arguments_[index + 1] || '' }
   const output = option('--output')
   if (!output) throw new Error('Pass --output with an empty addon staging directory.')
-  await prepareAddons(path.resolve(output), option('--archive-directory'))
+  await prepareAddons(path.resolve(output), option('--archive-directory'), option('--manifest') || manifestPath)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

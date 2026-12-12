@@ -36,7 +36,7 @@ Upload via `POST /document-workspaces/records/{id}/upload` with multipart `file`
 
 Provide a short final report: application/round and portal link, applicant, amount/currency, official cutoff/timezone, complete package inventory, requirements coverage, validation results, outstanding approvals, manual portal steps, declarations/signatures and the named responsible person. Include the next post-submission dates. Save the final editable and submission-ready artifacts in the record's folder and leave a linked **Human submission** task open.
 
-Checklist entries use `id`, `label`, `category`, `required`, `expectedFileName`, `notes`, `fileIds`, `reviewedFiles`. Expected filenames are exact and case-insensitive; explicit file IDs take precedence. Review is an explicit action after inspection. Authorized delegated QA may call `/review` with `{revision,itemId,reviewed:true,expectedFiles:[{id,etag}]}` using the current manifest's actual versions. The server rejects stale versions. Do not fabricate `reviewedFiles` or equate delegated review with human signoff. The current schema does not enforce a separate human-only approval role; final submission is the operating rule in this guide and the user's workflow.
+Checklist entries use `id`, `label`, `category`, `required`, `workflowState`, `expectedFileName`, `notes`, `fileIds`, `reviewedFiles`. Use `workflowState` only for declared preparation progress; it cannot establish review or human signoff. Expected filenames are exact and case-insensitive; explicit file IDs take precedence. Review is an explicit action after inspection. Authorized delegated QA may call `/review` with `{revision,itemId,reviewed:true,expectedFiles:[{id,etag}]}` using the current manifest's actual versions. The server rejects stale versions. Do not fabricate `reviewedFiles` or equate delegated review with human signoff. The current schema does not enforce a separate human-only approval role; final submission is the operating rule in this guide and the user's workflow.
 
 The live manifest's `workspace.progress.readyToSubmit` value means the required **document checklist** has current review evidence. It does not certify eligibility, numerical correctness, signatures, full programme compliance or portal acceptance. Inaccessible or truncated listings cannot establish readiness; do not treat an unknown count as zero missing files. Report broader readiness from the requirements matrix and actual QA, and leave the final submission to the human. Do not click a programme's Submit button, accept declarations or send the proposal on the human's behalf under this workflow.
 
@@ -106,6 +106,7 @@ The normal record `data.documentChecklist` field contains up to 100 requirements
     "label": "Final proposal",
     "category": "proposal",
     "required": true,
+    "workflowState": "untouched",
     "expectedFileName": "proposal.pdf",
     "notes": "Check the application template before submission.",
     "fileIds": [],
@@ -115,6 +116,23 @@ The normal record `data.documentChecklist` field contains up to 100 requirements
 ```
 
 Use the normal revisioned `PUT /records/{id}` API to edit requirements. It expects a complete record: preserve its other top-level fields and merge the checklist into existing `data`. A partial replacement of `data` would discard unrelated details.
+
+Preparation progress is stored separately in `workflowState`:
+
+| Value | Label | Colour |
+| --- | --- | --- |
+| `untouched` | Not started | White |
+| `underway` | Underway | Yellow |
+| `done` | Done | Green |
+| `blocked` | Cannot be done | Red |
+
+A missing value on an older record becomes `untouched`. Set progress directly in
+the checklist or its editor, or through the normal revision-checked record API.
+Only these four strings are accepted; explicit `null`, colour names and unknown
+states are rejected. Imports preserve declared progress while clearing local file
+IDs and review proofs. Changing only progress keeps existing review proofs.
+`done` does not establish file presence, current-version review, human approval or
+submission. Missing files never change a requirement to `blocked` automatically.
 
 Explicit `fileIds` take precedence over a filename and every listed ID must be present in the selected category. Otherwise, `expectedFileName` matches an exact, case-insensitive basename. A requirement without IDs or a filename remains unlinked. File presence and human review are separate counts. Empty checklists do not imply readiness. Imported files and review proofs are cleared because another server's IDs and approvals do not establish local completion.
 

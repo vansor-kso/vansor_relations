@@ -10,7 +10,7 @@ import { createPersonalCalendar, newCalendarAttempt, writableCalendars } from '.
 
 const emit = defineEmits(['notify', 'connections'])
 const calendars = ref([])
-const creating = ref(false); const showCreate = ref(false); const calendarName = ref('Relations')
+const creating = ref(false); const showCreate = ref(false); const calendarName = ref('Workspace')
 const createError = ref(''); const attempt = ref(null)
 let createController; let active = true
 const { draft, saved, status, loading, saving, error, message, checkedAt, dirty, refresh, save, reset } = useConnectionSettings('calendar', async (current, signal) => {
@@ -94,6 +94,6 @@ defineExpose({ refresh })
       <div class="connection-actions"><NcButton type="submit" variant="primary" :disabled="busy || !calendarName.trim()">{{ creating ? 'Creating or checking…' : attempt ? 'Check creation' : 'Create and select calendar' }}</NcButton></div>
     </form>
     <div class="connection-actions"><NcButton variant="tertiary" :disabled="!available" @click="emit('connections', 'calendar')">Browse or import existing Calendar events</NcButton></div>
-    <details class="connection-help"><summary>Calendar sync and pausing</summary><p>Connected dates synchronize both ways while Relations is open and visible. Turn off “Add new deadlines” and save to pause new event creation. Existing imported events keep their own connection. Disconnect or reconnect an individual event from its record’s Calendar panel; the original event is kept. Invitation changes stay in Calendar.</p></details>
+    <details class="connection-help"><summary>Calendar sync and pausing</summary><p>Connected dates synchronize both ways while Workspace is open and visible. Turn off “Add new deadlines” and save to pause new event creation. Existing imported events keep their own connection. Disconnect or reconnect an individual event from its record’s Calendar panel; the original event is kept. Invitation changes stay in Calendar.</p></details>
   </ConnectionCard>
 </template>

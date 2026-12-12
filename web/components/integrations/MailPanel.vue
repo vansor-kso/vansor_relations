@@ -12,7 +12,7 @@ const emit = defineEmits(['notify', 'changed'])
 const result = ref(null); const error = ref(''); const loading = ref(false)
 const account = ref(''); const direction = ref('both')
 const editing = ref(false); const draft = ref(null); const rulesForm = ref(null); const saving = ref(false); const saveError = ref('')
-let controller; let generation = 0; let timer
+let controller; let generation = 0; let editGeneration = 0; let timer
 const items = computed(() => result.value?.items || [])
 const rules = computed(() => result.value?.effectiveRules || { addresses: [], domains: [] })
 const stateMessage = computed(() => MAIL_STATE_LABELS[result.value?.status] || result.value?.reason || '')
@@ -40,25 +40,34 @@ async function load(more = false) {
     result.value = null; error.value = failure.message
   } finally { if (token === generation) loading.value = false }
 }
-function configure() { draft.value = JSON.parse(JSON.stringify(props.record)); saveError.value = ''; editing.value = true }
+function configure() {
+  if (!props.canEdit || props.busy || saving.value || typeof props.save !== 'function') return
+  draft.value = JSON.parse(JSON.stringify(props.record)); saveError.value = ''; editing.value = true
+}
 async function saveRules() {
+  if (!props.canEdit || props.busy || saving.value || !editing.value || !draft.value) return
   if (!rulesForm.value?.validate()) return
+  const token = editGeneration; const record = JSON.parse(JSON.stringify(draft.value))
   saving.value = true; saveError.value = ''
   try {
-    const saved = await props.save(draft.value)
+    const saved = await props.save(record)
+    if (token !== editGeneration) return
     editing.value = false; emit('changed', saved); emit('notify', 'Email tracking rules saved.', 'success')
     await load()
-  } catch (failure) { saveError.value = failure.message + (failure.status === 409 ? ' Close this dialog and reopen it to use the latest record.' : '') }
-  finally { saving.value = false }
+  } catch (failure) { if (token === editGeneration && failure.name !== 'AbortError') saveError.value = failure.message + (failure.status === 409 ? ' Close this dialog and reopen it to use the latest record.' : '') }
+  finally { if (token === editGeneration) saving.value = false }
 }
 function visible() { if (document.hidden) { controller?.abort(); generation++; result.value = null; loading.value = false } else if (props.active) load() }
 watch(() => [props.active, props.record.id, props.record.revision, account.value, direction.value], () => load(), { immediate: true })
-watch(() => props.record.id, () => { account.value = ''; direction.value = 'both'; editing.value = false; draft.value = null })
+/** Changing context closes old drafts; a delayed save must not close a newer record's editor. */
+function clearEditor() { editGeneration++; editing.value = false; draft.value = null; saving.value = false; saveError.value = '' }
+watch(() => props.record.id, () => { account.value = ''; direction.value = 'both'; clearEditor() })
+watch(() => props.canEdit, allowed => { if (!allowed) clearEditor() })
 onMounted(() => {
   document.addEventListener('visibilitychange', visible)
   timer = setInterval(() => { if (props.active && !document.hidden && !loading.value && !editing.value) load() }, 60000)
 })
-onBeforeUnmount(() => { controller?.abort(); generation++; clearInterval(timer); document.removeEventListener('visibilitychange', visible) })
+onBeforeUnmount(() => { controller?.abort(); generation++; editGeneration++; clearInterval(timer); document.removeEventListener('visibilitychange', visible) })
 </script>
 
 <template>

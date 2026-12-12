@@ -53,6 +53,10 @@ final class AgentController extends Controller {
             'documentSettings' => $this->urls->linkToRoute('vansor_relations.documentWorkspace.settings'),
             'documentSetupPreview' => $this->urls->linkToRoute('vansor_relations.documentWorkspace.previewSetup'),
             'documentSetupPrepare' => $this->urls->linkToRoute('vansor_relations.documentWorkspace.prepareSetup'),
+            'documentMigrationStatus' => $this->urls->linkToRoute('vansor_relations.documentMigration.status'),
+            'documentMigrationPreview' => $this->urls->linkToRoute('vansor_relations.documentMigration.preview'),
+            'documentMigrationRun' => $this->urls->linkToRoute('vansor_relations.documentMigration.run'),
+            'documentMigrationStop' => $this->urls->linkToRoute('vansor_relations.documentMigration.stop'),
             'mailStatus' => $this->urls->linkToRoute('vansor_relations.mail.status'),
         ];
         return new JSONResponse($data, 200, ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);

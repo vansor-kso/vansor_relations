@@ -1,5 +1,5 @@
 /** Build a small, balanced action queue without treating suggestions as obligations. */
-export function overviewAttention({ funding, products, stakeholders, deadlines }) {
+export function overviewAttention({ funding, products, stakeholders, deadlines }, { includeAll = false } = {}) {
   const action = (record, kind, reason, next, priority, date = '') => ({
     id: `${kind}:${record.id}`, recordId: record.id, record, kind,
     title: record.name, reason, action: next, priority, date,
@@ -31,5 +31,12 @@ export function overviewAttention({ funding, products, stakeholders, deadlines }
     if (chosen.size >= 6) break
     if (!chosen.has(item.recordId)) chosen.set(item.recordId, item)
   }
-  return [...chosen.values()].sort(order).slice(0, 6)
+  const firstPage = [...chosen.values()].sort(order).slice(0, 6)
+  if (!includeAll) return firstPage
+  const remaining = new Map()
+  const shown = new Set(firstPage.map(item => item.recordId))
+  for (const item of groups.flat().sort(order)) {
+    if (!shown.has(item.recordId) && !remaining.has(item.recordId)) remaining.set(item.recordId, item)
+  }
+  return [...firstPage, ...remaining.values()]
 }

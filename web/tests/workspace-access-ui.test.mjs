@@ -34,14 +34,18 @@ const snapshot = () => ({ revision: 3, role: 'admin', canManageGrants: true, can
 
 /** Render the real template with native keyboard controls and a narrowly mocked API. */
 function mount(t, request, mode = 'nextcloud', target = Component) {
-  const prior = { fixture: globalThis.accessUiFixture, document: globalThis.document }
+  const prior = { fixture: globalThis.accessUiFixture, document: globalThis.document, Document: globalThis.Document, ShadowRoot: globalThis.ShadowRoot }
   globalThis.accessUiFixture = { request, config: { mode } }
-  globalThis.document = { activeElement: null }
+  // Vue's real v-model update checks the focused input's DOM root.
+  globalThis.Document = class FixtureDocument { activeElement = null }
+  globalThis.ShadowRoot = class FixtureShadowRoot {}
+  globalThis.document = new globalThis.Document()
   let focused; let accessUpdates = 0
   const renderer = createRenderer({
     createElement(tag) {
       return markRaw({ tag, tagName: tag.toUpperCase(), children: [], props: {}, listeners: {}, style: {}, value: '',
         get options() { return this.children.filter(node => node.tag === 'option') },
+        getRootNode() { return globalThis.document },
         focus() { focused = this; globalThis.document.activeElement = this },
         addEventListener(name, handler) { this.listeners[name] = handler }, removeEventListener(name) { delete this.listeners[name] },
         setAttribute(name, value) { this.props[name] = value }, removeAttribute(name) { delete this.props[name] } })
@@ -64,7 +68,7 @@ function mount(t, request, mode = 'nextcloud', target = Component) {
   const root = { children: [] }
   const app = renderer.createApp(target, { boot, records: [], onAccessUpdated: () => { accessUpdates++ } })
   app.mount(root)
-  t.after(() => { app.unmount(); globalThis.accessUiFixture = prior.fixture; globalThis.document = prior.document })
+  t.after(() => { app.unmount(); globalThis.accessUiFixture = prior.fixture; globalThis.document = prior.document; globalThis.Document = prior.Document; globalThis.ShadowRoot = prior.ShadowRoot })
   const nodes = () => { const all = []; const visit = node => { all.push(node); node.children.forEach(visit) }; visit(root); return all }
   const text = node => [node.text || '', ...node.children.map(text)].join(' ')
   return { nodes, text: () => text(root), textOf: text, boot, focused: () => focused, accessUpdates: () => accessUpdates }
@@ -110,7 +114,7 @@ test('standalone review does not simulate native grants or issue native director
   let requests = 0
   const f = mount(t, async () => { requests++; return snapshot() }, 'review')
   await flush()
-  assert.match(f.text(), /Open Relations inside Nextcloud/)
+  assert.match(f.text(), /Open Workspace inside Nextcloud/)
   assert.equal(requests, 0)
   assert.equal(f.nodes().some(node => node.tag === 'button'), false)
 })
@@ -151,6 +155,7 @@ test('bootstrap role and identity changes remount only access, clear former sour
   assert.doesNotMatch(f.text(), /Add or change access/)
   f.boot.user.id = 'another-example-user'; await nextTick()
   assert.equal(reads.length, 5)
+  assert.equal(workspaceInput.value, '', 'an account change clears the previous identity\'s unsaved creation name')
   assert.doesNotMatch(f.text(), /Your role: Viewer/)
   assert.match(f.text(), /Reading current workspace permissions/)
 })

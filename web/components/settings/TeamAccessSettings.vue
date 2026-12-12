@@ -107,7 +107,7 @@ onBeforeUnmount(() => state.stop())
       <NcButton v-if="native" variant="secondary" :disabled="loading || busy" @click="refresh"><template #icon><Icon name="refresh" /></template>{{ loading ? 'Refreshing access…' : 'Refresh access' }}</NcButton>
     </header>
 
-    <p v-if="!native" class="info-card">This review uses your signed-in identity. Open Relations inside Nextcloud to manage individual, group and Team access.</p>
+    <p v-if="!native" class="info-card">This review uses your signed-in identity. Open Workspace inside Nextcloud to manage individual, group and Team access.</p>
     <template v-else>
       <p v-if="loading" role="status" class="muted">Reading current workspace permissions…</p>
       <p v-if="error" class="message error" role="alert">{{ error }}</p>
@@ -174,7 +174,7 @@ onBeforeUnmount(() => state.stop())
           </ul>
         </details>
 
-        <details class="team-access__help"><summary>What each role can do</summary><dl><template v-for="role in WORKSPACE_ACCESS_ROLES" :key="role.value"><dt>{{ role.label }}</dt><dd>{{ role.detail }}</dd></template></dl><p>Administrator access is assigned to individuals. A Relations administrator is different from a Nextcloud server administrator.</p></details>
+        <details class="team-access__help"><summary>What each role can do</summary><dl><template v-for="role in WORKSPACE_ACCESS_ROLES" :key="role.value"><dt>{{ role.label }}</dt><dd>{{ role.detail }}</dd></template></dl><p>Administrator access is assigned to individuals. A Workspace administrator is different from a Nextcloud server administrator.</p></details>
         <p class="team-access__boundary">Files, Calendar, Deck and Mail keep their own permissions. To work with the same group or Team there, review sharing in each native app. A workspace grant does not share folders, calendars, boards or mailboxes. Restricted records retain their individual access rules; workspace managers and administrators can see them.</p>
       </template>
     </template>

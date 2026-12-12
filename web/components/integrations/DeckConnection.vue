@@ -116,19 +116,19 @@ onBeforeUnmount(() => { unsubscribe(); controller.abort(); generation++ })
       <p v-if="state?.connection?.cardId" class="muted">Connected card · {{ state.connection.cardId }}<span v-if="state.connection.lastSynced"> · Last synchronized {{ new Date(state.connection.lastSynced).toLocaleString() }}</span></p>
       <p v-if="state?.decision?.action === 'conflict'" class="integration-conflict" role="status">Both versions changed. Review the differences and choose which version to use.</p>
       <p v-else-if="state?.decision?.action === 'review' && state?.connection?.cardId" class="muted">Choose a direction once to enable synchronization for this existing connection.</p>
-      <p v-else-if="state?.connection?.baseline" class="muted">Title, description, dates, completion, tags and assigned users synchronize while Relations is open.</p>
-      <details v-if="differences.length" class="deck-differences" open><summary>{{ differences.length }} differing fields</summary><dl><template v-for="key in differences" :key="key"><dt>{{ labels[key] }}</dt><dd><strong>Relations:</strong> {{ value(state.local[key], key) }}</dd><dd><strong>Deck:</strong> {{ value(state.remote[key], key) }}</dd></template></dl></details>
+      <p v-else-if="state?.connection?.baseline" class="muted">Title, description, dates, completion, tags and assigned users synchronize while Workspace is open.</p>
+      <details v-if="differences.length" class="deck-differences" open><summary>{{ differences.length }} differing fields</summary><dl><template v-for="key in differences" :key="key"><dt>{{ labels[key] }}</dt><dd><strong>Workspace:</strong> {{ value(state.local[key], key) }}</dd><dd><strong>Deck:</strong> {{ value(state.remote[key], key) }}</dd></template></dl></details>
       <div class="button-row wrap">
         <NcButton v-if="cardUrl" :href="cardUrl" target="_blank" size="small" variant="secondary">Open in Deck</NcButton>
         <NcButton v-if="canEdit && state?.remote" size="small" variant="secondary" :disabled="busy" @click="apply('pull')">Use Deck changes</NcButton>
-        <NcButton v-if="canEdit && state?.remote" size="small" variant="secondary" :disabled="busy" @click="apply('push')">Send Relations changes</NcButton>
+        <NcButton v-if="canEdit && state?.remote" size="small" variant="secondary" :disabled="busy" @click="apply('push')">Send Workspace changes</NcButton>
         <NcButton v-if="canEdit" size="small" variant="secondary" :disabled="busy" @click="openForm">{{ state?.connection?.cardId ? 'Change connection' : 'Add to Deck' }}</NcButton>
       </div>
       <div v-if="adding" class="deck-connect-form">
         <label class="field-control field"><span>Board</span><select v-model="boardId" @change="chooseBoard"><option value="">Choose board</option><option v-for="item in boards" :key="item.id" :value="String(item.id)">{{ item.title }}</option></select></label>
         <label class="field-control field"><span>List</span><select v-model="stackId" @change="selectedCard = ''"><option value="">Choose list</option><option v-for="item in stacks" :key="item.id" :value="String(item.id)">{{ item.title }}</option></select></label>
         <label class="field-control field"><span>Card</span><select v-model="selectedCard"><option value="">Create a new card</option><option v-for="card in cards" :key="card.id" :value="String(card.id)">{{ card.title }}</option></select></label>
-        <label v-if="selectedCard" class="field-control field"><span>Initial connection</span><select v-model="direction"><option value="pull">Use this card’s task fields in Relations</option><option value="link">Keep each version until the next change</option></select></label>
+        <label v-if="selectedCard" class="field-control field"><span>Initial connection</span><select v-model="direction"><option value="pull">Use this card’s task fields in Workspace</option><option value="link">Keep each version until the next change</option></select></label>
         <template v-else-if="board">
           <fieldset><legend>Assigned board users</legend><label v-for="user in users" :key="user.id" class="checkbox-label"><input v-model="selectedUsers" type="checkbox" :value="user.id" />{{ user.name }}</label><p v-if="!users.length" class="muted">No assignable board users were returned.</p></fieldset>
           <fieldset><legend>Board tags</legend><label v-for="label in board.labels || []" :key="label.id" class="checkbox-label"><input v-model="selectedTags" type="checkbox" :value="label.title" />{{ label.title }}</label></fieldset>

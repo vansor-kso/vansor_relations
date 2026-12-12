@@ -1,17 +1,20 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
+import RoadmapStages from './RoadmapStages.vue'
 import ReadonlyGantt from '../../lib/funding/ReadonlyGantt.js'
 import { ganttTask } from '../../lib/funding/timeline.js'
 import { productRoadmap, roadmapInYear, roadmapYears } from '../../lib/products/roadmap.js'
+import { productsAtStage } from '../../lib/products/visuals.js'
 import { dateLabel } from '../../lib/model.js'
 
-const props = defineProps({ records: { type: Array, default: () => [] }, canEdit: Boolean })
-const emit = defineEmits(['select', 'edit'])
+const props = defineProps({ records: { type: Array, default: () => [] }, stage: { type: String, default: '' }, canEdit: Boolean, busy: Boolean })
+const emit = defineEmits(['select', 'edit', 'move-stage', 'update:stage'])
 const container = ref(null); const year = ref(''); const scale = ref('Month'); const showList = ref(false)
 const page = ref(1); const error = ref(''); const undatedLimit = ref(12); const pageSize = 100
 let generation = 0; let frame = 0; let chart = null
-const timeline = computed(() => productRoadmap(props.records))
+const stage = computed({ get: () => props.stage, set: value => emit('update:stage', value) })
+const timeline = computed(() => productRoadmap(productsAtStage(props.records, stage.value)))
 const years = computed(() => roadmapYears(timeline.value.items))
 const visible = computed(() => roadmapInYear(timeline.value.items, year.value))
 const pages = computed(() => Math.max(1, Math.ceil(visible.value.length / pageSize)))
@@ -24,7 +27,7 @@ const scheduledCount = computed(() => new Set(timeline.value.items.map(item => i
 watch(years, values => {
   if (!values.some(item => item.year === year.value)) year.value = [...values].sort((a, b) => b.count - a.count || a.year.localeCompare(b.year))[0]?.year || ''
 }, { immediate: true })
-watch([year, () => props.records], () => { page.value = 1; undatedLimit.value = 12 })
+watch([year, stage, () => props.records], () => { page.value = 1; undatedLimit.value = 12 })
 watch(pages, value => { page.value = Math.min(page.value, value) })
 function dates(item) { return item.start === item.end ? dateLabel(item.start) : `${dateLabel(item.start)} – ${dateLabel(item.end)}` }
 function openRow(event) {
@@ -119,6 +122,7 @@ onBeforeUnmount(() => { generation++; cancelAnimationFrame(frame); chart = null 
 
 <template>
   <section class="product-roadmap" aria-label="Product roadmap">
+    <RoadmapStages v-model:stage="stage" :records="records" :can-edit="canEdit" :busy="busy" @select="emit('select', $event)" @edit="emit('edit', $event)" @move-stage="(record, value) => emit('move-stage', record, value)" />
     <div class="product-roadmap-tools"><label v-if="years.length">Year<select v-model="year" aria-label="Product roadmap year"><option v-for="item in years" :key="item.year" :value="item.year">{{ item.year }}</option></select></label><label v-if="years.length">Scale<select v-model="scale" aria-label="Product roadmap scale"><option value="Month">Months</option><option value="Week">Weeks</option></select></label><NcButton v-if="visible.length" variant="tertiary" size="small" :pressed="showList" @click="showList = !showList">{{ showList ? 'Hide date list' : 'Show date list' }}</NcButton></div>
     <p class="product-roadmap-guidance">{{ scheduledCount }} products or ideas have dates. Bars show planned work; diamonds show a delivery, decision or named milestone. Select one to open its record.</p>
     <p v-if="error" class="message error" role="alert">{{ error }}</p>

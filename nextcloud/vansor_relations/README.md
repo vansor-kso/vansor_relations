@@ -1,4 +1,4 @@
-# VANSOR Relations
+# VANSOR Workspace
 
 A native Nextcloud workspace for stakeholders, funding, products and connected
 work. The app uses your Nextcloud accounts, database, interface and Files
@@ -11,7 +11,7 @@ permissions. It does not require a hosted VANSOR service.
 | **Overview** | Review the funding, product and stakeholder portfolios, next actions and upcoming dates. |
 | **Map** | Explore stakeholder and funding locations, choose layers and filter by tags or deadline period. |
 | **Stakeholders** | Maintain people, organisations, capabilities, connections and named mindmaps. |
-| **Funding** | Track opportunities, partners, application rounds, requested/awarded/received money and continuing obligations. |
+| **Funding and Opportunities** | Track opportunities, partners, application rounds, requested/awarded/received money and continuing obligations. |
 | **Products & ideas** | Compare commercial value, effort, customer evidence, strategic fit and TRL, then plan the roadmap. |
 | **Work** | Manage connected tasks, projects, agreements, documents and completed interactions. |
 
@@ -24,7 +24,10 @@ start empty; demonstration records are separate fixtures.
 **Files:** connect shared section folders in Settings. Each record's supporting,
 background and proposal folders appear on the first upload, copy or explicit
 information save. Checklists distinguish a file's presence from review of its
-current version. Linking a file does not grant permission to open it.
+current version. White, yellow, green and red indicate preparation progress;
+these states do not replace file review. Existing record folders can be moved
+with preview and recovery controls in Settings; see [document migration](docs/DOCUMENT_MIGRATION.md).
+Linking a file does not grant permission to open it.
 
 **Deck:** connect a task to a new or existing card, or import accessible cards.
 Mapped titles, descriptions, tags, assigned users, dates and completion can move
@@ -38,10 +41,10 @@ can be changed or disabled. Calendar notification delivery depends on the client
 
 **Mail:** use a record's Emails tab to match exact addresses and domains against
 your own accessible Nextcloud Mail messages. Results remain private to the
-viewer and use supported read-only APIs. Relations does not send mail, change
+viewer and use supported read-only APIs. Workspace does not send mail, change
 read flags, or use matching messages to confirm an award.
 
-Deck and Calendar synchronization runs while Relations is open and visible.
+Deck and Calendar synchronization runs while Workspace is open and visible.
 Mail refreshes its visible panel; Mail manages its own mailbox synchronization.
 No unattended integration daemon or automatic funding-submission service is
 installed. See [connected work](docs/CONNECTED_WORK.md),

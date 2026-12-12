@@ -88,7 +88,7 @@ final class FileAccessService {
             throw new ApiException(422, 'upload_failed', 'Choose a file within this Nextcloud server’s upload limit.');
         }
         if (($upload['size'] ?? 0) > 25 * 1024 * 1024) {
-            throw new ApiException(413, 'file_too_large', 'Relations accepts uploads up to 25 MiB. Larger files can be uploaded in Nextcloud Files and then selected here.');
+            throw new ApiException(413, 'file_too_large', 'Workspace accepts uploads up to 25 MiB. Larger files can be uploaded in Nextcloud Files and then selected here.');
         }
         $name = trim((string)($upload['name'] ?? ''));
         if ($name === '' || in_array($name, ['.', '..'], true) || mb_strlen($name) > 240 || preg_match('/[\\\\\/\x00-\x1f\x7f]/', $name)) {

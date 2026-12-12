@@ -3,6 +3,7 @@ import { computed, nextTick, ref } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcDialog from '@nextcloud/vue/components/NcDialog'
 import Icon from '../Icon.vue'
+import DocumentWorkflowState from './DocumentWorkflowState.vue'
 import { normalizeDocumentChecklist } from '../../../shared/document-workspaces.js'
 import { documentCategories, fundingDocumentStarter, newDocumentRequirement, recordWithDocumentChecklist } from '../../lib/documents/model.js'
 import '../../styles/document-workspaces.css'
@@ -30,6 +31,7 @@ function missingBindings(item) { return item.fileIds.filter(id => !availableFile
 
 /** Normalization validates all rows before saving against the captured revision. */
 async function submit() {
+  if (disabled.value) return
   error.value = ''
   try {
     const updated = recordWithDocumentChecklist(sourceRecord, items.value)
@@ -49,13 +51,14 @@ async function submit() {
     <form class="vansor-ui record-form document-checklist-editor" novalidate @submit.prevent="submit">
       <div ref="body" class="modal-body">
         <p class="document-parent-name">{{ sourceRecord.name }}</p>
-        <p class="document-intro">List the documents you need. Files are detected in the selected folder; reviewing their contents is a separate step.</p>
+        <p class="document-intro">List the documents you need and track preparation progress. Files are detected in the selected folder; reviewing their contents is a separate step.</p>
         <p v-if="error" class="message error" role="alert" tabindex="-1">{{ error }}</p>
         <fieldset :disabled="disabled">
           <div v-if="!items.length" class="document-empty-checklist"><p>Add your requirements, or start with editable funding suggestions.</p><NcButton v-if="sourceRecord.kind === 'funding'" variant="secondary" size="small" @click="items = fundingDocumentStarter()">Use funding starter checklist</NcButton><p v-if="sourceRecord.kind === 'funding'" class="document-hint">Check the actual programme requirements before using these suggestions.</p></div>
           <article v-for="(item, index) in items" :key="item.id" class="document-requirement-editor">
             <header><h4>Document {{ index + 1 }}</h4><NcButton variant="tertiary" size="small" :aria-label="`Remove ${item.label || `document ${index + 1}`}`" @click="items.splice(index, 1)"><template #icon><Icon name="trash" :size="16" /></template>Remove</NcButton></header>
             <label class="field field-control"><span>What is needed? *</span><input v-model="item.label" data-document-label maxlength="180" placeholder="For example, signed partner declaration" required /></label>
+            <DocumentWorkflowState v-model="item.workflowState" :label="`Preparation state for ${item.label || `document ${index + 1}`}`" :disabled="disabled" />
             <div class="field-grid">
               <label class="field field-control"><span>Folder</span><select v-model="item.category" @change="categoryChanged(item)"><option v-for="category in documentCategories" :key="category.key" :value="category.key">{{ category.label }}</option></select></label>
               <label class="field field-control"><span>Expected filename</span><input v-model="item.expectedFileName" :disabled="!!item.fileIds.length" maxlength="240" placeholder="partner-declaration.pdf" /><small>{{ item.fileIds.length ? 'The files chosen below are used instead.' : 'Exact filename, including its extension. Letter case does not matter.' }}</small></label>
@@ -71,7 +74,7 @@ async function submit() {
             </details>
           </article>
           <NcButton variant="secondary" :disabled="items.length >= 100" @click="add"><template #icon><Icon name="plus" :size="18" /></template>Add required document</NcButton>
-          <p class="document-hint">{{ items.length }}/100 items. Saving a checklist does not create folders or mark documents reviewed.</p>
+          <p class="document-hint">{{ items.length }}/100 items. Done records preparation progress; it does not mark a file reviewed or submit an application.</p>
         </fieldset>
       </div>
       <footer class="modal-footer"><span class="document-hint">Changed requirements need a fresh review.</span><div><NcButton variant="secondary" :disabled="disabled" @click="close">Cancel</NcButton><NcButton variant="primary" type="submit" :disabled="disabled">{{ saving ? 'Saving…' : 'Save checklist' }}</NcButton></div></footer>

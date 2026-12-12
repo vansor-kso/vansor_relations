@@ -40,5 +40,6 @@ COPY docker/healthcheck.php /usr/local/bin/vansor-healthcheck.php
 
 # Any signature copied from a prior release cannot describe this local build.
 RUN rm -f /opt/vansor-relations/app/appinfo/signature.json \
+    && php -l /usr/local/bin/vansor-healthcheck.php \
     && test -s /opt/vansor-relations/app/js/vansor_relations-main.js \
     && test -s /opt/vansor-relations/app/css/vansor_relations-main.css

@@ -1,11 +1,11 @@
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, createReadStream, lstatSync } from 'node:fs';
 import { createServer } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { LocalDatabase } from '../review/local-database.js';
-import { handleApi } from '../review/api.js';
+import { handleApi, REVIEW_LINKS } from '../review/api.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -19,6 +19,36 @@ const vite = await createServer({
   define: { appName: JSON.stringify('vansor_relations'), appVersion: JSON.stringify(JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).version) },
   server: { middlewareMode: true, hmr: false, allowedHosts: true, fs: { allow: [root] } },
 });
+
+// Only serve named review assets. Missing downloads must never fall back to the HTML shell.
+const reviewFiles = new Map([
+  [REVIEW_LINKS.packageUrl, ['build/releases/' + path.basename(REVIEW_LINKS.packageUrl), 'application/gzip']],
+  [REVIEW_LINKS.sourceUrl, ['build/releases/' + path.basename(REVIEW_LINKS.sourceUrl), 'application/gzip']],
+  [REVIEW_LINKS.verificationUrl, ['docs/VERIFICATION.md', 'text/plain; charset=utf-8']],
+  ['/release-status.json', ['docs/release-status.json', 'application/json']],
+  ['/downloads/relations-workspace-skill.zip', ['nextcloud/vansor_relations/docs/relations-workspace-skill.zip', 'application/zip']],
+]);
+
+/** A fresh build can add downloads while the development server is running. */
+function hasAsset(href) {
+  const entry = reviewFiles.get(href);
+  return Boolean(entry && lstatSync(path.join(root, entry[0]), { throwIfNoEntry: false })?.isFile());
+}
+
+/** Serve regular files for browser requests and release checks without buffering archives. */
+function sendAsset(href, req, res) {
+  if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405, { Allow: 'GET, HEAD' }); res.end(); return; }
+  if (!hasAsset(href)) { res.writeHead(404); res.end('Not found'); return; }
+  const [file, type] = reviewFiles.get(href);
+  res.setHeader('Content-Type', type);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'private, no-store');
+  if (href.startsWith('/downloads/')) res.setHeader('Content-Disposition', `attachment; filename="${path.basename(file)}"`);
+  if (req.method === 'HEAD') { res.end(); return; }
+  const stream = createReadStream(path.join(root, file));
+  stream.on('error', () => res.destroy());
+  stream.pipe(res);
+}
 
 /** The managed Sites daemon owns this process; local identity is injected only here. */
 const server = http.createServer(async (req, res) => {
@@ -41,13 +71,14 @@ const server = http.createServer(async (req, res) => {
       const origin = headers.get('Origin');
       if (origin && new URL(origin).host === url.host) url.protocol = new URL(origin).protocol;
       const request = new Request(url, { method: req.method, headers, ...(chunks.length ? { body: Buffer.concat(chunks) } : {}) });
-      const response = await handleApi(request, { DB: database });
+      const response = await handleApi(request, { DB: database }, hasAsset);
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch (error) { console.error(error); res.writeHead(500); res.end('Review request failed'); }
     return;
   }
-  if (req.url === '/release-status.json' && existsSync(path.join(root, 'docs/release-status.json'))) { res.setHeader('Content-Type', 'application/json'); res.end(readFileSync(path.join(root, 'docs/release-status.json'))); return; }
+  const href = req.url.split('?', 1)[0];
+  if (reviewFiles.has(href) || href.startsWith('/downloads/')) return sendAsset(href, req, res);
   vite.middlewares(req, res);
 });
 server.listen(port, host, () => console.log(`VANSOR review listening at http://${host}:${port}`));

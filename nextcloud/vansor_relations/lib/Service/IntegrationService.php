@@ -109,8 +109,8 @@ final class IntegrationService {
         $marker = '<!-- vansor-relations:' . hash('sha256', $record['workspaceId'] . '/' . $record['id']) . ' -->';
         $plan = ['boardId' => $board, 'stackId' => $stack, 'cardId' => $card, 'status' => 'pending', 'marker' => $marker,
             'automatic' => $automatic, 'recordRevision' => $record['revision'], 'requestId' => Ids::uuid(),
-            'title' => mb_substr($record['visibility'] === 'restricted' ? 'Private Relations record' : $record['name'], 0, 255),
-            'description' => '[Open the source record in Relations](' . $this->calendar->sourceUrl($record) . ")\n\n" . $marker,
+            'title' => mb_substr($record['visibility'] === 'restricted' ? 'Private Workspace record' : $record['name'], 0, 255),
+            'description' => '[Open the source record in Workspace](' . $this->calendar->sourceUrl($record) . ")\n\n" . $marker,
             'startdate' => $dates['startdate'], 'duedate' => $dates['duedate']];
         $state['deck'] = $plan;
         $this->store->saveState($context, $record['id'], $state);

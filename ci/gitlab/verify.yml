@@ -1,0 +1,121 @@
+spec:
+  inputs:
+    action:
+      default: verify
+      options: [verify, release, release-and-update]
+    previous_version:
+      default: auto
+      regex: '^(auto|(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))$'
+---
+.verification:
+  stage: verify
+  rules:
+    - if: '"$[[ inputs.action ]]" == "verify" || $CI_COMMIT_TAG'
+
+source_checks:
+  extends: .verification
+  timeout: 30m
+  script:
+    - python3 scripts/ci-source.py --reports artifacts/checks
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - artifacts/checks/
+      - artifacts/vansor_relations-*-unsigned.tar.gz*
+      - build/releases/vansor-relations-source-*.zip*
+      - nextcloud/vansor_relations/js/
+      - nextcloud/vansor_relations/css/
+      - nextcloud/vansor_relations/THIRD_PARTY_NOTICES.md
+      - nextcloud/vansor_relations/resources/licenses/
+
+.native:
+  extends: .verification
+  timeout: 1h
+  needs:
+    - job: source_checks
+      artifacts: true
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [artifacts/native/]
+
+native_sqlite:
+  extends: .native
+  script:
+    - python3 scripts/ci-native.py --target /tmp/vansor-native --reports artifacts/native/sqlite/php8.4 --companions --lifecycle
+    - npx playwright install --with-deps chromium
+    - python3 scripts/ci-browser.py --server-root /tmp/vansor-native/nextcloud --credentials /tmp/vansor-native/credentials.json --report artifacts/browser/report.json
+    - >-
+      if [ "$[[ inputs.action ]]" != "verify" ]; then
+        python3 scripts/capture-release-baseline.py
+        --target-version "${CI_COMMIT_TAG#v}" --source-commit "$CI_COMMIT_SHA"
+        --previous-version "$[[ inputs.previous_version ]]"
+        --nextcloud-root /tmp/vansor-native/nextcloud
+        --report artifacts/store-baseline.json;
+      fi
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [artifacts/native/, artifacts/browser/, artifacts/store-baseline.json]
+
+native_php_compatibility:
+  extends: .native
+  image: 'php:$VANSOR_PHP_VERSION-cli-bookworm'
+  parallel:
+    matrix:
+      - VANSOR_PHP_VERSION: ['8.3', '8.5']
+  cache: []
+  before_script:
+    - bash scripts/ci-php-runtime.sh
+  script:
+    - php nextcloud/vansor_relations/tests/run.php
+    - python3 scripts/ci-native.py --target /tmp/vansor-native --reports "artifacts/native/sqlite/php$VANSOR_PHP_VERSION" --skip-release-helpers
+
+native_postgresql:
+  extends: .native
+  services:
+    - name: postgres:17.12-bookworm
+      alias: postgres
+  variables:
+    POSTGRES_PASSWORD: isolated-ci-fixture
+    POSTGRES_DB: vansor_test
+    VANSOR_TEST_DB_PASSWORD: isolated-ci-fixture
+    VANSOR_TEST_DB_HOST: postgres
+    VANSOR_TEST_DB_USER: postgres
+  script:
+    - python3 scripts/ci-native.py --target /tmp/vansor-native --reports artifacts/native/pgsql/php8.4 --database pgsql
+
+native_mariadb:
+  extends: .native
+  services:
+    - name: mariadb:11.4
+      alias: mariadb
+  variables:
+    MARIADB_ROOT_PASSWORD: isolated-ci-fixture
+    MARIADB_DATABASE: vansor_test
+    MARIADB_USER: vansor_ci
+    MARIADB_PASSWORD: isolated-ci-fixture
+    VANSOR_TEST_DB_PASSWORD: isolated-ci-fixture
+    VANSOR_TEST_DB_HOST: mariadb
+    VANSOR_TEST_DB_USER: vansor_ci
+  script:
+    - python3 scripts/ci-native.py --target /tmp/vansor-native --reports artifacts/native/mysql/php8.4 --database mysql
+
+docker_review:
+  extends: .verification
+  # Separate disposable shell runner; never use the production AIO runner.
+  tags: [docker-ci]
+  resource_group: isolated-docker-review
+  timeout: 1h
+  before_script: []
+  cache: []
+  dependencies: []
+  script:
+    - python3 -m unittest discover -s docker/tests -p 'test_*.py'
+    - docker build --file docker/railway.Dockerfile --tag vansor-relations-railway-ci:35.0.3 .
+    - python3 scripts/ci-docker-smoke.py --report-directory artifacts/docker --cleanup-volumes
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [artifacts/docker/]

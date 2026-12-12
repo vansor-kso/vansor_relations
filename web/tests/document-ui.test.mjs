@@ -3,7 +3,7 @@ import test from 'node:test'
 import { evaluateDocumentChecklist, normalizeDocumentChecklist } from '../../shared/document-workspaces.js'
 import { cleanDocumentSubpath, documentReadiness, documentReviewPayload, documentSize, documentUrl, fundingDocumentStarter, recordWithDocumentChecklist } from '../lib/documents/model.js'
 
-const requirement = (overrides = {}) => ({ id: 'proposal', label: 'Signed proposal', category: 'proposal', required: true, expectedFileName: 'proposal.pdf', notes: 'Check the signature.', fileIds: [17], reviewedFiles: [{ id: 17, etag: 'version-one' }], ...overrides })
+const requirement = (overrides = {}) => ({ id: 'proposal', label: 'Signed proposal', category: 'proposal', required: true, workflowState: 'untouched', expectedFileName: 'proposal.pdf', notes: 'Check the signature.', fileIds: [17], reviewedFiles: [{ id: 17, etag: 'version-one' }], ...overrides })
 
 test('checklist edits preserve the opening revision and unrelated work while invalidating a changed requirement review', () => {
   const record = { id: 'Example', revision: 12, name: 'Example', data: { documentChecklist: [requirement()], scheduledDates: [{ id: 'report', dueAt: '2027-06-01' }], applications: [{ id: 'first', status: 'submitted' }] } }

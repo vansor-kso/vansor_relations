@@ -15,7 +15,14 @@ export const DOCUMENT_CATEGORIES = Object.freeze({
 
 export const DOCUMENT_CHECKLIST_LIMIT = 100
 export const DOCUMENT_FILE_LIMIT = 20
-const fields = ['id', 'label', 'category', 'required', 'expectedFileName', 'notes', 'fileIds', 'reviewedFiles']
+/** Preparation is entered explicitly and never inferred from Files or review evidence. */
+export const DOCUMENT_WORKFLOW_STATES = Object.freeze({
+  untouched: { label: 'Not started', color: 'white' },
+  underway: { label: 'Underway', color: 'yellow' },
+  done: { label: 'Done', color: 'green' },
+  blocked: { label: 'Cannot be done', color: 'red' },
+})
+const fields = ['id', 'label', 'category', 'required', 'workflowState', 'expectedFileName', 'notes', 'fileIds', 'reviewedFiles']
 const controlCharacters = /[\u0000-\u001f\u007f]/u
 
 /** Resolve a record kind, not a navigation view, to its document section. */
@@ -71,6 +78,10 @@ export function normalizeDocumentChecklist(value) {
     if (typeof category !== 'string' || !Object.hasOwn(DOCUMENT_CATEGORIES, category)) fail(`${path}.category`, 'Choose supporting, background or proposal.')
     const required = input.required ?? true
     if (typeof required !== 'boolean') fail(`${path}.required`, 'Required must be true or false.')
+    const workflowState = input.workflowState === undefined ? 'untouched' : input.workflowState
+    if (typeof workflowState !== 'string' || !Object.hasOwn(DOCUMENT_WORKFLOW_STATES, workflowState)) {
+      fail(`${path}.workflowState`, 'Choose untouched, underway, done or blocked for preparation progress.')
+    }
     const expectedFileName = text(input.expectedFileName ?? '', `${path}.expectedFileName`, 240)
     if (expectedFileName && (/[\\/*?]/u.test(expectedFileName) || controlCharacters.test(expectedFileName) || ['.', '..'].includes(expectedFileName))) {
       fail(`${path}.expectedFileName`, 'Use one exact filename without paths, wildcards or control characters.')
@@ -88,7 +99,7 @@ export function normalizeDocumentChecklist(value) {
       if (controlCharacters.test(etag)) fail(`${reviewPath}.etag`, 'Use the current file version without control characters.')
       return { id, etag }
     })
-    return { id, label: text(input.label, `${path}.label`, 180, true), category, required, expectedFileName,
+    return { id, label: text(input.label, `${path}.label`, 180, true), category, required, workflowState, expectedFileName,
       notes: text(input.notes ?? '', `${path}.notes`, 4000), fileIds, reviewedFiles }
   })
 }

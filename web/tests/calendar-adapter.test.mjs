@@ -113,7 +113,7 @@ test('a genuine concurrent Calendar edit still rejects the stale conditional PUT
   const data = fixture(t)
   const concurrentIcs = initialIcs.replace('SUMMARY:Fictional task', 'SUMMARY:Separate Calendar edit')
   data.replaceBeforePut = concurrentIcs
-  await assert.rejects(adapter.syncCalendarConnection('task'), /This Calendar event changed outside Relations/)
+  await assert.rejects(adapter.syncCalendarConnection('task'), /This Calendar event changed outside Workspace/)
   assert.equal(data.ics, concurrentIcs)
   assert.equal(data.requests.filter(request => request.method === 'PUT').length, 1, 'Never retry by removing the precondition')
   assert.equal(data.acknowledgements[0].status, 'error')
@@ -122,7 +122,7 @@ test('a genuine concurrent Calendar edit still rejects the stale conditional PUT
 
 test('a weak ordinary ETag without a canonical alternative is not guessed or stripped', async t => {
   const data = fixture(t, { canonical: false })
-  await assert.rejects(adapter.syncCalendarConnection('task'), /This Calendar event changed outside Relations/)
+  await assert.rejects(adapter.syncCalendarConnection('task'), /This Calendar event changed outside Workspace/)
   assert.equal(data.ics, initialIcs)
   assert.deepEqual(data.requests.filter(request => request.method === 'PUT').map(request => request.ifMatch), ['W/"fixture-1"'])
 })

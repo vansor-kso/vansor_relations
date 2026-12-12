@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,39 @@ SPEC = importlib.util.spec_from_file_location("docker_review", ROOT / "scripts/d
 review = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(review)
 FIXTURE = b"Fictional VANSOR Docker persistence fixture.\n"
+DIAGNOSTIC_TIMEOUT = 15
+
+
+def preserve_failure_diagnostics(directory: Path) -> dict:
+    """Retain bounded, redacted startup and health evidence before containers stop."""
+    diagnostics = {}
+    for label, arguments in (
+            ('services', ('ps', '--all', '--format', 'json')),
+            ('startup', ('logs', '--no-color', '--tail', '150', 'nextcloud')),
+            ('database', ('logs', '--no-color', '--tail', '40', 'database')),
+            ('cron', ('logs', '--no-color', '--tail', '40', 'cron'))):
+        try:
+            result = review.compose(*arguments, capture=True, timeout=DIAGNOSTIC_TIMEOUT)
+            diagnostics[label] = review.captured_failure_details(result)
+        except (RuntimeError, ValueError, OSError, subprocess.SubprocessError):
+            diagnostics[label] = 'Diagnostic command unavailable; original failure is preserved.'
+    try:
+        identifiers = review.compose('ps', '--all', '--quiet', capture=True,
+                                     timeout=DIAGNOSTIC_TIMEOUT).stdout.splitlines()
+        if any(not re.fullmatch(r'[0-9a-f]{12,64}', item) for item in identifiers) or len(identifiers) > 3:
+            raise ValueError('Unexpected disposable container identifiers')
+        if identifiers:
+            # Include restart counts to distinguish installer exits from HTTP readiness failures.
+            template = ('{{.Name}} status={{.State.Status}} exit={{.State.ExitCode}} '
+                        'restarts={{.RestartCount}} oom={{.State.OOMKilled}} health={{json .State.Health}}')
+            result = subprocess.run(['docker', 'inspect', '--format', template, *identifiers],
+                                    capture_output=True, text=True, timeout=DIAGNOSTIC_TIMEOUT)
+            diagnostics['health'] = review.captured_failure_details(result)
+    except (RuntimeError, ValueError, OSError, subprocess.SubprocessError):
+        diagnostics['health'] = 'Health evidence unavailable; original failure is preserved.'
+    path = directory / 'failure-diagnostics.json'
+    path.write_text(json.dumps(diagnostics, indent=2) + '\n', encoding='utf-8')
+    return {'file': path.name, 'redacted': True, 'fullContainerInspectExported': False}
 
 
 def file_request(client, method: str, data: bytes | None = None) -> bytes:
@@ -73,7 +107,7 @@ def verify_cron() -> int:
             raise
 
 
-def run(report_directory: Path) -> None:
+def run(report_directory: Path, cleanup_volumes: bool = False) -> None:
     """Run real containers, retain only reports, then stop this disposable stack."""
     if review.STATE.exists() or review.STATE.is_symlink():
         raise ValueError("CI smoke requires a fresh checkout without .docker-review state.")
@@ -93,7 +127,6 @@ def run(report_directory: Path) -> None:
     if report_directory.exists():
         raise ValueError("Choose a new report directory for this CI run.")
     report_directory.mkdir(parents=True, mode=0o700)
-    configuration = review.initialize(8080)
     checks = []
     report = {
         "execution": "docker-compose",
@@ -103,9 +136,21 @@ def run(report_directory: Path) -> None:
         "railwayDeployed": False,
         "productionAccessed": False,
         "credentialsExported": False,
+        "containersStopped": False,
+        "fixtureVolumesRemoved": False,
+        "fixtureCredentialsRemoved": False,
     }
+    state_owned = False
+    resources_requested = False
     try:
+        report["sourceCommit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        # Claim only a new directory. A concurrent or pre-existing checkout's
+        # credentials must never become ours merely because setup failed.
+        review.STATE.mkdir(mode=0o700)
+        state_owned = True
+        configuration = review.initialize(8080)
         review.compose("config", "--quiet")
+        resources_requested = True
         review.compose("up", "--build", "--detach", "--wait", "--wait-timeout", "600")
         review.check(configuration)
         checks.append("fresh Docker installation, real session, native shell and database API")
@@ -146,13 +191,39 @@ def run(report_directory: Path) -> None:
             "cronLastRun": last_cron,
             "cronVerification": "isolated explicit invocation; does not prove a five-minute scheduled tick",
         })
+    except BaseException:
+        # Capture startup failures before cleanup removes the only useful evidence.
+        if resources_requested:
+            try:
+                report['failureDiagnostics'] = preserve_failure_diagnostics(report_directory)
+            except (RuntimeError, ValueError, OSError, subprocess.SubprocessError):
+                report['failureDiagnostics'] = {'retained': False, 'reason': 'Unable to write sanitized diagnostics'}
+        else:
+            report['failureDiagnostics'] = {'retained': False, 'reason': 'Setup failed before Docker resources were requested'}
+        raise
     finally:
+        original_error = sys.exc_info()[1]
+        cleanup_phase = "stop-disposable-containers"
         try:
-            review.compose("down", "--remove-orphans")
+            cleanup_arguments = ("down", "--remove-orphans", "--volumes") if cleanup_volumes else ("down", "--remove-orphans")
+            if resources_requested:
+                review.compose(*cleanup_arguments)
             report["containersStopped"] = True
-        except RuntimeError:
-            report["containersStopped"] = False
+            report["fixtureVolumesRemoved"] = cleanup_volumes and state_owned
+            if cleanup_volumes and state_owned:
+                # This invocation refused all existing state/resources before it
+                # created its private fixture; no unrelated volumes are selected.
+                cleanup_phase = "remove-disposable-credentials"
+                shutil.rmtree(review.STATE)
+                report["fixtureCredentialsRemoved"] = True
+        except BaseException as cleanup_error:
             report["status"] = "failed"
+            report["cleanupFailure"] = {"phase": cleanup_phase, "errorType": type(cleanup_error).__name__,
+                                        "stateRetained": review.STATE.exists() or review.STATE.is_symlink()}
+            if original_error is not None:
+                # Preserve the verification failure while recording the separate
+                # cleanup failure; a finally exception must not hide that cause.
+                raise original_error from cleanup_error
             raise
         finally:
             report["checkedAt"] = datetime.now(timezone.utc).isoformat()
@@ -164,9 +235,11 @@ def main() -> None:
     """Accept only an evidence destination; credentials and origins are generated locally."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report-directory", type=Path, required=True)
+    parser.add_argument("--cleanup-volumes", action="store_true",
+                        help="Remove only this invocation's new disposable review volumes and credentials after verification")
     args = parser.parse_args()
     try:
-        run(args.report_directory.resolve())
+        run(args.report_directory.resolve(), args.cleanup_volumes)
     except (ValueError, RuntimeError, OSError) as error:
         print(f"Docker CI smoke: {error}", file=sys.stderr)
         raise SystemExit(1) from None

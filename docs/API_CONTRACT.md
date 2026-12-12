@@ -1,6 +1,6 @@
-# VANSOR Relations shared API · implementation contract
+# VANSOR Workspace shared API · implementation contract
 
-The Vue interface is shared between the native Nextcloud app and the optional standalone review service. The standalone service runs a Worker/D1 implementation; Nextcloud runs PHP with its own database and session permissions. Both implement the common record API below. A preview running the actual Nextcloud installation uses the native implementation. The integrations section is **native Nextcloud only** and is not simulated by the standalone review service. Contract version: **6**. Release version: **0.1.4**. Updated: 2026-12-08.
+The Vue interface is shared between the native Nextcloud app and the optional standalone review service. The standalone service runs a Worker/D1 implementation; Nextcloud runs PHP with its own database and session permissions. Both implement the common record API below. A preview running the actual Nextcloud installation uses the native implementation. The integrations section is **native Nextcloud only** and is not simulated by the standalone review service. Contract version: **7**. Release version: **0.1.5**. Updated: 2026-12-09.
 
 ## Runtime configuration
 
@@ -49,6 +49,17 @@ the declared field types. Configured custom fields are validated against the
 workspace's definitions, while unknown scalar CSV fields remain preserved.
 Milestone IDs are generated on normalization when absent and preserved on edit;
 duplicate milestone IDs are rejected.
+
+### Document checklist preparation states
+
+Every record kind supports `data.documentChecklist`. Requirements have stable IDs
+and an explicit `workflowState`: `untouched` (white), `underway` (yellow), `done`
+(green) or `blocked` (red). Old requirements without that field default to
+`untouched`. Normal revision-checked record updates and CSV/JSON imports preserve
+these states. They do not replace Files presence or current-version review;
+imports still clear server-local file IDs and review proofs. Changing only
+`workflowState` preserves existing review evidence. See the [complete document
+contract](document-workspaces-api.md#checklist-and-human-review).
 
 ### Named dates and milestones
 

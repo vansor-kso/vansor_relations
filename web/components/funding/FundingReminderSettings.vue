@@ -43,7 +43,7 @@ async function save() {
       <p>Get a Calendar display reminder before each connected funding deadline, application date and follow-up. The default is <strong>7 days before</strong>.</p>
       <label class="funding-reminder-toggle"><input v-model="draft.enabled" type="checkbox" :disabled="!canManage || busy" />Remind us before funding deadlines</label>
       <label class="funding-reminder-days"><span>Days before each deadline</span><input v-model.number="draft.daysBefore" type="number" min="1" max="365" step="1" :disabled="!draft.enabled || !canManage || busy" /></label>
-      <p class="funding-reminder-help">Connect a calendar in Work → Deck &amp; Calendar first. Keep Relations open for changes to synchronise; your Calendar app delivers the reminder. Confirmed and named dates are included. Completed work and dates without an exact cutoff do not get a new reminder.</p>
+      <p class="funding-reminder-help">Connect a calendar in Work → Deck &amp; Calendar first. Keep Workspace open for changes to synchronise; your Calendar app delivers the reminder. Confirmed and named dates are included. Completed work and dates without an exact cutoff do not get a new reminder.</p>
       <p class="funding-reminder-help">Changing or turning off this setting updates the app's reminders on connected funding events. Other reminders you added in Calendar are kept. These are display reminders; no emails or invitations are sent.</p>
       <p v-if="!canManage" class="funding-reminder-help">A workspace manager can change this team setting.</p>
       <p v-if="error || invalid" class="danger-text" role="alert">{{ error || invalid }}</p>

@@ -74,7 +74,7 @@ function navigateTabs(event, index) {
       <section class="settings-card settings-connection-help">
         <h2>Signing in and synchronization</h2>
         <p>Files, Calendar and Deck use your current Nextcloud sign-in. Connect email accounts through Nextcloud Mail, which handles their passwords and provider sign-in.</p>
-        <p>Calendar and Deck synchronize while Relations is open and visible, or while an authorized client runs the synchronization protocol. Use <strong>Sync connected work now</strong> in Connections to retry pending work and review any conflicts in the affected record.</p>
+        <p>Calendar and Deck synchronize while Workspace is open and visible, or while an authorized client runs the synchronization protocol. Use <strong>Sync connected work now</strong> in Connections to retry pending work and review any conflicts in the affected record.</p>
       </section>
       <AgentGuide />
       <details class="settings-disclosure"><summary><span>Map & privacy</span><small>How locations and geography are handled</small></summary>

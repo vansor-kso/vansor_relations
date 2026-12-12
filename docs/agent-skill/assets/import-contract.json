@@ -1,6 +1,6 @@
 {
   "format": "vansor-relations-import/v1",
-  "appVersion": "0.1.1",
+  "appVersion": "0.1.5",
   "encoding": "UTF-8",
   "acceptedFiles": [
     "csv",
@@ -229,7 +229,7 @@
     "Funding applications use the applications JSON column, including explicit decisions, amounts, receipts and independent named dates. Advertised programme amounts are not application or receipt totals.",
     "Funding partnerNeeds defines sourced requirements; partnerAssignments links those needs to existing organisation/person records and canonical taskIds. Keep stable nested IDs. Suggestions and shortlist entries are not confirmed commitments. Agents never send emails; outreach stays with a human.",
     "Product built-in ratings retain valueScore/easeScore/demandScore/fitScore/confidenceScore. Custom answers use the priorityRatings JSON object with stable custom_ keys from the current product rubric. Never invent calculated score or rank fields.",
-    "documentChecklist is a JSON array on every record kind. Preserve stable requirement IDs, labels, categories, required flags, exact expected filenames and notes. Files IDs and reviewedFiles are cleared on import; Files roots and folder bindings are never transferred.",
+    "documentChecklist is a JSON array on every record kind. Preserve stable requirement IDs, labels, categories, required flags, workflowState, exact expected filenames and notes. Preparation states (untouched/underway/done/blocked) survive imports without establishing file presence or review. Files IDs and reviewedFiles are cleared on import; Files roots and folder bindings are never transferred.",
     "mailAddresses and mailDomains use semicolon, pipe or comma-separated values (quote a comma-delimited CSV cell). Matching rules do not import Mail accounts, authorise mailbox access or send messages."
   ],
   "structuredFields": {
@@ -411,6 +411,17 @@
             "type": "boolean",
             "default": true
           },
+          "workflowState": {
+            "type": "string",
+            "enum": [
+              "untouched",
+              "underway",
+              "done",
+              "blocked"
+            ],
+            "default": "untouched",
+            "help": "Explicit preparation progress: untouched (white), underway (yellow), done (green), blocked (red). Preserved on import. Does not establish Files presence, review, approval or submission."
+          },
           "expectedFileName": {
             "type": "string",
             "maxLength": 240,
@@ -464,6 +475,7 @@
       },
       "rules": [
         "Requirements are supported on every canonical record kind. They do not create a folder, a file, or a Calendar/Deck task when imported.",
+        "workflowState tracks declared preparation progress independently from file evidence. Missing legacy values become untouched; done never creates a review and missing files never set blocked. Changing only workflowState preserves existing review proofs.",
         "Presence is computed from a current permission-checked Files listing in the selected category, never from a completed flag supplied in the spreadsheet.",
         "Explicit fileIds take precedence over expectedFileName. Every linked file must exist in the category. Import clears explicit IDs and review evidence.",
         "A file is reviewed only while its current etag matches the saved review. Replacing, editing, moving out of the category or deleting it changes readiness.",

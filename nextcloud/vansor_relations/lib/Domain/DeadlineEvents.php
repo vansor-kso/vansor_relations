@@ -123,7 +123,7 @@ final class DeadlineEvents {
             || ($record['kind'] === 'opportunity' && in_array($record['data']['stage'] ?? '', ['won', 'lost'], true))
             || ($record['kind'] === 'project' && ($record['data']['deliveryStatus'] ?? '') === 'completed');
         $done = $done || ($record['kind'] === 'initiative' && ($record['data']['stage'] ?? '') === 'completed');
-        $summary = ($record['visibility'] === 'restricted' ? 'Private Relations deadline' : $record['name']) . ' — ' . $deadline['label'];
+        $summary = ($record['visibility'] === 'restricted' ? 'Private Workspace deadline' : $record['name']) . ' — ' . $deadline['label'];
         if ($done) {
             $summary = 'Completed: ' . $summary;
         }
@@ -137,7 +137,7 @@ final class DeadlineEvents {
             'BEGIN:VEVENT', 'UID:' . self::uid($record, $key) . '@vansor-relations.invalid',
             'DTSTAMP:' . gmdate('Ymd\THis\Z', strtotime($record['updatedAt'])),
             ...$when,
-            'SUMMARY:' . self::escape($summary), 'DESCRIPTION:' . self::escape('Open the source record in Relations. Access is checked by Nextcloud.'),
+            'SUMMARY:' . self::escape($summary), 'DESCRIPTION:' . self::escape('Open the source record in Workspace. Access is checked by Nextcloud.'),
             'URL:' . $sourceUrl, 'CLASS:PRIVATE', 'TRANSP:TRANSPARENT', 'STATUS:CONFIRMED',
             ...FundingReminders::lines(FundingReminders::days($record, $deadline, $fundingReminders)),
             'END:VEVENT', 'END:VCALENDAR',

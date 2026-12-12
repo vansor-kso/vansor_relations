@@ -1,5 +1,6 @@
 """Check credential handling and explicit seeding without needing a Docker daemon."""
 
+import base64
 import contextlib
 import importlib.util
 import io
@@ -49,6 +50,19 @@ class ReviewSecurityTest(unittest.TestCase):
                 review.initialize(8808, state)
             self.assertEqual(marker.read_text(), "previous-data")
 
+    def test_credential_values_cannot_be_parsed_as_occ_options(self):
+        """Exercise data that formerly produced a leading dash in both arguments."""
+        samples = [bytes([prefix]) + bytes(31) for prefix in (248, 249)]
+        self.assertTrue(all(base64.urlsafe_b64encode(raw).startswith(b'-') for raw in samples))
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(review.secrets, 'token_bytes', side_effect=samples):
+            state = Path(directory)
+            review.initialize(8808, state)
+            for name, raw in zip(('admin_password', 'database_password'), samples):
+                password = (state / 'secrets' / name).read_text().strip()
+                self.assertFalse(password.startswith('-'))
+                self.assertEqual(bytes.fromhex(password), raw)
+
     def test_compose_uses_the_saved_port_despite_ambient_environment(self):
         """The container port and the subsequent local HTTP checks must agree."""
         with patch.object(review.shutil, "which", return_value="/usr/bin/docker"), \
@@ -70,7 +84,8 @@ class ReviewSecurityTest(unittest.TestCase):
             output = ("SYNTHETIC_CRON_EXCEPTION\n" + "\n".join(private_values)
                       + '\n"token": "fixture-api-token"\n'
                       + "URL=postgresql://fixture-user:fixture-url-password@localhost/database\n"
-                      + "x" * (review.MAX_DIAGNOSTIC_CHARS * 2))
+                      + "x" * (review.MAX_DIAGNOSTIC_CHARS * 2)
+                      + "\nTERMINAL_FAILURE " + private_values[1])
             result = subprocess.CompletedProcess(["private-command-argument"], 1, output, "")
             with patch.object(review, "STATE", state), \
                     patch.object(review.shutil, "which", return_value="/usr/bin/docker"), \
@@ -83,6 +98,7 @@ class ReviewSecurityTest(unittest.TestCase):
             self.assertIn("exit 1", message)
             self.assertIn("stdout:\nSYNTHETIC_CRON_EXCEPTION", message)
             self.assertIn("[truncated]", message)
+            self.assertIn("TERMINAL_FAILURE [redacted]", message)
             self.assertLessEqual(len(message), review.MAX_DIAGNOSTIC_CHARS + 100)
             for private_value in (*private_values, "fixture-api-token", "fixture-url-password",
                                   "private-command-argument", "private-environment-value"):

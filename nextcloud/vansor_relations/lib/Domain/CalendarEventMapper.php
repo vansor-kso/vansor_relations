@@ -120,7 +120,7 @@ final class CalendarEventMapper {
             unset($milestone);
             if (!$found) { throw new ApiException(409, 'calendar_phase_missing', 'The linked milestone was removed. Review this connection.'); }
         } elseif ($key === 'noticeAt') {
-            throw new ApiException(409, 'calendar_derived_deadline', 'Agreement notice dates are calculated. Change the agreement renewal or notice period in Relations.');
+            throw new ApiException(409, 'calendar_derived_deadline', 'Agreement notice dates are calculated. Change the agreement renewal or notice period in Workspace.');
         } else {
             if (!array_key_exists($key, DeadlineEvents::items($record))) {
                 throw new ApiException(409, 'calendar_deadline_missing', 'The linked deadline was removed. Review this connection.');
@@ -141,7 +141,7 @@ final class CalendarEventMapper {
             $days = FundingReminders::days($record, DeadlineEvents::items($record)[$key] ?? [], $fundingReminders);
             $alarmChanged = FundingReminders::apply($event, $days);
             if ($alarmChanged && (isset($event->ATTENDEE) || isset($event->ORGANIZER))) {
-                throw new ApiException(409, 'calendar_invitation_readonly', 'Make reminder changes in Calendar for invitations. Relations does not send attendee updates.');
+                throw new ApiException(409, 'calendar_invitation_readonly', 'Make reminder changes in Calendar for invitations. Workspace does not send attendee updates.');
             }
         }
         if (isset($known['recordSnapshot']) && self::snapshot($record, $key, $imported) === $known['recordSnapshot']) { return $alarmChanged ? $calendar->serialize() : $known['ics']; }

@@ -1,4 +1,4 @@
-# Nextcloud integrations · 0.1.0
+# Nextcloud integrations
 
 Relations connects saved work to the signed-in user's Nextcloud Files, Deck and
 Calendar. Tasks can synchronize with Deck cards in both directions. Calendar
@@ -7,14 +7,19 @@ These features run inside Nextcloud; the standalone review service does not
 simulate successful connections. For everyday steps, read
 [Connected work](CONNECTED_WORK.md).
 
+For `0.1.4`, [Settings and connection setup](SETTINGS.md) describes the separate
+connection cards, folder setup preview, destination creation, native Mail sign-in
+and app-update controls. Connection checks and settings saves are distinct from
+the **Sync connected work now** action, which can run pending native writes.
+
 Private matching through the current user's public Nextcloud Mail API is documented
 separately in [Mail tracking](MAIL_TRACKING.md). It does not send mail or run an
 IMAP synchronization service.
 
 ## Choose destinations and access
 
-In **Relations settings**, choose a writable calendar and enable **Create
-Calendar events for new deadlines**. It starts disabled. This setting is personal
+In **Settings → Connections**, choose a writable calendar and enable **Add new
+deadlines to this calendar**, then save Calendar. It starts disabled. This setting is personal
 to the signed-in user and the selected Relations workspace; it is the initial
 destination for generated deadline events. Importing an existing event keeps
 that event in its original calendar.
@@ -233,12 +238,12 @@ does not grant access to either app's records or files.
 ## Verification and references
 
 Required checks and the scope of release evidence are described in
-[VERIFICATION.md](https://github.com/vansor-kso/vansor_relations/blob/main/docs/VERIFICATION.md). These are separate from Docker deployment,
+[VERIFICATION.md](VERIFICATION.md). These are separate from Docker deployment,
 signing and official App Store release gates; this guide is not a claim that
 those gates have passed.
 
 - [Relations integration endpoint contract](API_CONTRACT.md#native-nextcloud-integrations)
-- [Funding Gantt integration and scope](https://github.com/vansor-kso/vansor_relations/blob/main/docs/GANTT_INTEGRATION.md)
+- [Funding Gantt integration and scope](GANTT_INTEGRATION.md)
 - [Nextcloud public JavaScript APIs](https://docs.nextcloud.com/server/stable/developer_manual/digging_deeper/javascript-apis.html)
 - [Official file-picker library](https://github.com/nextcloud-libraries/nextcloud-dialogs)
 - [Public Calendar manager interface](https://github.com/nextcloud/server/blob/v35.0.3/lib/public/Calendar/IManager.php)

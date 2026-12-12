@@ -17,7 +17,7 @@ An optional field with an invalid value still needs correction before saving. Va
 
 The **Priorities** view shows each item's stage, technical readiness, commercial estimate, ease, strategic fit, priority score and next step. Select a product name to open its full record; choose **Review** or **Assess** to update the guided assessment.
 
-The **Overview** shows up to three active, fully assessed products and three ideas. Unknown answers and recorded blockers keep an item out of these shortlists; the app never fills empty places with incomplete assessments. The workspace Overview uses the same saved rubric. These are current derived scores, not historical snapshots.
+The **Overview** shows up to three active, fully assessed products and three active ideas. Unknown answers and recorded blockers exclude a product from the Top 3; the app never fills empty product places with incomplete assessments. Ideas to evaluate can show incomplete score ranges and recorded blockers so they remain available for review. The workspace Overview uses the same saved rubric. These are current derived scores, not historical snapshots.
 
 Open **Advanced scoring settings** below the filters to inspect or customize the rubric. It starts collapsed to keep the everyday decision view simple. The factory defaults are:
 
@@ -72,9 +72,13 @@ TRL measures technical maturity. It stays separate from the configurable priorit
 
 TAM is not company revenue. A percentage is not a confirmed outcome. The app preserves these distinctions and does not multiply the values into an automatic forecast or add unlike currencies and periods together. Unknown amounts, TRLs and ratings remain visibly unknown. Customer links provide context; the **Customer evidence / commitment** notes record what is actually evidenced.
 
+## Full product pages and diagrams
+
+Open a product, idea or theme to see its current and target TRL, commercial assumptions, weighted score contributions and connected records. Diagrams use the saved assessment and workspace rubric. Unknown answers remain unknown; a zero value is preserved. Connection groups contain only accessible explicit links to funding, stakeholders, delivery work or other products. **Edit connections** and **Review assessment** change their canonical source records.
+
 ## Plan the roadmap
 
-Switch to **Roadmap** to see saved product dates using the app's existing read-only Frappe Gantt engine. The chart uses:
+Switch to **Roadmap** to see interactive stage cards and saved product dates. Selecting a stage filters both the cards and timeline. Editors can move an item to another stage with its stage selector. **Edit dates** and **Add dates** open Dates & milestones. The timeline uses the existing Frappe Gantt engine; bars themselves do not drag-edit saved dates. The chart uses:
 
 - **Planned work starts / ends** for a work period.
 - **Decision / delivery date** for the next important single date.
@@ -84,7 +88,7 @@ Choose a year and month/week scale. Bars represent planned periods; diamonds rep
 
 Products with no schedule stay in **Not scheduled yet**. Use **Add dates** to plan them when there is enough information. No arbitrary start, finish or duration is assigned to an undated idea.
 
-Each named date keeps a stable identifier and uses the existing Calendar integration. With deadline creation enabled and a writable destination selected in Relations settings, it has its own connected Calendar event; updates synchronise while Relations is open. Adding a product date does not itself configure or grant Calendar access. Work linked to the product continues to use its existing Deck and Calendar connections.
+Each named date keeps a stable identifier and uses the existing Calendar integration. With deadline creation enabled and a writable destination selected in Workspace settings, it has its own connected Calendar event; updates synchronise while Workspace is open. Adding a product date does not itself configure or grant Calendar access. Work linked to the product continues to use its existing Deck and Calendar connections.
 
 ## Prepare a spreadsheet or agent import
 

@@ -8,6 +8,7 @@ import NcActions from '@nextcloud/vue/components/NcActions'
 import NcActionButton from '@nextcloud/vue/components/NcActionButton'
 import Icon from './Icon.vue'
 import RecordField from './forms/RecordField.vue'
+import LocationPicker from './forms/LocationPicker.vue'
 import FileField from './forms/FileField.vue'
 import CustomDetails from './forms/CustomDetails.vue'
 import StakeholderProfileFields from './forms/StakeholderProfileFields.vue'
@@ -22,7 +23,7 @@ import { supportsScheduledDates } from '../lib/scheduled-dates.js'
 import { DEFAULT_ROLES, KIND_LABELS, titleCase } from '../lib/model.js'
 import { validateRecordDraft } from '../lib/recordValidation.js'
 
-const props = defineProps({ record: Object, records: Array, members: Array, settings: Object, busy: Boolean, save: Function, canManageAccess: { type: Boolean, default: true } })
+const props = defineProps({ record: Object, records: Array, members: Array, settings: Object, initialSection: String, busy: Boolean, save: Function, canManageAccess: { type: Boolean, default: true } })
 const emit = defineEmits(['close', 'saved'])
 const draft = reactive(JSON.parse(JSON.stringify(props.record)))
 draft.data ||= {}; draft.data.customFields = !draft.data.customFields || Array.isArray(draft.data.customFields) ? {} : draft.data.customFields
@@ -31,16 +32,18 @@ const initial = JSON.stringify(draft)
 const error = ref(''); const problems = ref([])
 const tagEditor = ref(null); const mailRulesForm = ref(null); const mailOpen = ref(false)
 const attachmentBusy = ref(false)
-const section = ref('essentials'); const confirmDiscard = ref(false); const addAnother = ref(false)
+const section = ref(['essentials', 'dates', 'details', 'connections', 'access'].includes(props.initialSection) && (props.initialSection !== 'dates' || supportsScheduledDates(draft.kind)) ? props.initialSection : 'essentials'); const confirmDiscard = ref(false); const addAnother = ref(false)
 const sections = computed(() => [{ id: 'essentials', label: 'Essentials' }, ...(supportsScheduledDates(draft.kind) ? [{ id: 'dates', label: 'Dates & milestones' }] : [])])
 const moreSections = [{ id: 'details', label: 'More details' }, { id: 'connections', label: 'Connections' }, { id: 'access', label: 'Ownership & access' }]
 const moreSectionLabel = computed(() => moreSections.find(item => item.id === section.value)?.label || 'More options')
-const optionalOpen = ref(false); const metadataOpen = ref(false); const phasesOpen = ref(false)
+const optionalOpen = ref(false); const metadataOpen = ref(false)
 const profileOpen = ref(false)
 const fundingPhases = ref(null)
 const markerPicker = ref(null)
 const markerParent = computed(() => draft.kind === 'site' ? props.records.find(record => record.id === (draft.data.organizationId || draft.data.personId)) : null)
 const fields = computed(() => fieldsFor(draft.kind).filter(field => !(draft.kind === 'funding' && draft.data.deadlines?.length && ['deadlineAt', 'deadlineStatus'].includes(field.key))))
+const timingKeys = new Set(['deadlineAt', 'deadlineStatus', 'deadlineText', 'startAt', 'endAt', 'dueAt', 'expectedCloseAt', 'nextReviewAt', 'renewalAt', 'expiresAt', 'noticeDays', 'windowStartMonth', 'windowEndMonth'])
+const dateFields = computed(() => supportsScheduledDates(draft.kind) ? fields.value.filter(field => timingKeys.has(field.key)) : [])
 /** Keep the initial form short; required fields always remain in the main group. */
 const primaryKeys = {
   organization: ['website', 'email', 'phone'],
@@ -49,7 +52,7 @@ const primaryKeys = {
   agreement: ['organizationId', 'agreementType', 'startAt', 'endAt'],
   initiative: ['initiativeType', 'stage', 'productLine', 'trl', 'dueAt'],
 }
-const essentialFields = computed(() => fields.value.filter(field => field.section === 'essentials'))
+const essentialFields = computed(() => fields.value.filter(field => field.section === 'essentials' && !dateFields.value.includes(field)))
 const mainFields = computed(() => essentialFields.value.filter(field => field.required || !primaryKeys[draft.kind] || primaryKeys[draft.kind].includes(field.key)))
 const optionalFields = computed(() => essentialFields.value.filter(field => !mainFields.value.includes(field)))
 const integrationKeys = new Set(['deckSource', 'calendarSource'])
@@ -66,6 +69,7 @@ function requestClose() { if (props.busy || attachmentBusy.value) return; if (di
 function selectedFile(file) { if (!draft.name.trim()) draft.name = file.name || 'Document' }
 /** Resolve cross-field validation against the section where its field is rendered. */
 function problemSection(problem) {
+  if (supportsScheduledDates(draft.kind) && (['deadlines', 'milestones', 'scheduledDates'].includes(problem.field) || dateFields.value.some(field => field.key === problem.field))) return 'dates'
   if (problem.section === 'partner-profile') return 'details'
   if (problem.section === 'appearance') return 'essentials'
   if (problem.section === 'mail') return 'connections'
@@ -84,7 +88,6 @@ async function revealProblem(problem) {
   if (optionalFields.value.some(field => field.key === problem.field)) optionalOpen.value = true
   if (['status', 'priority'].includes(problem.field)) metadataOpen.value = true
   if (problem.field === 'deadlines') {
-    phasesOpen.value = true
     await nextTick()
     await fundingPhases.value?.revealProblems()
   }
@@ -131,21 +134,25 @@ async function submit() {
               <FileField v-if="draft.kind === 'document'" v-model="draft.data.fileId" :disabled="busy" @selected="selectedFile" @busy="attachmentBusy = $event" />
               <div class="field-grid"><RecordField v-for="field in mainFields" :key="field.key" :field="field" v-model="draft.data[field.key]" :records="records" :members="members" :record-id="draft.id" :disabled="busy" /></div>
               <details v-if="optionalFields.length" class="editor-disclosure" :open="optionalOpen" @toggle="optionalOpen = $event.target.open"><summary>Additional information <span>Optional</span></summary><div class="field-grid"><RecordField v-for="field in optionalFields" :key="field.key" :field="field" v-model="draft.data[field.key]" :records="records" :members="members" :record-id="draft.id" :disabled="busy" /></div></details>
+              <LocationPicker v-if="['site', 'funding'].includes(draft.kind)" v-model="draft.data" :disabled="busy" />
               <MarkerAppearancePicker v-if="['organization', 'person', 'site'].includes(draft.kind)" ref="markerPicker" v-model="draft.data" :roles="markerParent?.roles || draft.roles" :disabled="busy" :location="draft.kind === 'site'" :inherited-data="markerParent?.data" />
               <div v-if="requiredCustomFields.length" class="editor-section"><h3>Required team details</h3><div class="field-grid"><RecordField v-for="field in requiredCustomFields" :key="field.key" :field="{ ...field, label: field.label || field.key, type: field.type === 'boolean' ? 'checkbox' : field.type }" v-model="draft.data.customFields[field.key]" :disabled="busy" /></div></div>
               <label v-if="draft.kind === 'feedback'" class="field-control field"><span>What should we change? *</span><textarea v-model="draft.data.description" rows="4" maxlength="20000" placeholder="Describe the change or issue…" /></label>
               <p v-if="draft.kind === 'site'" class="field-hint">Link the location to either an organisation or a person. Coordinates are optional; unmapped records remain visible in the directory.</p>
-              <details v-if="draft.kind === 'funding'" class="editor-disclosure" :open="phasesOpen" @toggle="phasesOpen = $event.target.open"><summary>Application phases <span>{{ draft.data.deadlines?.length || 0 }} {{ draft.data.deadlines?.length === 1 ? 'phase' : 'phases' }}</span></summary><FundingDeadlinesEditor ref="fundingPhases" v-model="draft.data.deadlines" :disabled="busy" /></details>
-              <p v-if="hasDeadline" class="field-hint"><Icon name="clock" :size="18" />Dated work appears in Deadlines. Choose your Calendar in Relations settings to sync while this app is open.</p>
+              <p v-if="hasDeadline" class="field-hint"><Icon name="clock" :size="18" />Dated work appears in Deadlines. Choose your Calendar in Workspace settings to sync while this app is open.</p>
             </section>
             <section v-if="supportsScheduledDates(draft.kind)" v-show="section === 'dates'">
+              <h3 class="editor-section-title">Dates &amp; milestones</h3>
+              <p class="editor-intro">Keep the main schedule, application phases and additional dates together. Date-only entries are all-day; enter the official time zone for a precise cutoff.</p>
+              <div class="field-grid"><RecordField v-for="field in dateFields" :key="field.key" :field="field" v-model="draft.data[field.key]" :records="records" :members="members" :record-id="draft.id" :disabled="busy" /></div>
+              <FundingDeadlinesEditor v-if="draft.kind === 'funding'" ref="fundingPhases" v-model="draft.data.deadlines" :disabled="busy" />
+              <MilestonesEditor v-if="draft.kind === 'project'" v-model="draft.data.milestones" :disabled="busy" />
               <ScheduledDatesEditor v-model="draft.data.scheduledDates" :disabled="busy" />
             </section>
             <section v-show="section === 'details'">
               <h3 class="editor-section-title">More details</h3><p class="editor-intro">Add useful context and any details your team needs.</p>
               <details v-if="['organization', 'person'].includes(draft.kind)" class="editor-disclosure" :open="profileOpen" @toggle="profileOpen = $event.target.open"><summary>Capabilities & partnering <span>Skills, resources, experience and evidence</span></summary><StakeholderProfileFields v-model="draft.data" :kind="draft.kind" :disabled="busy" /></details>
-              <div class="field-grid"><RecordField v-for="field in fields.filter(item => item.section === 'details')" :key="field.key" :field="field" v-model="draft.data[field.key]" :records="records" :members="members" :record-id="draft.id" :disabled="busy" /></div>
-              <MilestonesEditor v-if="draft.kind === 'project'" v-model="draft.data.milestones" :disabled="busy" />
+              <div class="field-grid"><RecordField v-for="field in fields.filter(item => item.section === 'details' && !dateFields.includes(item))" :key="field.key" :field="field" v-model="draft.data[field.key]" :records="records" :members="members" :record-id="draft.id" :disabled="busy" /></div>
               <label v-if="draft.kind !== 'feedback'" class="field-control field"><span>Notes / context</span><textarea v-model="draft.data.description" rows="4" maxlength="20000" placeholder="Useful context for your team…" /></label>
               <CustomDetails v-model="draft.data.customFields" :definitions="customFields" :disabled="busy" />
             </section>

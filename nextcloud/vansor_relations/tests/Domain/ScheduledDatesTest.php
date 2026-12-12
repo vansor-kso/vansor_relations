@@ -62,7 +62,7 @@ return [
         $customer = record(['name' => 'Private customer', 'data' => ['scheduledDates' => [['id' => 'one', 'label' => 'Secret proposal', 'dueAt' => '2027-01-15']]]]);
         $deadline = DeadlineEvents::items($customer)['scheduled:one'];
         $ics = DeadlineEvents::ics($customer, 'scheduled:one', $deadline, 'https://example.invalid/');
-        check(str_contains($ics, 'Private Relations deadline') && !str_contains($ics, 'Private customer') && !str_contains($ics, 'Secret proposal'), 'Private label leaked.');
+        check(str_contains($ics, 'Private Workspace deadline') && !str_contains($ics, 'Private customer') && !str_contains($ics, 'Secret proposal'), 'Private label leaked.');
         $customer['status'] = 'archived';
         check(DeadlineEvents::items($customer) === [], 'Archived source kept generated dates.');
     },

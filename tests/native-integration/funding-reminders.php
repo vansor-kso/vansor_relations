@@ -23,6 +23,23 @@ function fundingEvent(array $record, string $key = 'funding.full', ?array $setti
 }
 
 $tests = [
+    'legacy Relations alarm branding updates without changing event identity or human alarms' => function (): void {
+        $calendar = Mapper::read(fundingEvent(fundingFixture()));
+        $event = $calendar->VEVENT;
+        $uid = (string)$event->UID;
+        $legacy = 'Funding deadline: review the linked Relations record.';
+        $event->VALARM->DESCRIPTION = $legacy;
+        // A human alarm can use identical wording; only the durable marker grants ownership.
+        $event->add('VALARM', ['ACTION' => 'DISPLAY', 'TRIGGER' => '-PT1H', 'DESCRIPTION' => $legacy]);
+        check(FundingReminders::apply($event, 7), 'A managed legacy description was not updated.');
+        $alarms = $event->select('VALARM');
+        check(count($alarms) === 2 && (string)$event->UID === $uid, 'Renaming added an alarm or changed the event UID.');
+        $owned = array_values(array_filter($alarms, static fn(object $alarm): bool => (string)($alarm->{FundingReminders::MARKER} ?? '') === '1'));
+        $human = array_values(array_filter($alarms, static fn(object $alarm): bool => (string)($alarm->{FundingReminders::MARKER} ?? '') !== '1'));
+        check(count($owned) === 1 && (string)$owned[0]->DESCRIPTION === 'Funding deadline: review the linked Workspace record.', 'The owned alarm still has old branding.');
+        check(count($human) === 1 && (string)$human[0]->DESCRIPTION === $legacy && (string)$human[0]->TRIGGER === '-PT1H', 'Renaming rewrote an unmarked human alarm.');
+        check(!FundingReminders::apply($event, 7), 'Renamed alarm is repeatedly rewritten.');
+    },
     'every exact funding obligation has one display alarm without inventing provisional cutoffs' => function (): void {
         $fund = fundingFixture(); $dates = DeadlineEvents::items($fund);
         check(count($dates) === 4 && !isset($dates['funding.tentative']), 'Wrong funding dates selected.');

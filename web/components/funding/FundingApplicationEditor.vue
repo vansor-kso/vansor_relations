@@ -48,6 +48,7 @@ async function reveal(field = '') {
   target?.scrollIntoView({ block: 'nearest' })
 }
 async function submit() {
+  if (saving.value) return
   error.value = ''
   const problems = applicationValidation(draft)
   if (problems.length) { error.value = problems[0].message; await reveal(problems[0].field); return }

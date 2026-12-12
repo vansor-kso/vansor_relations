@@ -134,7 +134,13 @@ final class DocumentWorkspaceFiles {
 
     /** Never adopt an unrelated same-name record folder. Bind every newly created folder immediately. */
     public function initialize(array $context, array $record): array {
+        return $this->store->locked('settings:' . $context['workspaceId'], fn(): array => $this->initializeBinding($context, $record));
+    }
+
+    /** The caller holds its record lock; the settings lock also excludes migration planning/execution. */
+    private function initializeBinding(array $context, array $record): array {
         $workspaceId = $context['workspaceId']; $recordId = $record['id']; $userId = $context['userId'];
+        $this->store->requireNoMigration($workspaceId);
         $binding = $this->store->binding($workspaceId, $recordId);
         if ($binding === null) {
             $section = DocumentChecklist::section($record['kind']);

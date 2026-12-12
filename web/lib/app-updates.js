@@ -12,7 +12,7 @@ export function appUpdateUrls(config = runtime(), location = window.location) {
     throw new Error('App updates must use your current Nextcloud server.')
   }
   const match = base.pathname.match(/^(.*)\/apps\/vansor_relations\/api\/v1\/?$/)
-  if (!match) throw new Error('Open Relations inside Nextcloud to check app updates.')
+  if (!match) throw new Error('Open Workspace inside Nextcloud to check app updates.')
   const prefix = match[1]
   const webroot = prefix.replace(/\/index\.php$/, '')
   return {
@@ -28,7 +28,7 @@ export function parseAppUpdate(body) {
   }
   const app = body.ocs.data.find(item => item?.id === APP_ID)
   if (!app || app.installed !== true || typeof app.version !== 'string' || !VERSION_PATTERN.test(app.version)) {
-    throw new Error('The installed Relations version could not be verified. Open its Apps screen.')
+    throw new Error('The installed Workspace version could not be verified. Open its Apps screen.')
   }
   const update = typeof app.update === 'string' ? app.update.trim() : ''
   if (update && !VERSION_PATTERN.test(update)) throw new Error('Nextcloud returned an unrecognized update version. Open its Apps screen.')
@@ -43,7 +43,7 @@ export function parseAppUpdate(body) {
 export async function checkAppUpdate({ isAdmin, signal, config = runtime() } = {}) {
   if (isAdmin !== true) throw new Error('A Nextcloud administrator can check and install app updates.')
   const urls = appUpdateUrls(config)
-  if (!urls) throw new Error('Open Relations inside Nextcloud to check app updates.')
+  if (!urls) throw new Error('Open Workspace inside Nextcloud to check app updates.')
   const response = await nativeFetch(urls.catalogue, {
     method: 'GET', signal,
     headers: { Accept: 'application/json', 'OCS-APIRequest': 'true' },

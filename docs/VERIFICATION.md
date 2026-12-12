@@ -1,12 +1,31 @@
 # Release verification
 
-**VANSOR Relations 0.1.4**
+**VANSOR Workspace 0.1.5 source candidate**
+
+For the latest commit, check [native verification](https://github.com/vansor-kso/vansor_relations/actions/workflows/native-ci.yml).
+The [GitHub release action](DEPLOY_NEXTCLOUD.md) requires a separate manual run.
+Historical evidence is tied to its recorded revision.
+
+The current checkout is the unsigned 0.1.5 candidate. Its implementation and
+remaining release gates are recorded in [the full update guide](FULL_UPDATE.md),
+[full-update verification](verification/full-update-0.1.5.json),
+[the earlier feature handoff](WORKSPACE_0.1.5.md),
+[machine-readable second-pass verification](verification/workspace-0.1.5-iteration2.json), and
+[release status](release-status.json). Historical evidence below applies to its
+named release only. It does not certify the new candidate.
+
+The [request acceptance map](WORKSPACE_ACCEPTANCE.md) traces the requested
+features to their implementations and checks. The [first local candidate report](verification/workspace-0.1.5.json)
+is retained separately; checks carried forward from it are explicitly identified
+in the current handoff.
+
+## Previous published release: VANSOR Relations 0.1.4
 
 Verification applies to the immutable source and exact package bytes. The current
-release is [`v0.1.4`](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4),
+published release recorded here is [`v0.1.4`](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4),
 source `cb70bf938cb948588c14fa149968a57e95aa9601`. Publication and fresh ordinary
 Store installation are verified. **Scoped production update acceptance passed
-on 9 December**; [release status](release-status.json) records the completed
+on 9 December**; [historical release status](verification/release-status-0.1.4.json) records the completed
 gates and the [live receipt](verification/live-acceptance-0.1.4.json) defines the
 verified scope.
 

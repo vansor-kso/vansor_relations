@@ -130,7 +130,7 @@ def run(base, credentials):
         for item in customer_links.values():
             text = exchange.read_event(client, item["url"])["ics"]
             assert "Fictional date customer" not in text and "Discovery meeting" not in text and "Renamed precise cutoff" not in text
-            assert "Private Relations deadline" in text
+            assert "Private Workspace deadline" in text
         passed("date completion affects only that event and restricted records redact all named-date labels")
 
         unrelated_url = prefix + "unrelated.ics"

@@ -5,7 +5,8 @@ import Icon from '../Icon.vue'
 import FundingApplicationEditor from './FundingApplicationEditor.vue'
 import { applicationIsSubmitted, applicationOutstandingAmount, applicationReceivedAmount, applicationStatusLabel, newFundingApplication } from '../../lib/funding/applications.js'
 import { applicationMoney, nextApplicationDate } from '../../lib/funding/application-ui.js'
-import { dateLabel, safeUrl } from '../../lib/model.js'
+import { safeUrl } from '../../lib/model.js'
+import { taskScheduleLabel } from '../../lib/task-display.js'
 import '../../styles/funding-applications.css'
 const props = defineProps({ record: { type: Object, required: true }, records: Array, canEdit: Boolean, busy: Boolean, save: Function })
 const emit = defineEmits(['notify', 'changed', 'saved', 'create', 'select'])
@@ -16,11 +17,13 @@ const legacyStage = computed(() => !applications.value.length && ['submitted', '
 const canWrite = computed(() => props.canEdit && typeof props.save === 'function')
 /** A new round starts as a draft; the user explicitly records submission and any decision. */
 function open(application = null, mode = '') {
+  if (!canWrite.value || props.busy) return
   editingRecord.value = JSON.parse(JSON.stringify(props.record))
   editing.value = application || newFundingApplication(props.record.data.currency || '')
   editorMode.value = mode; editorSession.value++
 }
 watch(() => props.record.id, () => { editing.value = null; editingRecord.value = null })
+watch(canWrite, allowed => { if (!allowed) { editing.value = null; editingRecord.value = null } })
 function saved(record) { editing.value = null; editingRecord.value = null; emit('saved', record); emit('changed'); emit('notify', 'Funding application saved.') }
 </script>
 <template>
@@ -32,13 +35,13 @@ function saved(record) { editing.value = null; editingRecord.value = null; emit(
       <header><h4>{{ application.name }}</h4><span class="application-status" :class="application.status">{{ applicationStatusLabel(application) }}</span></header>
       <dl class="application-small-amounts"><div><dt>{{ applicationIsSubmitted(application) ? 'Applied for' : 'Planned request' }}</dt><dd>{{ applicationMoney(application.requestedAmount, application.currency) }}</dd></div><div v-if="application.status === 'awarded'"><dt>Awarded</dt><dd>{{ applicationMoney(application.awardedAmount, application.currency) }}</dd></div><div><dt>Received</dt><dd>{{ applicationMoney(applicationReceivedAmount(application), application.currency) }}</dd></div></dl>
       <p v-if="!applicationIsSubmitted(application)" class="application-detail-note">Requested amount is a draft and is not included in applied-for totals.</p>
-      <p v-if="application.submittedAt" class="application-detail-note">Applied {{ dateLabel(application.submittedAt) }}<span v-if="application.reference"> · {{ application.reference }}</span></p>
+      <p v-if="application.submittedAt" class="application-detail-note">Applied {{ taskScheduleLabel(application.submittedAt) }}<span v-if="application.reference"> · {{ application.reference }}</span></p>
       <p v-if="application.status === 'awarded' && applicationOutstandingAmount(application) !== null" class="application-detail-note">Still to receive: {{ applicationMoney(applicationOutstandingAmount(application), application.currency) }}</p>
       <p v-if="nextApplicationDate(application)" class="application-next-date" :class="{ overdue: nextApplicationDate(application).overdue }"><Icon name="clock" :size="16" />{{ nextApplicationDate(application).text }}</p>
       <details v-if="application.scheduledDates?.length || application.payments?.length || application.decisionAt || application.notes" class="application-saved-details"><summary>Dates, payments & notes</summary>
-        <p v-if="application.decisionAt" class="application-detail-note">Decision received {{ dateLabel(application.decisionAt) }}</p>
-        <ul v-if="application.scheduledDates?.length" class="application-history-list" aria-label="Saved application dates"><li v-for="date in application.scheduledDates" :key="date.id"><strong>{{ date.label }}</strong><span>{{ dateLabel(date.dueAt) }} · {{ date.completed ? 'Completed' : 'To do' }}</span><p v-if="date.notes">{{ date.notes }}</p></li></ul>
-        <h5 v-if="application.payments?.length">Payment ledger</h5><ul v-if="application.payments?.length" class="application-history-list" aria-label="Payments received"><li v-for="payment in application.payments" :key="payment.id"><strong>{{ applicationMoney(payment.amount, application.currency) }}</strong><span>{{ dateLabel(payment.receivedAt) }}<template v-if="payment.reference"> · {{ payment.reference }}</template></span><p v-if="payment.notes">{{ payment.notes }}</p></li></ul>
+        <p v-if="application.decisionAt" class="application-detail-note">Decision received {{ taskScheduleLabel(application.decisionAt) }}</p>
+        <ul v-if="application.scheduledDates?.length" class="application-history-list" aria-label="Saved application dates"><li v-for="date in application.scheduledDates" :key="date.id"><strong>{{ date.label }}</strong><time :datetime="date.dueAt">{{ taskScheduleLabel(date.dueAt) }} · {{ date.completed ? 'Completed' : 'To do' }}</time><p v-if="date.notes">{{ date.notes }}</p></li></ul>
+        <h5 v-if="application.payments?.length">Payment ledger</h5><ul v-if="application.payments?.length" class="application-history-list" aria-label="Payments received"><li v-for="payment in application.payments" :key="payment.id"><strong>{{ applicationMoney(payment.amount, application.currency) }}</strong><span>{{ taskScheduleLabel(payment.receivedAt) }}<template v-if="payment.reference"> · {{ payment.reference }}</template></span><p v-if="payment.notes">{{ payment.notes }}</p></li></ul>
         <p v-if="application.notes" class="application-saved-notes">{{ application.notes }}</p>
       </details>
       <a v-if="safeUrl(application.sourceUrl)" :href="safeUrl(application.sourceUrl)" target="_blank" rel="noopener noreferrer">Open application link</a>

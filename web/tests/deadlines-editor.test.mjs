@@ -17,6 +17,20 @@ test('agreement notice deadlines remain correct across calendar and daylight-sav
   assert.deepEqual(buildDeadlines([{ ...agreement, status: 'archived' }], '2026-12-07'), [])
 })
 
+test('completed records cannot leave primary dates or milestones in the upcoming queue', () => {
+  const records = [
+    { id: 'project', kind: 'project', status: 'active', data: { deliveryStatus: 'completed', endAt: '2027-02-01', milestones: [{ id: 'review', name: 'Review', dueAt: '2027-01-01', done: false }] } },
+    { id: 'document', kind: 'document', status: 'done', data: { expiresAt: '2027-02-02' } },
+    { id: 'agreement', kind: 'agreement', status: 'completed', data: { renewalAt: '2027-02-03', endAt: '2027-03-03', noticeDays: 7 } },
+    { id: 'customer', kind: 'organization', status: 'completed', data: { nextReviewAt: '2027-02-04' } },
+  ].map(item => ({ ...item, name: item.id }))
+  const dates = buildDeadlines(records)
+  assert.equal(dates.length, 7)
+  assert.ok(dates.every(date => date.completed))
+  const reopened = records.map(record => ({ ...record, status: 'active', data: { ...record.data, deliveryStatus: 'in-progress' } }))
+  assert.ok(buildDeadlines(reopened).every(date => !date.completed))
+})
+
 test('a location accepts zero coordinates while requiring one clear record owner', () => {
   const site = { kind: 'site', name: 'Office', data: { organizationId: 'organization', latitude: 0, longitude: 0 } }
   assert.deepEqual(validateRecordDraft(site), [])

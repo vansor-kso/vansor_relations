@@ -5,7 +5,7 @@ import { titleCase } from '../../lib/model.js'
 import { fundingAmount, deadlineSummary, stageLabel, locationSummary } from '../../lib/funding/model.js'
 import '../../styles/funding-overview.css'
 const props = defineProps({ records: { type: Array, default: () => [] }, selectedId: String, canEdit: Boolean })
-const emit = defineEmits(['select', 'assess', 'create'])
+const emit = defineEmits(['select', 'open-page', 'assess', 'create'])
 const limit = ref(30)
 watch(() => props.records, () => { limit.value = 30 })
 </script>
@@ -16,7 +16,7 @@ watch(() => props.records, () => { limit.value = 30 })
         <td data-label="Opportunity"><button class="funding-opportunity-name" @click="emit('select', record.id)">{{ record.name }}</button><small>{{ locationSummary(record) }}</small><span class="status-pill">{{ stageLabel(record) }}</span></td>
         <td data-label="Available funding"><span>{{ fundingAmount(record) }}</span><small>{{ record.data.amountBasis || 'Check the amount and its conditions' }}</small></td>
         <td data-label="Next date"><strong>{{ deadlineSummary(record) }}</strong><small>{{ record.data.fundingType === 'natural-benefit' ? 'In-kind support' : titleCase(record.data.fundingType) }}</small></td>
-        <td data-label="Next step"><div class="funding-opportunity-actions"><NcButton variant="secondary" size="small" :aria-label="`Open ${record.name}`" @click="emit('select', record.id)">Open</NcButton><NcButton v-if="canEdit" variant="tertiary" size="small" :aria-label="`Assess priority for ${record.name}`" @click="emit('assess', record)">Assess priority</NcButton></div></td>
+        <td data-label="Next step"><div class="funding-opportunity-actions"><NcButton variant="secondary" size="small" :aria-label="`Open full page for ${record.name}`" @click="emit('open-page', record.id)">Open</NcButton><NcButton v-if="canEdit" variant="tertiary" size="small" :aria-label="`Assess priority for ${record.name}`" @click="emit('assess', record)">Assess priority</NcButton></div></td>
       </tr>
     </tbody></table></div>
     <div v-else class="funding-dashboard-empty"><h3>No matching opportunities</h3><p>Adjust the filters or add a funding opportunity.</p><NcButton v-if="canEdit" variant="secondary" @click="emit('create', 'funding')">Add funding</NcButton></div>

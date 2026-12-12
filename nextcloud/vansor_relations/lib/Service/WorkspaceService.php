@@ -28,6 +28,7 @@ final class WorkspaceService {
         private WorkspaceAccessResolver $access,
         private WorkspaceGrantStore $grants,
         private WorkspacePrincipalDirectory $directory,
+        private DocumentWorkspaceStore $documents,
     ) {
     }
 
@@ -50,7 +51,7 @@ final class WorkspaceService {
             throw new ApiException(404, 'workspace_unavailable', 'This workspace is unavailable or your access has changed.');
         }
         if ($workspaces === []) {
-            $this->repository->createWorkspace('Relations workspace', $user['id'], $this->validator->settings([]));
+            $this->repository->createWorkspace('Workspace', $user['id'], $this->validator->settings([]));
             $workspaces = $this->access->workspacesFor($user['id']);
         }
         $workspace = $workspaces[0];
@@ -88,7 +89,7 @@ final class WorkspaceService {
         $context = $this->context();
         AccessPolicy::requireManage($context['role']);
         $settings = $this->validator->settings($input, $context['settings']);
-        $this->repository->transaction(function () use ($context, $settings): void {
+        $this->mutate($context, function () use ($context, $settings): void {
             $this->repository->lockWorkspace($context['workspaceId'], $context['revision']);
             $this->repository->setSettings($context['workspaceId'], $settings);
             $this->repository->audit($context['workspaceId'], null, 'settings.updated', $context['userId'], array_keys($settings));
@@ -126,7 +127,7 @@ final class WorkspaceService {
             // Existing direct grants remain manageable if directory policy later hides the user.
             if ($existing === null) $this->directory->resolve('user', $userId);
         }
-        $this->repository->transaction(function () use ($context, $userId, $role): void {
+        $this->mutate($context, function () use ($context, $userId, $role): void {
             $this->repository->lockWorkspace($context['workspaceId'], $context['revision']);
             $this->assertFreshManager($context, $role, $userId);
             // Account disabling is independent of workspace revisions: recount inside the lock.
@@ -179,7 +180,7 @@ final class WorkspaceService {
         WorkspaceAccess::requireGrantChange($context['role'], $value['role'], $existing['role'] ?? null);
         $this->requireAccessRevision($context, $value['revision']);
         $this->directory->resolve($value['kind'], $value['principalId']);
-        $this->repository->transaction(function () use ($context, $value, $existing): void {
+        $this->mutate($context, function () use ($context, $value, $existing): void {
             $this->repository->lockWorkspace($context['workspaceId'], $value['revision']);
             $role = $this->freshRole($context);
             WorkspaceAccess::requireGrantChange($role, $value['role'], $existing['role'] ?? null);
@@ -199,7 +200,7 @@ final class WorkspaceService {
         if (!$existing) throw new ApiException(404, 'grant_unavailable', 'This workspace grant is unavailable. Refresh access.');
         WorkspaceAccess::requireGrantChange($context['role'], null, $existing['role']);
         $this->requireAccessRevision($context, $revision);
-        $this->repository->transaction(function () use ($context, $revision, $existing, $id): void {
+        $this->mutate($context, function () use ($context, $revision, $existing, $id): void {
             $this->repository->lockWorkspace($context['workspaceId'], $revision);
             WorkspaceAccess::requireGrantChange($this->freshRole($context), null, $existing['role']);
             $this->grants->remove($context['workspaceId'], $id);
@@ -252,6 +253,14 @@ final class WorkspaceService {
         if ($role !== 'admin' && (in_array($newRole, ['admin', 'manager'], true) || in_array($target['member']['role'] ?? null, ['admin', 'manager'], true))) {
             throw new ApiException(403, 'administrator_required', 'Only a workspace administrator can manage administrator and manager roles.');
         }
+    }
+
+    /** Serialize record/access changes with migration before entering their database transaction. */
+    public function mutate(array $context, callable $operation): mixed {
+        return $this->documents->locked('settings:' . $context['workspaceId'], function () use ($context, $operation): mixed {
+            $this->documents->requireNoMigration($context['workspaceId']);
+            return $this->repository->transaction($operation);
+        });
     }
 
     public function invalidate(): void {

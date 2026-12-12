@@ -37,6 +37,6 @@ function assignedLabel(item, maximum = Infinity) { return item.record.kind === '
       </article>
     </div>
     <div v-else class="empty-state"><Icon name="check" :size="40" /><h3>No matching deadlines</h3><p>Choose another period or add a dated task. Dates on customers, proposals and projects also appear here.</p></div>
-    <details class="work-options deadline-calendar-help"><summary>Calendar connection</summary><p>These dates come from records you can access. Choose a writable calendar to synchronize while Relations is open.</p><NcButton variant="secondary" size="small" @click="emit('settings')">Calendar settings</NcButton></details>
+    <details class="work-options deadline-calendar-help"><summary>Calendar connection</summary><p>These dates come from records you can access. Choose a writable calendar to synchronize while Workspace is open.</p><NcButton variant="secondary" size="small" @click="emit('settings')">Calendar settings</NcButton></details>
   </section>
 </template>

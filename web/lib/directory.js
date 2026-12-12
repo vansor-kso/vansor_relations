@@ -1,12 +1,13 @@
 import { hasTag } from './tags.js'
-import { isDone, references } from './model.js'
+import { references } from './model.js'
+import { isLiveRecord, isOpenFollowup } from './stakeholders.js'
 
 /** Index linked records once instead of scanning the whole graph for each table cell. */
 export function directoryIndex(records) {
   const index = { byId: new Map(), sites: new Map(), contact: new Map(), nextTask: new Map() }
   for (const record of records) {
     index.byId.set(record.id, record)
-    if (record.status === 'archived' || record.deletedAt) continue
+    if (!isLiveRecord(record)) continue
     const data = record.data || {}
     if (record.kind === 'site') {
       const owner = data.organizationId || data.personId
@@ -16,7 +17,7 @@ export function directoryIndex(records) {
     if (record.kind === 'interaction' && data.completed && data.channel !== 'note' && data.occurredAt) {
       for (const id of references(record)) if (data.occurredAt > (index.contact.get(id) || '')) index.contact.set(id, data.occurredAt)
     }
-    if (record.kind === 'task' && !isDone(record) && data.dueAt) {
+    if (isOpenFollowup(record) && data.dueAt) {
       for (const id of references(record)) if (!index.nextTask.has(id) || data.dueAt < index.nextTask.get(id).data.dueAt) index.nextTask.set(id, record)
     }
   }

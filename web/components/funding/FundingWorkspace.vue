@@ -19,7 +19,7 @@ const props = defineProps({
   view: String, records: Array, allRecords: Array, selectedId: String, canEdit: Boolean,
   canManage: Boolean, reminders: Object, save: Function, busy: Boolean, weights: Object, search: String, initialFilters: { type: Object, default: () => ({}) },
 })
-const emit = defineEmits(['navigate', 'select', 'create', 'edit', 'assess', 'import', 'weights', 'rubric', 'reminders', 'notify'])
+const emit = defineEmits(['navigate', 'select', 'open-page', 'create', 'edit', 'assess', 'import', 'weights', 'rubric', 'reminders', 'notify'])
 const filters = ref(fundingFilters(props.initialFilters))
 const sort = ref('deadline')
 const advanced = ref(false)
@@ -105,9 +105,9 @@ watch(() => props.initialFilters, value => { filters.value = fundingFilters(valu
     </template>
 
     <FundingOverview v-if="view === 'funding-overview'" :records="records" :can-edit="canEdit" :search="search" @navigate="emit('navigate', $event)" @select="emit('select', $event)" @create="emit('create', $event)" @import="emit('import')" />
-    <FundingOpportunities v-else-if="view === 'funding-opportunities'" :records="matching" :selected-id="selectedId" :can-edit="canEdit" @select="emit('select', $event)" @assess="emit('assess', $event)" @create="emit('create', $event)" />
-    <FundingGantt v-else-if="view === 'funding-gantt'" :records="matching" :all-records="allRecords" :can-edit="canEdit" @select="emit('select', $event)" @edit="emit('edit', $event)" />
-    <FundingApplicationsView v-else-if="view === 'funding-applications'" :records="records" :all-records="allRecords" :can-edit="canEdit" :busy="busy" :save="save" :search="search" @select="emit('select', $event)" @create="(kind, related) => emit('create', kind, related)" @import="emit('import')" @notify="emit('notify', $event)" />
+    <FundingOpportunities v-else-if="view === 'funding-opportunities'" :records="matching" :selected-id="selectedId" :can-edit="canEdit" @select="emit('select', $event)" @open-page="emit('open-page', $event)" @assess="emit('assess', $event)" @create="emit('create', $event)" />
+    <FundingGantt v-else-if="view === 'funding-gantt'" :records="matching" :all-records="allRecords" :can-edit="canEdit" @select="emit('select', $event)" @edit="record => emit('edit', record, 'dates')" />
+    <FundingApplicationsView v-else-if="view === 'funding-applications'" :records="records" :all-records="allRecords" :can-edit="canEdit" :busy="busy" :save="save" :search="search" @select="emit('select', $event)" @open-page="emit('open-page', $event)" @create="(kind, related) => emit('create', kind, related)" @import="emit('import')" @notify="emit('notify', $event)" />
     <PrioritiesView v-else :records="records" :all-records="allRecords" :weights="weights" :can-edit="canEdit" :can-manage="canManage" :search="search" @select="emit('select', $event)" @assess="emit('assess', $event)" @create="(kind, related, options) => emit('create', kind, related, options)" @weights="emit('weights', $event)" @rubric="emit('rubric', $event)" @notify="emit('notify', $event)" />
     <div class="funding-section-settings"><FundingReminderSettings :settings="reminders" :can-manage="canManage" @saved="emit('reminders', $event)" @notify="emit('notify', $event)" /></div>
   </section>

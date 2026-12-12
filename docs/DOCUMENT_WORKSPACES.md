@@ -1,6 +1,6 @@
 # Document workspaces and checklists
 
-Document workspaces connect a Relations record to ordinary Nextcloud Files. The app keeps the requirements and live progress together; users can also open the same documents directly in Files. A checklist distinguishes **file present** from **current version reviewed**.
+Document workspaces connect a Relations record to ordinary Nextcloud Files. The app keeps the requirements and live progress together; users can also open the same documents directly in Files. A checklist keeps **preparation progress**, **file present** and **current version reviewed** separate.
 
 ## Section roots and folders
 
@@ -44,6 +44,25 @@ Nextcloud Files access applies independently of Relations access. A user who can
 
 The overview measures required checklist entries, not the number of files or bytes uploaded. Optional items remain visible but do not reduce required progress. An empty checklist, or a checklist containing only optional entries, is **unassessed**. It does not claim that a proposal is ready.
 
+## Preparation colours
+
+Preparation progress is stored separately in `workflowState`:
+
+| Value | Label | Colour |
+| --- | --- | --- |
+| `untouched` | Not started | White |
+| `underway` | Underway | Yellow |
+| `done` | Done | Green |
+| `blocked` | Cannot be done | Red |
+
+A missing value on an older record becomes `untouched`. Set progress directly in
+the checklist or its editor, or through the normal revision-checked record API.
+Only these four strings are accepted; explicit `null`, colour names and unknown
+states are rejected. Imports preserve declared progress while clearing local file
+IDs and review proofs. Changing only progress keeps existing review proofs.
+`done` does not establish file presence, current-version review, human approval or
+submission. Missing files never change a requirement to `blocked` automatically.
+
 ## Canonical record field
 
 Every record kind supports `data.documentChecklist`. The same structure is accepted in the JSON record API and as quoted JSON in the CSV column `documentChecklist`.
@@ -55,6 +74,7 @@ Every record kind supports `data.documentChecklist`. The same structure is accep
     "label": "Company registration",
     "category": "supporting",
     "required": true,
+    "workflowState": "untouched",
     "expectedFileName": "Company-registration.pdf",
     "notes": "Check that the registration is current.",
     "fileIds": [],
@@ -65,6 +85,7 @@ Every record kind supports `data.documentChecklist`. The same structure is accep
     "label": "Final proposal and budget",
     "category": "proposal",
     "required": true,
+    "workflowState": "untouched",
     "expectedFileName": "Proposal-and-budget.pdf",
     "notes": "Review the final version before submission.",
     "fileIds": [],
@@ -78,6 +99,7 @@ Every record kind supports `data.documentChecklist`. The same structure is accep
 | `id` | Required, unique in this checklist; 1–80 letters, digits, hyphens or underscores. Keep it stable through edits and reordering. |
 | `label` | Required nonempty text; at most 180 characters. |
 | `category` | `supporting`, `background` or `proposal`; defaults to `proposal`. |
+| `workflowState` | `untouched`, `underway`, `done` or `blocked`; defaults to `untouched`. Declared progress is independent from live file presence and review. |
 | `required` | Boolean; defaults to `true`. |
 | `expectedFileName` | Optional exact basename, at most 240 characters. Case-insensitive match within the chosen category. No slash, backslash, wildcard or control characters; `.` and `..` are invalid. |
 | `notes` | Optional text; at most 4,000 characters. |

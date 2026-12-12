@@ -2,7 +2,7 @@
 
 Relations is organised around the job the user wants to do. Each page starts with its purpose and the controls needed for that job. Less frequent filters, settings and detailed context expand when requested; records and connections remain available through the same editors and Nextcloud sidebar.
 
-This guide describes the interface and the source review performed for this iteration. It is not a browser acceptance report or an App Store release declaration. Completed runtime checks and their limits belong in [verification](https://github.com/vansor-kso/vansor_relations/blob/main/docs/VERIFICATION.md).
+This guide describes the interface and the source review performed for this iteration. It is not a browser acceptance report or an App Store release declaration. Completed runtime checks and their limits belong in [verification](VERIFICATION.md).
 
 ## Six main destinations
 
@@ -120,4 +120,4 @@ Validate the supported layouts on the exact build being released. Check the Work
 
 Model regressions should check that custom product criteria change Overview ranking and attention without changing funding assessments. Include permission scope, ownership, search context, invalid or completed dates, archived financial history and a bounded balanced queue. Compile changed Vue scripts and templates, then record the final build and native browser results for the current release.
 
-Related guides: [stakeholders](STAKEHOLDER_WORKSPACE.md), [funding and priorities](FUNDING_PRIORITIES.md), [connected work](CONNECTED_WORK.md), [CSV import](https://github.com/vansor-kso/vansor_relations/blob/main/docs/CSV_IMPORT.md), and [agent operating guide](AGENTS.md).
+Related guides: [stakeholders](STAKEHOLDER_WORKSPACE.md), [funding and priorities](FUNDING_PRIORITIES.md), [connected work](CONNECTED_WORK.md), [CSV import](CSV_IMPORT.md), and [agent operating guide](../AGENTS.md).

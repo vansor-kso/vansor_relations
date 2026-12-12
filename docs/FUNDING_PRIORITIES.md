@@ -1,8 +1,8 @@
 # Funding, Gantt and Priorities
 
-Native Nextcloud Relations guide · 0.1.0 · 8 December 2026
+Native Nextcloud Workspace guide · 0.1.5 candidate · 9 December 2026
 
-Relations keeps organisations, people, funding routes and the work they support in one permission-aware workspace. **Funding** contains **Overview**, **Opportunities**, **Applications**, **Gantt** and **Priorities**. Geographic exploration belongs to the main **Map**, whose independent layers can show Funding, Stakeholders or both. Products and ideas have their own portfolio and scoring settings.
+Workspace keeps organisations, people, funding routes and the work they support in one permission-aware workspace. **Funding and Opportunities** contains **Overview**, **Opportunities**, **Applications**, **Gantt** and **Priorities**. Geographic exploration belongs to the main **Map**, whose independent layers can independently show Funding, Stakeholders and Products. Products and ideas have their own portfolio and scoring settings.
 
 This document describes the current workflow and release boundaries. The interactive app runs inside Nextcloud; current page flows are in the [UX guide](UX_SIMPLIFICATION.md).
 
@@ -17,6 +17,10 @@ This document describes the current workflow and release boundaries. The interac
 
 Create a funding record once. Its amounts, dates, source evidence, documents and connections remain attached to that record across the views. A priority assessment is a separate linked initiative so the team can revise its decision without rewriting the funder's programme information.
 
+## Full opportunity page
+
+Opening an opportunity outside Map shows its full page: funding information, requested/awarded/received money, application rounds, partner requirements, per-opportunity Gantt, document workspace and related mail. Map keeps its sidebar and offers **Open full page**. Use **Edit dates** to open Dates & milestones; primary timing and detailed phases are together. Expand or collapse all phases, preserve uncertain date wording, and keep precise cutoff times with their declared time zone.
+
 ## Overview and application history
 
 The funding Overview brings preparation, pending answers, awards and next obligations together. **Applications** tracks separate proposal rounds within each funding record. Draft, submitted, awarded, rejected and withdrawn states remain distinct. Record a submission only after it happened; an award requires human confirmation, and payments represent actual money received. Keep requested, awarded, received, rejected/withdrawn and outstanding amounts distinct and grouped by currency. Archived programmes can retain financial history.
@@ -28,6 +32,10 @@ Submission and award do not finish the work. Application-specific dates, reports
 Open the main **Map** and select its **Funding** layer. Drag to pan, use the zoom controls, and choose **Fit results** to frame the matching records. Nearby markers form selectable groups; opportunities sharing an office remain individually accessible in the result list. Records without coordinates stay in that list. Funding has no separate map tab.
 
 Use the common country, category and date/year/custom-period filters, with further relevant options under **Filter map**. Detailed programme scope, instrument, certainty, stage and eligibility filters are also available in Funding's Opportunities view. Search matches saved record details. Select a result or marker to open its details, source links, phases and connected work.
+
+### Product locations
+
+The Products category uses locations from explicitly linked sites or stakeholders, including saved direct links, backlinks and relationship endpoints. A product marker represents a linked location; it does not assert that the product itself is installed there. Tags, matching names and unrelated funding do not supply coordinates. Unlocated products remain in Browse records. Product stage and the saved product schedule can narrow this layer independently of funding stage.
 
 ### A point does not establish eligibility
 

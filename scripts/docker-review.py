@@ -70,8 +70,10 @@ def initialize(port: int = 8080, state: Path = STATE) -> dict:
         raise ValueError("Review initialization is incomplete; inspect .docker-review before retrying")
     secret_directory = state / "secrets"
     private_directory(secret_directory)
-    admin_password = secrets.token_urlsafe(32)
-    database_password = secrets.token_urlsafe(32)
+    # The official image passes passwords to occ as separate argument values.
+    # A leading '-' is parsed as another option. Hex keeps all 256 random bits.
+    admin_password = secrets.token_hex(32)
+    database_password = secrets.token_hex(32)
     # Compose bind-mounts secret files. The container's www-data user must be
     # able to read them; their 0700 host parent directories restrict host access.
     write_new(secret_directory / "admin_password", admin_password + "\n", 0o444)
@@ -129,12 +131,14 @@ def captured_failure_details(result: subprocess.CompletedProcess) -> str:
             r"\1[redacted]", output,
         ).strip()
         if len(output) > MAX_DIAGNOSTIC_CHARS:
-            output = output[:MAX_DIAGNOSTIC_CHARS] + "\n[truncated]"
+            # Keep the final error as well as the initial phase information.
+            half = MAX_DIAGNOSTIC_CHARS // 2
+            output = output[:half] + "\n[truncated]\n" + output[-half:]
         details.append(f"{label}:\n{output}")
     return "\n".join(details) or "No captured output."
 
 
-def compose(*arguments: str, capture: bool = False) -> subprocess.CompletedProcess:
+def compose(*arguments: str, capture: bool = False, timeout: int | None = None) -> subprocess.CompletedProcess:
     """Invoke the ordinary Docker CLI against only this named Compose project."""
     if shutil.which("docker") is None:
         raise RuntimeError(
@@ -147,7 +151,8 @@ def compose(*arguments: str, capture: bool = False) -> subprocess.CompletedProce
     # A caller's ambient Compose interpolation variable must not redirect this
     # stack away from the port that the HTTP checks and credentials describe.
     environment = dict(os.environ, VANSOR_REVIEW_PORT=str(load_config()["port"]))
-    result = subprocess.run(command, cwd=ROOT, env=environment, text=True, capture_output=capture)
+    result = subprocess.run(command, cwd=ROOT, env=environment, text=True,
+                            capture_output=capture, timeout=timeout)
     if result.returncode:
         detail = captured_failure_details(result) if capture else "See the Docker output above."
         raise RuntimeError(f"Docker Compose failed (exit {result.returncode}): {detail}")
@@ -293,7 +298,7 @@ def main() -> None:
             raise ValueError("--port only chooses the port during first initialization")
         if args.action == "up":
             compose("config", "--quiet")
-            compose("up", "--build", "--detach", "--wait", "--wait-timeout", "300")
+            compose("up", "--build", "--detach", "--wait", "--wait-timeout", "600")
             check(configuration)
             print(f"Open http://127.0.0.1:{configuration['port']}/index.php/apps/vansor_relations/")
             print("Show the generated login with: python3 scripts/docker-review.py credentials")

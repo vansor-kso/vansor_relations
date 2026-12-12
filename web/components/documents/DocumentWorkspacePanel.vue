@@ -5,9 +5,10 @@ import Icon from '../Icon.vue'
 import DocumentCategoryList from './DocumentCategoryList.vue'
 import DocumentChecklistEditor from './DocumentChecklistEditor.vue'
 import DocumentReadiness from './DocumentReadiness.vue'
+import DocumentWorkflowState from './DocumentWorkflowState.vue'
 import { evaluateDocumentChecklist } from '../../../shared/document-workspaces.js'
 import { copyDocumentFile, downloadDocumentManifest, hasDocumentWorkspaces, pickDocumentFile, recordDocumentWorkspace, reviewDocumentRequirement, saveDocumentBrief, uploadDocumentFile } from '../../lib/documents/api.js'
-import { documentCategories, documentReviewPayload, documentUrl, DOCUMENT_STATUS_LABELS } from '../../lib/documents/model.js'
+import { documentCategories, documentReviewPayload, documentUrl, recordWithDocumentWorkflow, DOCUMENT_STATUS_LABELS } from '../../lib/documents/model.js'
 import '../../styles/document-workspaces.css'
 
 const props = defineProps({ record: { type: Object, required: true }, records: Array, canEdit: Boolean, busy: Boolean, save: Function, active: { type: Boolean, default: true } })
@@ -62,7 +63,7 @@ async function perform(label, task, success = '') {
   try {
     const response = await task(record)
     if (token !== context || !visible()) return
-    if (response?.workspace) accept(response)
+    if (response?.workspace || response?.record) accept(response)
     if (success) emit('notify', success)
   } catch (failure) {
     if (token !== context) return
@@ -80,20 +81,25 @@ async function checklistSaved(record) {
   emit('changed', record); emit('notify', 'Document checklist saved.'); await load()
 }
 async function chooseUpload(item = null) {
-  if (disabled.value || !filesWritable.value) return
+  if (disabled.value || !filesWritable.value || !visible()) return
   if (item && categories.value.find(value => value.key === item.category)?.canUpload === false) return
-  uploadTarget.value = item ? { checklistItemId: item.id, revision: currentRecord.value.revision } : null
   if (item) category.value = item.category
-  await nextTick(); fileInput.value?.click()
+  const selection = { recordId: currentRecord.value.id, context, category: category.value,
+    ...(item ? { checklistItemId: item.id, revision: currentRecord.value.revision } : {}) }
+  uploadTarget.value = selection
+  await nextTick()
+  if (uploadTarget.value?.context === context && selection.recordId === currentRecord.value.id && visible()) fileInput.value?.click()
 }
 
 /** A visible sequential queue reports partial success; existing Files entries are preserved. */
 async function upload(event) {
   const files = Array.from(event.target.files || []); event.target.value = ''
-  const target = uploadTarget.value || {}; uploadTarget.value = null
-  if (!files.length || disabled.value || !selectedWritable.value) return
+  const selection = uploadTarget.value; uploadTarget.value = null
+  if (!files.length || !selection || selection.context !== context || selection.recordId !== currentRecord.value.id || !visible() || disabled.value || !filesWritable.value) return
+  if (categories.value.find(value => value.key === selection.category)?.canUpload === false) return
   if (files.length > 50) { actionError.value = 'Choose up to 50 files in one upload.'; return }
-  const token = context; const id = currentRecord.value.id; const chosenCategory = category.value
+  const target = selection.checklistItemId ? { checklistItemId: selection.checklistItemId, revision: selection.revision } : {}
+  const token = context; const id = selection.recordId; const chosenCategory = selection.category
   cancelRead(false); actionError.value = ''; warning.value = ''; let completed = 0; const failures = []
   operation.value = `Uploading 1 of ${files.length}…`
   for (const [index, file] of files.entries()) {
@@ -130,14 +136,23 @@ function review(item, reviewed) {
   const expected = documentReviewPayload(currentRecord.value, item, reviewed)
   perform(reviewed ? 'Saving review…' : 'Clearing review…', record => reviewDocumentRequirement(record.id, expected), reviewed ? 'Current file versions marked as reviewed.' : 'Document review cleared.')
 }
+/** Progress is a revision-checked record edit independent of Files access and review. */
+async function setWorkflow(item, workflowState) {
+  if (!canEditChecklist.value || !recordInSync.value || disabled.value) return
+  await perform('Saving preparation progress…', async record => ({ record: await props.save(recordWithDocumentWorkflow(record, item.id, workflowState)) }), 'Preparation progress saved.')
+  await load()
+}
 function brief() {
   if (!filesWritable.value || !recordInSync.value) return
   perform('Saving record information…', record => saveDocumentBrief(record.id, record.revision), 'Record information saved in Nextcloud Files.')
 }
 function manifest() { perform('Preparing manifest…', record => downloadDocumentManifest(record.id), 'Document manifest downloaded.') }
 function visibilityChanged() { if (document.hidden) cancelRead(); else if (visible()) load() }
+/** Explicit page navigation opens the same lazy panel as its native disclosure. */
+function reveal() { expanded.value = true }
+defineExpose({ reveal })
 
-watch(() => props.record.id, () => { context++; cancelRead(); expanded.value = false; localRecord.value = null; editing.value = null; editorFiles.value = []; operation.value = ''; warning.value = ''; actionError.value = ''; loadError.value = ''; category.value = 'proposal'; showAll.value = false })
+watch(() => props.record.id, () => { context++; cancelRead(); expanded.value = false; localRecord.value = null; editing.value = null; editorFiles.value = []; uploadTarget.value = null; operation.value = ''; warning.value = ''; actionError.value = ''; loadError.value = ''; category.value = 'proposal'; showAll.value = false })
 watch(() => [props.active, expanded.value, props.record.revision], () => { if (!props.active || !expanded.value) cancelRead(); else load() })
 watch(() => props.canEdit, value => { if (!value) { editing.value = null; editorFiles.value = [] } })
 onMounted(() => { document.addEventListener('visibilitychange', visibilityChanged); timer = setInterval(() => { if (visible() && !disabled.value && !editing.value) load() }, 60000) })
@@ -172,6 +187,7 @@ onBeforeUnmount(() => { context++; cancelRead(); clearInterval(timer); document.
         <ol v-if="checklist.length" class="document-requirements-list">
           <li v-for="item in rows" :key="item.id" class="document-requirement" :class="item.status">
             <header><span class="document-requirement-icon"><Icon :name="item.reviewed ? 'check' : item.present ? 'document' : 'clock'" :size="17" /></span><div><h5>{{ item.label }} <small v-if="!item.required">Optional</small></h5><p>{{ documentCategories.find(value => value.key === item.category)?.label }}<template v-if="item.expectedFileName && !item.fileIds.length"> · {{ item.expectedFileName }}</template></p></div><span class="document-status-label" :class="item.status">{{ DOCUMENT_STATUS_LABELS[item.status] }}</span></header>
+            <DocumentWorkflowState :model-value="item.workflowState || 'untouched'" :label="`Preparation state for ${item.label}`" :readonly="!canEditChecklist" :disabled="disabled || !recordInSync || !!editing" @update:model-value="setWorkflow(item, $event)" />
             <p v-if="item.status === 'unlinked'" class="document-hint">Add a file here, or set the expected filename in the checklist.</p>
             <div v-if="item.files?.length" class="document-requirement-links"><template v-for="file in item.files" :key="file.id"><a v-if="documentUrl(file.url)" :href="documentUrl(file.url)" target="_blank" rel="noopener noreferrer">{{ file.name }} <Icon name="arrow" :size="12" /></a><span v-else>{{ file.name }}</span></template></div>
             <details v-if="item.notes" class="document-requirement-notes"><summary>Instructions</summary><p>{{ item.notes }}</p></details>
@@ -183,11 +199,11 @@ onBeforeUnmount(() => { context++; cancelRead(); clearInterval(timer); document.
           </li>
         </ol>
         <NcButton v-if="checklist.length > 6" variant="tertiary" size="small" @click="showAll = !showAll">{{ showAll ? 'Show fewer requirements' : `Show all ${checklist.length} requirements` }}</NcButton>
-        <p v-if="checklist.length" class="document-hint">Open files to check their contents before marking them reviewed. A changed file needs a fresh review. This checklist tracks documents; application submission and other obligations stay separate.</p>
+        <p v-if="checklist.length" class="document-hint">White: not started · Yellow: underway · Green: done · Red: cannot be done. Preparation progress is saved separately from file presence and review. Open files before marking them reviewed; a changed file needs a fresh review.</p>
       </section>
       <details v-if="native && result?.accessible" class="document-advanced"><summary>Record information & agent handoff</summary><p class="document-hint">Save a readable brief and a structured manifest beside the document folders. This explicit action creates the folders if needed. Refresh the saved information after editing the record.</p><div class="document-actions"><NcButton v-if="filesWritable" variant="secondary" size="small" :disabled="disabled || !recordInSync" @click="brief">Save record information</NcButton><NcButton variant="tertiary" size="small" :disabled="disabled" @click="manifest"><template #icon><Icon name="download" :size="16" /></template>Download current manifest</NcButton></div><p v-if="result.folder?.path" class="document-setting-path">{{ result.folder.path }}</p><p class="document-hint">The manifest includes stable record and file IDs, current requirements and review status. Downloading it does not create folders.</p></details>
       <p v-if="native && result" class="document-permissions-note"><Icon name="shield" :size="15" /><span>{{ result.permissionsNote || 'Files follow Nextcloud sharing permissions. Workspace membership does not automatically grant folder access.' }}</span></p>
-      <input ref="fileInput" class="document-hidden-input" type="file" :multiple="!uploadTarget" tabindex="-1" aria-hidden="true" @change="upload" />
+      <input ref="fileInput" class="document-hidden-input" type="file" :multiple="!uploadTarget?.checklistItemId" tabindex="-1" aria-hidden="true" @change="upload" />
     </div>
   </details>
   <DocumentChecklistEditor v-if="editing && canEditChecklist" :key="editorSession" :record="editing" :files="editorFiles" :busy="busy" :save="save" @close="editing = null; editorFiles = []" @saved="checklistSaved" />

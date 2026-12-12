@@ -1,14 +1,25 @@
-# Installing and updating VANSOR Relations
+# Installing and updating VANSOR Workspace
+
+Source candidate **0.1.5** changes the display name to **VANSOR Workspace**, with
+the existing app ID `vansor_relations`. It is not yet a signed Store release.
+The published-version installation evidence below concerns **0.1.4**, which uses
+the name **VANSOR Relations**. The source ZIP includes `docs/WORKSPACE_0.1.5.md` with source-build instructions
+and the remaining release checks.
 
 ## Install through Nextcloud Apps
 
-After a signed compatible release is published in the official App Store:
+Stable **0.1.4** is published in the
+[official App Store](https://apps.nextcloud.com/apps/vansor_relations) for
+**Nextcloud 35** and **PHP 8.3–8.5**:
 
 1. Sign in to your Nextcloud as an administrator.
 2. Open **Apps**, search for **VANSOR Relations**, and choose **Download and enable**.
 3. Open **Relations** from Nextcloud's app navigation.
-4. Create a workspace and add the existing Nextcloud users who need access.
+4. Create a workspace and grant access to existing Nextcloud people, groups or Teams.
 5. Add a stakeholder, funding opportunity or product, or use the CSV import templates.
+
+A new workspace starts empty. Company records, contacts and private documents
+are not included in the public app; optional demonstration content is fictional.
 
 The native app runs inside Nextcloud. Customer installation requires no terminal,
 Node, Python, Composer, separate database, map-service account or Docker sidecar.
@@ -17,22 +28,67 @@ Nextcloud describes browser installation and updates in its
 Administrator access, a compatible server and server connectivity to the App Store
 are required.
 
+The [0.1.4 signed release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4)
+and stable App Store publication are verified. Its exact source passed all eight
+[native CI jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759),
+and the public archive matches the verified signed package. **Fresh installation
+through the ordinary Store passed** on Nextcloud 35.0.3 in
+[run 48171870655](https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655).
+All 244 installed files matched the signed archive; trusted integrity passed
+before and after the authenticated app-page/bootstrap check, and the workspace
+started and remained empty. See the [installation report](verification/appstore-install-0.1.4.json).
+
+**Scoped production update acceptance passed on 9 December.** Native Apps updated
+Relations from 0.1.3 to 0.1.4, and fresh app reloads, retained connection access,
+logo save/readback/reload and the in-app update check passed. The
+[live receipt](verification/live-acceptance-0.1.4.json) distinguishes those checks
+from new document/event/card write tests and other users' access.
+Check [release status](release-status.json) for the recorded scope. The earlier
+[catalogue checkpoint](verification/catalogue-propagation-0.1.4.json) preserves the
+initial wait: the fixture selected 0.1.3 four times before selecting 0.1.4 on its
+fifth ordinary check, after 3,606.7 seconds. Individual servers may retain an older
+catalogue until their normal refresh; no fixed propagation time is guaranteed.
+The [public-feed observation](verification/public-feed-0.1.4.json) and native
+installation result remain separate evidence.
+
+### Previous installation evidence: 0.1.3
+
+The `0.1.3` listing was published on 8 December 2026. Its
+[ordinary Store installation passed](https://github.com/vansor-kso/vansor_relations/actions/runs/48144271755)
+on fresh Nextcloud 35.0.3, with all installed files matching the signed archive,
+trusted integrity verified and an empty authenticated workspace. See the
+[installation report](verification/appstore-install-0.1.3.json). The
+[initial Store check](verification/appstore-install-0.1.3-initial.json) installed
+`0.1.2` and correctly failed the expected-version check; the corrected readiness
+check waits for Nextcloud's own selected release before its ordinary installation attempt.
+[Fresh installation of the previous `0.1.2` release through the official Store
+passed on Nextcloud 35.0.3](https://github.com/vansor-kso/vansor_relations/actions/runs/48108922242)
+the same day. Individual servers may still have an older App Store catalogue.
+Refresh the Apps page after the catalogue updates. If the app remains missing,
+check the published compatibility range and the server's App Store connectivity;
+no fixed cache refresh time is guaranteed.
+
+A normal Apps update from `0.1.2` to `0.1.3` also passed on an existing authorized
+deployment. Fresh Apps and Relations Settings views both confirmed the new
+version; the [live acceptance report](verification/live-acceptance-0.1.3.json)
+records the tested workflows, preserved connections and recoverable fixture cleanup.
+
 ## Check the exact release first
 
 The public source repository is
 [github.com/vansor-kso/vansor_relations](https://github.com/vansor-kso/vansor_relations).
-The stable release target is **0.1.0**, for **Nextcloud 35** and **PHP 8.3–8.5**.
+The current stable release is **0.1.4**, for **Nextcloud 35** and **PHP 8.3–8.5**.
 The package's `appinfo/info.xml` is authoritative for the version being installed.
 Release notes and verification reports distinguish declared compatibility from
 combinations that have actually passed tests.
 
-A development ZIP backs up source code. An unsigned `.tar.gz` is a test package.
-Neither becomes an App Store listing when downloaded. Official installation is
-available only after certificate-backed signing, App Store registration and
-release publication have completed.
+A development ZIP contains source code. An unsigned `.tar.gz` is a test package.
+For manual administration, use the signed installable archive attached to the
+[0.1.4 release](https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4),
+with its checksum and signature. Normal users install through Nextcloud Apps.
 
 Normal Apps installation on a compatible stable-channel server needs a published
-stable version such as `0.1.0`. The App Store accepts `0.1.0-rc.1`, but Nextcloud
+stable version such as `0.1.4`. The App Store accepts versions such as `0.1.5-rc.1`, but Nextcloud
 filters prereleases from the default stable channel. They are eligible by default
 on the `beta`, `daily` and `git` channels. Use an isolated test server for candidates;
 changing a version label or GitHub prerelease checkbox does not complete release
@@ -51,12 +107,23 @@ Start with a small number of records and connect additional sections as needed:
 
 | Setting | What to choose |
 | --- | --- |
-| Members and roles | Existing Nextcloud users, with viewer, editor, manager or administrator roles. |
-| Company appearance | Your company name and an optional validated SVG or PNG logo. |
-| Shared document folders | Existing accessible Files roots for Funding, Stakeholders, Products & ideas, and Work. |
-| Calendar | A writable calendar for generated dates; automatic creation is an explicit personal setting. |
-| Deck | A board/list for tasks; automatic linking of eligible owned tasks is a separate opt-in setting. |
-| Mail | Connect your mailbox in Nextcloud Mail, then add exact-address/domain rules on relevant records. |
+| People, groups and Teams | Existing Nextcloud people or native groups/Teams with Viewer, Editor or Manager access; Administrator remains a direct individual role. |
+| Company appearance | Preview and save your name/logo; safe SVG and PNG plus supported local JPEG/WebP conversion. |
+| Document folders | Choose one parent, preview and create/connect section folders, or connect separate destinations for each section. |
+| Calendar | Choose a writable calendar or create a personal one, then Save Calendar and check access. |
+| Deck | Choose or create a permitted board/list, then Save Deck; automatic task linking remains a separate choice. |
+| Mail | Open Add account in Mail or Manage or reconnect in Mail, finish native login, then Refresh Mail accounts. |
+
+Use **Settings → Connections** for folders and connected apps, **Appearance** for
+the logo, and **Workspace & data → Team access** for permissions. For a group or
+Team, choose its principal type, search, select a role and **Save access**. The
+highest applicable role wins; removing one grant may leave another source of
+access. Files, calendars, boards and mailboxes keep their independent permissions.
+See [Settings](SETTINGS.md) and [workspace access](WORKSPACE_ACCESS.md).
+
+Enter mailbox passwords, provider app passwords and OAuth approvals only in the
+native Mail/provider sign-in flow. Relations does not create a separate email
+password store. Files, Calendar and Deck use the current Nextcloud session.
 
 A section root can contain an optional relative path. Per-record document folders
 are created only on the first upload, copy or explicit record-information save;
@@ -95,6 +162,12 @@ For details, see [connected work](CONNECTED_WORK.md),
 and [agent imports](AGENT_IMPORT.md).
 
 ## Updates and recovery
+
+In 0.1.4, a Nextcloud server administrator can also open **Settings → Updates &
+help → Check for updates**. The read-only check reports the version offered by
+that server. **Open app update screen**, or **Install [version] in Nextcloud**,
+opens Relations in native Apps. Nextcloud handles installation and any
+administrator confirmation. Save pending input and reload Relations afterwards.
 
 Published compatible updates appear in Nextcloud's Apps screen. Before upgrading,
 read the release notes and make a coordinated backup of the Nextcloud database,

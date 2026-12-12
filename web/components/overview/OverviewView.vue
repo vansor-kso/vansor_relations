@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import OverviewPager from './OverviewPager.vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcActions from '@nextcloud/vue/components/NcActions'
 import NcActionButton from '@nextcloud/vue/components/NcActionButton'
@@ -9,7 +10,8 @@ import DocumentsOverview from './DocumentsOverview.vue'
 import ProductOverview from '../products/ProductOverview.vue'
 import StakeholderMarker from '../map/StakeholderMarker.vue'
 import { productOverview } from '../../lib/products/overview.js'
-import { DATE_TODAY, dateLabel, isDone, references, titleCase } from '../../lib/model.js'
+import { DATE_TODAY, dateLabel, references, titleCase } from '../../lib/model.js'
+import { isOpenFollowup } from '../../lib/stakeholders.js'
 import { buildOverview } from '../../lib/overview/model.js'
 import '../../styles/overview.css'
 
@@ -23,12 +25,20 @@ const visibleRecords = computed(() => props.allRecords.filter(record => !record.
 const byId = computed(() => new Map(visibleRecords.value.map(record => [record.id, record])))
 const followups = computed(() => {
   const result = new Map()
-  for (const record of visibleRecords.value.filter(item => item.kind === 'task' && !isDone(item) && item.status !== 'closed').sort((a, b) => (a.data.dueAt || '9999').localeCompare(b.data.dueAt || '9999'))) {
+  for (const record of visibleRecords.value.filter(isOpenFollowup).sort((a, b) => (a.data.dueAt || '9999').localeCompare(b.data.dueAt || '9999'))) {
     for (const id of references(record)) if (!result.has(id)) result.set(id, record)
   }
   return result
 })
 const dates = computed(() => overview.value.deadlines[agenda.value] || [])
+const actionPage = ref(1); const datePage = ref(1)
+const actions = computed(() => overview.value.attentionAll || overview.value.attention)
+const actionRows = computed(() => actions.value.slice((actionPage.value - 1) * 6, actionPage.value * 6))
+const dateRows = computed(() => dates.value.slice((datePage.value - 1) * 4, datePage.value * 4))
+watch([scope, horizon, () => props.search], () => { actionPage.value = 1; datePage.value = 1 })
+watch(agenda, () => { datePage.value = 1 })
+watch(() => actions.value.length, count => { actionPage.value = Math.min(actionPage.value, Math.max(1, Math.ceil(count / 6))) })
+watch(() => dates.value.length, count => { datePage.value = Math.min(datePage.value, Math.max(1, Math.ceil(count / 4))) })
 const stakeholders = computed(() => {
   const unique = new Map([...overview.value.stakeholders.stale, ...overview.value.stakeholders.noFollowup].map(record => [record.id, record]))
   return [...unique.values()].filter(record => !record.data?.doNotContact).sort((a, b) => ({ critical: 0, high: 1, normal: 2, low: 3 }[a.priority] ?? 2) - ({ critical: 0, high: 1, normal: 2, low: 3 }[b.priority] ?? 2) || a.name.localeCompare(b.name)).slice(0, 4)
@@ -112,12 +122,12 @@ onBeforeUnmount(() => { clearInterval(dateTimer); window.removeEventListener('fo
         <section class="overview-panel overview-attention" aria-labelledby="attention-heading">
           <header class="overview-panel-heading"><div><h3 id="attention-heading">Next actions</h3><p>A short list of practical next steps.</p></div><Icon name="tasks" /></header>
           <div v-if="!overview.attention.length" class="overview-panel-empty"><Icon name="check" /><p>No attention items in this view. Upcoming dates are shown alongside.</p></div>
-          <article v-for="item in overview.attention" :key="item.id" class="overview-attention-row">
+          <article v-for="item in actionRows" :key="item.id" class="overview-attention-row">
             <span class="overview-row-icon" :class="item.kind"><Icon :name="kindIcons[item.kind] || 'tasks'" :size="18" /></span>
             <div class="overview-row-body"><span class="overview-item-type">{{ kindNames[item.kind] || titleCase(item.kind) }} · {{ owner(item.record) }}</span><button class="overview-record-name" @click="emit('select', item.recordId)">{{ item.record.name }}</button><p>{{ item.reason }}</p></div>
             <NcButton v-if="canEdit && item.action !== 'open'" variant="secondary" size="small" @click="act(item)">{{ actionNames[item.action] || 'Open record' }}</NcButton>
           </article>
-          <div class="overview-panel-links"><NcButton variant="tertiary" size="small" @click="emit('navigate', 'tasks')">Open work</NcButton></div>
+          <OverviewPager v-model:page="actionPage" :total="actions.length" :size="6" label="Next actions" /><div class="overview-panel-links"><NcButton variant="tertiary" size="small" @click="emit('navigate', 'tasks')">Open work</NcButton></div>
         </section>
 
         <section class="overview-panel overview-agenda" aria-labelledby="agenda-heading">
@@ -126,11 +136,11 @@ onBeforeUnmount(() => { clearInterval(dateTimer); window.removeEventListener('fo
           <p v-if="agenda === 'estimates'" class="overview-agenda-note">Provisional and planned funding dates within your chosen period. Check the source before planning around them.</p>
           <p v-else-if="agenda === 'overdue'" class="overview-agenda-note">Incomplete records with dates before today. An expired funding cutoff may need closing or updating.</p>
           <div v-if="!dates.length" class="overview-panel-empty"><Icon name="clock" /><p>{{ agenda === 'overdue' ? 'No past dates need attention in this view.' : agenda === 'estimates' ? 'No estimated dates in this period.' : 'No upcoming dates in this period. Try a longer period or add a next review date.' }}</p></div>
-          <article v-for="item in dates.slice(0, 4)" :key="item.id" class="overview-deadline-row">
+          <article v-for="item in dateRows" :key="item.id" class="overview-deadline-row">
             <div class="overview-date-block" :class="{ overdue: item.days < 0 }"><strong>{{ dateLabel(item.date).split(' ').slice(0, 2).join(' ') }}</strong><span>{{ deadlineHint(item) }}</span></div>
             <div class="overview-row-body"><button class="overview-record-name" @click="emit('select', item.recordId)">{{ item.label }}</button><small>{{ titleCase(item.category) }} · {{ owner(item.record) }}<template v-if="item.certainty && item.certainty !== 'confirmed'"> · Estimate</template></small><div v-if="connections(item.record).length" class="overview-connections"><button v-for="linked in connections(item.record)" :key="linked.id" @click="emit('select', linked.id)"><Icon name="link" :size="12" />{{ linked.name }}</button></div></div>
           </article>
-          <p v-if="dates.length > 4" class="overview-more-note">Showing 4 of {{ dates.length }} dates. Open All dates for the complete schedule.</p>
+          <OverviewPager v-model:page="datePage" :total="dates.length" :size="4" label="Coming up" />
         </section>
       </div>
 

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "status": "captured",
+  "appId": "vansor_relations",
+  "targetVersion": "0.1.5",
+  "sourceCommit": "07d55b601a352de4cc03c0d89bcdd0d78cc23b90",
+  "capturedAt": "2026-12-09T22:08:22.501037+00:00",
+  "source": {
+    "kind": "official-app-store-catalogue",
+    "url": "https://apps.nextcloud.com/api/v1/apps.json"
+  },
+  "baseline": {
+    "version": "0.1.4",
+    "download": "https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz",
+    "signature": "BYa58Rt8rjVv3j5QfeIEm6koZ1ZaEhPSe8nrGP1E+8Vv3z/06MbE9BAQfhWPY/T8XzpepLpM91sDg3q7mIez3rDgbaTuOSG3Tldtxukwcz6lA/qFQ0TS0w1Rp+UmImRj/mV+XboJ7X90HL/fqqh3yLP0ueFb1JRfrQ47iOgTLrTKGvtcVNoWO36SDnFAKDIhBKMIxmfGvst3fB70+qxtaaVQgF//xKi72M5NnCdWiQLqOHQ8B+1XHkOED14q+JWiPGe4d6t+GF21ae4WCNu8080EnkdHY6uGea27odI1sx4Zlm7W2O4wiS2AkLP4vH2UzviFAH6Dd41bnrCNanTb5AmJ5qmBzRNJN11kU2ucu5fxAtWmaBykzHUnqTxtRsEbYH3exudxlsiOZZrcxHRbUEUG2SsucqDaBiACTk5fsATLuhNA7zWKLVIcDuejjN/73Y9Xp9MmNjoooMNcSSp0Zjh9CE5vzupHZNgHwRxdfF6DhkfJqEhm5M6RZCyA+ex2MQ+vmphY7s508Is9984dOcpVRk5InegnEmj9t41z45Mp77fKu88UHlMQYts2mWxZQ3mJuyWVhNn4whXDPiFwpKeG/0jswKH85/EGCRV2IQr5HXfeCMPgfnz+cn5WH5SsaRUm7A7jHcXFQJ+pyAGzVuVUumNwskrg8WZcVqSLyxk=",
+    "archiveSha256": "718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3",
+    "files": 244,
+    "trustedIntegrityVerified": true,
+    "storeArchiveSignatureVerified": true
+  }
+}

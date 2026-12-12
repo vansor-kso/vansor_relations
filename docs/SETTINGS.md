@@ -1,6 +1,6 @@
 # Settings and connection setup
 
-Open **Settings** in Relations. The page has four sections:
+Open **Settings** in Workspace. The page has four sections:
 
 | Section | What you can do |
 | --- | --- |
@@ -12,6 +12,21 @@ Open **Settings** in Relations. The page has four sections:
 Switching between these sections keeps the current forms open and retains their
 unsaved input. Save changes in the relevant card before leaving Settings or
 reloading the app.
+
+## Editing shared workspace settings
+
+The advanced settings form updates untouched fields when a background refresh
+brings new server values. Your own unsaved edits remain in place. Saving refreshes
+the current settings and sends only the fields you changed, so changing the
+follow-up interval does not replace another manager's currency or custom fields.
+If the same field changed elsewhere, the form identifies that conflict and keeps
+your draft. **Use current settings** discards your draft in favour of the latest
+observed values; **Discard changes** resets an ordinary local draft.
+
+Changing workspace, account or access role cancels outstanding panel requests and
+clears the previous context. Old responses cannot display deleted records, apply
+settings or switch the newly selected workspace. Restoring a deleted record is
+serialized, and an older list refresh cannot put it back in the deleted list.
 
 ## Document folders
 
@@ -31,7 +46,7 @@ by the first document upload. Opening a folder uses the actual destination when
 it exists.
 
 Setup does not move documents, delete files or change sharing. People still need
-access through Nextcloud Files independently of their Relations workspace role.
+access through Nextcloud Files independently of their Workspace workspace role.
 If a suggested folder name is occupied by a file, or a destination is read-only,
 choose another parent or connect that section separately.
 
@@ -46,10 +61,10 @@ Calendar card. Save the selected destination to enable new deadline events.
 Use the connection check to confirm that the saved calendar is still available.
 
 A shared calendar exposes its entries to its existing participants. Creating a
-calendar from Relations does not add participants or invitations. Review shared
+calendar from Workspace does not add participants or invitations. Review shared
 destinations before selecting them.
 
-Connected dates exchange changes while Relations is open or an authorized client
+Connected dates exchange changes while Workspace is open or an authorized client
 is running. Checking a connection reads its configuration; checking connected
 work can perform pending synchronization. Conflicts appear in the affected
 record's connection panel. See [connected work](CONNECTED_WORK.md).
@@ -64,26 +79,26 @@ Save the selected board/list to enable task connections. Automatically linking
 eligible open tasks is a separate choice; review it before enabling. Existing
 restricted records stay subject to their access rules.
 
-Relations does not add people to a board or change its sharing. Other board
+Workspace does not add people to a board or change its sharing. Other board
 members can see the details exported to that board. You can open Deck, browse
 existing cards and retry connected work directly from Settings.
 
 ## Mail and passwords
 
-Relations uses the email accounts already connected to **your** Nextcloud Mail.
+Workspace uses the email accounts already connected to **your** Nextcloud Mail.
 The Mail card lists their availability and provides an account setup link. Add a
 new account in Nextcloud Mail. To repair an existing account, open Mail and use
 that account's settings or reconnect prompt.
 
 Enter email-provider passwords, app passwords and OAuth approvals only in the
-secure Nextcloud Mail/provider sign-in flow. Relations does not create a second
+secure Nextcloud Mail/provider sign-in flow. Workspace does not create a second
 password store. Files, Calendar and Deck use your existing Nextcloud session.
 
-After returning to Relations, check Mail again. Open a record's **Emails** tab
+After returning to Workspace, check Mail again. Open a record's **Emails** tab
 to choose its matching addresses and domains. Accounts and matching messages
 remain personal to the current user; tracking rules belong to the record.
 An account list confirms access to Mail's account API, not an end-to-end live
-delivery test. Relations does not send email. See [Mail tracking](MAIL_TRACKING.md).
+delivery test. Workspace does not send email. See [Mail tracking](MAIL_TRACKING.md).
 
 ## Company logo
 
@@ -99,7 +114,7 @@ The saved logo is limited to 256 KiB; the uploader can resize raster images for
 the navigation logo. Use a simple SVG export or a smaller PNG when an image
 cannot be prepared within the limit.
 
-Saving verifies the returned appearance. Reload Relations to check the saved logo
+Saving verifies the returned appearance. Reload Workspace to check the saved logo
 in the navigation. Removing a logo restores the generic example mark.
 
 ## People, groups and Teams
@@ -114,24 +129,24 @@ Groups and Teams can be Viewers, Editors or Managers. Only workspace
 Administrators can manage Manager access, and Administrator access must stay
 assigned directly to a person. Keep at least one direct Administrator.
 
-The grant controls only this Relations workspace. Files, Calendar, Deck and Mail
+The grant controls only this Workspace workspace. Files, Calendar, Deck and Mail
 retain their native permissions. Read [workspace access](WORKSPACE_ACCESS.md) for
 the role table, restricted records, removal rules and incomplete-list handling.
 
-If someone cannot open Relations, a Nextcloud administrator can review **Apps →
-VANSOR Relations → Limit to groups**: this native group gate applies before any
+If someone cannot open Workspace, a Nextcloud administrator can review **Apps →
+VANSOR Workspace → Limit to groups**: this native group gate applies before any
 individual or Team workspace grant; see the [three access layers](WORKSPACE_ACCESS.md#native-app-availability).
 
-## Updating Relations
+## Updating Workspace
 
 A **Nextcloud administrator** can use **Updates & help → Check for updates**.
 The check reads the same server's official app catalogue and reports the installed
-version and any update offered for Relations. It does not update other apps.
+version and any update offered for Workspace. It does not update other apps.
 
 Use **Open app update screen**, or the offered version's install button, to open
-Relations in Nextcloud Apps. Nextcloud handles compatibility, trusted package
+Workspace in Nextcloud Apps. Nextcloud handles compatibility, trusted package
 installation and any administrator password confirmation. After installation,
-return and reload Relations so the page uses the new code.
+return and reload Workspace so the page uses the new code.
 
 New releases can take time to appear in an existing server's cached catalogue.
 “No newer version currently offered” is the result of that server's check, not
@@ -142,6 +157,6 @@ error and is never presented as an up-to-date result.
 
 - [Nextcloud Apps management](https://docs.nextcloud.com/server/stable/admin_manual/apps_management.html)
 - [Nextcloud Mail user guide](https://docs.nextcloud.com/server/stable/user_manual/en/groupware/mail.html)
-- [Relations installation guide](INSTALL.md)
-- [Relations API contract](API_CONTRACT.md)
+- [Workspace installation guide](INSTALL.md)
+- [Workspace API contract](API_CONTRACT.md)
 - [Release notes](https://github.com/vansor-kso/vansor_relations/releases)

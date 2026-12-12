@@ -7,6 +7,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -113,6 +114,27 @@ class UploadTests(unittest.TestCase):
 class SourceExportTests(unittest.TestCase):
     """Source packages exclude host configuration and runtime secret filenames."""
 
+    def test_zip_source_preserves_editable_files_excludes_private_data_and_is_immutable(self):
+        with tempfile.TemporaryDirectory(prefix="source-export-") as temporary:
+            root = Path(temporary)
+            (root / "package.json").write_text('{"version":"0.1.5"}\n')
+            (root / ".gitlab-ci.yml").write_text('stages: [verify]\n')
+            (root / "credentials.json").write_text('{"fixture":"private"}\n')
+            (root / "build").mkdir()
+            (root / "build/ignored.txt").write_text('Generated output\n')
+            with patch.object(source, "ROOT", root), patch.object(source, "OUTPUT", root / "build/releases"):
+                report = source.package("zip")
+                archive_path = Path(report["archive"])
+                first = archive_path.read_bytes()
+                with zipfile.ZipFile(archive_path) as archive:
+                    self.assertEqual(set(archive.namelist()), {'vansor-relations/package.json', 'vansor-relations/.gitlab-ci.yml'})
+                    self.assertEqual(archive.read('vansor-relations/.gitlab-ci.yml'), b'stages: [verify]\n')
+                with self.assertRaisesRegex(ValueError, 'already exist'):
+                    source.package("zip")
+                archive_path.unlink()
+                archive_path.with_name(archive_path.name + '.sha256').unlink()
+                self.assertEqual(Path(source.package("zip")["archive"]).read_bytes(), first)
+
     def test_pem_screening_distinguishes_security_test_literals_from_keys(self):
         literal = b'fixture = b"-----BEGIN PRIVATE KEY-----\\nfixture\\n"\n'
         self.assertIsNone(source.PRIVATE_KEY_HEADER.search(literal))
@@ -125,7 +147,7 @@ class SourceExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="source-export-") as temporary:
             root = Path(temporary)
             with patch.object(source, "ROOT", root):
-                for name in ("credentials.json", "config.php", "PRIVATE.KEY", "database.sqlite-wal", "data.db", ".env.production", ".openai/hosting.json", ".codex/config.toml"):
+                for name in ("credentials.json", "config.php", "PRIVATE.KEY", "database.sqlite-wal", "data.db", ".env.production", ".openai/hosting.json", ".codex/config.toml", ".npm/cache-index"):
                     file = root / name
                     file.parent.mkdir(parents=True, exist_ok=True)
                     file.write_text("Fictional private configuration")

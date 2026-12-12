@@ -12,7 +12,7 @@ import { createDeckList, createPersonalDeckBoard, manageableDeckBoard, writableD
 const props = defineProps({ canEdit: Boolean })
 const emit = defineEmits(['notify', 'connections'])
 const boards = ref([]); const stacks = ref([]); const stacksBoard = ref(null); const stacksLoading = ref(false); const stacksError = ref('')
-const createKind = ref(''); const newName = ref('Relations'); const creating = ref(false); const createError = ref('')
+const createKind = ref(''); const newName = ref('Workspace'); const creating = ref(false); const createError = ref('')
 const uncertainCreation = ref(false); const checkedMissing = ref(false); const refreshedAfterFailure = ref(false)
 let stackController; let createController; let active = true
 const { draft, saved, status, loading, saving, error, message, checkedAt, dirty, refresh, save, reset } = useConnectionSettings('deck', async (current, signal) => {
@@ -61,7 +61,7 @@ function saveDeck() {
 
 function openCreate(kind) {
   if (uncertainCreation.value && kind !== createKind.value) return
-  createKind.value = kind; newName.value = kind === 'board' ? 'Relations' : 'To do'
+  createKind.value = kind; newName.value = kind === 'board' ? 'Workspace' : 'To do'
   createError.value = ''; checkedMissing.value = false; refreshedAfterFailure.value = false
 }
 
@@ -131,7 +131,7 @@ defineExpose({ refresh })
         <p v-if="selectedBoard && !stacksLoading && !stacks.length && !stacksError" class="muted">This board has no available lists. {{ canManage ? 'Create a list below.' : 'Ask the board owner to add a list, or create your own board.' }}</p>
         <label class="checkbox-label"><input v-model="draft.deckEnabled" type="checkbox" :disabled="busy" />Use this destination for new task connections</label>
         <label class="checkbox-label"><input v-model="draft.deckAutoLink" type="checkbox" :disabled="busy || !canEdit || !draft.deckEnabled" />Automatically add my open workspace tasks</label>
-        <p v-if="draft.deckAutoLink && draft.deckEnabled" class="inline-warning">Saving this opt-in adds existing and new eligible open tasks you own while Relations is open. Board members can see exported task details. Restricted tasks and tasks already linked elsewhere stay manual.</p>
+        <p v-if="draft.deckAutoLink && draft.deckEnabled" class="inline-warning">Saving this opt-in adds existing and new eligible open tasks you own while Workspace is open. Board members can see exported task details. Restricted tasks and tasks already linked elsewhere stay manual.</p>
       </div>
       <div class="connection-actions">
         <NcButton variant="primary" :disabled="busy || !dirty" @click="saveDeck">{{ saving ? 'Saving Deck…' : 'Save Deck' }}</NcButton>
@@ -158,6 +158,6 @@ defineExpose({ refresh })
       </div>
     </form>
     <div class="connection-actions"><NcButton variant="tertiary" :disabled="!available" @click="emit('connections', 'deck')">Browse or import existing Deck cards</NcButton></div>
-    <details class="connection-help"><summary>Deck sync and pausing</summary><p>Linked tasks exchange titles, descriptions, tags, users, dates and completion both ways while Relations is open and visible. Turn off new connections or automatic creation and save to stop new automatic exports. Existing cards keep their individual links and sharing. Review conflicts and individual connections from the task’s Deck panel.</p></details>
+    <details class="connection-help"><summary>Deck sync and pausing</summary><p>Linked tasks exchange titles, descriptions, tags, users, dates and completion both ways while Workspace is open and visible. Turn off new connections or automatic creation and save to stop new automatic exports. Existing cards keep their individual links and sharing. Review conflicts and individual connections from the task’s Deck panel.</p></details>
   </ConnectionCard>
 </template>

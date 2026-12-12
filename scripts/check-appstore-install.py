@@ -23,6 +23,7 @@ import sys
 import tarfile
 import tempfile
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -177,8 +178,16 @@ echo json_encode(['defaultAppStore' => $defaultStore,
         return {**evidence, "errorType": type(error).__name__, "reason": reason, "fatal": True}
 
 
-def published_archive_url(version: str) -> str:
+def published_archive_url(version: str, explicit_url: str | None = None) -> str:
     """Identify the immutable public archive expected for this stable release."""
+    if explicit_url:
+        parsed = urllib.parse.urlsplit(explicit_url)
+        require(parsed.scheme == 'https' and bool(parsed.hostname) and not parsed.username
+                and not parsed.password and not parsed.query and not parsed.fragment,
+                'Archive URL must be public HTTPS without credentials, query or fragment')
+        require(parsed.path.endswith(f'/{APP_ID}-{version}-signed.tar.gz'),
+                'Archive URL filename must match the expected stable version')
+        return explicit_url
     return REPOSITORY + f"/releases/download/v{version}/{APP_ID}-{version}-signed.tar.gz"
 
 
@@ -202,7 +211,7 @@ def wait_for_catalogue(args: argparse.Namespace, report: dict, server: Path) -> 
     report["canonicalFeedBeforeWait"] = feed_evidence(args.app_version)
     start = time.monotonic()
     deadline = start + minutes * 60
-    expected_url = published_archive_url(args.app_version)
+    expected_url = published_archive_url(args.app_version, getattr(args, 'archive_url', None))
     report["phase"] = "waiting-for-store-catalogue"
     write_report(args.report, report)
 
@@ -299,8 +308,9 @@ def record_count(server: Path) -> int:
         return connection.execute("SELECT COUNT(*) FROM oc_vr_records").fetchone()[0]
 
 
-def http_smoke(server: Path, php: str, password: str, expected_version: str) -> dict:
-    """Reuse the native session client for a real page/bootstrap/empty-workspace check."""
+def http_smoke(server: Path, php: str, password: str, expected_version: str,
+               expected_records: int = 0, workspace: str = '') -> dict:
+    """Check a real native page/bootstrap and the intended isolated workspace."""
     spec = importlib.util.spec_from_file_location("native_http", ROOT / "tests/native-integration/run.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -321,6 +331,7 @@ def http_smoke(server: Path, php: str, password: str, expected_version: str) -> 
                 raise RuntimeError("Local PHP server did not start")
             client = module.Client(base)
             client.login("admin", password)
+            client.workspace = workspace
             with client.http.open(base + "/index.php/apps/" + APP_ID, timeout=30) as response:
                 require(response.status == 200 and "/login" not in response.url,
                         "Installed app page did not open in the authenticated session")
@@ -330,9 +341,10 @@ def http_smoke(server: Path, php: str, password: str, expected_version: str) -> 
             require(bootstrap.get("version") == expected_version,
                     "Native bootstrap version differs from the expected installed release")
             records = client.ok("GET", "/records")
-            require(records.get("total") == 0, "First native workspace contains unexpected records")
+            require(records.get("total") == expected_records,
+                    "Native workspace record count differs from the fixture")
             return {"status": "passed", "appPageStatus": 200, "bootstrapMode": "nextcloud",
-                    "bootstrapVersion": expected_version, "initialWorkspaceRecords": 0}
+                    "bootstrapVersion": expected_version, "initialWorkspaceRecords": expected_records}
         finally:
             process.terminate()
             process.wait(timeout=10)
@@ -409,7 +421,7 @@ def run(args: argparse.Namespace, report: dict, password: str) -> None:
 
     report["phase"] = "compare-exact-published-package"
     package_name = f"{APP_ID}-{args.app_version}-signed.tar.gz"
-    package_url = published_archive_url(args.app_version)
+    package_url = published_archive_url(args.app_version, getattr(args, 'archive_url', None))
     package = target / package_name
     download(package_url, package, 20_000_000)
     require(digest(package) == args.archive_sha256, "Published archive SHA256 differs from expectation")
@@ -433,8 +445,9 @@ def main() -> None:
     """Expose only bounded public inputs and retain a report even on verification failure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nextcloud-version", default="35.0.3")
-    parser.add_argument("--app-version", default="0.1.4")
+    parser.add_argument("--app-version", default="0.1.5")
     parser.add_argument("--archive-sha256", required=True)
+    parser.add_argument("--archive-url", help="Exact public signed package URL when hosted outside the default GitHub release")
     parser.add_argument("--expected-files", type=int, required=True)
     parser.add_argument("--wait-for-catalogue-minutes", type=int, default=0)
     parser.add_argument("--target", type=Path, required=True)
@@ -447,6 +460,10 @@ def main() -> None:
         parser.error("Supply a lowercase SHA256 and an expected file count between 1 and 10,000")
     if not 0 <= args.wait_for_catalogue_minutes <= 240:
         parser.error("--wait-for-catalogue-minutes must be between 0 and 240")
+    try:
+        published_archive_url(args.app_version, args.archive_url)
+    except ValueError as error:
+        parser.error(str(error))
     os.umask(0o077)
     sys.dont_write_bytecode = True
     password = secrets.token_urlsafe(32)

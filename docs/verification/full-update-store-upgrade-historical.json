@@ -1,0 +1,36 @@
+{
+  "status": "blocked",
+  "scope": "Historical 0.1.3 to 0.1.4 harness integration only; not candidate 0.1.5 publication or acceptance",
+  "checkedAt": "2026-12-09T21:58:54.848211+00:00",
+  "sourceReceipt": "full-update-store-upgrade-historical-execution.json",
+  "nextcloudVersion": "35.0.3",
+  "phpVersion": "8.4.27",
+  "productionAccessed": false,
+  "publicationAttempted": false,
+  "appUpdateAttempted": false,
+  "priorArchive": {
+    "version": "0.1.3",
+    "archiveSha256": "9e5c86a239d0a2b6a8a7c4d2c173c1b1053ebb41b148d8cc0ffbea44053effd4",
+    "files": 237,
+    "trustedIntegrityVerified": true,
+    "storeArchiveSignatureVerified": true,
+    "installationMethod": "manual-copy-of-verified-prior-published-signed-package",
+    "ordinaryOldVersionStoreInstallClaimed": false
+  },
+  "preservedSuccessfulChecks": [
+    "Previously published baseline passes trusted native integrity and Store archive signature before enabling",
+    "Coordinated SQLite data, config and prior-app backup created with workers stopped and maintenance enabled"
+  ],
+  "blocker": {
+    "phase": "ordinary-native-store-catalogue-selection",
+    "nativeMessage": "No DNS record found for apps.nextcloud.com",
+    "nativeCatalogue": {
+      "source": "nextcloud-app-fetcher",
+      "defaultAppStore": true,
+      "allowUnstable": false,
+      "appPresent": false,
+      "selectedRelease": null
+    },
+    "supportedProxyObservation": "The official Nextcloud ClientService retains DNS pinning when an outbound proxy is configured; proxy-only configuration does not fix local dns_get_record failures. No native security or cache bypass was applied."
+  }
+}

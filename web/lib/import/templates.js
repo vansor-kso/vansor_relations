@@ -47,9 +47,9 @@ function examples(kind) {
       scheduledDates: [{ id: 'proposal-review', label: 'Internal proposal review', dueAt: '2027-02-15', category: 'review', completed: false }], payments: [] }],
     mailAddresses: 'programme@example.invalid', mailDomains: 'example.invalid', mailTrackingEnabled: false, mailIncludeContactAddresses: true,
     documentChecklist: [
-      { id: 'guidance', label: 'Call guidance', category: 'background', required: false, expectedFileName: 'Call-guidance.pdf', notes: 'Fictional example; replace with the actual call requirements.' },
-      { id: 'registration', label: 'Company registration', category: 'supporting', required: true, expectedFileName: 'Company-registration.pdf', notes: 'Check the document is current.' },
-      { id: 'proposal', label: 'Proposal and budget', category: 'proposal', required: true, expectedFileName: 'Proposal-and-budget.pdf', notes: 'Review the final version before submission.' },
+      { id: 'guidance', label: 'Call guidance', category: 'background', required: false, workflowState: 'untouched', expectedFileName: 'Call-guidance.pdf', notes: 'Fictional example; replace with the actual call requirements.' },
+      { id: 'registration', label: 'Company registration', category: 'supporting', required: true, workflowState: 'untouched', expectedFileName: 'Company-registration.pdf', notes: 'Check the document is current.' },
+      { id: 'proposal', label: 'Proposal and budget', category: 'proposal', required: true, workflowState: 'untouched', expectedFileName: 'Proposal-and-budget.pdf', notes: 'Review the final version before submission.' },
     ],
   })
   if (['organization', 'person'].includes(kind)) Object.assign(value, {

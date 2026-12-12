@@ -1,5 +1,6 @@
 import { buildDeadlines } from '../deadlines.js'
 import { references } from '../model.js'
+import { recordScheduleComplete } from '../scheduled-dates.js'
 
 const WORK_KINDS = new Set(['task', 'project', 'initiative', 'opportunity', 'agreement', 'document'])
 const ACTIVE = record => !record.deletedAt && !['archived', 'cancelled'].includes(record.status)
@@ -57,11 +58,9 @@ export function buildFundingTimeline(records, allRecords = records, options = {}
   const items = []; const unscheduled = []
   function add(record, key, label, start, end = start, extra = {}) {
     if (!calendarDate(start) || !calendarDate(end) || end < start) return false
-    const finished = ['completed', 'done'].includes(record.status)
-      || (record.kind === 'project' && record.data?.deliveryStatus === 'completed')
-      || (record.kind === 'initiative' && record.data?.stage === 'completed')
     items.push({ id: `${record.id}:${key}`, recordId: record.id, record, label, start, end,
-      type: start === end ? 'milestone' : 'range', dateStatus: 'confirmed', completed: finished, ...extra })
+      type: start === end ? 'milestone' : 'range', dateStatus: 'confirmed', ...extra,
+      completed: recordScheduleComplete(record) || extra.completed === true })
     return true
   }
   for (const record of selected) {

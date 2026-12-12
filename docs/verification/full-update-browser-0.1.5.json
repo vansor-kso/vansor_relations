@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked",
+  "appId": "vansor_relations",
+  "framework": "@playwright/test",
+  "frameworkVersion": "1.65.2",
+  "browser": "chromium",
+  "browserExecuted": false,
+  "fictionalFixture": true,
+  "fixtureCreated": false,
+  "cleanupVerified": true,
+  "nativePersistenceVerified": false,
+  "suiteNames": [
+    "desktop-native-workflow",
+    "mobile-native-navigation"
+  ],
+  "tests": {
+    "expected": 2,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "screenshots": [],
+  "sourceCommit": "07d55b601a352de4cc03c0d89bcdd0d78cc23b90",
+  "sourceDirty": false,
+  "version": "0.1.5",
+  "assets": [
+    {
+      "path": "js/vansor_relations-main.js",
+      "sha256": "24c5668e1c736e46c646f40ce5e24c65fcba60fb6d4068ef0fd57434bba929d1",
+      "bytes": 2298528
+    },
+    {
+      "path": "css/vansor_relations-main.css",
+      "sha256": "f97ed5140fa88ca254192b911b941b5be405ab3b9ee9cb572ac1b4749458b4ab",
+      "bytes": 399751
+    }
+  ],
+  "reason": "Standard Chromium is unavailable; install the pinned Playwright browser and system dependencies on the CI runner."
+}

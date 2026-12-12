@@ -5,14 +5,14 @@ const props = defineProps({ branding: Object, workspaceName: String })
 const company = computed(() => props.branding?.companyName || '')
 const logoUrl = computed(() => brandingLogoUrl(props.branding))
 const failed = ref(false)
-const initials = computed(() => [...(company.value || props.workspaceName || 'Relations')].slice(0, 2).join('').toUpperCase())
+const initials = computed(() => [...(company.value || props.workspaceName || 'Workspace')].slice(0, 2).join('').toUpperCase())
 watch(logoUrl, () => { failed.value = false })
 </script>
 <template>
   <div class="workspace-brand" :title="company ? `${company} · ${workspaceName}` : workspaceName">
     <img v-if="!failed" :src="logoUrl" class="workspace-brand-logo" alt="" width="36" height="36" @error="failed = true" />
     <span v-else class="workspace-brand-logo workspace-brand-fallback" title="Logo unavailable. Review Company appearance in Settings." aria-label="Company logo unavailable">{{ initials }}</span>
-    <div><strong>{{ company || workspaceName || 'Relations' }}</strong><small>{{ company ? workspaceName : 'Company workspace' }}</small></div>
+    <div><strong>{{ company || workspaceName || 'Workspace' }}</strong><small>{{ company ? workspaceName : 'Company workspace' }}</small></div>
   </div>
 </template>
 <style scoped>

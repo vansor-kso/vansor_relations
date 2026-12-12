@@ -1,0 +1,854 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "displayName": "VANSOR Workspace",
+  "version": "0.1.5",
+  "contractVersion": 7,
+  "date": "2026-12-09",
+  "status": "local-verification-passed",
+  "baseCommit": "8bce61f39d2fe8e101daf0719f1d04144d06bbf8",
+  "remoteChangesPerformed": false,
+  "productionChangesPerformed": false,
+  "environment": {
+    "node": "24.22.3",
+    "npm": "11.21.3",
+    "php": "8.4.28",
+    "nextcloud": "35.0.3",
+    "database": "SQLite",
+    "calendar": "6.7.1",
+    "deck": "1.19.0",
+    "mail": "5.13.5",
+    "teamFolders": "23.0.1"
+  },
+  "unitAndHelperChecks": {
+    "javascriptAndReview": {
+      "passed": 475,
+      "failed": 0,
+      "skipped": 0
+    },
+    "phpDomain": {
+      "passed": 100,
+      "failed": 0
+    },
+    "releaseAndPublication": {
+      "passed": 71,
+      "failed": 0,
+      "trustedNextcloudRootUsed": true
+    },
+    "operatorHelpersAndPackaging": {
+      "passed": 22,
+      "failed": 0
+    },
+    "dockerHelpers": {
+      "passed": 15,
+      "failed": 0,
+      "actualDockerExecuted": false
+    },
+    "addonHelpers": {
+      "passed": 3,
+      "failed": 0
+    },
+    "railwayHelpers": {
+      "guardCases": 7,
+      "status": "passed",
+      "deploymentPerformed": false
+    }
+  },
+  "nativeSuites": [
+    {
+      "suite": "Authenticated Nextcloud HTTP",
+      "passed": 21,
+      "failed": 0,
+      "checks": [
+        "anonymous requests are rejected",
+        "real Nextcloud session and native bootstrap",
+        "new workspace starts empty with no sample data",
+        "membership grants intended editor and viewer capabilities",
+        "access endpoints enforce session, workspace, role and CSRF boundaries",
+        "all twelve canonical record kinds persist with relationships",
+        "record round-trip, role arrays and stable pagination counts",
+        "optimistic concurrency rejects stale and missing revisions",
+        "viewer cannot mutate records or workspace settings",
+        "record ACL covers lists, counts, search, exports, audit and writes",
+        "workspace boundaries reject non-members",
+        "hidden targets and deletion of referenced records are rejected",
+        "typed coordinate, probability and URL validation",
+        "import preview and atomic validation prevent partial imports",
+        "CSV export neutralizes spreadsheet formulas",
+        "soft deletion and manager restore preserve record identity",
+        "Nextcloud CSRF and file-access controls remain enforced",
+        "a real private Nextcloud file requires both record and Files access",
+        "last-admin and nonempty-workspace sample guards",
+        "explicit sample loading persists the complete linked fictional dataset",
+        "JSON export/import remaps the complete graph and clears source-server file IDs"
+      ]
+    },
+    {
+      "suite": "Workspace access with native Teams/Deck enabled",
+      "passed": 10,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "migration preserves direct members; native search is bounded and stale grant revisions conflict",
+          "passed": true
+        },
+        {
+          "name": "group membership changes immediately lower or revoke workspace access, including a record owner",
+          "passed": true
+        },
+        {
+          "name": "individual removal respects remaining group access, ownership and the last active administrator",
+          "passed": true
+        },
+        {
+          "name": "only workspace admins manage manager grants; inherited grants never confer administrator",
+          "passed": true
+        },
+        {
+          "name": "selected users are checked freshly beyond a partial roster; disabled users cannot be assigned",
+          "passed": true
+        },
+        {
+          "name": "Deck preview and pull preserve exact current assignees omitted from a partial roster",
+          "passed": true
+        },
+        {
+          "name": "the 1,000-entry inherited roster cap is explicit and never authorizes or rejects a selected user",
+          "passed": true
+        },
+        {
+          "name": "pending Team invitations cannot confer workspace access",
+          "passed": true
+        },
+        {
+          "name": "real public Teams API supports inherited membership and revocation without owning or leaking another session",
+          "passed": true
+        },
+        {
+          "name": "conflicting or disabled Teams fails closed while direct access remains available",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "CSV import through actual UI modules and HTTP",
+      "passed": 6,
+      "failed": 0,
+      "checks": [
+        "semicolon aliases and three source rows create six linked native records",
+        "Unicode, multiline notes, custom columns and decimal-comma coordinates persist",
+        "a second import defaults to skipping duplicate rows and their locations without overwrite",
+        "mixed-kind source IDs remap to one canonical organisation, person and site graph",
+        "local and native errors retain CSV source lines; invalid native commit remains atomic",
+        "explicit quarantine imports only the valid row after a fresh native preview"
+      ]
+    },
+    {
+      "suite": "Native connector HTTP",
+      "passed": 8,
+      "failed": 0,
+      "checks": [
+        "optional apps detected and synchronization starts disabled",
+        "calendar selection is writable-user scoped and preference IDs are typed",
+        "real CalDAV creation preserves restricted privacy, CSRF and idempotent retry",
+        "deadline edits update one stable UID/resource without duplicate events",
+        "manual Calendar changes are protected and partial failure remains retryable",
+        "deleted records remove only their managed Calendar event and cleanup is idempotent",
+        "real Files upload and selection preserve both record and file permissions",
+        "real Deck card connection retains its identity and Deck permissions"
+      ]
+    },
+    {
+      "suite": "Funding HTTP",
+      "passed": 6,
+      "failed": 0,
+      "checks": [
+        "funding ranges, source provenance and phase certainty persist through the native API",
+        "linked priority inputs retain zero versus unknown and a validated shared rubric",
+        "native import preview accepts linked funding and initiative records",
+        "real CalDAV stores the exact timed cutoff once and leaves uncertain phases unscheduled",
+        "editing phase order keeps the same Calendar resource and UID",
+        "real Deck card retains planned start, confirmed due date and canonical backlink"
+      ]
+    },
+    {
+      "suite": "Deck exchange with actual JavaScript adapter",
+      "passed": 15,
+      "failed": 0,
+      "checks": [
+        "Relations creates a real Deck card with labels, two users, exact start/deadline and source links",
+        "Reimporting an exported or legacy-bound card reuses the existing Relations task",
+        "Another authorized workspace member reuses the shared exported task without changing ownership",
+        "Connecting and pulling title-only Deck edits preserve all-day schedule precision",
+        "Unsorted checkbox tags and users create a complete card without a false partial-write error",
+        "Retrying an already labelled and assigned card hydrates its full details without a false conflict",
+        "Relations-only edits update Deck title, deadline, labels and user assignments",
+        "Deck-only changes return to Relations while local ownership and stakeholder links are retained",
+        "Repeated synchronization is stable and creates no duplicate card or local update",
+        "Simultaneous edits remain untouched until an explicit reviewed direction resolves the conflict",
+        "Deck import is idempotent and preserves the selected stakeholder and private initial access",
+        "Moving a Deck card between lists retains the same task and updates its stored list connection",
+        "A lost creation response reuses the source marker and completes labels without duplicating cards",
+        "A stale Deck preview cannot overwrite a newer Relations revision",
+        "Native integration routes preserve restricted-record access, viewer roles and CSRF enforcement"
+      ]
+    },
+    {
+      "suite": "Calendar exchange with actual JavaScript adapter",
+      "passed": 17,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "principal-scoped event browse returns the exact CalDAV resource",
+          "passed": true
+        },
+        {
+          "name": "Calendar browsing includes local midnight and excludes the next local day",
+          "passed": true
+        },
+        {
+          "name": "inclusive Calendar periods follow the DST day and preserve all-day dates",
+          "passed": true
+        },
+        {
+          "name": "all-day dates stay fixed west of UTC and invalid timezone input is rejected",
+          "passed": true
+        },
+        {
+          "name": "import preserves time tags stakeholder link and reuses the event without duplicates",
+          "passed": true
+        },
+        {
+          "name": "a durable source identity recovers an import interrupted after task creation",
+          "passed": true
+        },
+        {
+          "name": "Relations edits update the original Calendar event with its timezone UID and tags",
+          "passed": true
+        },
+        {
+          "name": "Calendar edits pull into the same task and settle without an echo write",
+          "passed": true
+        },
+        {
+          "name": "simultaneous changes stop without overwriting and explicit Calendar resolution succeeds",
+          "passed": true
+        },
+        {
+          "name": "a successful write with a lost acknowledgement is recovered idempotently",
+          "passed": true
+        },
+        {
+          "name": "Deck deadline changes round-trip through Relations into Calendar while retaining event duration",
+          "passed": true
+        },
+        {
+          "name": "disconnect and reconnect are idempotent and preserve the original event without automatic recreation",
+          "passed": true
+        },
+        {
+          "name": "moving a generated funding event updates its original phase and cutoff zone",
+          "passed": true
+        },
+        {
+          "name": "the real adapter returns committed Calendar pulls after an outbound failure and retries safely",
+          "passed": true
+        },
+        {
+          "name": "recurring events are rejected instead of flattening their series",
+          "passed": true
+        },
+        {
+          "name": "CSRF and current calendar permissions protect exchange endpoints",
+          "passed": true
+        },
+        {
+          "name": "writable shared calendars use the current user's mount and keep private task access isolated",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Named dates and Calendar",
+      "passed": 9,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "native API rejects duplicate named-date IDs and ambiguous timestamp input",
+          "passed": true
+        },
+        {
+          "name": "customer dates create distinct same-day and timed Calendar events alongside its existing review date",
+          "passed": true
+        },
+        {
+          "name": "proposal dates create their own Calendar entries without replacing the expected-close date",
+          "passed": true
+        },
+        {
+          "name": "renaming and reordering named dates updates the original events without changing their identities",
+          "passed": true
+        },
+        {
+          "name": "Calendar moves update the correct reordered row and merge independent changes to another date",
+          "passed": true
+        },
+        {
+          "name": "a precise Calendar edit updates only its connected proposal date and preserves business context",
+          "passed": true
+        },
+        {
+          "name": "date completion affects only that event and restricted records redact all named-date labels",
+          "passed": true
+        },
+        {
+          "name": "removing one named date removes only its owned event and preserves other record events and unrelated Calendar entries",
+          "passed": true
+        },
+        {
+          "name": "repeated synchronization settles with no duplicate events or unnecessary Calendar writes",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Multipart Files upload concurrency",
+      "passed": 3,
+      "failed": 0,
+      "checks": [
+        "an overlapping upload lock returns safe retryable 423 and the retry succeeds",
+        "a native Files failure releases the app lock and upload stream before retry",
+        "concurrent same-name uploads preserve the existing file and both distinct uploaded contents"
+      ]
+    },
+    {
+      "suite": "Calendar mapper",
+      "passed": 11,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "timezone and event duration survive import",
+          "passed": true
+        },
+        {
+          "name": "an imported task keeps its identity and unrelated record fields",
+          "passed": true
+        },
+        {
+          "name": "push retains UID timezone and alarm without duplicates",
+          "passed": true
+        },
+        {
+          "name": "unchanged imported event is byte-preserved",
+          "passed": true
+        },
+        {
+          "name": "recurring series cannot be flattened",
+          "passed": true
+        },
+        {
+          "name": "invitation edits do not send attendee updates",
+          "passed": true
+        },
+        {
+          "name": "funding calendar moves retain the correct phase and local cutoff zone",
+          "passed": true
+        },
+        {
+          "name": "new timed deadlines remain timed across UTC midnight",
+          "passed": true
+        },
+        {
+          "name": "restricting a connected deadline removes the former public title",
+          "passed": true
+        },
+        {
+          "name": "completion and reopening update generated summaries and imported task status",
+          "passed": true
+        },
+        {
+          "name": "record-save rebasing cannot erase a concurrent disconnect or newer acknowledgement",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Integration state",
+      "passed": 8,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "a delayed Calendar write preserves the concurrent Deck binding",
+          "passed": true
+        },
+        {
+          "name": "a delayed Deck preview preserves Calendar events and pending operations",
+          "passed": true
+        },
+        {
+          "name": "same-app stale writes return HTTP 409 without dropping acknowledged state",
+          "passed": true
+        },
+        {
+          "name": "identical acknowledged retries are safe and comparison metadata stays internal",
+          "passed": true
+        },
+        {
+          "name": "per-app settings changes preserve the other integration choices",
+          "passed": true
+        },
+        {
+          "name": "record dirty markers preserve connected work and acknowledgements",
+          "passed": true
+        },
+        {
+          "name": "each personal connection can be paused independently when the other app or destination is unavailable",
+          "passed": true
+        },
+        {
+          "name": "partial saves retain typed IDs, writable Calendar checks and editor-only automatic Deck opt-in",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Native document workspaces",
+      "passed": 13,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "Settings and all GET endpoints leave absent document paths and record folders absent",
+          "passed": true
+        },
+        {
+          "name": "Settings CAS, path validation, upload preflight and stale checklist revisions reject before filesystem writes",
+          "passed": true
+        },
+        {
+          "name": "First copy creates the item and three categories, preserves its source and saves revisioned file links",
+          "passed": true
+        },
+        {
+          "name": "Duplicate filenames and same-name records receive separate non-overwriting Files objects",
+          "passed": true
+        },
+        {
+          "name": "External Files edits invalidate reviews and reject approval of a version the reviewer did not inspect",
+          "passed": true
+        },
+        {
+          "name": "Stable IDs survive folder moves; new roots affect future folders; explicit record snapshots are machine-readable and non-overwriting",
+          "passed": true
+        },
+        {
+          "name": "Workspace record rights never grant Files access; private paths stay hidden and restricted records are omitted",
+          "passed": true
+        },
+        {
+          "name": "Viewers cannot mutate, removed bound folders fail closed, and summary reads are bounded",
+          "passed": true
+        },
+        {
+          "name": "Guided folder preview is read-only and preflights every missing destination before writing",
+          "passed": true
+        },
+        {
+          "name": "Guided setup validates the settings revision and real folder identity before any Files writes",
+          "passed": true
+        },
+        {
+          "name": "One explicit setup reuses and creates verified section folders, preserving existing roots, links, contents and permissions",
+          "passed": true
+        },
+        {
+          "name": "A refreshed retry safely keeps completed connections without duplicate folders or another revision",
+          "passed": true
+        },
+        {
+          "name": "Guided setup requires both a workspace manager and independent Files access without exposing inaccessible paths",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Connector services and persistence",
+      "passed": 12,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "Deck automation is opt-in, discovers only eligible owned tasks, excludes restricted records and uses the configured destination",
+          "passed": true
+        },
+        {
+          "name": "Automatic failure is visible, retries remain scoped and disabling the option stops pending automatic attempts",
+          "passed": true
+        },
+        {
+          "name": "Real Deck card fields, labels, assigned user and exact dates establish the full two-way exchange baseline",
+          "passed": true
+        },
+        {
+          "name": "Exported and external Deck card imports reuse stable identities and preserve deliberate visibility choices",
+          "passed": true
+        },
+        {
+          "name": "Native Deck changes pull title, description, completion, deadlines and cleared users/tags back into Relations",
+          "passed": true
+        },
+        {
+          "name": "Outgoing edits update the real Deck card and a same-board list move retains its identity",
+          "passed": true
+        },
+        {
+          "name": "Stale Deck previews and viewer attempts cannot overwrite newer task content or create card plans",
+          "passed": true
+        },
+        {
+          "name": "Two funding dates create two stable native Calendar objects, preserve the cutoff instant and return to the Funding page",
+          "passed": true
+        },
+        {
+          "name": "External Calendar edits update the matching funding phase while preserving sibling dates and local cutoff time",
+          "passed": true
+        },
+        {
+          "name": "Concurrent Calendar edits pause writes and only a deliberate conflict choice resolves the changed date",
+          "passed": true
+        },
+        {
+          "name": "Calendar disconnect keeps native events and explicit reconnect restores both original resource identities",
+          "passed": true
+        },
+        {
+          "name": "Explicit native Calendar import is idempotent and keeps event duration, timezone and restricted task defaults",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Funding reminder mapper",
+      "passed": 7,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "legacy Relations alarm branding updates without changing event identity or human alarms",
+          "passed": true
+        },
+        {
+          "name": "every exact funding obligation has one display alarm without inventing provisional cutoffs",
+          "passed": true
+        },
+        {
+          "name": "changing the lead time updates an unchanged record event and preserves its UID",
+          "passed": true
+        },
+        {
+          "name": "turning reminders off removes only app-owned alarms and restores without duplicates",
+          "passed": true
+        },
+        {
+          "name": "legacy events gain their default reminder and completing dates removes it",
+          "passed": true
+        },
+        {
+          "name": "a missing or altered alarm cannot acknowledge a timed-out Calendar write",
+          "passed": true
+        },
+        {
+          "name": "funding reminders do not mutate invitations or emit email actions",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Funding reminder service",
+      "passed": 4,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "Old workspace defaults create and acknowledge two real DAV events with seven-day display alarms",
+          "passed": true
+        },
+        {
+          "name": "A manager policy revision queues unchanged funding records and timeout recovery verifies the actual alarm before success",
+          "passed": true
+        },
+        {
+          "name": "Disabling updates both native events while preserving the separately added human reminder and event identities",
+          "passed": true
+        },
+        {
+          "name": "Viewers cannot change reminder policy and repeated synchronized plans have no duplicate writes",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Installed agent resource discovery",
+      "passed": 8,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "The installed guide downloads byte-identically to root AGENTS.md",
+          "passed": true
+        },
+        {
+          "name": "Capabilities contain generated native routes and explicit automation limits",
+          "passed": true
+        },
+        {
+          "name": "Discovery retains authenticated routes with no public or mutation endpoint",
+          "passed": true
+        },
+        {
+          "name": "Packaged capability copies match and the native response renders as JSON",
+          "passed": true
+        },
+        {
+          "name": "Every indexed resource downloads its exact bounded bytes and advertised hash",
+          "passed": true
+        },
+        {
+          "name": "Invalid resource paths fail closed without arbitrary file access",
+          "passed": true
+        },
+        {
+          "name": "Complete skill ZIP is an authenticated bounded attachment with an actual content hash",
+          "passed": true
+        },
+        {
+          "name": "Portable ZIP contains exactly the same resource files and hashes as the authenticated index",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Deck commit concurrency",
+      "passed": 1,
+      "failed": 0,
+      "checks": [
+        "Deck commit rejects a superseded preview while preserving newer Deck and Calendar state"
+      ]
+    },
+    {
+      "suite": "Mail public API with fictional cached data",
+      "passed": 6,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "real public account API returns own identities and aliases without foreign accounts",
+          "passed": true
+        },
+        {
+          "name": "real public mailbox API exposes folder roles and denies another account",
+          "passed": true
+        },
+        {
+          "name": "real public singleton message API supplies envelope fields and denies another mailbox",
+          "passed": true
+        },
+        {
+          "name": "Relations returns explicit record-scoped public API plans with native deep links",
+          "passed": true
+        },
+        {
+          "name": "record ACL, viewer identity, paused tracking and explicit old-cursor migration enforced",
+          "passed": true
+        },
+        {
+          "name": "cached public API reads do not mark messages read, log into IMAP or copy messages into Relations",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Authenticated agent HTTP and app-password cleanup",
+      "passed": 11,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "Anonymous access is rejected by Nextcloud",
+          "passed": true
+        },
+        {
+          "name": "Basic app-password authentication resolves the explicit workspace",
+          "passed": true
+        },
+        {
+          "name": "Authenticated HTTP discovery advertises contract 7 and the public Mail query-plan boundary",
+          "passed": true
+        },
+        {
+          "name": "Every manifest-listed skill resource is retrievable over app-password HTTP with its exact hash",
+          "passed": true
+        },
+        {
+          "name": "The complete skill ZIP downloads through app-password HTTP with its advertised hash",
+          "passed": true
+        },
+        {
+          "name": "Authenticated HTTP resource requests cannot escape the skill manifest",
+          "passed": true
+        },
+        {
+          "name": "An unavailable workspace does not fall back to another workspace",
+          "passed": true
+        },
+        {
+          "name": "Mutations still require the Nextcloud CSRF or API request header",
+          "passed": true
+        },
+        {
+          "name": "JSON record creation and paginated listing work through HTTP",
+          "passed": true
+        },
+        {
+          "name": "Revisioned updates preserve unrelated fields and reject stale writes",
+          "passed": true
+        },
+        {
+          "name": "The current record and lazy document manifest are readable by the agent",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Document migration with real Team folders and advanced-ACL collision fixture",
+      "passed": 17,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "An excluded record nested inside another selected folder blocks migration before any move",
+          "passed": true
+        },
+        {
+          "name": "Nested exclusion includes bindings of records hidden by independent Files permissions",
+          "passed": true
+        },
+        {
+          "name": "Read-only preview preserves sources and collisions and excludes transitive restricted records",
+          "passed": true
+        },
+        {
+          "name": "Explicit audience confirmation and a current complete plan are required before the first move",
+          "passed": true
+        },
+        {
+          "name": "A collision after preflight is rejected under native path locks; source, concurrent bytes and settings survive",
+          "passed": true
+        },
+        {
+          "name": "Journaled one-folder steps keep settings unchanged and block competing root edits and app uploads",
+          "passed": true
+        },
+        {
+          "name": "Active migration serializes record visibility, reference, create/delete and workspace access changes",
+          "passed": true
+        },
+        {
+          "name": "Interrupted native move recovery preserves all IDs, excluded folders and unrelated files without duplication",
+          "passed": true
+        },
+        {
+          "name": "Committed destinations affect future folders while restricted inclusion requires separate confirmation",
+          "passed": true
+        },
+        {
+          "name": "Stopping retains completed bindings, leaves remaining folders in place and releases the migration guard",
+          "passed": true
+        },
+        {
+          "name": "Native cross-storage moves into another user’s shared folder preserve record, category and file identities",
+          "passed": true
+        },
+        {
+          "name": "Real local Team folders enforce native write permission and preserve home/share folder and file IDs for existing members",
+          "passed": true
+        },
+        {
+          "name": "Team-backed sources are rejected before writes because native public listings can hide descendants",
+          "passed": true
+        },
+        {
+          "name": "Real advanced Team ACLs cannot conceal a destination collision from the conservative native cache guard",
+          "passed": true
+        },
+        {
+          "name": "Unsupported non-local storage fails before writes even when native Files grants read and create permissions",
+          "passed": true
+        },
+        {
+          "name": "Native encryption flags on folders and descendants fail before a migration can start",
+          "passed": true
+        },
+        {
+          "name": "Workspace manager and independent Files permissions are both required",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "upgradeAndRestore": {
+    "status": "passed",
+    "from": "0.1.0-alpha.16",
+    "to": "0.1.5",
+    "restoredVersion": "0.1.0-alpha.16",
+    "checks": [
+      "Real previous app installs and seeds five linked fictional records",
+      "Nextcloud upgrades actual previous code to the candidate",
+      "Record IDs, amounts, dates, ACL, File IDs/content and settings survive",
+      "Post-backup edits change both persisted records and Files",
+      "Coordinated database, Files, configuration and app restore recovers exact baseline"
+    ]
+  },
+  "buildAndContracts": {
+    "nativeProductionBuild": "passed",
+    "reviewProductionBuild": "passed",
+    "nativeSchema": "passed",
+    "publicApiRegressionFiles": 66,
+    "documentMirrors": 40,
+    "operatorResourceFiles": 38,
+    "operatorBundleSha256": "aadbd737a4db4eee7ef3e09ed2c0014a876470672014bbf417ed5f6245dfc858",
+    "sourceVersionAndSecretChecks": "passed",
+    "npmAuditKnownVulnerabilities": 0
+  },
+  "unsignedNativeArtifact": {
+    "appId": "vansor_relations",
+    "version": "0.1.5",
+    "fileIntegritySignaturePresent": false,
+    "fileIntegritySignatureVerified": false,
+    "archive": "vansor_relations-0.1.5-unsigned.tar.gz",
+    "sha256": "00f61b8ded4670c7b3bd96f73ba566c1be0c08f7a8e446d9090039c6c5875708",
+    "bytes": 1441413,
+    "files": 248,
+    "distributionStatus": "unsigned-review-build",
+    "appStorePublished": false,
+    "archiveSignatureCreated": false
+  },
+  "resolvedValidationIssues": [
+    "The isolated extracted PHP runtime initially lacked a writable session directory. Configuring an isolated writable directory resolved real HTTP login; the combined suite was rerun.",
+    "Official Deck callbacks during native Team membership fixture setup leave another account active in Circles. The CLI fixture now simulates explicit request boundaries; production identity guards remain unchanged and foreign-session rejection tests were strengthened.",
+    "Resource checks exposed a stale disposable app copy during concurrent documentation generation. Exact source/native mirrors were regenerated, the fixture refreshed and discovery plus authenticated resource delivery rerun.",
+    "Native test bootstrap now overrides the web exception handler so uncaught CLI assertions return failure. A real PHP subprocess regression verifies this; no production exception handler changed."
+  ],
+  "migrationScope": {
+    "sources": "Native local homes and home-backed user/group shares",
+    "destinations": "Supported local home/shared/Team folders",
+    "rejected": "Team-backed sources, external/custom/remote/object/encrypted storage, nested mounts, inaccessible contents and conflicting destination identities",
+    "teamToTeam": "Use native Files; public Team listings cannot establish a complete hidden-descendant inventory",
+    "permissions": "Current account and explicit destination confirmation; no claim that every workspace member has Files access"
+  },
+  "notExecuted": [
+    "Interactive browser rendering/keyboard/mobile acceptance: the available local Chromium process could not create its required Unix socket in this environment. Vue component event/lifecycle tests and production compilation passed.",
+    "Hosted GitHub or GitLab pipelines for this exact source, including PostgreSQL, MariaDB and PHP8.3/8.5 matrix jobs.",
+    "Real Docker container lifecycle; helper tests and diagnostics are verified only.",
+    "Private-key signing, release publication, App Store submission, ordinary Store installation of0.1.5, or a production update.",
+    "External IMAP mailbox login, SMTP, unattended connector execution or notification delivery."
+  ],
+  "countingNote": "Unit tests and native acceptance groups measure different and sometimes overlapping scopes; do not sum them into a single total.",
+  "teamFoldersProvenance": {
+    "version": "23.0.1",
+    "source": "https://github.com/nextcloud-releases/groupfolders/releases/download/v23.0.1/groupfolders-v23.0.1.tar.gz",
+    "sha256": "3949e6a45947188090c170c6983aae11a1d66134ec317ffe7b7609062f3aecf3"
+  }
+}

@@ -1,11 +1,11 @@
 ---
 name: vansor-relations-operator
-description: Operate the VANSOR Relations Nextcloud workspace and prepare evidence-backed funding proposals. Use for stakeholders and partner matching, product or technology roadmaps and TRL, entrepreneurship and prioritisation, funding discovery and application tracking, requirements, budgets, risk and project plans, documents, CSV imports, or Deck, Calendar and read-only Mail coordination. Also use to configure a human-authorized future funding-monitoring workflow. Supports Hermes, Claude, Codex and other agents with authorized Nextcloud access; does not send email or submit applications.
+description: Operate the VANSOR Workspace Nextcloud workspace and prepare evidence-backed funding proposals. Use for stakeholders and partner matching, product or technology roadmaps and TRL, entrepreneurship and prioritisation, funding discovery and application tracking, requirements, budgets, risk and project plans, documents, CSV imports, or Deck, Calendar and read-only Mail coordination. Also use to configure a human-authorized future funding-monitoring workflow. Supports Hermes, Claude, Codex and other agents with authorized Nextcloud access; does not send email or submit applications.
 ---
 
-# VANSOR Relations Operator
+# VANSOR Workspace Operator
 
-Operate the **whole Relations workspace** through its supported records, Files and connectors. Prepare complete, reviewable work and keep its linked facts current. This skill supplies procedures and local checks; it does not provision access, run a daemon, guarantee eligibility or replace human decisions.
+Operate the **whole workspace** through its supported records, Files and connectors. Prepare complete, reviewable work and keep its linked facts current. This skill supplies procedures and local checks; it does not provision access, run a daemon, guarantee eligibility or replace human decisions.
 
 ## Always preserve these boundaries
 
@@ -19,7 +19,7 @@ Operate the **whole Relations workspace** through its supported records, Files a
 
 1. Identify the requested outcome, selected workspace, affected records, permitted tools and existing authorization. Continue authorized internal research/preparation/edits without repeatedly asking permission. Do useful work before raising a specific blocker.
 2. Read [connection and API](references/connection-api.md). Check installed capabilities and bootstrap, then the current records/manifests. Confirm actual access to needed documents. A skill install alone gives no account or access.
-3. For first use or cross-section work, read the [whole-app map](references/app-map.md). Select only the playbooks below that match this task; do not load the entire folder for a small change.
+3. For first use or cross-section work, read the [whole-app map](references/app-map.md). For portfolio-to-proposal work, follow its [products → funding → applications → stakeholders workflow](references/app-map.md#product-first-workflow). Select only the playbooks below that match this task; do not load the entire folder for a small change.
 4. Before a mutation, read [records and imports](references/records-imports.md) and the target kind in [the import contract](assets/import-contract.json). Prefer the installed version on disagreement. Separate new records from updates. Validate the entire resulting payload, including carried-over fields; retain unsupported legacy data in a draft and flag the migration rather than sending or dropping it.
 5. Keep an evidence trail and a short run state. Re-read changes, validate affected views/files/connectors and return actual results, unresolved gaps and the next human action.
 
@@ -63,7 +63,7 @@ For an end-to-end proposal, follow these gates in order; run independent researc
 
 ## Templates and deterministic helpers
 
-Copy only the assets needed for the task into its permitted working folder. These are **supporting files**, not new API fields or automatically importable Relations CSVs.
+Copy only the assets needed for the task into its permitted working folder. These are **supporting files**, not new API fields or automatically importable Workspace CSVs.
 
 - [Company evidence profile](assets/company-profile.template.json): verified applicant/product facts and unresolved inputs; never a source of invented defaults.
 - [Future runner profile](assets/runner-profile.template.json) and [run state](assets/run-state.template.json): explicit source scope, workspace, authority, checkpoints and local results. Disabled until an operator configures a runner; not app settings.

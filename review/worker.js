@@ -5,7 +5,7 @@ import assets from './generated-assets.js';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/api/v1/')) return handleApi(request, env);
+    if (url.pathname.startsWith('/api/v1/')) return handleApi(request, env, href => Object.hasOwn(assets, href));
     if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405 });
     const file = assets[url.pathname] || (url.pathname.includes('.') ? null : assets['/index.html']);
     if (!file) return new Response('Not found', { status: 404 });

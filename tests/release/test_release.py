@@ -58,6 +58,11 @@ class PackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing or empty runtime"):
             packager.validate(self.stage)
 
+    def test_oversized_metadata_rejected_before_publication(self):
+        (self.stage / 'appinfo/info.xml').write_bytes(b'x' * packager.MAX_INFO_BYTES)
+        with self.assertRaisesRegex(ValueError, '512 KiB limit'):
+            packager.validate(self.stage)
+
     def test_existing_archive_is_never_overwritten(self):
         output = self.root / "out"
         report = packager.archive(self.stage, output, False)

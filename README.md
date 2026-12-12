@@ -1,11 +1,11 @@
-# VANSOR Relations for Nextcloud
+# VANSOR Workspace for Nextcloud
 
 [![Native Nextcloud verification](https://github.com/vansor-kso/vansor_relations/actions/workflows/native-ci.yml/badge.svg)](https://github.com/vansor-kso/vansor_relations/actions/workflows/native-ci.yml)
 [![License: AGPL v3 or later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 
 **People, funding and products — connected to the work that moves them forward.**
 
-VANSOR Relations is a native Nextcloud app for teams that need one place to manage
+VANSOR Workspace is a native Nextcloud app for teams that need one place to manage
 stakeholders, funding applications, product decisions and their supporting work.
 It uses Nextcloud's interface, accounts, database and Files permissions. The
 installed app runs inside your Nextcloud server; it does not depend on a hosted
@@ -16,7 +16,38 @@ VANSOR service.
 [Releases](https://github.com/vansor-kso/vansor_relations/releases) ·
 [Report a bug](https://github.com/vansor-kso/vansor_relations/issues/new/choose)
 
-**Stable `0.1.4` is published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
+## Publish an update from GitHub
+
+After [one-time setup](docs/DEPLOY_NEXTCLOUD.md), open
+**[Actions → Deploy stable release to Nextcloud](https://github.com/vansor-kso/vansor_relations/actions/workflows/deploy-nextcloud.yml) → Run workflow**
+on **main**. GitHub reads the version from the source, runs native verification,
+signs the tested package, publishes it and checks installation and upgrade on
+disposable servers. A push to main runs tests only. Each Nextcloud administrator
+decides when to install the published update.
+
+## Current source candidate: 0.1.5
+
+This checkout contains **VANSOR Workspace 0.1.5**, with the existing app ID
+`vansor_relations`. Existing records, routes and integration identities remain
+compatible. The rename does not require a separate installation or database move.
+
+The candidate adds full funding and product pages, preparation checklist states,
+interactive product and stakeholder views, clearer dates, and a resumable move of
+existing document folders to a selected shared or Team folder. GitLab now includes
+a complete release action: version/tag preparation, required tests, signing, App
+Store publication, ordinary installation/upgrade acceptance and optional verified
+AIO backup/update. Start with [the full update guide](docs/FULL_UPDATE.md). See the
+[implementation and handoff](docs/WORKSPACE_0.1.5.md),
+[document migration guide](docs/DOCUMENT_MIGRATION.md), and
+[release instructions](docs/RELEASE.md).
+
+**This candidate has not been signed, published or installed on production.**
+[Current verification](docs/VERIFICATION.md) and [release status](docs/release-status.json)
+separate local checks from hosted CI, browser acceptance and publication gates.
+
+### Previous release: 0.1.4
+
+**Stable `0.1.4` was published in the [Nextcloud App Store](https://apps.nextcloud.com/apps/vansor_relations)**
 for Nextcloud 35. It adds clearer Settings, guided folder setup, personal Calendar
 and Deck setup controls, native Mail reconnection links, improved logo uploads,
 group and Team workspace grants, and an administrator update check. See
@@ -39,7 +70,7 @@ Relations from 0.1.3 to 0.1.4 through native Apps. Fresh reloads, existing
 Files/Calendar/Deck/Mail access, supplied logo save/readback/reload, workspace
 views and the in-app update check passed. The live checks did not create test
 business records or exercise new document/event/card writes.
-[Release status](docs/release-status.json) and [verification](docs/VERIFICATION.md)
+[Historical release status](docs/verification/release-status-0.1.4.json) and [verification](docs/VERIFICATION.md)
 record the scope and limits. The earlier
 [catalogue wait](docs/verification/catalogue-propagation-0.1.4.json) and
 [initial CI failure](docs/verification/native-ci-0.1.4-initial.json) remain as
@@ -76,9 +107,9 @@ cached catalogue does not yet show the update.
 | Page | What your team can do |
 | --- | --- |
 | **Overview** | See funding, products and stakeholders together, with the next actions and upcoming dates. |
-| **Map** | Explore stakeholders and funding locations, switch layers, and filter by category, tags or deadline period. |
+| **Map** | Explore stakeholders, funding and explicitly linked product locations; switch layers and filter by category, tags or deadline period. |
 | **Stakeholders** | Keep people and organisations in an address book; connect their roles, capabilities, relationships and named mindmaps. |
-| **Funding** | Research opportunities, plan partners, prepare applications and track requested, awarded and received money. |
+| **Funding and Opportunities** | Research opportunities, plan partners, prepare applications and track requested, awarded and received money. |
 | **Products & ideas** | Compare commercial potential, effort, customer evidence, strategic fit and TRL; choose priorities and plan the roadmap. |
 | **Work** | Manage connected tasks, projects, documents, interactions and agreements, with Deck and Calendar connections. |
 
@@ -111,22 +142,22 @@ the factory defaults remain visible.
 
 | Connection | Supported workflow |
 | --- | --- |
-| **Files** | Choose or upload documents; connect section folders; create record folders when work starts; check required files and review their current versions. |
+| **Files** | Choose or upload documents; connect section folders; preview and resume a move of existing record folders; track preparation separately from file presence and review. |
 | **Deck** | Create or import task cards with boards, lists, assigned users, labels, dates and completion. Review conflicts when both sides change. |
 | **Calendar** | Connect several dates per record to events, import supported existing events, and synchronize mapped date changes. Funding reminders default to seven days and can be changed or disabled. |
 | **Mail** | Match exact addresses or domains against the signed-in user's accessible Mail messages through supported read-only APIs. Messages stay private to that viewer. |
 
-A Nextcloud administrator can also use **Apps → VANSOR Relations → Limit to
+A Nextcloud administrator can also use **Apps → VANSOR Workspace → Limit to
 groups** to control native app availability before workspace grants; see the
 [three access layers](docs/WORKSPACE_ACCESS.md#native-app-availability).
 
 Files, cards, calendars and mailboxes retain their independent Nextcloud
 permissions. Linking a record never grants access to a file or mailbox.
 
-Deck and Calendar synchronization runs while Relations is open and visible, or
+Deck and Calendar synchronization runs while Workspace is open and visible, or
 when a separately authorized client implements the documented exchange protocol.
 It is not an unattended server service. Mail refreshes the visible record panel;
-Mail itself manages mailbox synchronization. Relations does not send email or
+Mail itself manages mailbox synchronization. Workspace does not send email or
 invitations, submit funding applications, or infer award decisions from messages.
 See [connected work](docs/CONNECTED_WORK.md), [documents](docs/DOCUMENT_WORKSPACES.md)
 and [Mail tracking](docs/MAIL_TRACKING.md) for precise behavior and limits.
@@ -163,8 +194,8 @@ submit applications and confirm awards**.
 Install the published app on a compatible Nextcloud server:
 
 1. Sign in to Nextcloud as an administrator.
-2. Open **Apps**, search for **VANSOR Relations**, and choose **Download and enable**.
-3. Open **Relations**, create a workspace and grant access to the existing Nextcloud people, groups or Teams who need it.
+2. Open **Apps**, search for **VANSOR Workspace** (the published 0.1.4 name is **VANSOR Relations**), and choose **Download and enable**.
+3. Open the app, create a workspace and grant access to the existing Nextcloud people, groups or Teams who need it.
 4. Configure optional Files, Calendar, Deck and Mail connections for your work.
 
 End users do not need Node, Python, Composer, a separate database or a Docker
@@ -191,8 +222,8 @@ python3 scripts/release-native.py pack
 ```
 
 The final command creates an **unsigned** native archive in `artifacts/`. It is
-useful for testing, and is not an App Store submission. Use the documented
-[release workflow](docs/RELEASE.md) for a certificate-backed signed artifact.
+suitable for testing. Use the [manual GitHub action](docs/DEPLOY_NEXTCLOUD.md)
+for a signed App Store release or see [release procedures](docs/RELEASE.md) for recovery.
 
 For native development and isolated review, see [native preview](docs/NATIVE_PREVIEW.md)
 and [Docker review](docs/DOCKER_REVIEW.md). Do not point integration tests at a
@@ -203,7 +234,7 @@ production instance: they create, change and clean up fixture records.
 | `nextcloud/vansor_relations/` | Native app metadata, PHP services/controllers, migrations, templates and packaged resources. |
 | `web/`, `shared/` | Vue interface, shared contracts, validators and bundled map data. |
 | `tests/` | JavaScript, packaging and native integration tests. |
-| `scripts/`, `.github/workflows/` | Build, validation, packaging and release automation. |
+| `scripts/`, `.github/workflows/`, `.gitlab-ci.yml` | Build, validation, packaging and release automation; complete GitLab release/AIO update flow. |
 | `docs/` | User guides, API contracts, agent skill and verification records. |
 | `docker/`, `infra/railway/` | Optional isolated review infrastructure. |
 | `review/` | Separate review-service backend; not part of the installed Nextcloud runtime. |
@@ -227,8 +258,8 @@ instead of posting credentials, private messages or customer information publicl
 
 ## License
 
-VANSOR Relations is licensed under **AGPL-3.0-or-later**; see [LICENSE](LICENSE).
+VANSOR Workspace is licensed under **AGPL-3.0-or-later**; see [LICENSE](LICENSE).
 Native packages include the full license and notices for their bundled
 dependencies and geography. Nextcloud, Calendar, Deck and Mail are separate
-projects and are not bundled in the Relations app archive. Publication on the
+projects and are not bundled in the Workspace app archive. Publication on the
 App Store does not imply a Nextcloud Featured designation or endorsement.

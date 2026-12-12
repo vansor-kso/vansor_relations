@@ -98,8 +98,8 @@
   .application-history-list { list-style: none; padding: 0; margin: 8px 0 0; }
   .application-history-list li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; overflow-wrap: anywhere; }
   .application-history-list li:first-child { border-top: 0; }
-  .application-history-list strong, .application-history-list span { display: block; }
-  .application-history-list span { color: var(--muted); }
+  .application-history-list strong, .application-history-list span, .application-history-list time { display: block; }
+  .application-history-list span, .application-history-list time { color: var(--muted); }
   .application-history-list p, .application-saved-notes { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
   .application-next-date svg { flex-shrink: 0; margin-top: 2px; }
   .application-actions, .application-related-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; }

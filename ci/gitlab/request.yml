@@ -1,0 +1,57 @@
+spec:
+  inputs:
+    action:
+      default: verify
+      options: [verify, release, release-and-update]
+    release_version:
+      default: current
+      regex: '^(current|(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))$'
+    previous_version:
+      default: auto
+      regex: '^(auto|(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))$'
+---
+.release_request:
+  rules:
+    - if: '"$[[ inputs.action ]]" != "verify" && $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+
+prepare_release:
+  extends: .release_request
+  stage: prepare
+  interruptible: false
+  timeout: 20m
+  resource_group: release-source-preparation
+  environment:
+    name: release-preparation
+    action: prepare
+  script:
+    - python3 scripts/release-pipeline.py configuration --preparation --report artifacts/release-configuration.json
+    - python3 scripts/prepare-release.py --version "$[[ inputs.release_version ]]" --publish --report artifacts/release-preparation.json
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - artifacts/release-configuration.json
+      - artifacts/release-preparation.json
+
+follow_full_release:
+  extends: .release_request
+  stage: dispatch
+  image: python:3.13-slim
+  before_script: []
+  cache: []
+  interruptible: false
+  timeout: 15h
+  resource_group: full-release-sequence
+  environment:
+    name: release-preparation
+    action: verify
+  needs: [prepare_release]
+  script:
+    - >-
+      python3 scripts/follow-release.py --preparation artifacts/release-preparation.json
+      --action "$[[ inputs.action ]]" --previous-version "$[[ inputs.previous_version ]]"
+      --timeout-minutes 840 --report artifacts/full-release.json
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths: [artifacts/full-release.json]

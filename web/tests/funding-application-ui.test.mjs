@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { applicationMoney, filterApplicationRows, nextApplicationDate, recordWithApplication } from '../lib/funding/application-ui.js'
+import { taskScheduleLabel } from '../lib/task-display.js'
 
 test('editing one round preserves its parent revision, attachments and other rounds', () => {
   const record = { id: 'funding', revision: 12, name: 'Pilot programme', data: {
@@ -48,4 +49,18 @@ test('unknown amounts and currencies are never presented as invented financial f
   assert.match(applicationMoney(0, 'EUR'), /0/)
   assert.equal(applicationMoney(120.49, 'EUR'), '€120.49', 'recorded payments retain their cents')
   assert.match(applicationMoney(100, ''), /currency not set/)
+})
+
+test('the next application obligation keeps its cutoff time and orders same-day instants correctly', () => {
+  const application = { status: 'submitted', decisionExpectedAt: '2027-01-06T16:00:00+01:00', scheduledDates: [
+    { label: 'Later cutoff', dueAt: '2027-01-06T12:30:00Z' },
+    { label: 'Earlier cutoff', dueAt: '2027-01-06T14:00:00+02:00' },
+  ] }
+  const next = nextApplicationDate(application, '2027-01-05')
+  assert.equal(next.label, 'Earlier cutoff')
+  assert.equal(next.dueAt, '2027-01-06T14:00:00+02:00')
+  assert.equal(next.text, `Earlier cutoff · ${taskScheduleLabel(next.dueAt)}`)
+  assert.match(next.text, /GMT/)
+  const expected = nextApplicationDate({ status: 'submitted', decisionExpectedAt: '2027-01-06T16:00:00+01:00' }, '2027-01-05')
+  assert.equal(expected.text, `Expected decision · ${taskScheduleLabel('2027-01-06T16:00:00+01:00')}`)
 })

@@ -123,6 +123,7 @@ The normal record `data.documentChecklist` field contains up to 100 requirements
     "label": "Final proposal",
     "category": "proposal",
     "required": true,
+    "workflowState": "untouched",
     "expectedFileName": "proposal.pdf",
     "notes": "Check the application template before submission.",
     "fileIds": [],
@@ -132,6 +133,23 @@ The normal record `data.documentChecklist` field contains up to 100 requirements
 ```
 
 Use the normal revisioned `PUT /records/{id}` API to edit requirements. It expects a complete record: preserve its other top-level fields and merge the checklist into existing `data`. A partial replacement of `data` would discard unrelated details.
+
+Preparation progress is stored separately in `workflowState`:
+
+| Value | Label | Colour |
+| --- | --- | --- |
+| `untouched` | Not started | White |
+| `underway` | Underway | Yellow |
+| `done` | Done | Green |
+| `blocked` | Cannot be done | Red |
+
+A missing value on an older record becomes `untouched`. Set progress directly in
+the checklist or its editor, or through the normal revision-checked record API.
+Only these four strings are accepted; explicit `null`, colour names and unknown
+states are rejected. Imports preserve declared progress while clearing local file
+IDs and review proofs. Changing only progress keeps existing review proofs.
+`done` does not establish file presence, current-version review, human approval or
+submission. Missing files never change a requirement to `blocked` automatically.
 
 Explicit `fileIds` take precedence over a filename and every listed ID must be present in the selected category. Otherwise, `expectedFileName` matches an exact, case-insensitive basename. A requirement without IDs or a filename remains unlinked. File presence and human review are separate counts. Empty checklists do not imply readiness. Imported files and review proofs are cleared because another server's IDs and approvals do not establish local completion.
 
@@ -165,3 +183,7 @@ These are dated snapshots, not a second editable database. Each save allocates n
 ## Validation evidence
 
 `tests/native-integration/document-workspaces.php` exercises real public Files APIs in the disposable Nextcloud 35.0.3 runtime. It covers lazy GETs, settings revision conflicts, path/upload preflight, file copying, duplicate-name preservation, checklist updates, review-version conflicts, external edits, stable IDs after moves, root changes, machine exports, record/Files access separation, viewer denials and missing folders. Guided setup also covers read-only previews, collisions, permissions revoked after a cached check, create/reuse/readback, settings preservation and retry recovery. Its own fixture folder is removed and database state rolled back. A valid multipart upload requires the separate HTTP/browser acceptance check because CLI inputs are not PHP uploaded files.
+
+## Move existing section folders
+
+Managers can preview and perform a journaled migration into an existing shared or Team folder. See [Document migration](DOCUMENT_MIGRATION.md) for the read-only preview, explicit audience confirmations, one-folder steps, nested/restricted exclusions, native identity checks, interrupted-response recovery and API. Ordinary root edits still affect future records only. The migration API is the explicit action that moves existing bound folders.
