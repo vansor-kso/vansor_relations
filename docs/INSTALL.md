@@ -1,6 +1,6 @@
 # Installing and updating VANSOR Workspace
 
-Source candidate **0.1.5** changes the display name to **VANSOR Workspace**, with
+Source candidate **0.1.7** changes the display name to **VANSOR Workspace**, with
 the existing app ID `vansor_relations`. It is not yet a signed Store release.
 The published-version installation evidence below concerns **0.1.4**, which uses
 the name **VANSOR Relations**. The source ZIP includes `docs/WORKSPACE_0.1.5.md` with source-build instructions

@@ -2,25 +2,20 @@
   "schemaVersion": 1,
   "appId": "vansor_relations",
   "displayName": "VANSOR Workspace",
-  "version": "0.1.5",
+  "version": "0.1.7",
   "contractVersion": 7,
   "date": "2026-12-12",
-  "stage": "GitHub source candidate with manual App Store publication and optional GitLab AIO automation",
+  "stage": "Source candidate for GitHub verification and manual Nextcloud publication",
   "productionReady": false,
-  "productionReadinessScope": "The prior feature-verification records remain scoped to their original runs. The current CI/CD implementation has separate local helper, build, source and public baseline verification. Hosted PHP/database/browser/Docker execution, signed candidate publication and production acceptance require the configured pipeline.",
+  "productionReadinessScope": "The new version requires its own CI, signing, Store and deployment receipts.",
   "appStorePublished": false,
   "nativePackageSigned": false,
   "publicRepository": "https://github.com/vansor-kso/vansor_relations",
-  "baseCommit": "8bce61f39d2fe8e101daf0719f1d04144d06bbf8",
   "sourceTag": null,
   "releaseChannel": "candidate",
   "snapshotOnly": true,
   "previousReleaseEvidence": "verification/release-status-0.1.4.json",
-  "verificationEvidence": {
-    "local": "verification/workspace-0.1.5-iteration2.json",
-    "initialLocal": "verification/workspace-0.1.5.json",
-    "fullUpdate": "verification/full-update-0.1.5.json"
-  },
+  "verificationEvidence": {},
   "remainingReleaseGates": [
     "Exact-source hosted PHP/database/integration matrix",
     "Real desktop/mobile browser acceptance on an isolated installation",
@@ -31,7 +26,6 @@
   ],
   "productionChangesPerformed": false,
   "guides": {
-    "handoff": "WORKSPACE_0.1.5.md",
     "migration": "DOCUMENT_MIGRATION.md",
     "release": "RELEASE.md",
     "verification": "VERIFICATION.md",
@@ -40,14 +34,20 @@
     "deployment": "DEPLOYMENT.md",
     "githubRelease": "DEPLOY_NEXTCLOUD.md"
   },
-  "localValidation": "Consult the native verification run for the selected commit. The full-update receipts describe the previous candidate.",
-  "sourceIteration": 4,
-  "baseCandidateCommit": "944b0d0a9ad8888ab001a0bf34acff972c8f65e0",
+  "localValidation": "pending",
+  "sourceIteration": 0,
   "pipelineActions": [
     "verify",
     "release",
     "release-and-update"
   ],
   "githubWorkflow": ".github/workflows/deploy-nextcloud.yml",
-  "priorSourceArchive": "VANSOR_Workspace_0.1.5_full_update_source.zip"
+  "priorSourceArchive": "VANSOR_Workspace_0.1.5_full_update_source.zip",
+  "previousSourceVersion": "0.1.5",
+  "priorCandidateVerification": {
+    "local": "verification/workspace-0.1.5-iteration2.json",
+    "initialLocal": "verification/workspace-0.1.5.json",
+    "fullUpdate": "verification/full-update-0.1.5.json"
+  },
+  "remoteChangesPerformed": false
 }

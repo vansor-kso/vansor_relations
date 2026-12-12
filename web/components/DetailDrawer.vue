@@ -36,6 +36,8 @@ const related = computed(() => relatedRecords(props.record, props.records))
 const tasks = computed(() => related.value.filter(r => r.kind === 'task').sort((a, b) => Number(isDone(a)) - Number(isDone(b)) || (a.data.dueAt || '').localeCompare(b.data.dueAt || '')))
 const activities = computed(() => related.value.filter(r => r.kind === 'interaction').sort((a, b) => (b.data.occurredAt || '').localeCompare(a.data.occurredAt || '')))
 const contacts = computed(() => related.value.filter(r => r.kind === 'person'))
+const linkedDocuments = computed(() => related.value.filter(item => item.kind === 'document' && !item.deletedAt))
+const loggedEmails = computed(() => activities.value.filter(item => item.data.channel === 'email' && !item.deletedAt))
 const sites = computed(() => related.value.filter(r => r.kind === 'site'))
 const work = computed(() => related.value.filter(r => ['opportunity', 'project', 'agreement', 'funding', 'initiative'].includes(r.kind)))
 const details = computed(() => fieldsFor(props.record.kind).filter(f => f.type !== 'references' && !['mail', 'partner-profile'].includes(f.section) && props.record.data[f.key] !== undefined && props.record.data[f.key] !== null && props.record.data[f.key] !== '' && !['email', 'phone', 'website'].includes(f.key)))
@@ -73,7 +75,7 @@ watch(() => props.record.id, () => { tab.value = 'overview'; confirmingDelete.va
 </script>
 
 <template>
-  <component :is="fullPage ? FullRecordPage : NcAppSidebar" :key="fullPage ? record.id : 'sidebar'" v-model:active="tab" :name="record.name" :title="record.name" :subname="record.data.jobTitle || record.data.industry || KIND_LABELS[record.kind]" :compact="!fullPage" :class="fullPage ? 'relations-full-record' : 'relations-record-sidebar'" @close="emit('close')" @reveal-section="revealSection">
+  <component :is="fullPage ? FullRecordPage : NcAppSidebar" :key="fullPage ? record.id : 'sidebar'" v-model:active="tab" :funding="fullPage ? record.kind === 'funding' : undefined" :name="record.name" :title="record.name" :subname="record.data.jobTitle || record.data.industry || KIND_LABELS[record.kind]" :compact="!fullPage" :class="fullPage ? 'relations-full-record' : 'relations-record-sidebar'" @close="emit('close')" @reveal-section="revealSection">
     <template v-if="['organization', 'person', 'site'].includes(record.kind)" #header><div class="record-marker-header"><StakeholderMarker :record="markerParent" :site="record.kind === 'site' ? record : undefined" :size="48" /></div></template>
     <template v-if="canEdit" #secondary-actions>
       <NcActionButton close-after-click @click="emit('edit', record)"><template #icon><Icon name="edit" :size="20" /></template>Edit record</NcActionButton>
@@ -91,15 +93,22 @@ watch(() => props.record.id, () => { tab.value = 'overview'; confirmingDelete.va
       <div class="drawer-scroll vansor-ui">
 <div v-if="record.data.email || record.data.phone || safeUrl(record.data.website)" class="contact-links"><a v-if="record.data.email && !record.data.doNotContact" :href="`mailto:${encodeURIComponent(record.data.email)}`"><Icon name="mail" :size="16" />{{ record.data.email }}</a><a v-if="record.data.phone && !record.data.doNotContact" :href="`tel:${record.data.phone.replace(/[^+\d]/g, '')}`"><Icon name="phone" :size="16" />{{ record.data.phone }}</a><a v-if="safeUrl(record.data.website)" :href="safeUrl(record.data.website)" target="_blank" rel="noopener noreferrer"><Icon name="globe" :size="16" />{{ record.data.website.replace(/^https?:\/\//, '') }}<Icon name="arrow" :size="13" /></a></div>
         <p v-if="record.data.doNotContact" class="muted">{{ [record.data.email, record.data.phone].filter(Boolean).join(' · ') }}</p>
-        <FundingDetails v-if="record.kind === 'funding'" :expanded="fullPage" :record="record" :can-edit="canEdit" @assess="emit('assess', $event)" @create="(kind, related) => emit('create', kind, related)" />
+        <FundingDetails @edit-dates="emit('edit', record, 'dates')" v-if="record.kind === 'funding'" :expanded="fullPage" :record="record" :can-edit="canEdit" @assess="emit('assess', $event)" @create="(kind, related) => emit('create', kind, related)" />
         <ProductVisuals v-if="fullPage && record.kind === 'initiative' && ['product', 'idea', 'theme'].includes(record.data.initiativeType)" :record="record" :records="records" :rubric="settings?.productPriorityRubric" :weights="settings?.priorityWeights" :can-edit="canEdit" :busy="busy" @select="emit('select', $event)" @edit="record => emit('edit', record, 'connections')" @assess="emit('assess', $event)" />
         <section v-if="fullPage && ['funding', 'initiative', 'opportunity'].includes(record.kind)" class="drawer-section" data-record-section="schedule" tabindex="-1" aria-label="Schedule and deadlines"><div class="section-line"><h3>Schedule &amp; deadlines</h3><NcButton v-if="canEdit" variant="secondary" size="small" @click="emit('edit', record, 'dates')">Edit dates</NcButton></div><FundingGantt :key="record.id" :records="[record]" :all-records="records" :can-edit="canEdit" @select="emit('select', $event)" @edit="record => emit('edit', record, 'dates')" /></section>
         <div v-if="record.tags?.length || canEdit" class="drawer-section"><div class="section-line"><h3>Tags</h3><button v-if="canEdit" class="text-button" @click="emit('edit', record)">{{ record.tags?.length ? 'Edit tags' : 'Add tags' }}</button></div><div v-if="record.tags?.length" class="tag-list"><span v-for="tag in record.tags" :key="tag">{{ tag }}</span></div><p v-else class="muted">Add labels such as RESEARCH, CUSTOMER or PARTNER.</p></div>
         <div v-if="record.data.description" class="drawer-section"><h3>{{ ['organization', 'person'].includes(record.kind) ? 'Relationship context' : 'About this record' }}</h3><p class="preserve-lines">{{ record.data.description }}</p></div>
         <StakeholderProfilePanel v-if="['organization', 'person'].includes(record.kind)" :record="record" :can-edit="canEdit" :busy="busy" :save="save" @notify="(message, type) => emit('notify', message, type)" />
         <FundingPartnersPanel v-if="record.kind === 'funding'" :record="record" :records="records" :can-edit="canEdit" :busy="busy" :save="save" @select="emit('select', $event)" @create="(kind, related) => emit('create', kind, related)" @notify="(message, type) => emit('notify', message, type)" />
-        <FundingApplicationsPanel v-if="record.kind === 'funding'" :record="record" :records="records" :can-edit="canEdit" :busy="busy" :save="save" @select="emit('select', $event)" @create="(kind, related) => emit('create', kind, related)" @notify="(message, type) => emit('notify', message, type)" />
-        <div :data-record-section="fullPage ? 'documents' : undefined" :tabindex="fullPage ? -1 : undefined" :aria-label="fullPage ? 'Documents and checklist' : undefined"><DocumentWorkspacePanel ref="documentPanel" :key="`${record.workspaceId}:${record.id}`" :record="record" :records="records" :can-edit="canEdit" :busy="busy" :save="save" :active="fullPage || tab === 'overview'" @changed="emit('changed', $event)" @notify="(message, type) => emit('notify', message, type)" @settings="emit('settings')" @select="emit('select', $event)" /></div>
+        <FundingApplicationsPanel :data-record-section="fullPage ? 'applications' : undefined" :tabindex="fullPage ? -1 : undefined" v-if="record.kind === 'funding'" :record="record" :records="records" :can-edit="canEdit" :busy="busy" :save="save" @select="emit('select', $event)" @create="(kind, related) => emit('create', kind, related)" @notify="(message, type) => emit('notify', message, type)" />
+        <div :data-record-section="fullPage ? 'documents' : undefined" :tabindex="fullPage ? -1 : undefined" :aria-label="fullPage ? 'Documents and checklist' : undefined">
+          <div v-if="linkedDocuments.length" class="drawer-section">
+            <h3>Linked documents</h3>
+            <button v-for="item in linkedDocuments" :key="item.id" class="linked-record" @click="emit('select', item.id)">
+              <Icon name="document" /><span>{{ item.name }}</span><Icon name="chevron" :size="15" />
+            </button>
+          </div>
+          <DocumentWorkspacePanel ref="documentPanel" :key="`${record.workspaceId}:${record.id}`" :record="record" :records="records" :can-edit="canEdit" :busy="busy" :save="save" :active="fullPage || tab === 'overview'" @changed="emit('changed', $event)" @notify="(message, type) => emit('notify', message, type)" @settings="emit('settings')" @select="emit('select', $event)" /></div>
         <div v-if="record.kind === 'initiative' && canEdit" class="drawer-section button-row wrap"><NcButton variant="primary" @click="emit('assess', record)">Review priority assessment</NcButton><NcButton variant="secondary" @click="emit('edit', record)">Details, schedule & access</NcButton></div>
         <div v-if="record.kind === 'task'" class="info-card" :class="{ overdue: overdue(record) }"><Icon name="clock" /><div><strong>{{ isDone(record) ? 'Completed' : record.data.dueAt ? `Due ${taskScheduleLabel(record.data.dueAt)}` : 'No deadline' }}</strong><p :title="taskAssigneeLabel(record, members)">Assigned to {{ taskAssigneeLabel(record, members) }}</p><small v-if="record.data.dueAt?.includes('T')" class="muted">Time shown in your local time zone.</small><button v-if="canEdit" class="text-button" @click="emit('toggle-task', record)">{{ isDone(record) ? 'Reopen follow-up' : 'Mark completed' }}</button></div></div>
         <div v-if="record.kind === 'opportunity'" class="opportunity-value"><span>{{ titleCase(record.data.stage) }}</span><strong>{{ money(record.data.amount, record.data.currency) }}</strong><small>{{ record.data.probability || 0 }}% probability · {{ money((record.data.amount || 0) * (record.data.probability || 0) / 100, record.data.currency) }} weighted</small></div>
@@ -134,7 +143,14 @@ watch(() => props.record.id, () => { tab.value = 'overview'; confirmingDelete.va
         </details>
       </div>
     </component>
-    <component :is="fullPage ? FullRecordSection : NcAppSidebarTab" id="emails" name="Emails" :order="2"><template #icon><Icon name="mail" :size="20" /></template><div class="drawer-scroll vansor-ui"><MailPanel :record="record" :active="fullPage || tab === 'emails'" :can-edit="canEdit" :busy="busy" :save="save" @notify="(message, type) => emit('notify', message, type)" /></div></component>
+    <component :is="fullPage ? FullRecordSection : NcAppSidebarTab" id="emails" name="Emails" :order="2"><template #icon><Icon name="mail" :size="20" /></template><div class="drawer-scroll vansor-ui">
+        <div v-if="loggedEmails.length" class="drawer-section">
+          <h3>Logged email activity</h3>
+          <button v-for="item in loggedEmails" :key="item.id" class="linked-record" @click="emit('select', item.id)">
+            <Icon name="mail" /><span>{{ item.name }} · {{ item.data.completed ? 'Logged' : 'Planned' }}</span>
+          </button>
+        </div>
+        <MailPanel :record="record" :active="fullPage || tab === 'emails'" :can-edit="canEdit" :busy="busy" :save="save" @notify="(message, type) => emit('notify', message, type)" /></div></component>
     <component :is="fullPage ? FullRecordSection : NcAppSidebarTab" v-if="!['view', 'feedback'].includes(record.kind)" id="links" name="Connections" :order="3">
       <template #icon><Icon name="link" :size="20" /></template>
       <div class="drawer-scroll vansor-ui">

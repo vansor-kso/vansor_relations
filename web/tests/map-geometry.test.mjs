@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { locationBounds, selectedMapLocation, visibleLongitude, worldOffsets } from '../lib/map/geometry.js'
+import { locationBounds, selectedMapLocation, tooltipOffset, visibleLongitude, worldOffsets } from '../lib/map/geometry.js'
 import { withinMapBounds } from '../lib/map/layers.js'
 
 const point = (latitude, longitude) => ({ latitude, longitude })
@@ -52,4 +52,15 @@ test('mouse and keyboard-centre selection normalise coordinates without assertin
   assert.equal(entered.precision, 'exact')
   assert.deepEqual(selectedMapLocation({}, 0, -180), { latitude: 0, longitude: -180, precision: 'unknown' })
   for (const [lat, lon] of [[91, 0], [NaN, 0], [0, Infinity], [null, 0]]) assert.equal(selectedMapLocation({}, lat, lon), null)
+})
+
+test('tooltip stays clear of all four map edges and centred tips do not move', () => {
+  const viewport = { left: 60, top: 135, right: 380, bottom: 500 }
+  for (const left of [-40, 68, 160, 303]) for (const top of [50, 143, 315, 456]) {
+    const box = { left, top, right: left + 205, bottom: top + 100 }
+    const { x, y } = tooltipOffset(viewport, box)
+    assert.ok(left + x >= 68 && box.right + x <= 372)
+    assert.ok(top + y >= 143 && box.bottom + y <= 492)
+    if (left === 68 && top === 315) assert.deepEqual({ x, y }, { x: 0, y: 0 })
+  }
 })

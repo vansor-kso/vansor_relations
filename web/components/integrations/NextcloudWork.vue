@@ -1,26 +1,20 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { generateUrl } from '@nextcloud/router'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import Icon from '../Icon.vue'
 import DeckImport from './DeckImport.vue'
 import CalendarImport from './CalendarImport.vue'
 import { runtime } from '../../lib/api.js'
-import { overdue, references } from '../../lib/model.js'
-import { isOpenFollowup } from '../../lib/stakeholders.js'
-import { taskScheduleLabel } from '../../lib/task-display.js'
+import TaskInbox from './TaskInbox.vue'
 import { syncPending } from '../../lib/integrations.js'
 import '../../styles/connected-work.css'
 
-const props = defineProps({ records: Array, members: Array, canEdit: Boolean, initialApp: String, relatedRecord: Object })
-const emit = defineEmits(['imported', 'changed', 'notify', 'settings', 'create', 'select', 'navigate', 'clear-context'])
+const props = defineProps({ records: Array, members: Array, userId: String, busy: Boolean, canEdit: Boolean, initialApp: String, relatedRecord: Object })
+const emit = defineEmits(['imported', 'changed', 'notify', 'settings', 'create', 'select', 'navigate', 'clear-context', 'edit', 'complete'])
 const activeApp = ref(props.initialApp === 'calendar' ? 'calendar' : 'deck')
 const syncing = ref(false); const syncMessage = ref(''); const syncError = ref('')
 let mounted = true
-const tasks = computed(() => (props.records || []).filter(isOpenFollowup)
-  .filter(record => !props.relatedRecord || references(record).includes(props.relatedRecord.id))
-  .sort((a, b) => Date.parse(a.data.dueAt || '9999-12-31') - Date.parse(b.data.dueAt || '9999-12-31') || a.name.localeCompare(b.name)))
-const overdueTasks = computed(() => tasks.value.filter(overdue))
 /** Use the existing serialized connector queue and report partial failures explicitly. */
 async function synchronize() {
   if (!props.canEdit || syncing.value || runtime().mode !== 'nextcloud') return
@@ -39,8 +33,8 @@ onBeforeUnmount(() => { mounted = false })
 <template>
   <section class="page-section connected-work-page">
     <header class="page-heading"><div><h2>Work · Deck &amp; Calendar</h2><p>Track the next action, plan its date and connect it to your board or calendar.</p></div><div class="button-row wrap"><NcButton v-if="canEdit" variant="secondary" @click="emit('create', 'task', relatedRecord)"><template #icon><Icon name="plus" /></template>New task</NcButton><NcButton variant="tertiary" @click="emit('settings')">Connection settings</NcButton></div></header>
-    <div class="work-summary-cards"><button @click="emit('navigate', 'tasks')"><strong>{{ tasks.length }}</strong><span>Open tasks{{ relatedRecord ? ' for this record' : '' }}</span></button><button @click="emit('navigate', 'deadlines')"><strong>{{ overdueTasks.length }}</strong><span>Overdue tasks · review dates</span></button><button @click="emit('navigate', 'projects')"><Icon name="layers" /><span>Projects and delivery</span></button></div>
-    <section v-if="tasks.length" class="work-next-actions" aria-label="Next open tasks"><h3>Next actions</h3><button v-for="task in tasks.slice(0, 5)" :key="task.id" @click="emit('select', task.id)"><strong>{{ task.name }}</strong><time v-if="task.data.dueAt" :datetime="task.data.dueAt">{{ taskScheduleLabel(task.data.dueAt) }}</time><span v-else>No date set</span></button><NcButton v-if="tasks.length > 5" variant="tertiary" size="small" @click="emit('navigate', 'tasks')">View all tasks</NcButton></section>
+    <TaskInbox :records="records" :context-id="relatedRecord?.id" :user-id="userId" :members="members" :can-edit="canEdit" :busy="busy"
+      @select="emit('select', $event)" @edit="(task, section) => emit('edit', task, section)" @complete="emit('complete', $event)" />
     <p v-if="runtime().mode !== 'nextcloud'" class="info-card">Open Workspace inside Nextcloud to work with your Deck boards and calendars.</p>
     <template v-else>
       <div v-if="relatedRecord" class="connected-context"><span>Connect imported work to <strong>{{ relatedRecord.name }}</strong></span><NcButton size="small" variant="tertiary" @click="emit('clear-context')">Clear selection</NcButton></div>
@@ -52,8 +46,3 @@ onBeforeUnmount(() => { mounted = false })
     </template>
   </section>
 </template>
-<style scoped>
-.work-summary-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-block:18px; }
-.work-summary-cards button { display:grid; gap:8px; padding:16px; text-align:left; border:1px solid var(--color-border); border-radius:12px; background:var(--color-main-background); color:var(--color-main-text); }.work-summary-cards strong { font-size:26px; }
-.work-next-actions { border:1px solid var(--color-border); border-radius:12px; padding:16px; margin-bottom:18px; }.work-next-actions > button { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; width:100%; padding:10px 0; border:0; border-bottom:1px solid var(--color-border); background:transparent; color:var(--color-main-text); text-align:left; }.work-next-actions span,.work-next-actions time { color:var(--color-text-maxcontrast); }
-</style>

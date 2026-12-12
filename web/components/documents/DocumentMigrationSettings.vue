@@ -38,7 +38,8 @@ async function preview() {
   const token = generation; busy.value = true; error.value = ''; discardPlan()
   try {
     const result = await previewDocumentMigration({ revision: props.revision, section: section.value, folderId: destination.value.id, includeRestricted: includeRestricted.value })
-    if (token === generation) plan.value = result
+    if (token === generation && result.revision === props.revision) plan.value = result
+    else if (token === generation) error.value = 'Folder settings changed. Refresh the connections and preview the move again.'
   } catch (failure) { if (token === generation) error.value = failure.message }
   finally { if (token === generation) busy.value = false }
 }
@@ -79,8 +80,9 @@ onBeforeUnmount(() => { generation++ })
 </script>
 
 <template>
-  <details class="document-migration">
+  <details class="document-migration" :open="active || moving">
     <summary>Move existing documents to a shared or Team folder</summary>
+    <p class="document-hint">First create or select the Team folder in Nextcloud Files and check its sharing. Choose a section below and preview the move before confirming.</p>
     <p class="document-hint">Move one section at a time into an existing folder. Record links and file IDs are checked after each move. Each selected folder moves with all its contents. Folders without a record connection stay in their current location.</p>
     <p class="document-hint">Move local personal folders or shares backed by them into a local personal, shared or Team destination. For folders already inside Team folders, use Nextcloud Files.</p>
     <p v-if="error" class="message error" role="alert">{{ error }}</p>
@@ -100,7 +102,7 @@ onBeforeUnmount(() => { generation++ })
     <form v-if="!active" @submit.prevent="preview">
       <div class="field-grid">
         <label class="field-control field"><span>Section</span><select v-model="section" :disabled="locked"><option v-for="(item, key) in DOCUMENT_SECTIONS" :key="key" :value="key">{{ item.label }}</option></select></label>
-        <div class="field-control field"><span>Destination</span><NcButton variant="secondary" :disabled="locked" @click="choose">{{ destination?.path || destination?.name || 'Choose shared folder' }}</NcButton></div>
+        <div class="field-control field"><span>Destination</span><NcButton type="button" variant="secondary" :disabled="locked" @click="choose">{{ destination ? 'Change destination' : 'Choose shared or Team folder' }}</NcButton><small v-if="destination" class="migration-path">{{ destination.path || destination.name }}</small></div>
       </div>
       <label class="checkbox-label"><input v-model="includeRestricted" type="checkbox" :disabled="locked" />Include restricted records and records linked to them</label>
       <p class="document-hint">Restricted records are excluded by default. Moving a folder can change who can read its files through the destination’s sharing.</p>
@@ -108,6 +110,8 @@ onBeforeUnmount(() => { generation++ })
     </form>
     <section v-if="plan && !active" class="migration-plan">
       <h4>{{ movedRows.length }} folders will move to {{ plan.destination.path || plan.destination.name }}</h4>
+      <a v-if="documentUrl(plan.destination.url)" :href="documentUrl(plan.destination.url)" target="_blank" rel="noopener noreferrer">Check destination access in Files</a>
+      <p v-if="!plan.canStart" class="message error" role="alert">Review the blocked folders below, resolve any conflicts in Files, then preview again.</p>
       <ul class="folder-setup-preview"><li v-for="entry in plan.entries" :key="entry.recordId"><div><strong>{{ entry.name }}</strong><span v-if="entry.targetName">{{ entry.source?.path }} → {{ entry.targetName }}</span><small v-if="entry.reason">{{ entry.reason }}</small></div><span>{{ actions[entry.action] }}</span></li></ul>
       <p class="document-hint">After completion, new records in this section use the selected destination. Excluded and deleted records keep their existing folder bindings.</p>
       <p class="document-hint">{{ plan.permissionsNote }}</p>
@@ -128,4 +132,6 @@ onBeforeUnmount(() => { generation++ })
 .folder-setup-preview li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--doc-border); padding: 10px 0; }
 .folder-setup-preview li > div { display: grid; gap: 4px; min-width: 0; }
 .folder-setup-preview span, .folder-setup-preview small { font-size: 13px; overflow-wrap: anywhere; }
+.migration-path, .migration-plan h4 { overflow-wrap: anywhere; }
+.migration-plan, .migration-progress, .document-migration form { grid-template-columns: minmax(0, 1fr); }
 </style>

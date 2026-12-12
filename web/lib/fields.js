@@ -81,7 +81,7 @@ export const ENTITY_FIELDS = {
     f('relatedId', 'Related organisation / person / work', 'reference', essential),
     f('dueAt', 'Deadline', 'schedule', { ...essential, help: 'Optional. Add a time when the deadline has a precise cutoff.' }),
     f('assigneeId', 'Primary assignee', 'member', essential),
-    f('assigneeIds', 'Additional assignees', 'members', { help: 'Choose colleagues working on this task. Deck board membership is managed in Deck.' }),
+    f('assigneeIds', 'Additional assignees', 'members', { ...essential, help: 'Choose colleagues working on this task. Deck board membership is managed in Deck.' }),
     f('startAt', 'Planned start', 'schedule'), f('endAt', 'Planned end', 'schedule'),
     f('category', 'Follow-up type', 'select', { options: ['Call', 'Email', 'Meeting', 'Research', 'Proposal', 'Delivery', 'Review', 'Other'] }),
     f('estimatedMinutes', 'Estimated effort (minutes)', 'number', { min: 0, max: 100000, step: 1 }),

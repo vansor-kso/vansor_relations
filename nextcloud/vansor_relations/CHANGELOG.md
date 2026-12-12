@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.7
+
+- Open an opportunity from the list or expand its map panel. Review the funding range, dates, documents, checklist and linked correspondence together.
+- Browse each Overview list independently. Use the phone map, choose a location and filter the stakeholder charts.
+- Follow a product through the roadmap and explore its links to other work from the full product or idea page.
+- Filter Work by assignee or deadline. Assign a task to several people and adjust a timed deadline in 15-minute or hourly steps.
+- Check the upgrade from the signed 0.1.4 app and the earlier alpha fixture, including recovery of records and Files.
+
 ## 0.1.5 — source candidate, 12 December 2026
 
 - Publish the tested package to the Nextcloud App Store in one manual GitHub Actions run. Check for missing configuration before running the full matrix.

@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test'
 
 const baseURL = 'http://127.0.0.1:4579'
 export default defineConfig({
-  testMatch: 'review-shell.spec.mjs',
+  testMatch: '*.spec.mjs',
   workers: 1,
   outputDir: '../../artifacts/review-browser',
   use: {

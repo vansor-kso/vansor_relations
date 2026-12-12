@@ -3,7 +3,7 @@ import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import NcButton from '@nextcloud/vue/components/NcButton'
-import { selectedMapLocation, visibleLongitude } from '../../lib/map/geometry.js'
+import { focusMapWithoutScrolling, selectedMapLocation, visibleLongitude } from '../../lib/map/geometry.js'
 import { offlineGeography } from '../../lib/map/offline.js'
 
 const props = defineProps({ modelValue: Object, disabled: Boolean })
@@ -27,7 +27,7 @@ function pick(event) {
 function clear() { if (!props.disabled) emit('update:modelValue', { ...props.modelValue, latitude: null, longitude: null, precision: 'unknown' }) }
 /** Wait for the collapsed picker to have dimensions before choosing its initial centre. */
 function initialize() {
-  map = L.map(surface.value, { worldCopyJump: true, minZoom: 1, maxZoom: 12, attributionControl: false })
+  map = L.map(surface.value, { worldCopyJump: true, trackResize: false, minZoom: 1, maxZoom: 12, attributionControl: false })
   map.setView([35, 0], 2)
   removeGeography = offlineGeography(map)
   L.control.attribution({ prefix: false }).addAttribution('Geography: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · Public domain').addTo(map)
@@ -54,9 +54,9 @@ onBeforeUnmount(() => { observer?.disconnect(); removeGeography?.(); map?.remove
   <details class="location-picker">
     <summary>Choose location on map</summary>
     <p>Click a location, or move the map with the arrow keys and choose its centre. You can also enter coordinates in the record fields. Check the address and precision before saving. The offline map shows country outlines; it does not search for street addresses.</p>
-    <div ref="surface" class="location-picker-surface" aria-label="Choose an approximate geographic location. Arrow keys move the map; plus and minus change zoom." />
-    <p v-if="Number.isFinite(modelValue?.latitude) && Number.isFinite(modelValue?.longitude)">Selected: {{ modelValue.latitude }}, {{ modelValue.longitude }}</p>
-    <div class="location-picker-actions"><NcButton variant="secondary" size="small" :disabled="disabled" @click="chooseCentre">Use map centre</NcButton><NcButton variant="tertiary" size="small" :disabled="!Number.isFinite(modelValue?.latitude) || !Number.isFinite(modelValue?.longitude)" @click="centreSelection">Centre on selection</NcButton><NcButton variant="tertiary" size="small" :disabled="disabled" @click="clear">Clear location</NcButton></div>
+    <div class="picker-frame"><div ref="surface" @mousedown.capture="focusMapWithoutScrolling" class="location-picker-surface" aria-label="Choose an approximate geographic location. Arrow keys move the map; plus and minus change zoom." /><span class="picker-crosshair" aria-hidden="true"></span></div>
+    <p role="status" aria-live="polite" v-if="Number.isFinite(modelValue?.latitude) && Number.isFinite(modelValue?.longitude)">Selected coordinates {{ modelValue.latitude }}, {{ modelValue.longitude }}</p>
+    <div class="location-picker-actions"><NcButton type="button" variant="secondary" size="small" :disabled="disabled" @click="chooseCentre">Use map centre</NcButton><NcButton type="button" variant="tertiary" size="small" :disabled="!Number.isFinite(modelValue?.latitude) || !Number.isFinite(modelValue?.longitude)" @click="centreSelection">Centre on selection</NcButton><NcButton type="button" variant="tertiary" size="small" :disabled="disabled" @click="clear">Clear location</NcButton></div>
   </details>
 </template>
 <style scoped>
@@ -65,4 +65,8 @@ onBeforeUnmount(() => { observer?.disconnect(); removeGeography?.(); map?.remove
 .location-picker p { margin: 8px 0; font-size: 13px; }
 .location-picker-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .location-picker-surface { height: 300px; width: 100%; background: #e8f0f3; isolation: isolate; z-index: 0; }
+.picker-frame { position: relative; }
+.picker-crosshair { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); width: 18px; height: 18px; pointer-events: none; z-index: 1; }
+.picker-crosshair::before, .picker-crosshair::after { content: ''; position: absolute; inset: 8px 0; background: #093849; box-shadow: 0 0 0 1px #fff; }
+.picker-crosshair::after { transform: rotate(90deg); }
 </style>

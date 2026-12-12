@@ -1,6 +1,6 @@
 # Funding, Gantt and Priorities
 
-Native Nextcloud Workspace guide · 0.1.5 candidate · 9 December 2026
+Native Nextcloud Workspace guide · 0.1.7 candidate · 12 December 2026
 
 Workspace keeps organisations, people, funding routes and the work they support in one permission-aware workspace. **Funding and Opportunities** contains **Overview**, **Opportunities**, **Applications**, **Gantt** and **Priorities**. Geographic exploration belongs to the main **Map**, whose independent layers can independently show Funding, Stakeholders and Products. Products and ideas have their own portfolio and scoring settings.
 

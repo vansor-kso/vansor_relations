@@ -1,17 +1,15 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
+import ProductLinks from './ProductLinks.vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import { productVisuals } from '../../lib/products/visuals.js'
 import { TRL_LEVELS, trlLabel } from '../../lib/products/roadmap.js'
-import { KIND_LABELS, money } from '../../lib/model.js'
+import { money } from '../../lib/model.js'
 
 const props = defineProps({ record: Object, records: { type: Array, default: () => [] }, rubric: Object, weights: Object, canEdit: Boolean, busy: Boolean })
 const emit = defineEmits(['edit', 'assess', 'select'])
-const selectedGroup = ref('funding'); const limit = ref(12)
 const model = computed(() => productVisuals(props.record, props.records, props.rubric, props.weights))
-const group = computed(() => model.value.groups.find(item => item.id === selectedGroup.value))
 const scoreLabel = computed(() => model.value.priority.score ?? `${model.value.priority.lower}–${model.value.priority.upper}`)
-watch([() => props.record.id, selectedGroup], () => { limit.value = 12 })
 </script>
 
 <template>
@@ -43,17 +41,8 @@ watch([() => props.record.id, selectedGroup], () => { limit.value = 12 })
         <p v-for="blocker in model.blockers" :key="blocker" class="message error">{{ blocker }}</p>
       </article>
     </div>
-    <article class="product-visual-card product-connection-card">
-      <header><h3>Connected funding, partners and work</h3><NcButton v-if="canEdit" :disabled="busy" variant="tertiary" size="small" @click="emit('edit', record)">Edit connections</NcButton></header>
-      <div class="product-connection-diagram">
-        <div class="product-connection-source">{{ record.name }}</div>
-        <div class="product-connection-groups"><button v-for="item in model.groups" :key="item.id" :aria-pressed="selectedGroup === item.id" @click="selectedGroup = item.id"><strong>{{ item.records.length }}</strong><span>{{ item.label }}</span></button></div>
-      </div>
-      <p class="muted">Choose a group to open its explicitly linked records. A connection does not confirm funding or a partner commitment.</p>
-      <ul v-if="group?.records.length" class="product-connected-list" :aria-label="group.label"><li v-for="item in group.records.slice(0, limit)" :key="item.id"><button class="text-button" @click="emit('select', item.id)">{{ item.name }}</button><span>{{ KIND_LABELS[item.kind] }}</span></li></ul>
-      <p v-else>No accessible records are linked in this group yet.</p>
-      <NcButton v-if="group?.records.length > limit" variant="tertiary" size="small" @click="limit += 20">Show more ({{ group.records.length - limit }} remaining)</NcButton>
-    </article>
+    <ProductLinks :record="record" :groups="model.groups" :can-edit="canEdit" :busy="busy"
+      @select="emit('select', $event)" @edit="emit('edit', $event)" />
   </section>
 </template>
 
@@ -71,11 +60,5 @@ watch([() => props.record.id, selectedGroup], () => { limit.value = 12 })
 .product-visual-score { font-size:28px; }.product-visual-score small { font-size:14px; }.product-rating-diagram { display:grid; gap:12px; }
 .product-rating-row { display:grid; grid-template-columns:minmax(110px,1fr) minmax(70px,1fr) 64px; align-items:center; gap:5px 10px; }.product-rating-row > span { overflow-wrap:anywhere; }.product-rating-row small { color:var(--color-text-maxcontrast); }.product-rating-row meter { width:100%; height:16px; }
 .product-rating-unknown { height:10px; border:1px dashed var(--color-border-dark); border-radius:4px; }.product-rating-anchor { grid-column:1/-1; }
-.product-connection-source { width:fit-content; max-width:80%; margin:12px auto 24px; padding:12px 24px; border-radius:8px; border:2px solid var(--color-primary-element); text-align:center; font-weight:600; position:relative; overflow-wrap:anywhere; }
-.product-connection-source::after { content:''; position:absolute; width:2px; height:24px; background:var(--color-border-dark); bottom:-26px; left:50%; }
-.product-connection-groups { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; border-top:2px solid var(--color-border-dark); padding-top:16px; }
-.product-connection-groups button { position:relative; display:grid; gap:6px; padding:12px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-main-background); color:var(--color-main-text); }
-.product-connection-groups button::before { content:''; position:absolute; top:-18px; left:50%; height:16px; width:2px; background:var(--color-border-dark); }.product-connection-groups button[aria-pressed=true] { border-color:var(--color-primary-element); background:var(--color-primary-element-light); }.product-connection-groups strong { font-size:24px; }
-.product-connected-list { list-style:none; padding:0; }.product-connected-list li { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--color-border); padding:10px 0; }.product-connected-list span { color:var(--color-text-maxcontrast); font-size:12px; }
-@media(max-width:600px) { .product-connection-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }.product-rating-row { grid-template-columns:minmax(80px,1fr) 75px 60px; }.product-trl-diagram span { font-size:8px; } }
+@media(max-width:600px) { .product-rating-row { grid-template-columns:minmax(65px,1fr) 60px 60px; }.product-trl-diagram span { display:none; } }
 </style>
