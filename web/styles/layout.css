@@ -4,8 +4,8 @@
   .relations-workspace-name { padding: 4px 12px; color: var(--muted); font-size: 13px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
   .relations-toolbar { min-height: 60px; display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 60px; border-bottom: 1px solid var(--line); background: var(--paper); flex-shrink: 0; }
   .relations-navigation .app-navigation__body { flex-shrink: 0; overflow: visible; }
-  .relations-toolbar h1 { font-size: 20px; font-weight: 600; margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .relations-search { width: min(320px, 42%); margin-inline-start: auto; }
+  .relations-toolbar h1 { font-size: 20px; font-weight: 600; margin: 0; min-width: 0; line-height: 1.3; overflow-wrap: anywhere; flex: 0 0 auto; max-width: 50%; }
+  .relations-toolbar > .relations-search { flex: 0 1 380px; min-width: 0; max-width: 52%; width: auto; margin-inline-start: auto; }
   .relations-toolbar > .input-field { margin-top: 0; }
   .relations-toolbar h1 + .relations-refresh { margin-inline-start: auto; }
   .view-toolbar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 4px 16px; gap: 12px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); background: var(--paper); flex-shrink: 0; }
@@ -49,7 +49,11 @@
 @media (max-width: 768px) {
   .vansor-root .relations-toolbar { padding-inline-start: 52px; padding-inline-end: 8px; }
   .vansor-root .relations-toolbar h1 { font-size: 16px; }
-  .vansor-root .relations-search { min-width: 130px; width: auto; flex: 1; }
+  .vansor-root .relations-toolbar { flex-wrap: wrap; gap: 6px 12px; }
+  .vansor-root .relations-toolbar h1 { max-width: 100%; }
+  .vansor-root .relations-toolbar > .relations-search { width: auto; max-width: none; min-width: 0; flex: 1 1 210px; }
+  .vansor-root .settings-card .field-grid, .vansor-root .page-section .field-grid { grid-template-columns: minmax(0, 1fr); }
+  .vansor-root .page-section :is(fieldset, form, .field-control, .field, .input-field) { min-width: 0; max-width: 100%; }
   .vansor-root .relations-refresh { display: none; }
   .vansor-root .view-toolbar { padding-inline: 12px; font-size: 13px; gap: 4px; }
   .vansor-root .search-summary { display: none; }

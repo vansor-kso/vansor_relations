@@ -33,3 +33,18 @@ export function selectedMapLocation(data, latitude, longitude) {
   const wrapped = ((longitude + 180) % 360 + 360) % 360 - 180
   return { ...data, latitude: Number(latitude.toFixed(6)), longitude: Number(wrapped.toFixed(6)), precision: 'unknown' }
 }
+
+/** Move a measured Leaflet tooltip inside the visible part of its own map. */
+export function tooltipOffset(bounds, tooltip, inset = 8) {
+  const fit = (start, end, low, high) => Math.max(low + inset - start, Math.min(0, high - inset - end))
+  return {
+    x: fit(tooltip.left, tooltip.right, bounds.left, bounds.right),
+    y: fit(tooltip.top, tooltip.bottom, bounds.top, bounds.bottom),
+  }
+}
+
+/** Leaflet normally focuses its map on mousedown. Prevent a scrolling dialog or
+ * workspace from moving the marker between pointer-down and pointer-up. */
+export function focusMapWithoutScrolling(event) {
+  if (!event.target.closest('.leaflet-control')) event.currentTarget.focus({ preventScroll: true })
+}

@@ -1,13 +1,16 @@
 # Release verification
 
-**VANSOR Workspace 0.1.5 source candidate**
+**VANSOR Workspace 0.1.8 source candidate**
 
 For the latest commit, check [native verification](https://github.com/vansor-kso/vansor_relations/actions/workflows/native-ci.yml).
 The [GitHub release action](DEPLOY_NEXTCLOUD.md) requires a separate manual run.
 Historical evidence is tied to its recorded revision.
 
-The current checkout is the unsigned 0.1.5 candidate. Its implementation and
-remaining release gates are recorded in [the full update guide](FULL_UPDATE.md),
+[0.1.7 passed the eight hosted jobs](https://github.com/vansor-kso/vansor_relations/actions/runs/49033805980).
+The next screen review caught clipped titles, off-screen record tabs, a compressed
+map action and an unnecessary request to Deck on installations without that app.
+The 0.1.8 checks cover these cases. Use the run for your exact commit before
+signing. The 0.1.8 source remains unsigned until publication. The following 0.1.5 reports document the earlier implementation. See [the full update guide](FULL_UPDATE.md),
 [full-update verification](verification/full-update-0.1.5.json),
 [the earlier feature handoff](WORKSPACE_0.1.5.md),
 [machine-readable second-pass verification](verification/workspace-0.1.5-iteration2.json), and

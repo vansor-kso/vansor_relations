@@ -25,11 +25,21 @@ signs the tested package, publishes it and checks installation and upgrade on
 disposable servers. A push to main runs tests only. Each Nextcloud administrator
 decides when to install the published update.
 
-## Current source candidate: 0.1.5
+## Current source candidate: 0.1.8
 
-This checkout contains **VANSOR Workspace 0.1.5**, with the existing app ID
+This checkout contains **VANSOR Workspace 0.1.8**, with the existing app ID
 `vansor_relations`. Existing records, routes and integration identities remain
 compatible. The rename does not require a separate installation or database move.
+
+Open an opportunity from **Funding and Opportunities**, or expand its side panel
+on the map. **Schedule** starts with that record’s own dates. Planning options
+can add linked work. Under **Products & ideas**, open an item from Priorities
+to add interactive charts or attach a diagram through Documents. Chart choices
+last for the current tab. Files permissions apply separately to attachments.
+
+In **Work**, filter by assignee and deadline to see what needs attention. Choose
+**Assign** to add colleagues, **Schedule** to adjust a date or **Done** to close
+a task. A task assignment leaves the existing record and file permissions intact.
 
 The candidate adds full funding and product pages, preparation checklist states,
 interactive product and stakeholder views, clearer dates, and a resumable move of

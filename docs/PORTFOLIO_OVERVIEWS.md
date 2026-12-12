@@ -1,6 +1,6 @@
 # Find the next step across your workspace
 
-**VANSOR Workspace 0.1.5 candidate · 9 December 2026**
+**VANSOR Workspace 0.1.8 candidate · 12 December 2026**
 
 The main navigation has six destinations: **Overview**, **Map**, **Stakeholders**, **Funding and Opportunities**, **Products & ideas**, and **Work**. Each view reads the same saved records. Opening a record from a summary, map or table takes you to its details, dates, documents and connected work.
 

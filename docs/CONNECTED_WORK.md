@@ -1,4 +1,4 @@
-# Connected work in VANSOR Workspace · 0.1.5
+# Connected work in VANSOR Workspace · 0.1.8
 
 Use Workspace to keep people, organisations, funding, products and their work
 together. Deck holds connected board tasks, Calendar holds connected events, and
@@ -6,7 +6,9 @@ Files holds documents. Each app keeps its own sharing and permissions.
 
 ## Work home
 
-**Work** opens the connected work page with open/overdue task counts, the next tasks and shortcuts to projects, documents, agreements and activity. Deck and Calendar remain separate tabs. **Synchronize now** runs the existing authorized client exchange and reports partial failures; it does not start a background server service. Native app links open the selected companion app.
+Open **Work** and choose **Assigned to**. Filter the list by overdue, due today, upcoming or undated tasks. Use **Assign** to select a primary assignee and colleagues. **Schedule** opens Dates & milestones. With a time set, use the 15-minute or one-hour buttons to adjust the deadline. **Done** closes a task.
+
+The Work selector also opens projects, documents, agreements and activity. **Deck boards** and **Calendar events** keep their own access controls. **Sync connected work** reports partial failures. Linked work is checked while Workspace is open.
 
 ## Start with a stakeholder
 

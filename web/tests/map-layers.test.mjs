@@ -117,3 +117,17 @@ test('product map filters respect their own stage, common criteria and intersect
   assert.equal(filterMapProducts(all, all, { ...filters, withinMap: true }, { south: 50, north: 60, west: 10, east: 15 }).length, 1)
   assert.deepEqual(filterMapProducts([planned], all, { productStage: 'planned' }), [planned], 'search-scoped records cannot be widened by readable location context')
 })
+
+test('map coverage filters divide linked products, funding and stakeholders consistently', () => {
+  const missing = { ...organization, id: 'no-location' }
+  const product = { ...organization, kind: 'initiative', id: 'p', data: { initiativeType: 'product', relatedIds: [site.id] } }
+  const emptyFund = { ...fund, id: 'undated', data: {} }
+  const records = [organization, missing, site, fund, emptyFund, product]
+  const result = mapCoverage => mapEntries(records, [organization, missing], [fund, emptyFund],
+    { mapLayers: ['stakeholders', 'funding', 'products'], mapCoverage }, null, [product])
+  assert.deepEqual(result('mapped').rows.map(row => row.record.id).sort(), ['fund', 'org', 'p'])
+  assert.deepEqual(result('unmapped').rows.map(row => row.record.id).sort(), ['no-location', 'undated'])
+  assert.equal(result('unmapped').points.length, 0)
+  assert.equal(result('mapped').unlocated.length, 0)
+  assert.equal(result('').rows.length, 5)
+})

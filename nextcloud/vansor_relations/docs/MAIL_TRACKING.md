@@ -1,10 +1,11 @@
-# Related emails in Relations
+# Related emails in VANSOR Workspace
 
 Open a saved stakeholder, funding opportunity, product or other record and choose
-**Emails**. Relations checks the signed-in person's own Nextcloud Mail accounts.
+**Emails**. Workspace checks the signed-in person's own Nextcloud Mail accounts.
 It shows matching subjects, sender/recipients, dates, unread/attachment indicators
-and available plain-text previews. Each message opens its original conversation
-in Nextcloud Mail.
+and available plain-text previews. Select **Read here** to read a matched
+message as text. Open the conversation in Nextcloud Mail for the original
+formatting and attachments.
 
 ## Choose what belongs to a record
 
@@ -33,22 +34,23 @@ accounts, shared folders and non-selectable folders are not included.
 
 ## Supported public APIs
 
-Relations no longer reads Mail's database tables or calls Mail's private PHP
+Workspace no longer reads Mail's database tables or calls Mail's private PHP
 classes. It uses the public endpoints declared in Nextcloud Mail's
 [OpenAPI specification](https://github.com/nextcloud/mail/blob/v5.13.5/openapi.json):
 
 | Operation | Public GET endpoint, relative to the Nextcloud installation |
 | --- | --- |
+| Matched message on request | `/ocs/v2.php/apps/mail/message/{id}` |
 | Own account IDs and aliases | `/ocs/v2.php/apps/mail/account/list` |
 | Account folders and their roles | `/ocs/v2.php/apps/mail/ocs/mailboxes?accountId=…` |
 | Filtered singleton envelopes | `/ocs/v2.php/apps/mail/ocs/mailboxes/{mailboxId}/messages?filter=…&limit=100&view=singleton` |
 
 The adapter requires Mail **5.13.5 or later 5.x**. It is tested against
 **Nextcloud 35.0.3 + Mail 5.13.5**. Mail 6 requires a compatibility review.
-Relations remains usable without Mail and explains missing or unsupported
+Workspace remains usable without Mail and explains missing or unsupported
 connections. The standalone Sites review does not fabricate a Mail connection.
 
-Mail performs candidate substring searches. Relations then checks the complete
+Mail performs candidate substring searches. Workspace then checks the complete
 sender/recipient addresses against the exact saved rules before displaying a
 message. This second check prevents a lookalike address/domain from being shown
 as an exact match. Filter values are encoded twice: once for Mail's filter token
@@ -57,10 +59,10 @@ syntax and once for the GET query string, preserving literal `+` and `%`.
 ## Privacy and updates
 
 Tracking rules are ordinary record fields governed by record permissions. The
-Relations server checks record access before returning a **query plan**. The
+Workspace server checks record access before returning a **query plan**. The
 browser executes that plan with the viewer's existing session against Mail's own
 public API. Mail independently checks account/folder access. No session or app
-password is forwarded through the Relations server.
+password is forwarded through the Workspace server.
 
 Mailbox content and paging state remain in the open client, not the shared
 record or local storage. Hiding or closing the panel discards its private
@@ -69,21 +71,24 @@ bound to the viewer, workspace, record revision, rules and account identities.
 Failures discard the visible private results. All client requests are same-origin
 GETs with redirects rejected and caching disabled.
 
-Relations does not ask for/store IMAP/SMTP passwords, send mail, download message
-bodies or attachments, or mark messages read. It never uses the Mail send API.
-Its calls may cause **Nextcloud Mail** to synchronize folders or hydrate its own
-previews; this is not an offline database-only reader. Full content and
-attachments remain available in Mail. New messages appear after Mail has made
-them available. Funding submissions and award decisions remain manual.
+Selecting **Read here** rechecks record access, the current account, folder
+and envelope. The client loads the selected body and extracts text without
+rendering its HTML or fetching remote images. Open flagged messages and
+messages longer than 1,000,000 characters in Nextcloud Mail. Mail handles
+synchronization and its own server-side behaviour. Workspace does not send
+mail, request IMAP or SMTP credentials or download attachments.
+
+Logged email interactions are shared record data. These are shown separately
+from private Mail results. Review the record permissions before adding a note.
 
 An open, visible panel refreshes every minute. This does not install a server
 monitor, autonomous agent, cron task or unattended mailbox polling service.
 
 ## Bounded searches and honest completeness
 
-Results display in batches of 25, ordered by date among the matches already
+The client retrieves up to 25 matches at a time and displays five per page, ordered by date among the matches already
 found. A round makes at most 24 folder/message requests, plus one own-account
-check. **Continue searching emails** checks further folders/recipient streams
+check. **Continue search** checks further folders/recipient streams
 and older messages. The panel clearly says when searches remain; additional
 matches are deduplicated and inserted into date order. Large sets of accounts,
 folders or matching rules may need several rounds.
@@ -94,9 +99,9 @@ been shortened and preserves that warning while earlier messages remain
 visible. BCC addresses stay hidden even when they establish an exact match.
 
 The public Mail cursor contains a timestamp, not a timestamp and message ID.
-Relations re-reads the final second inclusively to avoid skipping ordinary
+Workspace re-reads the final second inclusively to avoid skipping ordinary
 same-time messages. If a query returns 100 candidates at exactly that second,
-the API cannot enumerate the rest reliably. Relations shows an explicit warning
+the API cannot enumerate the rest reliably. Workspace shows an explicit warning
 and directs the user to Mail; it does not claim that result set is complete.
 
 Mail's public folder list supplies `specialUse`/`specialRole`, but its public
@@ -104,7 +109,7 @@ account list does not expose manually assigned special-folder IDs. A custom
 junk/trash/draft folder with no matching public role cannot be identified as
 such by this adapter. Mail's deleted/draft/junk message flags still apply. Make
 sure the mailbox's server-side special-use roles are correct and review the
-original Mail folder when necessary. Relations does not read private account
+original Mail folder when necessary. Workspace does not read private account
 preferences to infer these settings.
 
 ## Agent/HTTP contract (contract 5)
@@ -130,7 +135,7 @@ apply the exact matching/flag rules above, and retain pagination only within the
 authorized client. `web/lib/integrations/mail-reader.js` and
 `mail-matching.js` implement the reference consumer.
 
-The old Relations server timestamp/ID `cursor` is rejected with
+The old Workspace server timestamp/ID `cursor` is rejected with
 `mail_client_pagination_required`; do not reinterpret it as a Mail timestamp.
 Agents must never call a send route. Prepare requested reply text as a draft
 file for a human instead.
@@ -145,7 +150,7 @@ received/sent separation and recipient-preview truncation. The native test
 `tests/native-integration/mail-index.php` now exercises the **actual public Mail
 controllers** with explicitly fictional cached fixtures in one rolled-back
 transaction. It checks account and mailbox isolation, envelope response shape,
-Relations query plans, record ACLs and read-only behavior. Test fixture setup may
+Workspace query plans, record ACLs and read-only behavior. Test fixture setup may
 use Mail's tables; the shipped app does not.
 
 Live mailbox login, remote synchronization behavior and external mail-server

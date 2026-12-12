@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "bc16e4a3a28f68d8db53162f961653bc0daab59c5b966ea7b66779a9b1e129af",
-      "sizeBytes": 11168
+      "sha256": "96cdaa05770c4a6caf552c4730f7ca513fbbe8f36957909355419286bc516915",
+      "sizeBytes": 12030
     },
     {
       "path": "agents/openai.yaml",
@@ -40,12 +40,12 @@
     },
     {
       "path": "assets/import-contract.json",
-      "sha256": "f91a50dfd4248841d58ca9dbdecedc5945ca6a36b8f25e49155311f60e114f52",
+      "sha256": "0393b37f0c4d43fbfec3c66c35e26a26a5c40a03a38e11bb65500e9dbded0034",
       "sizeBytes": 142708
     },
     {
       "path": "assets/import-instructions.md",
-      "sha256": "903ebe1bb3a1796b9ee56893203575c9b92b5bf95bea77f17363f0327eaafc23",
+      "sha256": "36057ac3e1d61c00c6337f7eb24903d43a9bdc572cd631390dcc6a4e2aecb8f6",
       "sizeBytes": 5345
     },
     {
@@ -120,8 +120,8 @@
     },
     {
       "path": "references/multi-agent-review.md",
-      "sha256": "fc4b93d3c37787542476d4c669ce1b7f6727782c4ea7d7a106397082c50e0a87",
-      "sizeBytes": 4142
+      "sha256": "2a2b042e535d25fbafc0114658509419ab590da97bfe47aa4e74fc313589d2c1",
+      "sizeBytes": 5120
     },
     {
       "path": "references/platform-adapters.md",
@@ -180,8 +180,8 @@
     },
     {
       "path": "references/work-schedules.md",
-      "sha256": "c2405c74c16b232c2d66d3546918f98025081d128a700e225fe05873bcb863b9",
-      "sizeBytes": 4603
+      "sha256": "678954af6343a66e0bd23097bc7ff505c8e65875883d2eec3faafe21d4d223f5",
+      "sizeBytes": 4944
     },
     {
       "path": "scripts/budget_audit.py",
@@ -195,7 +195,7 @@
     }
   ],
   "bundle": {
-    "sha256": "f77cd2cff98524a44d4e905702772acd09c30f80fd779449c14145ffb74b68dd",
-    "sizeBytes": 475467
+    "sha256": "9e485dba10e62bea09e52ab0895dc2097ab51ab20ac2b983bb4b1a4cbdb1a10a",
+    "sizeBytes": 477648
   }
 }

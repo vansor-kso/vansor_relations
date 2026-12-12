@@ -48,6 +48,12 @@ Operate the **whole workspace** through its supported records, Files and connect
 | Maintaining or evaluating this skill after a contract/runtime change | [Skill maintenance](references/skill-maintenance.md) |
 | Source provenance for the architecture and general proposal methods | [Official sources](references/sources.md) |
 
+## Start with a product or idea
+
+Open [Products and technologies](references/products-technologies.md) before a portfolio search. For each active initiative, write down the desired outcome, evidence, maturity and gaps. Find matching calls and verify the exact round. Connect a real application draft to the funding record and product. Use the draft work packages to find stakeholders with the missing capabilities. Keep a short list of candidates with an evidence link and the proposed role for each. Check mandatory consortium conditions before spending time on a full draft.
+
+Use [Work and schedules](references/work-schedules.md) and [Multi-agent review](references/multi-agent-review.md) to assign deliverables to actual workspace members. Leave work unassigned when no authorised member is available. An assignment does not grant access or start an agent.
+
 ## Complete funding preparation
 
 For an end-to-end proposal, follow these gates in order; run independent research/document work in parallel only where inputs permit.

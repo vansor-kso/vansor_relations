@@ -142,5 +142,9 @@ export function mapEntries(records = [], entities = [], funding = [], filters = 
     }
   }
   rows.sort((a, b) => a.record.name.localeCompare(b.record.name, undefined, { numeric: true, sensitivity: 'base' }))
-  return { points, rows, unlocated: rows.filter(row => !row.mapped), mappedCount: new Set(points.map(point => point.recordId)).size }
+  const unlocated = rows.filter(row => !row.mapped)
+  const mappedCount = rows.length - unlocated.length
+  if (filters.mapCoverage === 'unmapped') return { points: [], rows: unlocated, unlocated, mappedCount: 0 }
+  if (filters.mapCoverage === 'mapped') return { points, rows: rows.filter(row => row.mapped), unlocated: [], mappedCount }
+  return { points, rows, unlocated, mappedCount }
 }

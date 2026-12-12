@@ -96,3 +96,13 @@
 .vansor-root .leaflet-tooltip.vansor-tooltip { width: max-content; max-width: min(320px, 70vw); white-space: normal; opacity: 1; }
 .vansor-root .vansor-tooltip-content { display: grid; gap: 4px; overflow-wrap: anywhere; min-width: 0; }
 .vansor-root .vansor-tooltip-content strong, .vansor-root .vansor-tooltip-content span { display: block; white-space: normal; }
+.vansor-root .leaflet-tooltip.vansor-tooltip { box-sizing: border-box; overflow: hidden; pointer-events: none; }
+.vansor-root .vansor-tooltip-content strong, .vansor-root .vansor-tooltip-content span {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-width: 0;
+}
+.vansor-root .map-filter-fields { overflow-wrap: anywhere; }
+.vansor-root .vansor-pin-container:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 50%; }
+
+/* The Nextcloud sidebar resolves its focus trap at the end of the entrance.
+   A fast second map selection can already have unmounted its close button. */
+.vansor-root:has(.map-page) .relations-record-sidebar.slide-right-enter-active { transition: none; }

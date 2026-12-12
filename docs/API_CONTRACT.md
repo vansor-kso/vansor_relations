@@ -1,6 +1,6 @@
 # VANSOR Workspace shared API · implementation contract
 
-The Vue interface is shared between the native Nextcloud app and the optional standalone review service. The standalone service runs a Worker/D1 implementation; Nextcloud runs PHP with its own database and session permissions. Both implement the common record API below. A preview running the actual Nextcloud installation uses the native implementation. The integrations section is **native Nextcloud only** and is not simulated by the standalone review service. Contract version: **7**. Release version: **0.1.5**. Updated: 2026-12-09.
+The Vue interface is shared between the native Nextcloud app and the optional standalone review service. The standalone service runs a Worker/D1 implementation; Nextcloud runs PHP with its own database and session permissions. Both implement the common record API below. A preview running the actual Nextcloud installation uses the native implementation. The integrations section is **native Nextcloud only** and is not simulated by the standalone review service. Contract version: **7**. Release version: **0.1.8**. Updated: 2026-12-09.
 
 ## Runtime configuration
 

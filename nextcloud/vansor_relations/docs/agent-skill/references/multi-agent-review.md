@@ -16,6 +16,13 @@ The coordinator owns the application plan and canonical funding-record merge. A 
 
 Share only the information and record/file access required by that work. External tools/models must be approved for the data. A subagent inherits no additional user authorization from a delegated task. Every worker must follow the no-email/no-submission rules. Never assign two workers to overwrite the same shared record or document concurrently.
 
+## Assign work in Nextcloud
+
+1. Read the current workspace members and the authorised scope for each participant. Use an existing Nextcloud user ID, including an explicitly authorised agent account where available. Keep group grants separate from task assignees.
+2. Create or reuse one task for each output. Link the product, funding record and relevant stakeholders using the existing record IDs. Set the primary assignee in `data.assigneeId`, include collaborators in `data.assigneeIds`, and save the actual due date in `data.dueAt`. Keep an all-day date if no time is known.
+3. In Work, filter by assignee and check for overlapping edits. Tell the coordinator about missing access. A record grant, Files share, Deck board membership, Calendar share and Mail access each apply independently.
+4. Have one writer merge the current revision. Verify saved IDs, file versions and any Deck sync result. Record the evidence and remaining human decisions before completing the task.
+
 ## Review evidence
 
 Use `assets/review-report.md`, the requirements matrix and actual artifact versions. Validate eligibility and partner commitment separately from document completeness; validate arithmetic separately from cost eligibility; validate source facts separately from fluent prose. Record pass, fail or not checked, the actual check performed, evidence, reviewer and timestamp. Disagreements remain open until resolved against evidence or a human decision; do not average contradictory answers into a pass.

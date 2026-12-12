@@ -15,7 +15,11 @@ const { data, loading, busy, error, needsRefresh, searchItems, searchLoading, se
 const canManage = computed(() => data.value?.canManageGrants === true && props.boot.capabilities?.canManage === true)
 const disabled = computed(() => loading.value || busy.value || needsRefresh.value || !canManage.value)
 const selectedMember = computed(() => selected.value?.kind === 'user' ? data.value?.members.find(member => member.userId === selected.value.id) : null)
-const selectionProtected = computed(() => Boolean(selectedMember.value && (!canChangeAccessRole(data.value, selectedMember.value.role) || !canChangeAccessRole(data.value, selectedMember.value.directRole))))
+const selectedGrant = computed(() => data.value?.grants.find(grant =>
+  grant.kind === selected.value?.kind && grant.principalId === selected.value?.id))
+const existingRole = computed(() => selectedMember.value?.directRole || selectedGrant.value?.role)
+const selectionProtected = computed(() => !canChangeAccessRole(data.value, existingRole.value)
+  || Boolean(selectedMember.value && !canChangeAccessRole(data.value, selectedMember.value.role)))
 const roleOptions = computed(() => workspaceAccessRoles(kind.value, data.value?.canGrantManager === true)
   .filter(role => !selectedMember.value || !isLastIndividualAdmin(data.value, selectedMember.value) || role.value === 'admin'))
 const roleDetail = computed(() => WORKSPACE_ACCESS_ROLES.find(role => role.value === chosenRole.value)?.detail)
@@ -28,6 +32,19 @@ const providerAvailable = computed(() => kind.value === 'user' || data.value?.pr
 const providerWarnings = computed(() => Object.entries(data.value?.providers || {}).filter(([, provider]) => !provider.available))
 const kindLabel = value => value === 'team' ? 'Team' : value === 'group' ? 'Nextcloud group' : 'Person'
 const roleLabel = value => WORKSPACE_ACCESS_ROLES.find(role => role.value === value)?.label || value
+/** Show known grants beside native directory matches. A partial roster cannot prove lack of access. */
+function listedAccess(principal) {
+  if (principal.kind === 'user') {
+    const member = data.value?.members.find(item => item.userId === principal.id)
+    if (!member) return ''
+    if (!member.directRole) return `Inherited role · ${roleLabel(member.role)}`
+    const effective = member.directRole === member.role ? '' : ` · Effective role · ${roleLabel(member.role)}`
+    return `Individual role · ${roleLabel(member.directRole)}${effective}`
+  }
+  const grant = data.value?.grants.find(item => item.kind === principal.kind && item.principalId === principal.id)
+  return grant ? `Workspace grant · ${roleLabel(grant.role)}` : ''
+}
+const matches = computed(() => searchItems.value.map(principal => ({ principal, access: listedAccess(principal) })))
 const canEditPerson = member => canManage.value && member.enabled && canChangeAccessRole(data.value, member.role) && canChangeAccessRole(data.value, member.directRole)
 const canRemovePerson = member => canManage.value && member.directRole && member.userId !== props.boot.user.id
   && canChangeAccessRole(data.value, member.role) && canChangeAccessRole(data.value, member.directRole) && !isLastIndividualAdmin(data.value, member)
@@ -50,8 +67,8 @@ async function search() {
 }
 
 /** A selected result carries its native identity; typing a name alone never grants access. */
-function choose(principal, role = 'editor') {
-  kind.value = principal.kind; selected.value = principal; chosenRole.value = role; state.clearSearch(); notice.value = ''
+function choose(principal, role = null) {
+  kind.value = principal.kind; selected.value = principal; chosenRole.value = role || existingRole.value || 'viewer'; state.clearSearch(); notice.value = ''
   if (selectedMember.value && isLastIndividualAdmin(data.value, selectedMember.value)) chosenRole.value = 'admin'
   nextTick(() => selectionSummary.value?.focus())
 }
@@ -61,7 +78,7 @@ function editGrant(grant) {
 }
 
 function editPerson(member) {
-  choose({ kind: 'user', id: member.userId, displayName: member.displayName }, member.directRole || 'editor')
+  choose({ kind: 'user', id: member.userId, displayName: member.displayName }, member.directRole || 'viewer')
 }
 
 /** Success is announced only after the server's current grants have been read back. */
@@ -103,7 +120,7 @@ onBeforeUnmount(() => state.stop())
 <template>
   <section class="settings-card team-access" aria-labelledby="team-access-heading">
     <header class="team-access__heading">
-      <div><h2 id="team-access-heading">Team access</h2><p class="muted">Choose which people, Nextcloud groups and Teams can use this workspace.</p></div>
+      <div><h2 id="team-access-heading">Team access</h2><p class="muted">Choose which people, Nextcloud groups and Teams can use <strong>{{ boot.workspace.name }}</strong>.</p></div>
       <NcButton v-if="native" variant="secondary" :disabled="loading || busy" @click="refresh"><template #icon><Icon name="refresh" /></template>{{ loading ? 'Refreshing access…' : 'Refresh access' }}</NcButton>
     </header>
 
@@ -119,6 +136,7 @@ onBeforeUnmount(() => state.stop())
           <p><strong>Your role: {{ roleLabel(data.role) }}</strong><span v-if="!canManage"> · A workspace manager or administrator can change access.</span></p>
           <ul v-if="currentMember?.sources.length" class="team-access__sources"><li v-for="source in currentMember.sources" :key="`${source.kind}:${source.id}`">{{ workspaceAccessSource(source) }}</li></ul>
         </div>
+        <p class="team-access__explanation">For shared documents, choose Connections → Document folders → Move existing documents to a shared or Team folder. Files permissions are managed separately.</p>
         <p class="team-access__explanation">People inherit a grant while they belong to its Nextcloud group or Team. If several grants apply, their highest role wins. Removing one grant may leave access through another.</p>
         <p v-for="[provider, details] in providerWarnings" :key="provider" class="inline-warning">{{ details.message || `${provider === 'teams' ? 'Teams' : 'Group'} membership is unavailable.` }} Existing individual access remains available.</p>
 
@@ -129,19 +147,27 @@ onBeforeUnmount(() => state.stop())
             <label class="field team-access__query"><span>Find {{ kind === 'user' ? 'a person' : kind === 'group' ? 'a group' : 'a Team' }}</span><input ref="searchInput" v-model="query" type="search" maxlength="255" autocomplete="off" :disabled="disabled || !providerAvailable" placeholder="Search by name" @input="clearSelection" @keydown.enter.prevent="search" /></label>
             <NcButton variant="secondary" :disabled="disabled || !providerAvailable || !query.trim() || searchLoading" @click="search">{{ searchLoading ? 'Searching…' : 'Search' }}</NcButton>
           </div>
-          <p class="page-footnote">Search uses Nextcloud’s sharing directory and respects its visibility rules. It does not invite external email addresses or create groups or Teams.</p>
+          <p class="page-footnote">Search for an existing Nextcloud account, group or Team. Select a match, choose a role and save access. Repeat for each person or group. Results follow Nextcloud’s sharing rules.</p>
           <p v-if="searchError" class="message error" role="alert">{{ searchError }}</p>
           <p v-if="searchLoading" role="status" class="muted">Searching the Nextcloud directory…</p>
           <p v-if="searchComplete && !searchItems.length" role="status" class="muted">No matching entries are visible to you. Try another name or check the native group or Team settings.</p>
           <ul v-if="searchItems.length" class="team-access__results" aria-label="Matching people, groups or Teams">
-            <li v-for="principal in searchItems" :key="`${principal.kind}:${principal.id}`"><button type="button" :disabled="disabled" @click="choose(principal)"><span><strong>{{ principal.displayName }}</strong><small>{{ kindLabel(principal.kind) }} · {{ principal.id }}</small></span><span class="team-access__select">Select</span></button></li>
+            <li v-for="{ principal, access } in matches" :key="`${principal.kind}:${principal.id}`">
+              <button type="button" :disabled="disabled" @click="choose(principal)">
+                <span><strong>{{ principal.displayName }}</strong><small>{{ kindLabel(principal.kind) }} · {{ principal.id }}</small><small v-if="access">{{ access }}</small></span>
+                <span class="team-access__select">Select</span>
+              </button>
+            </li>
           </ul>
           <p v-if="searchHasMore" class="page-footnote">More results are available. Use a more specific name to narrow the search.</p>
           <form v-if="selected" class="team-access__selection" @submit.prevent="save">
             <p ref="selectionSummary" tabindex="-1" class="team-access__selected"><strong>{{ selected.displayName }}</strong><span>{{ kindLabel(selected.kind) }} · {{ selected.id }}</span></p>
-            <p v-if="selectionProtected" class="inline-warning">A workspace administrator must change this person’s manager or administrator access.</p>
-            <label class="field"><span>Workspace role</span><select v-model="chosenRole" :disabled="disabled"><option v-for="role in roleOptions" :key="role.value" :value="role.value">{{ role.label }}</option></select><small>{{ roleDetail }}</small></label>
-            <div class="team-access__actions"><NcButton type="submit" variant="primary" :disabled="disabled || selectionProtected">{{ busy ? 'Saving access…' : 'Save access' }}</NcButton><NcButton variant="tertiary" :disabled="busy" @click="clearSelection(); nextTick(() => searchInput?.focus())">Cancel selection</NcButton></div>
+            <p v-if="selectionProtected" class="inline-warning">A workspace administrator must change manager or administrator access.</p>
+            <p v-if="existingRole" class="page-footnote">Current {{ selected.kind === 'user' ? 'individual' : kindLabel(selected.kind) }} role · {{ roleLabel(existingRole) }}</p>
+            <p v-else-if="selectedMember" class="page-footnote">This person already inherits {{ roleLabel(selectedMember.role) }} access. A new individual grant is independent of their groups and Teams.</p>
+            <p v-if="selected.kind !== 'user'" class="page-footnote">This role applies to all current and future members while they belong to the selected {{ kindLabel(selected.kind) }}.</p>
+            <label class="field"><span>Workspace role</span><select v-model="chosenRole" :disabled="disabled || selectionProtected"><option v-for="role in roleOptions" :key="role.value" :value="role.value">{{ role.label }}</option></select><small>{{ roleDetail }}</small></label>
+            <div class="team-access__actions"><NcButton type="submit" variant="primary" :disabled="disabled || selectionProtected">{{ busy ? 'Saving access…' : 'Save access' }}</NcButton><NcButton type="button" variant="tertiary" :disabled="busy" @click="clearSelection(); nextTick(() => searchInput?.focus())">Cancel selection</NcButton></div>
           </form>
           <p v-if="!data.canGrantManager" class="page-footnote">Only a workspace administrator can change manager or administrator access.</p>
         </div>

@@ -113,3 +113,22 @@
 @media (max-width: 768px) {
   .vansor-root .table-pagination { flex-wrap: wrap; }
 }
+
+/* The Nextcloud sidebar description lays out its direct children in a row. */
+.relations-record-sidebar .record-intro {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.relations-record-sidebar .record-intro > button { align-self: center; max-width: 100%; }
+.relations-record-sidebar .record-summary .drawer-facts { text-align: start; }
+.vansor-dialog .funding-phases-editor > .section-line { flex-wrap: wrap; gap: 8px; }
+.vansor-dialog .funding-phases-editor > .section-line h3 { flex-basis: 100%; }
+.app-sidebar.relations-record-sidebar .app-sidebar-header__desc .app-sidebar-header__name-container .app-sidebar-header__mainname-container .app-sidebar-header__mainname {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}

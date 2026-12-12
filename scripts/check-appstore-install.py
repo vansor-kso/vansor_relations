@@ -445,7 +445,7 @@ def main() -> None:
     """Expose only bounded public inputs and retain a report even on verification failure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nextcloud-version", default="35.0.3")
-    parser.add_argument("--app-version", default="0.1.5")
+    parser.add_argument("--app-version", default="0.1.8")
     parser.add_argument("--archive-sha256", required=True)
     parser.add_argument("--archive-url", help="Exact public signed package URL when hosted outside the default GitHub release")
     parser.add_argument("--expected-files", type=int, required=True)

@@ -159,3 +159,38 @@ test('bootstrap role and identity changes remount only access, clear former sour
   assert.doesNotMatch(f.text(), /Your role: Viewer/)
   assert.match(f.text(), /Reading current workspace permissions/)
 })
+
+test('sharing a workspace shows the correct role before granting or modifying a person', async t => {
+  const access = snapshot()
+  access.members.push({ userId: 'existing', displayName: 'Current manager', enabled: true,
+    role: 'manager', directRole: 'manager', sources: [] })
+  access.members.push({ userId: 'inherited', displayName: 'Group colleague', enabled: true,
+    role: 'editor', directRole: null, sources: [{ kind: 'group', id: 'group', displayName: 'Example group', role: 'editor' }] })
+  const writes = []
+  const f = mount(t, async (path, options = {}) => {
+    if (options.method) writes.push(path)
+    return path === '/access' ? access : { items: [
+      { kind: 'user', id: 'existing', displayName: 'Current manager' },
+      { kind: 'user', id: 'inherited', displayName: 'Group colleague' },
+      { kind: 'user', id: 'new', displayName: 'New colleague' },
+    ], hasMore: false }
+  })
+  await flush()
+  const input = f.nodes().find(node => node.tag === 'input' && node.props.placeholder === 'Search by name')
+  for (const [name, description] of [['Current manager', /Current individual role · Manager/], ['Group colleague', /already inherits Editor/], ['New colleague', /Read records that are visible to them/]]) {
+    input.value = name
+    input.listeners.input({ target: input })
+    await nextTick()
+    input.props.onKeydown({ key: 'Enter', preventDefault() {} })
+    await flush()
+    const results = f.nodes().find(node => node.props?.class === 'team-access__results')
+    assert.match(f.textOf(results), /Individual role · Manager/)
+    assert.match(f.textOf(results), /Inherited role · Editor/)
+    const result = f.nodes().find(node => node.tag === 'button' && f.textOf(node).includes(name))
+    result.props.onClick()
+    await nextTick()
+    const selection = f.nodes().find(node => node.tag === 'form')
+    assert.match(f.textOf(selection), description)
+    assert.deepEqual(writes, [])
+  }
+})

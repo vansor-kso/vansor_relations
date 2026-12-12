@@ -10,8 +10,8 @@ async function loadComponent(relative) {
   const { descriptor } = parse(await readFile(url, 'utf8'), { filename: url.pathname })
   const compiled = compileScript(descriptor, { id: relative })
   const source = compiled.content.replace(/^import (\w+) from .+$/gm, (_, name) => `const ${name} = { render: () => null };`)
-    .replace(/^import \{ recordMail, mailUrl, mailAddressLabel, MAIL_STATE_LABELS \} from .+$/m,
-      'const recordMail = async () => { throw new Error("Hidden Mail panel must not read messages"); }; const mailUrl = () => ""; const mailAddressLabel = () => ""; const MAIL_STATE_LABELS = {};')
+    .replace(/^import \{ recordMail, checkRecordMail, mailUrl, mailAddressLabel, MAIL_STATE_LABELS \} from .+$/m,
+      'const recordMail = async () => { throw new Error("Hidden Mail panel must not read messages"); }; const checkRecordMail = recordMail; const mailUrl = () => ""; const mailAddressLabel = () => ""; const MAIL_STATE_LABELS = {};')
     .replace(/^import \{ ([^}]+) \} from ['"].+\/documents\/api\.js['"];?$/gm,
       (_, names) => names.split(',').map(name => `const ${name.trim()} = (...args) => globalThis.workflowDocumentFixture.${name.trim()}(...args);`).join('\n'))
     .replace(/^import ['"].+\.css['"];?$/gm, '')

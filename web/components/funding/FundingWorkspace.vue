@@ -98,7 +98,7 @@ watch(() => props.initialFilters, value => { filters.value = fundingFilters(valu
         </div>
       </form>
       <div class="funding-result-summary" role="status" aria-live="polite">
-        <div><strong>{{ matching.length }}</strong> funding routes<span v-if="search"> matching “{{ search }}”</span><span class="funding-summary-separator">·</span><span>{{ mapCountryCount }} countries / areas</span></div>
+        <div><strong>{{ matching.length }}</strong> funding {{ matching.length === 1 ? 'route' : 'routes' }}<span v-if="search"> matching “{{ search }}”</span><span class="funding-summary-separator">·</span><span>{{ mapCountryCount }} {{ mapCountryCount === 1 ? 'country or area' : 'countries or areas' }}</span></div>
         <span>{{ phases.filter(phase => phase.dateStatus === 'confirmed' && phase.dueAt).length }} confirmed dates<span class="funding-summary-separator">·</span>{{ phases.filter(phase => phase.dateStatus !== 'confirmed' && phase.dueAt).length }} estimates</span>
         <p v-if="period.active && !period.error" class="funding-phase-hint">Matching application dates: {{ period.label }}. Other phases remain in each record.</p>
       </div>

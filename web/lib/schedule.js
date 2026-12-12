@@ -29,3 +29,12 @@ export function scheduleValue(value, timed) {
   if (!Number.isFinite(date.valueOf()) || scheduleInput(date.toISOString()) !== value.slice(0, 16)) return value
   return date.toISOString()
 }
+
+/** Move a timed reminder by elapsed minutes even across midnight and DST changes. */
+export function shiftTime(value, minutes) {
+  if (!validSchedule(value) || !value.includes('T') || !Number.isSafeInteger(minutes)) return value
+  const timestamp = Date.parse(value) + minutes * 60000
+  if (!Number.isFinite(timestamp) || Math.abs(timestamp) > 8640000000000000) return value
+  const result = new Date(timestamp).toISOString()
+  return validSchedule(result) ? result : value
+}

@@ -97,3 +97,23 @@ test('long product assessments keep navigation actions in view on desktop and mo
   }
   await expect(wizard.getByRole('button', { name: 'Save product or idea' })).toBeInViewport({ ratio: 0.99 })
 })
+
+test('workspace headings and search fit together across screen sizes', async ({ page }) => {
+  await page.goto('/#overview')
+  for (const width of [1450, 1024, 390, 320]) {
+    await page.setViewportSize({ width, height: 840 })
+    for (const route of ['overview', 'map', 'products', 'funding-opportunities', 'stakeholder-overview']) {
+      await page.goto('/#' + route)
+      const bar = page.locator('.relations-toolbar')
+      await expect(bar.locator('input[type="search"]')).toBeVisible()
+      await expect.poll(() => bar.evaluate(element => {
+        const title = element.querySelector('h1')
+        const input = element.querySelector('input')
+        const titleBounds = title.getBoundingClientRect()
+        const searchBounds = input.getBoundingClientRect()
+        return title.scrollWidth <= title.clientWidth + 1 && searchBounds.right <= innerWidth + 1
+          && (titleBounds.right <= searchBounds.left || titleBounds.bottom <= searchBounds.top)
+      })).toBe(true)
+    }
+  }
+})

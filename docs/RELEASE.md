@@ -185,7 +185,7 @@ Read the actual run results and retained reports before declaring them passed.
 | PostgreSQL | Native API behavior on PostgreSQL 17.12 with PHP 8.4. |
 | MariaDB | Native API behavior on MariaDB 11.4 with PHP 8.4. |
 | Companion integrations | Pinned Calendar/Deck integration tests, Files, CSV, funding, named dates, exchange and concurrency. A separately pinned signed Team folders fixture exercises native document migration. |
-| Upgrade and recovery | An actual alpha16-to-candidate upgrade plus coordinated database/Files backup and restore on a disposable fixture. |
+| Upgrade and recovery | Two isolated paths upgrade from alpha16 and the signed 0.1.4 package. Both verify database and Files recovery from backup. |
 | Public API boundary | No private companion PHP imports or companion database-table access in the native connector implementation. |
 | Operator contracts | Python helper/packaging tests, deterministic skill mirror/ZIP verification, and exact native AGENTS, contract-guide and import-template mirrors. Both GitHub and GitLab run these separately from release-signing tests. |
 | Docker review | Build and recreate the isolated review stack; verify native records and Files survive, and run cron explicitly. |

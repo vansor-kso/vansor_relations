@@ -1,16 +1,19 @@
 # Move record documents into a shared or Team folder
 
-A workspace manager can use **Settings → Document folders → Move existing documents** to move an existing section into a folder selected through Nextcloud Files. Repeat for Funding, Stakeholders, Products and Ideas, and Work as needed. Supported sources are native local home folders and ordinary user/group shares backed by local home storage. Destinations can be native local home/shared folders or local Team folders that the configuring account can already read and write. External, custom, object, remote and encrypted storage is rejected before moving content. A share of an external mount remains unsupported even when its recipient can read and write it.
+A workspace manager can use **Settings → Connections → Document folders → Move existing documents to a shared or Team folder** to move an existing section into a folder selected through Nextcloud Files. Repeat for Funding, Stakeholders, Products and Ideas, and Work as needed. Supported sources are native local home folders and ordinary user/group shares backed by local home storage. Destinations can be native local home/shared folders or local Team folders that the configuring account can already read and write. External, custom, object, remote and encrypted storage is rejected before moving content. A share of an external mount remains unsupported even when its recipient can read and write it.
 
 Existing **Team-backed source folders**, including shares of Team folders, are blocked before moving. Their native public listings can hide descendants, so the app cannot establish a complete source inventory. Use Nextcloud Files for Team-to-Team or Team-to-personal moves and verify the resulting record connections. Already-connected folders at the selected destination can remain in place; this does not authorize moving a Team source elsewhere.
 
 ## Preview and execute
 
 1. Select the section and its existing destination folder. Restricted records and records that depend on them are excluded by default.
-2. Preview the actual source folders, separate destination names for collisions, excluded records and blocking conditions. A preview never creates folders or moves files.
+2. Preview the actual source folders, separate destination names for collisions, excluded records and blocking conditions. A preview never creates folders or moves files. Use **Show only blocked folders** to locate problems. This filter changes the list on screen only. Resolve every blocker before starting.
 3. Check the destination's collaborators and native Files permissions. The preview verifies the current account; it cannot establish that every workspace member has the required access. Existing destination ACLs govern moved content. Workspace membership and Files sharing remain separate.
 4. Confirm the audience. Including restricted records requires a second explicit confirmation. Each selected record folder moves with **all** its contents, including files that are not individually linked in a checklist.
 5. Start the move. The app advances one record folder per request and saves its progress on the server. After every move it verifies native folder and file IDs throughout the folder. It changes the section's destination for future records only after all included moves are verified.
+6. To use the same destination for the next section, reopen the completed migration and select **Use this folder for Stakeholders** (or the next section shown). This fills in the destination when it is still writable. It clears the restricted-record choice and both confirmations. Review a fresh preview before starting the next move. For separate section folders, choose another destination instead.
+
+If the preview shows no folders to move, **Update destination** only changes where new folders will be created. The preview also counts records that do not yet have a connected folder.
 
 The app calls Nextcloud's public native node move API; it does not copy files and invent replacement links. Existing checklist references, category bindings and document records continue to use their stable file IDs. Nextcloud may change ownership, effective access, ETags or backend metadata according to its native move semantics. Current-version reviews remain subject to the live ETag check.
 

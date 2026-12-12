@@ -59,7 +59,7 @@ def version_tuple(tag: str) -> tuple[int, int, int]:
     """Accept only a stable immutable version tag."""
     match = STABLE_TAG.fullmatch(tag)
     if not match:
-        raise PublicationError('Use a stable version tag, such as v0.1.5')
+        raise PublicationError('Use a stable version tag, such as v0.1.8')
     return tuple(map(int, match.groups()))
 
 

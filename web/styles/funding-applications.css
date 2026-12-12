@@ -80,6 +80,8 @@
   .funding-applications-panel .section-line p { color: var(--muted); font-size: 13px; margin-top: 5px; }
   .application-history-note, .application-empty-note { font-size: 14px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
   .funding-application-card { border: 1px solid var(--line); border-radius: var(--border-radius-large); padding: 14px; margin-top: 12px; }
+  .funding-application-card[tabindex] { scroll-margin-top: 78px; }
+  .funding-application-card:focus { outline: 2px solid var(--color-primary-element); outline-offset: 2px; }
   .funding-application-card > header { display: flex; align-items: start; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
   .funding-application-card h4 { font-size: 15px; overflow-wrap: anywhere; }
   .funding-application-card > a { display: inline-block; font-size: 14px; margin-top: 8px; }

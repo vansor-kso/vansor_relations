@@ -12,7 +12,7 @@ Optional Deck and Calendar connections exchange tasks and dates while Workspace 
 Guided Settings prepares document folders, checks connections, creates personal Calendar and Deck destinations, and opens native Mail setup. Give existing people, Nextcloud groups or Teams a workspace role with dynamic membership. Preview and save your company logo, and open the app-specific native update screen from Settings.
 
 Records remain in your Nextcloud database. The map uses bundled geography without sending addresses to an external map provider. See the release notes for supported versions and tested integration scope.]]></description>
-  <version>0.1.5</version>
+  <version>0.1.8</version>
   <licence>AGPL-3.0-or-later</licence>
   <author>VANSOR</author>
   <namespace>VansorRelations</namespace>

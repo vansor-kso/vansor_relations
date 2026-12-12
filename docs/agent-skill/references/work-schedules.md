@@ -2,6 +2,8 @@
 
 Read for tasks, project schedules, delivery obligations or any deadline change. For work-package planning and execution use project-delivery as well.
 
+Use Work → Assigned to to see your own open tasks, those assigned to a particular member or tasks with no assignee. Filter by deadline, then select Assign, Schedule or Done. An unassigned task can still have a record owner. A timed deadline is overdue once its instant has passed. An all-day deadline remains open through its local date.
+
 Work's selector groups Tasks, Deadlines, Projects, Opportunities, Documents, Agreements, Activity, Connections, and Deck & Calendar. Use the record kind appropriate to the business fact:
 
 | Work record | Fields to fill and keep current |

@@ -1,3 +1,4 @@
+import { nextTick } from 'vue'
 import { DATE_TODAY } from '../model.js'
 import { scheduleDate } from '../schedule.js'
 import { taskScheduleLabel } from '../task-display.js'
@@ -36,4 +37,18 @@ export function recordWithApplication(record, application) {
   else applications.push(JSON.parse(JSON.stringify(application)))
   draft.data.applications = applications
   return draft
+}
+
+/** Identify one application within its parent grant, including multiple rounds of the same name. */
+export function applicationAnchor(recordId, applicationId) {
+  return `funding-round-${encodeURIComponent(recordId)}:${encodeURIComponent(applicationId)}`
+}
+
+/** After the parent opens, focus the requested round from either the map drawer or the list. */
+export async function openApplicationRound(emit, recordId, applicationId) {
+  emit('open-page', recordId)
+  await nextTick()
+  const card = document.getElementById(applicationAnchor(recordId, applicationId))
+  card?.focus({ preventScroll: true })
+  card?.scrollIntoView({ block: 'start' })
 }

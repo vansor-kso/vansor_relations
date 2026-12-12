@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { reactive } from 'vue'
 import { eligibleMailboxes, mailFilters, mailMatches, matchingEnvelope, ownMailAccounts } from '../lib/integrations/mail-matching.js'
-import { readMailPage } from '../lib/integrations/mail-reader.js'
+import { readMailMessage, readMailPage } from '../lib/integrations/mail-reader.js'
 
 const rules = { addresses: ['exact@partner.example.invalid', 'percent%tag@example.invalid'], domains: ['grants.example.invalid'] }
 const account = { id: 1, email: 'team@vansor.example.invalid', aliases: ['alias@vansor.example.invalid'] }
@@ -140,4 +140,44 @@ test('unavailable, paused and empty-rule plans make no Mail network requests', a
     assert.equal(result.status, status)
   }
   assert.equal(calls, 0)
+})
+
+test('on-demand body resolves only an exact match in the same owned account and folder', async () => {
+  const current = plan()
+  const previous = reactive(await readMailPage(current, requestFixture(() => [envelope(23)])))
+  const message = previous.items[0]
+  const returned = { ...envelope(23), id: 23, body: 'Hello', attachments: [{ filename: 'private' }], bcc: [{ email: 'hidden@example.invalid' }] }
+  const read = (response, updated = current) => readMailMessage(updated, previous, message, requestFixture(url => {
+    assert.equal(url.pathname, '/nextcloud/ocs/v2.php/apps/mail/message/23')
+    return response
+  }))
+  assert.deepEqual(await read(returned), { body: 'Hello' })
+  for (const patch of [{ id: 42 }, { flags: { deleted: true } }, { from: [{ email: 'unknown@example.invalid' }] }]) {
+    await assert.rejects(read({ ...returned, ...patch }), /changed/)
+  }
+  for (const patch of [{ viewerId: 'another' }, { workspaceId: 'another' }, { available: false }, { recordRevision: 2 }]) {
+    await assert.rejects(read(returned, { ...current, ...patch }), /changed/)
+  }
+  assert.match((await read({ ...returned, phishingDetails: { warning: true } })).notice, /flagged/)
+  assert.match((await read({ ...returned, body: null })).notice, /No readable/)
+  assert.match((await read({ ...returned, body: 'a'.repeat(1000001) })).notice, /too large/)
+  await assert.rejects(readMailMessage(current, previous, { ...message, id: 99 }, () => assert.fail('unexpected request')), /Refresh/)
+  const inaccessible = url => {
+    if (url.endsWith('/account/list')) return [{ ...account, aliases: [{ email: account.aliases[0] }] }]
+    if (url.includes('/ocs/mailboxes?')) return [{ databaseId: 10, accountId: 1, shared: true }]
+    assert.fail('must not read a message from a newly shared folder')
+  }
+  await assert.rejects(readMailMessage(current, previous, message, inaccessible), /changed/)
+})
+
+test('a continuation cannot display buffered messages from a revoked Mail folder', async () => {
+  const current = { ...plan(), limit: 1 }
+  const previous = await readMailPage(current, requestFixture(() => [envelope(1), envelope(2)]))
+  assert.equal(previous.nextCursor.buffer.length, 1)
+  const noFolders = url => {
+    if (url.endsWith('/account/list')) return [{ ...account, aliases: [{ email: account.aliases[0] }] }]
+    if (url.includes('/ocs/mailboxes?')) return []
+    assert.fail('should only check the account and its folders')
+  }
+  await assert.rejects(readMailPage(current, noFolders, { cursor: previous.nextCursor }), /folder access changed/)
 })

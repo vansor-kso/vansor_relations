@@ -16,7 +16,13 @@ This repository and its installed Nextcloud app use the portable **vansor-relati
 - In a native app package, the same skill is under `docs/agent-skill/`; when this guide is opened from that `docs` folder, use `agent-skill/SKILL.md`.
 - Over authenticated HTTP, read `GET /agents/capabilities` and `GET /agents/resources`, relative to the installed `apiBase`. Follow the returned resource URL for `SKILL.md`, then the specific reference paths. `GET /agents/skill` downloads the complete portable ZIP. These routes expose instructions, not account access or business records.
 - Establish `GET /bootstrap` with the intended `X-Vansor-Workspace`; verify user, capabilities, settings and required document access. Use an operator-authorized Nextcloud app password over HTTPS for an external client. Preserve subdirectory paths; never assume this instance's URL or workspace ID.
-- The installed capability document and import contract are authoritative for that version. This guide targets contract **7 / 0.1.5**. Check capabilities instead of assuming every older app supports all routes.
+- The installed capability document and import contract are authoritative for that version. This guide targets contract **7 / 0.1.8**. Check capabilities instead of assuming every older app supports all routes.
+
+## From product priorities to applications
+
+Start in Products & ideas. Read the product's outcomes, TRL evidence, market, gaps and due dates. Search official calls against those facts and connect the right funding round to its product. Draft the application from the current templates and identify the work packages that need other capabilities. Search Stakeholders for candidates to fill those gaps. Check consortium eligibility early and keep proposed partners separate from confirmed participants.
+
+Make one linked task per deliverable. Use the selected workspace's current members for primary and additional assignees. Separate research, writing, finance and review where useful. Keep the final submission with a human. Follow the operator guide for assignment, access and file-version checks.
 
 ## Work across the whole app
 
