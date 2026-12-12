@@ -73,6 +73,19 @@
 
 .review-skip-actions:not(:focus-within) { position: fixed; top: -100vh; }
 
+/* NcAppContent supplies a screen-reader heading. Only the native shell supplies this utility. */
+body.vansor-review-runtime .hidden-visually:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+body.vansor-review-runtime .relations-navigation a { text-decoration: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .vansor-root *, .vansor-dialog * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

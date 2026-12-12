@@ -39,6 +39,7 @@ RUNTIME_DIRS = {"appinfo", "lib", "templates", "js", "css", "img", "l10n", "reso
 RUNTIME_FILES = {"LICENSE", "LICENSE.md", "COPYING", "README.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md"}
 VERSION = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?")
 MAX_ARCHIVE_BYTES = 20_000_000
+MAX_INFO_BYTES = 512 * 1024
 
 
 def validate_notices(stage: Path) -> list[str]:
@@ -110,7 +111,10 @@ def validate(stage: Path, require_signature: bool = False,
                                or path.name.startswith(".env") or path.name in {"config.php", "credentials.json"}):
             errors.append(f"Sensitive/unexpected file in release: {path.relative_to(stage)}")
     info_path = stage / "appinfo/info.xml"
-    info = ET.parse(info_path).getroot() if info_path.is_file() else ET.Element("info")
+    info_too_large = info_path.is_file() and info_path.stat().st_size >= MAX_INFO_BYTES
+    if info_too_large:
+        errors.append("info.xml must be smaller than the App Store's 512 KiB limit")
+    info = ET.parse(info_path).getroot() if info_path.is_file() and not info_too_large else ET.Element("info")
     if info.findtext("id") != APP_ID:
         errors.append("info.xml id must be vansor_relations")
     version = info.findtext("version", "")

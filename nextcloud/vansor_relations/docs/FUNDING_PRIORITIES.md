@@ -1,8 +1,8 @@
 # Funding, Gantt and Priorities
 
-Native Nextcloud Relations guide · 0.1.0 · 8 December 2026
+Native Nextcloud Workspace guide · 0.1.5 candidate · 9 December 2026
 
-Relations keeps organisations, people, funding routes and the work they support in one permission-aware workspace. **Funding** contains **Overview**, **Opportunities**, **Applications**, **Gantt** and **Priorities**. Geographic exploration belongs to the main **Map**, whose independent layers can show Funding, Stakeholders or both. Products and ideas have their own portfolio and scoring settings.
+Workspace keeps organisations, people, funding routes and the work they support in one permission-aware workspace. **Funding and Opportunities** contains **Overview**, **Opportunities**, **Applications**, **Gantt** and **Priorities**. Geographic exploration belongs to the main **Map**, whose independent layers can independently show Funding, Stakeholders and Products. Products and ideas have their own portfolio and scoring settings.
 
 This document describes the current workflow and release boundaries. The interactive app runs inside Nextcloud; current page flows are in the [UX guide](UX_SIMPLIFICATION.md).
 
@@ -17,6 +17,10 @@ This document describes the current workflow and release boundaries. The interac
 
 Create a funding record once. Its amounts, dates, source evidence, documents and connections remain attached to that record across the views. A priority assessment is a separate linked initiative so the team can revise its decision without rewriting the funder's programme information.
 
+## Full opportunity page
+
+Opening an opportunity outside Map shows its full page: funding information, requested/awarded/received money, application rounds, partner requirements, per-opportunity Gantt, document workspace and related mail. Map keeps its sidebar and offers **Open full page**. Use **Edit dates** to open Dates & milestones; primary timing and detailed phases are together. Expand or collapse all phases, preserve uncertain date wording, and keep precise cutoff times with their declared time zone.
+
 ## Overview and application history
 
 The funding Overview brings preparation, pending answers, awards and next obligations together. **Applications** tracks separate proposal rounds within each funding record. Draft, submitted, awarded, rejected and withdrawn states remain distinct. Record a submission only after it happened; an award requires human confirmation, and payments represent actual money received. Keep requested, awarded, received, rejected/withdrawn and outstanding amounts distinct and grouped by currency. Archived programmes can retain financial history.
@@ -28,6 +32,10 @@ Submission and award do not finish the work. Application-specific dates, reports
 Open the main **Map** and select its **Funding** layer. Drag to pan, use the zoom controls, and choose **Fit results** to frame the matching records. Nearby markers form selectable groups; opportunities sharing an office remain individually accessible in the result list. Records without coordinates stay in that list. Funding has no separate map tab.
 
 Use the common country, category and date/year/custom-period filters, with further relevant options under **Filter map**. Detailed programme scope, instrument, certainty, stage and eligibility filters are also available in Funding's Opportunities view. Search matches saved record details. Select a result or marker to open its details, source links, phases and connected work.
+
+### Product locations
+
+The Products category uses locations from explicitly linked sites or stakeholders, including saved direct links, backlinks and relationship endpoints. A product marker represents a linked location; it does not assert that the product itself is installed there. Tags, matching names and unrelated funding do not supply coordinates. Unlocated products remain in Browse records. Product stage and the saved product schedule can narrow this layer independently of funding stage.
 
 ### A point does not establish eligibility
 
@@ -69,7 +77,7 @@ Rendering is bounded to one selected year and 100 dated rows per page. Crossing-
 
 ### Reuse from Nextcloud Deck
 
-Nextcloud documents a Gantt view in Deck. Relations bundles **Frappe Gantt 1.2.2**, the same chart library used by Deck, and presents the funding record model through it. The library is MIT licensed; its attribution is included in the bundled dependency notices. Relations does not embed or copy Deck's complete board interface. The optional card connection opens actual Deck records. [Nextcloud announcement](https://nextcloud.com/blog/nextcloud-deck-kanban-board-gantt-chart-app-for-teams/) · [Deck dependency declaration](https://github.com/nextcloud/deck/blob/main/package.json) · [Frappe Gantt source](https://github.com/frappe/gantt) · [Integration details](https://github.com/vansor-kso/vansor_relations/blob/main/docs/GANTT_INTEGRATION.md)
+Nextcloud documents a Gantt view in Deck. Relations bundles **Frappe Gantt 1.2.2**, the same chart library used by Deck, and presents the funding record model through it. The library is MIT licensed; its attribution is included in the bundled dependency notices. Relations does not embed or copy Deck's complete board interface. The optional card connection opens actual Deck records. [Nextcloud announcement](https://nextcloud.com/blog/nextcloud-deck-kanban-board-gantt-chart-app-for-teams/) · [Deck dependency declaration](https://github.com/nextcloud/deck/blob/main/package.json) · [Frappe Gantt source](https://github.com/frappe/gantt) · [Integration details](GANTT_INTEGRATION.md)
 
 ## Priorities: five questions and a visible calculation
 
@@ -114,7 +122,7 @@ A confirmed cutoff with a time and timezone preserves its exact instant. Date-on
 
 Phase IDs keep the same event identity when phases are reordered or dates change. Supported one-sided Calendar changes update the corresponding source date; simultaneous source and Calendar edits require a directional decision. Updates use CalDAV ETags. Restricted records use generic generated titles. Generated reminders contain minimal metadata and a source link, without copying private notes or adding invitation recipients.
 
-Synchronization runs while Relations is open and visible, after relevant saved changes, return to the app and periodic checks. Existing events can be explicitly imported as connected tasks, retaining their documented identity, duration and timezone. There is no unattended integration job; a headless client must implement the installed protocol rather than acknowledge unperformed writes. [Integration behaviour](INTEGRATIONS.md#when-synchronization-runs) · [Agent contract](AGENTS.md)
+Synchronization runs while Relations is open and visible, after relevant saved changes, return to the app and periodic checks. Existing events can be explicitly imported as connected tasks, retaining their documented identity, duration and timezone. There is no unattended integration job; a headless client must implement the installed protocol rather than acknowledge unperformed writes. [Integration behaviour](INTEGRATIONS.md#when-synchronization-runs) · [Agent contract](../AGENTS.md)
 
 ### Deck
 
@@ -124,7 +132,7 @@ The optional automatic-link setting creates cards only for eligible tasks owned 
 
 ## Import and preserve the source
 
-The interface accepts **CSV, TSV and JSON**. Choose the record kind, map columns, inspect row errors and duplicate candidates, and review the native preview before committing. Import creates new records; it does not overwrite existing records. Use the installed full template for structured phase, application and named-date columns, and preserve source identity where available. The smaller directory CSV export is not a full business-data backup; use JSON for full record interchange and normal Nextcloud backups for actual files and service state. [Import guide](https://github.com/vansor-kso/vansor_relations/blob/main/docs/CSV_IMPORT.md) · [Agent templates](AGENT_IMPORT.md)
+The interface accepts **CSV, TSV and JSON**. Choose the record kind, map columns, inspect row errors and duplicate candidates, and review the native preview before committing. Import creates new records; it does not overwrite existing records. Use the installed full template for structured phase, application and named-date columns, and preserve source identity where available. The smaller directory CSV export is not a full business-data backup; use JSON for full record interchange and normal Nextcloud backups for actual files and service state. [Import guide](CSV_IMPORT.md) · [Agent templates](AGENT_IMPORT.md)
 
 The uploaded Excel register used for review testing was extracted and converted before calling these APIs. **General XLSX upload is not implemented in the import dialog.** That conversion is separate from the CSV/TSV/JSON feature.
 
@@ -179,13 +187,13 @@ Limits include 200 phases per funding record, 128 KiB of record details, 80 scal
 | `/integrations/records/{id}/calendar/*` | Exchange/reconcile remote events, then plan and acknowledge actual conditional CalDAV operations. |
 | `/integrations/records/{id}/deck/*` | Plan/connect a card and exchange/preview/commit supported changes. Use the installed contract's exact tokens and request shapes. |
 
-See the [shared scalar schema](https://github.com/vansor-kso/vansor_relations/blob/main/shared/detail-schema.json), [funding validation](https://github.com/vansor-kso/vansor_relations/blob/main/nextcloud/vansor_relations/lib/Domain/FundingFields.php), [deadline conversion](https://github.com/vansor-kso/vansor_relations/blob/main/nextcloud/vansor_relations/lib/Domain/DeadlineEvents.php), [priority calculation](https://github.com/vansor-kso/vansor_relations/blob/main/web/lib/funding/priorities.js) and [full API contract](API_CONTRACT.md).
+See the [shared scalar schema](../shared/detail-schema.json), [funding validation](../nextcloud/vansor_relations/lib/Domain/FundingFields.php), [deadline conversion](../nextcloud/vansor_relations/lib/Domain/DeadlineEvents.php), [priority calculation](../web/lib/funding/priorities.js) and [full API contract](API_CONTRACT.md).
 
 ## Verification and release plan
 
 Verify funding and connector behavior on a disposable Nextcloud instance before release. Cover both-direction task/card changes, multiple funding Calendar dates, imports, conflicts, reconnect identity and automatic Deck eligibility. Record the exact source revision and runtime in the release evidence; local service checks do not replace authenticated HTTP acceptance of authorization, CSRF or conditional request headers.
 
-The chart's data adapter also has focused tests for date uncertainty, related-work scope, month windows, safe labels and rendering bounds. Final browser acceptance is recorded separately in [VERIFICATION.md](https://github.com/vansor-kso/vansor_relations/blob/main/docs/VERIFICATION.md); backend checks alone do not establish browser or Docker acceptance.
+The chart's data adapter also has focused tests for date uncertainty, related-work scope, month windows, safe labels and rendering bounds. Final browser acceptance is recorded separately in [VERIFICATION.md](VERIFICATION.md); backend checks alone do not establish browser or Docker acceptance.
 
 | Workstream | Current boundary | Release follow-through |
 | --- | --- | --- |
@@ -194,7 +202,7 @@ The chart's data adapter also has focused tests for date uncertainty, related-wo
 | Calendar and Deck | Native services/persistence exercised; browser/client checks and synchronization limits are recorded separately. | Recheck optional-app absence, real HTTP exchanges and supported version combinations. |
 | Distribution | Development package; publication is a separate step. | Complete signing, install/upgrade acceptance and the official App Store release process. |
 
-Potential later work includes a general XLSX importer, unattended synchronization and scheduling dependencies. These are future extensions, not capabilities implied by the present views. Supported mapped Deck/Calendar changes already work in both directions under the documented connection and conflict policies. [Release process](https://github.com/vansor-kso/vansor_relations/blob/main/docs/RELEASE.md) · [Gantt integration notes](https://github.com/vansor-kso/vansor_relations/blob/main/docs/GANTT_INTEGRATION.md)
+Potential later work includes a general XLSX importer, unattended synchronization and scheduling dependencies. These are future extensions, not capabilities implied by the present views. Supported mapped Deck/Calendar changes already work in both directions under the documented connection and conflict policies. [Release process](RELEASE.md) · [Gantt integration notes](GANTT_INTEGRATION.md)
 
 ## References
 

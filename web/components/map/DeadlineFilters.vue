@@ -3,10 +3,10 @@ import { computed } from 'vue'
 import { DATE_TODAY } from '../../lib/model.js'
 import { deadlineRange, deadlineYears } from '../../lib/map/deadlines.js'
 
-const props = defineProps({ modelValue: { type: Object, default: () => ({}) }, records: { type: Array, default: () => [] }, idPrefix: { type: String, default: 'map-deadline' }, help: { type: String, default: 'Includes dates recorded on linked work and relationship reviews. Undated work is excluded; estimates retain their recorded certainty.' } })
+const props = defineProps({ modelValue: { type: Object, default: () => ({}) }, records: { type: Array, default: () => [] }, additionalYears: { type: Array, default: () => [] }, idPrefix: { type: String, default: 'map-deadline' }, help: { type: String, default: 'Includes dates recorded on linked work and relationship reviews. Undated work is excluded; estimates retain their recorded certainty.' } })
 const emit = defineEmits(['update:modelValue'])
 const range = computed(() => deadlineRange(props.modelValue))
-const years = computed(() => [...new Set([...deadlineYears(props.records), props.modelValue.deadlineYear].filter(Boolean))].sort())
+const years = computed(() => [...new Set([...deadlineYears(props.records), ...props.additionalYears, props.modelValue.deadlineYear].filter(Boolean))].sort())
 function update(key, value) { emit('update:modelValue', { ...props.modelValue, [key]: value }) }
 function chooseMode(value) {
   emit('update:modelValue', { ...props.modelValue, deadlineMode: value, deadlineYear: props.modelValue.deadlineYear || String(Number(DATE_TODAY().slice(0, 4)) + 1) })

@@ -3,7 +3,9 @@
 import contextlib
 import importlib.util
 import io
+import json
 import subprocess
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -105,6 +107,68 @@ class CronSmokeTest(unittest.TestCase):
             self.verify()
         self.assertIn("Synthetic cron failure", str(raised.exception))
         self.assertIn("Synthetic restart failure", str(raised.exception))
+
+
+class FailureDiagnosticsTest(unittest.TestCase):
+    """Preserve useful startup evidence without leaking fixture credentials."""
+
+    def test_startup_and_health_are_redacted_before_writing(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            secrets = root / 'state/secrets'
+            secrets.mkdir(parents=True)
+            (secrets / 'admin_password').write_text('private-admin-fixture')
+            (secrets / 'database_password').write_text('private-database-fixture')
+            calls = []
+
+            def compose(*arguments, capture=False, timeout=None):
+                calls.append(arguments)
+                self.assertEqual(timeout, smoke.DIAGNOSTIC_TIMEOUT)
+                output = 'a' * 64 if '--quiet' in arguments else 'startup exception private-admin-fixture\npassword=private-database-fixture'
+                return subprocess.CompletedProcess(arguments, 0, output, '')
+
+            health = subprocess.CompletedProcess([], 0, 'unhealthy private-database-fixture', '')
+            with patch.object(smoke.review, 'STATE', secrets.parent), \
+                    patch.object(smoke.review, 'compose', side_effect=compose), \
+                    patch.object(smoke.subprocess, 'run', return_value=health) as inspect:
+                result = smoke.preserve_failure_diagnostics(root)
+            data = (root / result['file']).read_text()
+            self.assertNotIn('private-admin-fixture', data)
+            self.assertNotIn('private-database-fixture', data)
+            self.assertIn('startup exception', data)
+            self.assertIn('unhealthy', data)
+            command = inspect.call_args.args[0]
+            self.assertEqual(command[:3], ['docker', 'inspect', '--format'])
+            self.assertIn('{{json .State.Health}}', command[3])
+            self.assertIn('{{.RestartCount}}', command[3])
+            self.assertNotIn('.Config', command[3])
+            self.assertTrue(result['redacted'])
+            self.assertFalse(result['fullContainerInspectExported'])
+            self.assertIn(('logs', '--no-color', '--tail', '150', 'nextcloud'), calls)
+            self.assertIn(('logs', '--no-color', '--tail', '40', 'database'), calls)
+
+    def test_diagnostics_timeout_does_not_leak_private_output(self):
+        """Never propagate Docker's partial output if a diagnostic command hangs."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            timeout = subprocess.TimeoutExpired(['docker'], 15, output='private timeout output')
+            with patch.object(smoke.review, 'compose', side_effect=timeout):
+                smoke.preserve_failure_diagnostics(root)
+            data = json.loads((root / 'failure-diagnostics.json').read_text())
+            self.assertNotIn('private timeout output', str(data))
+            self.assertIn('unavailable', data['startup'])
+            self.assertIn('unavailable', data['health'])
+
+    def test_unavailable_redaction_secrets_withholds_logs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            result = subprocess.CompletedProcess([], 0, 'unredactable private contents', '')
+            with patch.object(smoke.review, 'STATE', root / 'missing'), \
+                    patch.object(smoke.review, 'compose', return_value=result):
+                smoke.preserve_failure_diagnostics(root)
+            data = json.loads((root / 'failure-diagnostics.json').read_text())
+            self.assertNotIn('unredactable private contents', str(data))
+            self.assertIn('withheld', data['startup'])
 
 
 if __name__ == "__main__":

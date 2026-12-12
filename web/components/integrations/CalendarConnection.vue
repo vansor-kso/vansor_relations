@@ -88,12 +88,12 @@ onBeforeUnmount(() => { unsubscribe(); controller.abort(); readController?.abort
       <div v-if="canEdit" class="button-row wrap"><NcButton size="small" variant="secondary" @click="emit('settings')">Connection settings</NcButton><NcButton v-if="state.creationEnabled && state.hasDeadline" size="small" variant="primary" :disabled="busy" @click="sync('auto')">{{ busy ? 'Connecting…' : 'Add to Calendar' }}</NcButton></div>
     </div>
     <div v-if="state?.events?.length">
-      <p class="muted">{{ state.events.length }} linked Calendar {{ state.events.length === 1 ? 'event' : 'events' }} · Changes are checked while Relations is open.</p>
+      <p class="muted">{{ state.events.length }} linked Calendar {{ state.events.length === 1 ? 'event' : 'events' }} · Changes are checked while Workspace is open.</p>
       <ul class="calendar-linked-events"><li v-for="event in state.events" :key="event.url">{{ event.name }} <small>{{ event.imported ? 'Imported event' : 'Connected deadline' }}</small></li></ul>
       <p v-if="state.error" class="danger-text" role="alert">{{ state.error }}</p>
       <div v-if="canEdit" class="button-row wrap">
         <NcButton size="small" variant="secondary" :disabled="busy" @click="sync('auto')">{{ busy ? 'Checking Calendar…' : 'Sync Calendar' }}</NcButton>
-        <template v-if="state.status === 'conflict'"><NcButton size="small" variant="secondary" :disabled="busy" @click="sync('pull')">Use Calendar changes</NcButton><NcButton size="small" variant="secondary" :disabled="busy" @click="sync('push')">Use Relations changes</NcButton></template>
+        <template v-if="state.status === 'conflict'"><NcButton size="small" variant="secondary" :disabled="busy" @click="sync('pull')">Use Calendar changes</NcButton><NcButton size="small" variant="secondary" :disabled="busy" @click="sync('push')">Use Workspace changes</NcButton></template>
         <NcButton size="small" variant="tertiary" :disabled="busy" @click="connection(false)">Disconnect Calendar</NcButton>
       </div>
       <p v-if="state.status === 'conflict'" class="muted">These choices replace only the fields this connection maps. Invitations and recurring series stay managed in Calendar.</p>

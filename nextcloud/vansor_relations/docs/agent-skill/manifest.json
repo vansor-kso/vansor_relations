@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "skillName": "vansor-relations-operator",
-  "contractVersion": 6,
+  "contractVersion": 7,
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "bda10479a4992774f5e31fc7e784a094695ff100e307545e7518d2c401c9251f",
-      "sizeBytes": 11022
+      "sha256": "bc16e4a3a28f68d8db53162f961653bc0daab59c5b966ea7b66779a9b1e129af",
+      "sizeBytes": 11168
     },
     {
       "path": "agents/openai.yaml",
-      "sha256": "d14a638ca022b413a9b9e2418babeeef9c524975d7c0cbf5c0c438c97d1620b6",
-      "sizeBytes": 454
+      "sha256": "35cf4d55de68fefc7198ee4e01f898c6c767a7c0f2156131c9b5d6486a65c409",
+      "sizeBytes": 443
     },
     {
       "path": "assets/budget-lines.csv",
@@ -40,13 +40,13 @@
     },
     {
       "path": "assets/import-contract.json",
-      "sha256": "3864227568f3abe7f92ecd2891ddcf46668b0295dc3e9e16916d8a8d1d49fb81",
-      "sizeBytes": 141863
+      "sha256": "f91a50dfd4248841d58ca9dbdecedc5945ca6a36b8f25e49155311f60e114f52",
+      "sizeBytes": 142708
     },
     {
       "path": "assets/import-instructions.md",
-      "sha256": "efb3dbbcb7121cdd6f1fa9d45dc41fc6c2f5bf59fbbae7b333069ca498f33444",
-      "sizeBytes": 5214
+      "sha256": "903ebe1bb3a1796b9ee56893203575c9b92b5bf95bea77f17363f0327eaafc23",
+      "sizeBytes": 5345
     },
     {
       "path": "assets/proposal-outline.md",
@@ -85,8 +85,8 @@
     },
     {
       "path": "references/app-map.md",
-      "sha256": "f924234cc532bca44ec8a4ac7fc43fce2bccbc0950cf0a61b1237bae29683547",
-      "sizeBytes": 6129
+      "sha256": "ccf27cd9057a8aa2d81e827122b9d5336b6d6d45c1d59a53fa9998fd4626cb52",
+      "sizeBytes": 10154
     },
     {
       "path": "references/connection-api.md",
@@ -100,8 +100,8 @@
     },
     {
       "path": "references/documents-evidence.md",
-      "sha256": "e9a32eedac4a863e639a04de9cde3314562a3e2133b364336fd2149a21cbf793",
-      "sizeBytes": 14153
+      "sha256": "87740d244d93ad2fe4844d34e2890ef717585278ff9d6ff43167714e5a3b0d7a",
+      "sizeBytes": 15120
     },
     {
       "path": "references/finance-budgets.md",
@@ -130,8 +130,8 @@
     },
     {
       "path": "references/products-technologies.md",
-      "sha256": "3bb51ff524c2525661727156a256949a32410bf53497530a7f457c075105a77b",
-      "sizeBytes": 7482
+      "sha256": "161eb1b847e3b1332f05bdce44dc98aa81551711fcff9f7e24afc97f7d1d3bbb",
+      "sizeBytes": 8461
     },
     {
       "path": "references/project-delivery.md",
@@ -155,8 +155,8 @@
     },
     {
       "path": "references/settings-recovery.md",
-      "sha256": "424f53e94d27f3b4f804365ac8bfaf87795046722ed3ed32837c729771e4ff00",
-      "sizeBytes": 27069
+      "sha256": "0d3b04d50b8d935230fa5ded4f8d5ba3623f1ba80e6edc6be849255cace9d843",
+      "sizeBytes": 29352
     },
     {
       "path": "references/skill-maintenance.md",
@@ -195,7 +195,7 @@
     }
   ],
   "bundle": {
-    "sha256": "7ee695a6d545ecf0f0b7dc51ca031864f5c6a805eb2080649071deb1d7a33b6c",
-    "sizeBytes": 466102
+    "sha256": "f77cd2cff98524a44d4e905702772acd09c30f80fd779449c14145ffb74b68dd",
+    "sizeBytes": 475467
   }
 }

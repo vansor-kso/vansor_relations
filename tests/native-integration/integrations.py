@@ -188,7 +188,7 @@ def run(base: str, passwords: dict) -> dict:
     admin.ok("PUT", "/integrations/settings", {"deckEnabled": True, "deckBoardId": board["id"], "deckStackId": stack["id"]})
     connection_path = "/integrations/records/" + task["id"] + "/deck"
     connection = admin.ok("POST", connection_path + "/plan", {"boardId": board["id"], "stackId": stack["id"], "cardId": None})
-    assert connection["title"] == "Private Relations record" and connection["marker"] in connection["description"]
+    assert connection["title"] == "Private Workspace record" and connection["marker"] in connection["description"]
     card = deck(admin, "POST", f"/boards/{board['id']}/stacks/{stack['id']}/cards", {"title": connection["title"], "type": "plain", "order": 999, "description": connection["description"], "duedate": connection["duedate"]})
     result = admin.ok("POST", connection_path + "/result", {"status": "linked", "cardId": card["id"]})
     assert result["deck"]["cardId"] == card["id"] and result["deck"]["url"]

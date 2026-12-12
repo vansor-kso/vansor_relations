@@ -40,7 +40,7 @@ const mapFilterLabel = computed(() => {
   const dates = deadlineRange(props.filters)
   return [props.filters.withinMap ? 'Current map area' : '', dates.active ? `Deadlines: ${dates.error || dates.label}` : ''].filter(Boolean).join(' · ')
 })
-const hasFilters = computed(() => activeFilterKeys.some(key => props.filters[key]) || inheritedMapFilter.value)
+const hasFilters = computed(() => activeFilterKeys.some(key => props.filters[key]) || inheritedMapFilter.value || Boolean(props.filters.chartSelection))
 const locations = id => index.value.sites.get(id) || []
 const tableStyle = computed(() => ({ '--directory-min-width': columns.value.length > 3 ? `${280 + columns.value.length * 145}px` : '100%' }))
 
@@ -53,7 +53,7 @@ function locationLabel(record) {
 function setFilter(key, value) { page.value = 1; emit('filter', { ...props.filters, [key]: value }) }
 function clearFilters() {
   page.value = 1
-  emit('filter', { ...props.filters, ...Object.fromEntries(activeFilterKeys.map(key => [key, ''])), withinMap: false, deadlineMode: 'all', deadlineFrom: '', deadlineTo: '', deadlineIncludeCompleted: false })
+  emit('filter', { ...props.filters, ...Object.fromEntries(activeFilterKeys.map(key => [key, ''])), chartSelection: null, withinMap: false, deadlineMode: 'all', deadlineFrom: '', deadlineTo: '', deadlineIncludeCompleted: false })
 }
 /** Clear only filters carried over from the map, preserving the directory choices. */
 function clearMapFilters() {
@@ -117,7 +117,7 @@ watch(canSelect, allowed => { if (!allowed) { selectionMode.value = false; selec
       <div class="directory-filter-grid">
         <label>Importance<select :value="filters.priority || ''" @change="setFilter('priority', $event.target.value)"><option value="">All importance</option><option v-for="priority in ['critical','high','normal','low']" :key="priority" :value="priority">{{ titleCase(priority) }}</option></select></label>
         <label>Owner<select :value="filters.ownerId || ''" @change="setFilter('ownerId', $event.target.value)"><option value="">Everyone</option><option v-for="member in members" :key="member.userId" :value="member.userId">{{ member.displayName }}</option></select></label>
-        <label>Needs attention<select :value="filters.quality || ''" @change="setFilter('quality', $event.target.value)"><option value="">All records</option><option value="unlocated">Missing location</option><option value="stale">Needs reconnection</option><option value="no-followup">No open follow-up</option><option value="unverified">Not verified</option><option value="archived">Archived</option></select></label>
+        <label>Needs attention<select :value="filters.quality || ''" @change="setFilter('quality', $event.target.value)"><option value="">All records</option><option value="unlocated">Missing location</option><option value="located">With coordinates</option><option value="stale">Needs reconnection</option><option value="no-followup">No open follow-up</option><option value="has-followup">Has open follow-up</option><option value="unverified">Not verified</option><option value="archived">Archived</option></select></label>
         <label>Country<select :value="filters.country || ''" @change="setFilter('country', $event.target.value)"><option value="">All countries</option><option v-for="country in countries" :key="country">{{ country }}</option></select></label>
         <label v-if="kind !== 'person'">Industry<select :value="filters.industry || ''" @change="setFilter('industry', $event.target.value)"><option value="">All industries</option><option v-for="industry in industries" :key="industry">{{ industry }}</option></select></label>
         <label>Status<select :value="filters.status || ''" @change="setFilter('status', $event.target.value)"><option value="">All statuses</option><option v-for="status in ['active','prospect','on-hold','inactive','archived']" :key="status" :value="status">{{ titleCase(status) }}</option></select></label>

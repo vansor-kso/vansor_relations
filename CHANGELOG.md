@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.1.5 — source candidate, 12 December 2026
+
+- Publish the tested package to the Nextcloud App Store in one manual GitHub Actions run. Check for missing configuration before running the full matrix.
+- Use option-safe random passwords for new Docker fixtures, wait for PostgreSQL over TCP, and save redacted diagnostics before cleanup.
+- Fix the duplicate heading in standalone review, mobile map results and an error when leaving a resizing map. Read the review version from the shared app version.
+
+- Rename the app to VANSOR Workspace and Funding to Funding and Opportunities; keep `vansor_relations` and existing integration identities.
+- Open funding and product records on full pages with documents, related mail, details, per-opportunity Gantt charts and editable dates. Keep Map selections in side panels.
+- Add white, yellow, green and red preparation states to document checklists, separate from file presence and current-version review.
+- Add pagination to Next Actions and Coming Up, more map filters, safer hover presentation and a coordinate picker for stakeholder locations.
+- Add interactive stakeholder charts and product diagrams for TRL, commercial assumptions, weighted priorities and explicit connections.
+- Make roadmap stage cards filter the timeline and permit stage editing; collect schedule fields in Dates & milestones.
+- Improve Work shortcuts and Calendar/Deck synchronization controls; remove the More Tools navigation section.
+- Add previewed, resumable section-folder migration with restricted-record exclusions, native Files permission checks and a durable journal.
+- Add manual GitHub and GitLab signing/publication pipelines, exact-asset checks, official Store installation acceptance, and redacted Docker startup diagnostics.
+- Extend the installed API/agent contract to 7, preserve checklist preparation states in imports, and refresh the bundled operator guides.
+- Second audit: keep newly saved funding and assessments in their correct full-page/Map context; use one roadmap stage filter; add direct Schedule/Documents navigation with lazy document loading and distinct Gantt control IDs.
+- Keep map markers and offline geography in the visible world copy, fit nearby locations across the date line, and support keyboard selection in the location picker without changing stored coordinate precision.
+- Keep Settings, file uploads and Mail drafts tied to their originating record/workspace; serialize repeated saves and restores; preserve unrelated refreshed Settings values.
+- Allow stopping a running folder migration after the current move; preserve timed application obligations and completed-record schedule state. Checklist labels are Not started, Underway, Done and Cannot be done.
+- Make piped GitHub test failures fail their jobs and retain GitLab native companion evidence. Additional local native PostgreSQL API/access acceptance passed.
+
+- Add one GitLab release request that prepares the version/tag, follows its exact tagged pipeline, and optionally completes a verified AIO backup/app update.
+- Require PHP 8.3/8.4/8.5, SQLite/PostgreSQL/MariaDB, companion/lifecycle, real Docker and desktop/mobile Chromium gates before publication.
+- Bind the signed artifact to the tested unsigned bytes and source report; capture the previous signed release before publication for repeatable ordinary Store upgrade/restore acceptance.
+- Add bounded, redacted host commands, durable deployment recovery journals, exact AIO startup-profile checks and reports that reject incomplete or mismatched release evidence.
+- Document one-time credentials/runners and the full release, retry and recovery procedure in `docs/FULL_UPDATE.md`.
+
+This candidate is unsigned and unpublished. Local verification and remaining
+release gates are recorded in [the handoff](docs/WORKSPACE_0.1.5.md) and
+[release status](docs/release-status.json). Historical evidence below does not
+certify the candidate.
+
 ## 0.1.4 — 8 December 2026
 
 - Organize Settings into Connections, Appearance, Workspace & data, and Updates & help, with accessible keyboard navigation and retained drafts.
@@ -20,9 +53,9 @@ passed, including the MariaDB and PostgreSQL checks after the
 [preserved initial failure](docs/verification/native-ci-0.1.4-initial.json).
 The signed package preserves all 243 reviewed runtime files and adds only its
 file-integrity signature. The public download matches the verified archive.
-**Fresh ordinary Store installation and production update acceptance remain
-pending.** See [verification](docs/VERIFICATION.md) and
-[release status](docs/release-status.json).
+**Fresh ordinary Store installation and scoped production update acceptance
+subsequently passed.** See [verification](docs/VERIFICATION.md) and
+[the historical release receipt](docs/verification/release-status-0.1.4.json).
 
 
 ## 0.1.3 — 8 December 2026

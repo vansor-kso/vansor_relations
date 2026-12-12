@@ -154,7 +154,7 @@ final class CalendarExchangeService {
             return ['status' => 'paused', 'changed' => false];
         }
         $direction = $input['direction'] ?? 'auto';
-        if (!in_array($direction, ['auto', 'pull', 'push'], true)) { throw new ApiException(422, 'invalid_direction', 'Choose automatic, Calendar or Relations changes.'); }
+        if (!in_array($direction, ['auto', 'pull', 'push'], true)) { throw new ApiException(422, 'invalid_direction', 'Choose automatic, Calendar or Workspace changes.'); }
         $incoming = $input['events'] ?? [];
         if (!is_array($incoming) || count($incoming) !== count($known)) { throw new ApiException(422, 'calendar_events_missing', 'Read every linked Calendar event before synchronising.'); }
         $received = array_column($incoming, null, 'url');
@@ -189,7 +189,7 @@ final class CalendarExchangeService {
                 $next = CalendarEventMapper::apply($next, $event['deadlineId'], $ics, $imported);
             }
             if (($localChanged || $direction === 'push') && $remote['invitation']) {
-                return $this->conflict($context, $id, $state, 'Make invitation changes in Calendar. Relations preserves its attendees and invitation workflow.');
+                return $this->conflict($context, $id, $state, 'Make invitation changes in Calendar. Workspace preserves its attendees and invitation workflow.');
             }
             $updates[$url] = array_replace($event, ['ics' => $ics, 'etag' => $etag]);
             // Preserve a local-dirty baseline until the conditional outbound write succeeds.

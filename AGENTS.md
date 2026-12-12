@@ -1,4 +1,4 @@
-# Relations: instructions for agents
+# VANSOR Workspace: instructions for agents
 
 This repository and its installed Nextcloud app use the portable **vansor-relations-operator** skill. The app ID is `vansor_relations`. Business data lives in the selected Nextcloud workspace; this Git repository contains application code and guides, not the live funding database.
 
@@ -16,15 +16,15 @@ This repository and its installed Nextcloud app use the portable **vansor-relati
 - In a native app package, the same skill is under `docs/agent-skill/`; when this guide is opened from that `docs` folder, use `agent-skill/SKILL.md`.
 - Over authenticated HTTP, read `GET /agents/capabilities` and `GET /agents/resources`, relative to the installed `apiBase`. Follow the returned resource URL for `SKILL.md`, then the specific reference paths. `GET /agents/skill` downloads the complete portable ZIP. These routes expose instructions, not account access or business records.
 - Establish `GET /bootstrap` with the intended `X-Vansor-Workspace`; verify user, capabilities, settings and required document access. Use an operator-authorized Nextcloud app password over HTTPS for an external client. Preserve subdirectory paths; never assume this instance's URL or workspace ID.
-- The installed capability document and import contract are authoritative for that version. This guide targets contract **6 / 0.1.4**. Check capabilities instead of assuming every older app supports all routes.
+- The installed capability document and import contract are authoritative for that version. This guide targets contract **7 / 0.1.5**. Check capabilities instead of assuming every older app supports all routes.
 
 ## Work across the whole app
 
-Overview and Gantt are derived views. Maintain their canonical funding, initiative, stakeholder, task/date and document sources. The main Map combines funding and stakeholder sites. Mindmaps reuse real stakeholder/relationship records. Technology detail belongs to existing product/organisation fields and linked documents, not an invented record kind.
+Overview and Gantt are derived views. Maintain their canonical funding, initiative, stakeholder, task/date and document sources. The main Map combines funding, stakeholder sites and products with explicitly linked locations. Mindmaps reuse real stakeholder/relationship records. Technology detail belongs to existing product/organisation fields and linked documents, not an invented record kind.
 
 For funding, identify the call and round, assess eligibility, find partners early, obtain current official documents, make the requirements matrix and actual tasks/dates, prepare and reconcile the technical/commercial proposal and budget, review current file versions, and leave the final submission to a human. Keep requested amounts, awards and actual receipts separate. Submission/award never completes later reporting, agreement or payment obligations.
 
-Read the skill's connectors guide before coordinating Deck/Calendar/Mail. Relations returns record-checked Mail query plans; an authorized client reads private metadata/previews through Mail's public OCS API. Empty plan items are not a completed search. Relations has no send endpoint or full-message/attachment API. Deck/Calendar synchronization requires the live client or an authorized runner implementing the documented protocol. Installing a skill does not start a daemon, scheduler, browser session, MCP server or credential provisioning.
+Read the skill's connectors guide before coordinating Deck/Calendar/Mail. Workspace returns record-checked Mail query plans; an authorized client reads private metadata/previews through Mail's public OCS API. Empty plan items are not a completed search. Workspace has no send endpoint or full-message/attachment API. Deck/Calendar synchronization requires the live client or an authorized runner implementing the documented protocol. Installing a skill does not start a daemon, scheduler, browser session, MCP server or credential provisioning.
 
 ## When changing the application code
 

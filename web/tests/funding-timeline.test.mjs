@@ -108,3 +108,17 @@ test('initiative due dates appear once and award decisions do not complete fundi
   assert.equal(result.items.find(item => item.recordId === 'Decision').completed, true)
   assert.equal(result.items.find(item => item.recordId === 'Decision').dateStatus, 'planned')
 })
+
+test('completed work keeps every derived milestone complete even when its old row checkbox is false', () => {
+  const project = record('Delivered project', 'project', { deliveryStatus: 'completed', startAt: '2027-01-01', endAt: '2027-03-01',
+    milestones: [{ id: 'legacy', name: 'Saved milestone', dueAt: '2027-02-01', done: false }] })
+  const document = { ...record('Completed document', 'document', { expiresAt: '2027-02-02' }), status: 'completed' }
+  const agreement = { ...record('Completed agreement', 'agreement', { renewalAt: '2027-02-03', endAt: '2027-03-04', noticeDays: 10 }), status: 'done' }
+  const opportunity = { ...record('Closed opportunity', 'opportunity', { expectedCloseAt: '2027-02-04', stage: 'lead' }), status: 'completed' }
+  const initiative = { ...record('Completed product', 'initiative', { dueAt: '2027-02-05', stage: 'planned' }), status: 'completed' }
+  const result = buildFundingTimeline([project, document, agreement, opportunity, initiative])
+  assert.equal(result.items.length, 8)
+  assert.ok(result.items.every(item => item.completed))
+  assert.ok(result.items.every(item => ganttTask(item).progress === 100))
+  assert.equal(project.data.milestones[0].done, false, 'derived completion does not rewrite saved checkboxes')
+})

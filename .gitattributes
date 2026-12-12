@@ -1,0 +1,2 @@
+# Generated spreadsheet templates intentionally use CSV CRLF record separators.
+*.csv whitespace=cr-at-eol

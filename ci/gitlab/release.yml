@@ -1,0 +1,174 @@
+spec:
+  inputs:
+    action:
+      default: verify
+      options: [verify, release, release-and-update]
+    expected_commit:
+      default: ''
+      regex: '^([0-9a-f]{40})?$'
+    previous_version:
+      default: auto
+      regex: '^(auto|(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))$'
+---
+.requested_release:
+  interruptible: false
+  rules:
+    - if: '"$[[ inputs.action ]]" != "verify" && $CI_COMMIT_TAG =~ /^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/ && $CI_COMMIT_REF_PROTECTED == "true"'
+
+release_preflight:
+  extends: .requested_release
+  stage: verify
+  script:
+    - >-
+      python3 scripts/release-pipeline.py source --tag "$CI_COMMIT_TAG"
+      --expected-commit "$[[ inputs.expected_commit ]]" --report artifacts/release-preflight.json
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [artifacts/release-preflight.json]
+
+production_preflight:
+  stage: verify
+  interruptible: false
+  tags: [nextcloud-production]
+  before_script: []
+  cache: []
+  dependencies: []
+  timeout: 10m
+  environment:
+    name: production
+    action: verify
+  rules:
+    - if: '"$[[ inputs.action ]]" == "release-and-update" && $CI_COMMIT_TAG && $CI_COMMIT_REF_PROTECTED == "true"'
+  script:
+    - python3 scripts/deploy-nextcloud.py --preflight-only --expected-version "$CI_COMMIT_TAG" --report artifacts/production-preflight.json
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [artifacts/production-preflight.json]
+
+sign_release:
+  extends: .requested_release
+  stage: sign
+  timeout: 30m
+  environment: release-publication
+  needs:
+    - source_checks
+    - native_sqlite
+    - native_php_compatibility
+    - native_postgresql
+    - native_mariadb
+    - docker_review
+    - release_preflight
+    - job: production_preflight
+      optional: true
+  script:
+    - python3 scripts/release-pipeline.py configuration --report artifacts/release-configuration.json
+    - python3 tests/native-integration/setup.py --target /tmp/vansor-signing --app-dir "$CI_PROJECT_DIR/nextcloud/vansor_relations"
+    - python3 scripts/sign-release.py --tag "$CI_COMMIT_TAG" --nextcloud-root /tmp/vansor-signing/nextcloud --output artifacts/signed
+    - >-
+      python3 scripts/verify-release-artifact.py
+      --unsigned-archive artifacts/vansor_relations-*-unsigned.tar.gz
+      --source-report artifacts/checks/source.json
+      --signed-directory artifacts/signed --tag "$CI_COMMIT_TAG" --source-commit "$CI_COMMIT_SHA"
+      --nextcloud-root /tmp/vansor-signing/nextcloud --report artifacts/artifact-equivalence.json
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - artifacts/signed/
+      - artifacts/artifact-equivalence.json
+      - artifacts/release-configuration.json
+
+publish_appstore:
+  extends: .requested_release
+  stage: publish
+  timeout: 30m
+  resource_group: nextcloud-appstore-publication
+  environment: release-publication
+  needs: [source_checks, sign_release, native_sqlite]
+  before_script:
+    - bash scripts/ci-runtime.sh
+  script:
+    - python3 tests/native-integration/setup.py --target /tmp/vansor-publication --app-dir "$CI_PROJECT_DIR/nextcloud/vansor_relations"
+    - >-
+      python3 scripts/publish-gitlab.py --tag "$CI_COMMIT_TAG" --directory artifacts/signed
+      --nextcloud-root /tmp/vansor-publication/nextcloud --baseline-report artifacts/store-baseline.json
+      --report artifacts/store-publication.json
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [artifacts/store-publication.json]
+
+.store_acceptance:
+  extends: .requested_release
+  stage: acceptance
+  timeout: 4h 30m
+  before_script:
+    - bash scripts/ci-runtime.sh
+  needs: [publish_appstore]
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [artifacts/store-installation.json, artifacts/store-upgrade.json]
+
+verify_store_installation:
+  extends: .store_acceptance
+  script:
+    - >-
+      python3 scripts/check-appstore-install.py
+      --app-version "$(jq -r '.version' artifacts/store-publication.json)"
+      --archive-url "$(jq -r '.download' artifacts/store-publication.json)"
+      --archive-sha256 "$(jq -r '.sha256' artifacts/store-publication.json)"
+      --expected-files "$(jq -r '.files' artifacts/store-publication.json)"
+      --wait-for-catalogue-minutes 240 --target /tmp/vansor-store
+      --report artifacts/store-installation.json
+
+verify_store_upgrade:
+  extends: .store_acceptance
+  needs: [publish_appstore, native_sqlite]
+  script:
+    - >-
+      python3 scripts/check-appstore-upgrade.py --publication-report artifacts/store-publication.json
+      --baseline-report artifacts/store-baseline.json
+      --previous-version "$[[ inputs.previous_version ]]" --wait-for-catalogue-minutes 240
+      --target /tmp/vansor-store-upgrade --report artifacts/store-upgrade.json
+
+update_nextcloud:
+  extends: .requested_release
+  stage: deploy
+  tags: [nextcloud-production]
+  resource_group: nextcloud-production-update
+  environment: production
+  timeout: 7h
+  before_script: []
+  cache: []
+  needs: [publish_appstore, verify_store_installation, verify_store_upgrade, production_preflight]
+  rules:
+    - if: '"$[[ inputs.action ]]" == "release-and-update" && $CI_COMMIT_TAG && $CI_COMMIT_REF_PROTECTED == "true"'
+  script:
+    - >-
+      python3 scripts/deploy-nextcloud.py --publication-report artifacts/store-publication.json
+      --store-report artifacts/store-installation.json --upgrade-report artifacts/store-upgrade.json
+      --report artifacts/deployment.json
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [artifacts/deployment.json]
+
+release_summary:
+  stage: report
+  image: python:3.13-slim
+  when: always
+  before_script: []
+  cache: []
+  rules:
+    - if: '"$[[ inputs.action ]]" == "verify" || $CI_COMMIT_TAG'
+  script:
+    - python3 scripts/release-summary.py --action "$[[ inputs.action ]]" --artifacts artifacts --report artifacts/release-summary.json --markdown artifacts/RELEASE_SUMMARY.md
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - artifacts/release-summary.json
+      - artifacts/RELEASE_SUMMARY.md

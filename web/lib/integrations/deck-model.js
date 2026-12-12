@@ -18,9 +18,9 @@ export function cardUsers(card) {
   return sortedStrings((card.assignedUsers || []).filter(item => !item.type).map(item => item.participant?.uid || item.participant?.primaryKey || item.userId || ''))
 }
 
-/** Remove only our machine footer; ordinary Markdown and external links remain intact. */
+/** Accept old and current display names only with our machine footer; preserve ordinary Markdown. */
 export function cleanDeckDescription(value = '') {
-  return String(value || '').replace(/\n*\[Open the source record in Relations\]\([^\n]*\)\s*\n<!-- vansor-relations:[a-f0-9]{64} -->\s*$/u, '').trimEnd()
+  return String(value || '').replace(/\n*\[Open the source record in (?:Relations|Workspace)\]\([^\n]*\)\s*\n<!-- vansor-relations:[a-f0-9]{64} -->\s*$/u, '').trimEnd()
 }
 
 export function cardSnapshot(card) {

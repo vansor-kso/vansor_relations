@@ -7,6 +7,7 @@ use OCA\VansorRelations\Db\Repository;
 use OCA\VansorRelations\Domain\AccessPolicy;
 use OCA\VansorRelations\Domain\Ids;
 use OCA\VansorRelations\Domain\DocumentChecklist;
+use OCA\VansorRelations\Domain\DocumentMigration;
 use OCA\VansorRelations\Domain\RecordValidator;
 use OCA\VansorRelations\Domain\References;
 use OCA\VansorRelations\Domain\Visibility;
@@ -85,6 +86,19 @@ final class RecordService {
         return $this->readCache[$key] = Visibility::effective($records, $this->repository->referenceGraph($context['workspaceId']));
     }
 
+    /** Refresh a migration or bulk-operation snapshot without reusing an earlier permission cache. */
+    public function freshReadable(bool $includeDeleted = false): array {
+        $this->invalidate();
+        return $this->readable($includeDeleted);
+    }
+
+    /** Internal exclusion index includes hidden/deleted bindings without exposing any record content. */
+    public function migrationRecordIds(): array {
+        $context = $this->workspaces->context();
+        AccessPolicy::requireManage($context['role']);
+        return $this->repository->recordIds($context['workspaceId'], DocumentMigration::MAX_WORKSPACE_RECORDS);
+    }
+
     public function get(string $id, bool $includeDeleted = false): array {
         $record = $this->readable($includeDeleted)[$id] ?? null;
         if ($record === null) {
@@ -104,7 +118,7 @@ final class RecordService {
         AccessPolicy::requireEdit($context['role']);
         $record = $this->normalize($input, $context);
         $this->assertReferences($record);
-        $this->repository->transaction(function () use ($context, $record): void {
+        $this->workspaces->mutate($context, function () use ($context, $record): void {
             $this->repository->lockWorkspace($context['workspaceId'], $context['revision']);
             $this->repository->insertRecord($record);
             $this->repository->audit($context['workspaceId'], $record['id'], 'record.created', $context['userId'], ['record']);
@@ -127,7 +141,7 @@ final class RecordService {
                 $changes[] = $field;
             }
         }
-        $this->repository->transaction(function () use ($context, $record, $revision, $changes): void {
+        $this->workspaces->mutate($context, function () use ($context, $record, $revision, $changes): void {
             $this->repository->lockWorkspace($context['workspaceId'], $context['revision']);
             $this->repository->updateRecord($record, $revision);
             $this->repository->audit($context['workspaceId'], $record['id'], 'record.updated', $context['userId'], $changes);
@@ -144,7 +158,7 @@ final class RecordService {
         $record['deletedAt'] = Ids::now();
         $record['updatedAt'] = $record['deletedAt'];
         $record['revision']++;
-        $this->repository->transaction(function () use ($context, $record, $expected): void {
+        $this->workspaces->mutate($context, function () use ($context, $record, $expected): void {
             $this->repository->lockWorkspace($context['workspaceId'], $context['revision']);
             if ($this->repository->hasLiveDependents($context['workspaceId'], $record['id'])) {
                 throw new ApiException(409, 'record_referenced', 'Other records still refer to this record. Archive it, or remove those links before deleting it.');
@@ -167,7 +181,7 @@ final class RecordService {
         $record = $this->normalize($before, $context, $before);
         $record['deletedAt'] = null;
         $this->assertReferences($record);
-        $this->repository->transaction(function () use ($context, $record, $expected): void {
+        $this->workspaces->mutate($context, function () use ($context, $record, $expected): void {
             $this->repository->lockWorkspace($context['workspaceId'], $context['revision']);
             $this->repository->updateRecord($record, $expected);
             $this->repository->audit($context['workspaceId'], $record['id'], 'record.restored', $context['userId'], ['deletedAt']);
@@ -375,7 +389,7 @@ final class RecordService {
     }
 
     private function persistBatch(array $records, array $context, string $action, bool $requireEmpty = false): array {
-        $this->repository->transaction(function () use ($records, $context, $action, $requireEmpty): void {
+        $this->workspaces->mutate($context, function () use ($records, $context, $action, $requireEmpty): void {
             $this->repository->lockWorkspace($context['workspaceId'], $context['revision']);
             if ($requireEmpty && $this->repository->countRecords($context['workspaceId']) !== 0) {
                 throw new ApiException(409, 'workspace_not_empty', 'This workspace is no longer empty. Reload and try again.');

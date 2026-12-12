@@ -1,0 +1,209 @@
+name: Deploy stable release to Nextcloud
+run-name: Publish VANSOR Workspace from ${{ github.ref_name }} to the Nextcloud App Store
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+
+# Serialize against the separate publication-only recovery workflow.
+concurrency:
+  group: vansor-workspace-store-publication
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    environment: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+      tag: ${{ steps.source.outputs.tag }}
+      version: ${{ steps.source.outputs.version }}
+    steps:
+      - name: Require the official main branch
+        run: |
+          [[ "$GITHUB_REPOSITORY" == vansor-kso/vansor_relations && "$GITHUB_REF" == refs/heads/main ]] ||
+            { echo "::error::Choose main in vansor-kso/vansor_relations"; exit 1; }
+      - name: Check protected configuration before running the matrix
+        env:
+          HAS_KEY: ${{ secrets.APP_PRIVATE_KEY != '' }}
+          HAS_CERTIFICATE: ${{ secrets.APP_PUBLIC_CRT != '' }}
+          HAS_TOKEN: ${{ secrets.APPSTORE_TOKEN != '' }}
+        run: |
+          missing=()
+          if [[ "$HAS_KEY" != true ]]; then missing+=(APP_PRIVATE_KEY); fi
+          if [[ "$HAS_CERTIFICATE" != true ]]; then missing+=(APP_PUBLIC_CRT); fi
+          if [[ "$HAS_TOKEN" != true ]]; then missing+=(APPSTORE_TOKEN); fi
+          if (( ${#missing[@]} )); then
+            echo "::error::Settings > Environments > release > Add environment secret. Missing ${missing[*]}"
+            exit 1
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate the committed version and checkout
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/prepare-store-release.py
+
+  verify:
+    needs: prepare
+    uses: ./.github/workflows/native-ci.yml
+    with:
+      ref: ${{ needs.prepare.outputs.commit }}
+
+  release:
+    needs: [prepare, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: release
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+      SOURCE_COMMIT: ${{ needs.prepare.outputs.commit }}
+      APP_VERSION: ${{ needs.prepare.outputs.version }}
+    outputs:
+      sha256: ${{ steps.publication.outputs.sha256 }}
+      files: ${{ steps.publication.outputs.files }}
+      download: ${{ steps.publication.outputs.download }}
+      receipt: ${{ steps.evidence.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: native-sqlite-php-8.4
+          path: ${{ runner.temp }}/native-ci
+          digest-mismatch: error
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3, gd, curl, mbstring, xml, zip, intl
+          coverage: none
+      - name: Recover the same run's tested build and confirm an exact repack
+        run: |
+          python scripts/prepare-store-release.py --restore-ci "$RUNNER_TEMP/native-ci"
+          python scripts/release-native.py --output "$RUNNER_TEMP/rebuilt"
+          archive="vansor_relations-$APP_VERSION-unsigned.tar.gz"
+          cmp "$RUNNER_TEMP/rebuilt/$archive" "$(find "$RUNNER_TEMP/native-ci" -type f -name "$archive" -print)"
+      - name: Verify native metadata and capture the signed prior release
+        run: |
+          python tests/native-integration/setup.py --target "$RUNNER_TEMP/signing" --app-dir "$GITHUB_WORKSPACE/nextcloud/vansor_relations"
+          php scripts/check-native.php "$RUNNER_TEMP/signing/nextcloud"
+          php scripts/check-public-api.php
+          mkdir -p "$RUNNER_TEMP/evidence"
+          python scripts/capture-release-baseline.py --target-version "$APP_VERSION" --source-commit "$SOURCE_COMMIT" \
+            --nextcloud-root "$RUNNER_TEMP/signing/nextcloud" --report "$RUNNER_TEMP/evidence/baseline.json"
+      - name: Create or confirm the exact tag after all native jobs pass
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/prepare-store-release.py --create-tag
+      - name: Recover a prior release without replacing any asset
+        if: steps.tag.outputs.existing == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/signed"
+      - name: Sign the verified package with the Nextcloud certificate
+        if: steps.tag.outputs.existing == 'false'
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+          APP_PUBLIC_CRT: ${{ secrets.APP_PUBLIC_CRT }}
+        run: |
+          python scripts/sign-release.py --tag "$RELEASE_TAG" --nextcloud-root "$RUNNER_TEMP/signing/nextcloud" \
+            --output "$RUNNER_TEMP/signed"
+      - name: Require the integrity signature to be the sole runtime addition
+        run: |
+          python scripts/prepare-store-release.py --verify-signed "$RUNNER_TEMP/signed" \
+            --ci-directory "$RUNNER_TEMP/native-ci" --report "$RUNNER_TEMP/evidence/equivalence.json"
+      - name: Preserve the signed candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nextcloud-signed-${{ needs.prepare.outputs.tag }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/signed/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Create a draft with the six verified public assets
+        if: steps.tag.outputs.existing == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/draft-release.py --tag "$RELEASE_TAG" --directory "$RUNNER_TEMP/signed" \
+            --nextcloud-root "$RUNNER_TEMP/signing/nextcloud" --repo "$GITHUB_REPOSITORY"
+      - name: Verify GitHub assets, publish the release and submit to Nextcloud
+        id: publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
+        run: |
+          python scripts/publish-appstore.py --tag "$RELEASE_TAG" --directory "$RUNNER_TEMP/signed" \
+            --nextcloud-root "$RUNNER_TEMP/signing/nextcloud" --repo "$GITHUB_REPOSITORY" \
+            --report "$RUNNER_TEMP/evidence/publication.json"
+          jq -r '"sha256=" + .sha256, "files=" + (.files | tostring), "download=" + .download' \
+            "$RUNNER_TEMP/evidence/publication.json" >> "$GITHUB_OUTPUT"
+          echo "Nextcloud accepted $RELEASE_TAG. Check both isolated installation and upgrade jobs." >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve baseline, equivalence checks and publication receipt
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nextcloud-publication-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/*.json
+          if-no-files-found: error
+          retention-days: 30
+
+  verify-store-installation:
+    needs: [prepare, release]
+    uses: ./.github/workflows/appstore-install.yml
+    with:
+      nextcloud_version: '35.0.3'
+      app_version: ${{ needs.prepare.outputs.version }}
+      archive_sha256: ${{ needs.release.outputs.sha256 }}
+      archive_url: ${{ needs.release.outputs.download }}
+      expected_files: ${{ needs.release.outputs.files }}
+      wait_for_catalogue_minutes: '240'
+
+  verify-store-upgrade:
+    needs: [prepare, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.release.outputs.receipt }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/evidence
+          digest-mismatch: error
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3, gd, curl, mbstring, xml, zip, intl
+          coverage: none
+      - name: Rehearse a native update and restore in an isolated instance
+        run: |
+          python scripts/check-appstore-upgrade.py --publication-report "$RUNNER_TEMP/evidence/publication.json" \
+            --baseline-report "$RUNNER_TEMP/evidence/baseline.json" --target "$RUNNER_TEMP/upgrade" \
+            --report "$RUNNER_TEMP/upgrade-report.json" --wait-for-catalogue-minutes 240
+      - name: Preserve upgrade and restore evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nextcloud-upgrade-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/upgrade-report.json
+          if-no-files-found: warn
+          retention-days: 30

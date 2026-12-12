@@ -42,13 +42,13 @@ defineExpose({ refresh: load })
     <ul v-if="accounts.length" class="mail-accounts" aria-label="Your connected Mail accounts">
       <li v-for="account in accounts" :key="account.id"><Icon name="mail" :size="18" /><div><strong>{{ account.email || account.name }}</strong><span v-if="account.name && account.name !== account.email" class="muted">{{ account.name }}</span></div></li>
     </ul>
-    <p v-if="accounts.length" class="muted">{{ accounts.length }} {{ accounts.length === 1 ? 'own account is' : 'own accounts are' }} available to Relations. This check reads account access; use Mail to confirm the mailbox can sign in and synchronize.</p>
+    <p v-if="accounts.length" class="muted">{{ accounts.length }} {{ accounts.length === 1 ? 'own account is' : 'own accounts are' }} available to Workspace. This check reads account access; use Mail to confirm the mailbox can sign in and synchronize.</p>
     <div class="connection-actions">
       <NcButton variant="secondary" :disabled="loading" @click="load"><template #icon><Icon name="refresh" /></template>{{ loading ? 'Checking Mail…' : 'Refresh Mail accounts' }}</NcButton>
       <a v-if="setupUrl" :href="setupUrl" target="_blank" rel="noopener noreferrer" class="native-app-link">Add account in Mail <Icon name="arrow" :size="16" /></a>
       <a v-if="url" :href="url" target="_blank" rel="noopener noreferrer" class="native-app-link">Manage or reconnect in Mail <Icon name="arrow" :size="16" /></a>
     </div>
-    <p v-if="url" class="muted">To reconnect, open the account’s menu in Mail, choose its account settings and update the mail-server sign-in there. Return here and refresh after setup. Relations does not ask for or store your email password.</p>
+    <p v-if="url" class="muted">To reconnect, open the account’s menu in Mail, choose its account settings and update the mail-server sign-in there. Return here and refresh after setup. Workspace does not ask for or store your email password.</p>
     <p class="muted">In a record’s <strong>Emails</strong> tab, choose matching addresses and exact domains. Existing contact email addresses are included automatically. Each person sees only messages in their own connected Mail accounts; matching rules can be shared with the record.</p>
   </ConnectionCard>
 </template>

@@ -12,7 +12,7 @@ use OCP\IRequest;
 use OCP\IURLGenerator;
 use OCP\Util;
 
-/** Renders Relations inside Nextcloud's authenticated user layout. */
+/** Renders Workspace inside Nextcloud's authenticated user layout. */
 final class PageController extends Controller {
     public function __construct(string $appName, IRequest $request, private IURLGenerator $urls) {
         parent::__construct($appName, $request);
@@ -30,7 +30,7 @@ final class PageController extends Controller {
                 'mode' => 'nextcloud',
                 'version' => Application::VERSION,
             ],
-            'pageTitle' => 'Relations',
+            'pageTitle' => 'VANSOR Workspace',
             'id-app-content' => '#app-content-vue',
             'id-app-navigation' => '#app-navigation-vue',
         ], TemplateResponse::RENDER_AS_USER);

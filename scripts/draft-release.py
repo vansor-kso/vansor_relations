@@ -110,11 +110,11 @@ def main() -> None:
     if remote_commit != report["source"]["commit"]:
         raise ValueError("The remote tag moved after verification; refusing to attach this candidate")
     notes = (
-        f"## VANSOR Relations {report['version']}\n\n"
+        f"## VANSOR Workspace {report['version']}\n\n"
         "Native Nextcloud application for stakeholders, funding, products and connected work.\n\n"
         "The attached app archive passed Nextcloud file-integrity verification and an independent archive-signature check. "
-        "This is a draft: review the CI run, release documentation and compatibility before publishing it. "
-        "The Nextcloud App Store has not been updated by this workflow.\n\n"
+        "Review the CI run, release documentation and declared compatibility. "
+        "App Store acceptance and fresh installation are recorded separately in the publication workflow reports.\n\n"
         f"Source commit: `{report['source']['commit']}`\n\n"
         f"App archive SHA256: `{report['sha256']}`\n\n"
         "Use the attached `*-signed.tar.gz` and `.sig` for the App Store. GitHub's automatic source archives are not installable app packages.\n"
@@ -123,7 +123,7 @@ def main() -> None:
         path = Path(temporary) / "notes.md"
         path.write_text(notes)
         publish = ["gh", "release", "create", args.tag, "--repo", repository, "--verify-tag", "--draft", "--title",
-                   "VANSOR Relations " + report["version"], "--notes-file", str(path)]
+                   "VANSOR Workspace " + report["version"], "--notes-file", str(path)]
         if report["source"]["prerelease"]:
             publish.append("--prerelease")
         publish.extend(str(file) for file in assets)

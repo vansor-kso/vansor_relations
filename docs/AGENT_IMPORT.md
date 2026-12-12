@@ -1,6 +1,6 @@
 # Prepare and import research, products and linked work
 
-Relations accepts UTF-8 CSV, TSV and JSON. Use **Import CSV** from the relevant page or **Settings → Import & export**. Choose a starter template, fill it yourself or give the field contract and instructions to an agent, then review the mapped information before saving.
+Workspace accepts UTF-8 CSV, TSV and JSON. Use **Import CSV** from the relevant page or **Settings → Import & export**. Choose a starter template, fill it yourself or give the field contract and instructions to an agent, then review the mapped information before saving.
 
 The Map, Overview, Gantt, Priorities and Mindmap are views of the same records. **Import each item once.** A product added as an initiative appears in Products & ideas; its dates and connections supply the other relevant views.
 
@@ -38,7 +38,7 @@ The [field dictionary](import-templates/field-dictionary.csv) lists every suppor
 
 An example request is:
 
-> Research these stakeholders and products. Use the attached Relations import contract. Return one CSV UTF-8 file with canonical kinds, unique source IDs, evidence links, accurate coordinates and all supported information. Keep unknown dates, TRL, financial estimates and priority answers blank. Label estimates and their basis. Link the records by source ID and use the named-date fields for several deadlines. Do not invent purchase commitments or eligibility. I will review the file in Nextcloud before importing.
+> Research these stakeholders and products. Use the attached Workspace import contract. Return one CSV UTF-8 file with canonical kinds, unique source IDs, evidence links, accurate coordinates and all supported information. Keep unknown dates, TRL, financial estimates and priority answers blank. Label estimates and their basis. Link the records by source ID and use the named-date fields for several deadlines. Do not invent purchase commitments or eligibility. I will review the file in Nextcloud before importing.
 
 An Excel workbook is useful for preparation, but `.xlsx` is **not** accepted directly. Save the finished sheet as **CSV UTF-8**; use separate files for sheets with different column layouts, or a mixed-kind CSV with a `kind` column.
 
@@ -150,4 +150,18 @@ Funding full templates include `partnerNeeds` and `partnerAssignments` JSON colu
 
 Organisation and person full templates include expertiseTags, sectors, partnerRoles and operatingCountries lists, and services, facilities, fundingExperience, capacityNotes, collaborationInterests, partnershipConstraints, capabilityEvidence and capabilityVerifiedAt. Tags and expertise help suggestions; agents should assess all accessible evidence even without shared tags. Keep unknown claims blank and preserve contact restrictions.
 
-Agents may prepare outreach drafts, but humans send all email. There is no mail-send operation in Relations. See [Funding partners](FUNDING_PARTNERS.md) and the installed AGENTS.md for the complete workflow and limits.
+Agents may prepare outreach drafts, but humans send all email. There is no mail-send operation in Workspace. See [Funding partners](FUNDING_PARTNERS.md) and the installed AGENTS.md for the complete workflow and limits.
+
+## Document preparation states (contract 7)
+
+Every record kind accepts a `documentChecklist` JSON array. Each requirement keeps
+its stable ID, category, label, required flag, expected filename and notes.
+`workflowState` is `untouched` (white/not started), `underway` (yellow/in progress),
+`done` (green/done), or `blocked` (red/blocked). A missing state defaults to
+`untouched`; an explicit invalid value is rejected. This is declared preparation
+progress. It does not certify a file, review, human approval or submission.
+
+Imports preserve the preparation state but clear file IDs and review evidence.
+Reconnect actual accessible files and review their current versions after import.
+Document roots, folder bindings and migration journals are not imported. See
+[document workspaces](DOCUMENT_WORKSPACES.md) for Files and checklist behavior.

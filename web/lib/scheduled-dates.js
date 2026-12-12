@@ -10,6 +10,15 @@ export const SCHEDULED_DATE_LIMIT = 100
 /** Use one capability check in the editor, detail panel and validation. */
 export function supportsScheduledDates(kind) { return SCHEDULED_DATE_KINDS.includes(kind) }
 
+/** Record completion closes derived dates; a funding submission or award leaves obligations active. */
+export function recordScheduleComplete(record) {
+  return ['completed', 'done'].includes(record.status)
+    || record.kind === 'task' && Boolean(record.data?.completedAt)
+    || record.kind === 'opportunity' && ['won', 'lost'].includes(record.data?.stage)
+    || record.kind === 'project' && record.data?.deliveryStatus === 'completed'
+    || record.kind === 'initiative' && record.data?.stage === 'completed'
+}
+
 /** Assign identity once so editing a name or order does not create another event. */
 export function newScheduledDate() {
   return { id: crypto.randomUUID(), label: '', dueAt: '', category: 'other', notes: '', completed: false }

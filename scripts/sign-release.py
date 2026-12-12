@@ -60,12 +60,29 @@ def sign_bytes(data: bytes, key: Path, public: Path, temporary: Path) -> str:
     return base64.b64encode(signature).decode("ascii")
 
 
+def secret_value(name: str) -> str:
+    """Read an environment secret or a GitLab File variable without logging it."""
+    inline, file_name = os.environ.get(name, ""), os.environ.get(name + "_FILE", "")
+    if inline and file_name:
+        raise ValueError(f"Configure only {name} or {name}_FILE, not both")
+    if file_name:
+        try:
+            with Path(file_name).open('rb') as handle:
+                data = handle.read(64 * 1024 + 1)
+            if len(data) > 64 * 1024:
+                raise ValueError("Signing secret file is too large")
+            return data.decode("utf-8")
+        except (OSError, UnicodeError):
+            raise ValueError(f"Unable to read {name}_FILE") from None
+    return inline
+
+
 def sign_release(tag: str, nextcloud: Path, output: Path, php: str = "php") -> dict:
     """Build both required signatures using a Nextcloud-issued certificate."""
     metadata = load_script("release-preflight").preflight(tag)
     if not (nextcloud / "occ").is_file():
         raise ValueError("--nextcloud-root must identify an installed disposable Nextcloud server")
-    key_text, certificate_text = os.environ.get("APP_PRIVATE_KEY", ""), os.environ.get("APP_PUBLIC_CRT", "")
+    key_text, certificate_text = secret_value("APP_PRIVATE_KEY"), secret_value("APP_PUBLIC_CRT")
     if not key_text.strip() or not certificate_text.strip():
         raise ValueError("APP_PRIVATE_KEY and the Nextcloud-issued APP_PUBLIC_CRT are required; no unsigned fallback")
     if output.exists() and any(output.iterdir()):

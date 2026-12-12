@@ -20,7 +20,8 @@ final class DocumentChecklist {
     ];
     public const LIMIT = 100;
     public const FILE_LIMIT = 20;
-    private const FIELDS = ['id', 'label', 'category', 'required', 'expectedFileName', 'notes', 'fileIds', 'reviewedFiles'];
+    public const WORKFLOW_STATES = ['untouched', 'underway', 'done', 'blocked'];
+    private const FIELDS = ['id', 'label', 'category', 'required', 'workflowState', 'expectedFileName', 'notes', 'fileIds', 'reviewedFiles'];
     private const MAX_FILE_ID = 9007199254740991;
 
     /** Resolve canonical record kinds; Map and Overview do not own duplicate roots. */
@@ -50,6 +51,11 @@ final class DocumentChecklist {
             }
             $required = $input['required'] ?? true;
             if (!is_bool($required)) { self::fail($path . '.required', 'Required must be true or false.'); }
+            // Old requirements start untouched; changing progress never creates review evidence.
+            $workflowState = array_key_exists('workflowState', $input) ? $input['workflowState'] : 'untouched';
+            if (!is_string($workflowState) || !in_array($workflowState, self::WORKFLOW_STATES, true)) {
+                self::fail($path . '.workflowState', 'Choose untouched, underway, done or blocked for preparation progress.');
+            }
             $expectedFileName = self::text($input['expectedFileName'] ?? '', $path . '.expectedFileName', 240);
             if ($expectedFileName !== '' && (preg_match('~[\\\\/*?\x00-\x1f\x7f]~u', $expectedFileName) === 1 || in_array($expectedFileName, ['.', '..'], true))) {
                 self::fail($path . '.expectedFileName', 'Use one exact filename without paths, wildcards or control characters.');
@@ -76,7 +82,7 @@ final class DocumentChecklist {
                 $reviewedFiles[] = ['id' => $fileId, 'etag' => $etag];
             }
             $result[] = ['id' => $id, 'label' => self::text($input['label'] ?? null, $path . '.label', 180, true),
-                'category' => $category, 'required' => $required, 'expectedFileName' => $expectedFileName,
+                'category' => $category, 'required' => $required, 'workflowState' => $workflowState, 'expectedFileName' => $expectedFileName,
                 'notes' => self::text($input['notes'] ?? '', $path . '.notes', 4000), 'fileIds' => $fileIds, 'reviewedFiles' => $reviewedFiles];
         }
         return $result;

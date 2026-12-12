@@ -1,5 +1,6 @@
-import { DATE_TODAY, dateLabel } from '../model.js'
+import { DATE_TODAY } from '../model.js'
 import { scheduleDate } from '../schedule.js'
+import { taskScheduleLabel } from '../task-display.js'
 
 /** Format stored amounts without making up a currency or replacing unknown with zero. */
 export function applicationMoney(value, currency) {
@@ -12,11 +13,11 @@ export function applicationMoney(value, currency) {
 /** Show the nearest unfinished application obligation, including work after an award. */
 export function nextApplicationDate(application, today = DATE_TODAY()) {
   const dates = (application.scheduledDates || []).filter(date => !date.completed && date.dueAt)
-    .map(date => ({ date: scheduleDate(date.dueAt), label: date.label }))
-  if (application.status === 'submitted' && application.decisionExpectedAt) dates.push({ date: scheduleDate(application.decisionExpectedAt), label: 'Expected decision' })
-  const valid = dates.filter(item => item.date).sort((a, b) => a.date.localeCompare(b.date))
+    .map(date => ({ date: scheduleDate(date.dueAt), dueAt: date.dueAt, label: date.label }))
+  if (application.status === 'submitted' && application.decisionExpectedAt) dates.push({ date: scheduleDate(application.decisionExpectedAt), dueAt: application.decisionExpectedAt, label: 'Expected decision' })
+  const valid = dates.filter(item => item.date).sort((a, b) => a.date.localeCompare(b.date) || Date.parse(a.dueAt) - Date.parse(b.dueAt))
   const next = valid[0]
-  return next ? { ...next, overdue: next.date < today, text: `${next.date < today ? 'Overdue · ' : ''}${next.label} · ${dateLabel(next.date)}` } : null
+  return next ? { ...next, overdue: next.date < today, text: `${next.date < today ? 'Overdue · ' : ''}${next.label} · ${taskScheduleLabel(next.dueAt)}` } : null
 }
 
 /** Filtering keeps actual application history distinct from an opportunity's old stage. */

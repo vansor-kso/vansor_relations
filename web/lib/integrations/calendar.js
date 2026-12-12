@@ -91,7 +91,7 @@ export async function syncCalendarConnection(recordId, signal, direction = 'auto
 }
 
 function conflict() {
-  return new Error('This Calendar event changed outside Relations. It was not overwritten. Review the event in Calendar before retrying.')
+  return new Error('This Calendar event changed outside Workspace. It was not overwritten. Review the event in Calendar before retrying.')
 }
 
 /** Stable resource names and conditional requests prevent duplicate events. */
@@ -127,7 +127,7 @@ export async function executeCalendarOperation(operation, signal) {
     if (current && sameManagedEvent(current.ics, operation.ics)) return { etag: current.etag }
     throw conflict()
   }
-  if (!response.ok) throw new Error(`Calendar synchronization failed (${response.status}). The Relations record is saved; retry when the calendar is available.`)
+  if (!response.ok) throw new Error(`Calendar synchronization failed (${response.status}). The Workspace record is saved; retry when the calendar is available.`)
   etag = calendarEtag(response)
   if (!etag) {
     const current = await readEvent(url, signal)

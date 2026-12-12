@@ -108,6 +108,18 @@ final class Repository {
         return (int)$q->executeQuery()->fetchOne();
     }
 
+    /** Bounded identifiers only; callers must enforce manager access before using this exclusion index. */
+    public function recordIds(string $workspaceId, int $limit): array {
+        $q = $this->db->getQueryBuilder();
+        $q->select('id')->from('vr_records')->where($q->expr()->eq('workspace_id', $q->createNamedParameter($workspaceId)))
+            ->orderBy('id')->setMaxResults($limit + 1);
+        $ids = array_column($q->executeQuery()->fetchAllAssociative(), 'id');
+        if (count($ids) > $limit) {
+            throw new ApiException(422, 'document_migration_too_large', 'This workspace exceeds the safe migration record limit. Move folders through Nextcloud Files in smaller batches.');
+        }
+        return $ids;
+    }
+
     /** Base ACL filtering happens in SQL, before any personal data is materialized. */
     public function baseReadable(string $workspaceId, string $userId, string $role, bool $includeDeleted): array {
         $q = $this->db->getQueryBuilder();

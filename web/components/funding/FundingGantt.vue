@@ -1,11 +1,12 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import ReadonlyGantt from '../../lib/funding/ReadonlyGantt.js'
 import { buildFundingTimeline, ganttTask, timelineStatusLabel } from '../../lib/funding/timeline.js'
 
 const props = defineProps({ records: { type: Array, default: () => [] }, allRecords: { type: Array, default: null }, canEdit: Boolean })
 const emit = defineEmits(['select', 'edit'])
+const optionsId = `gantt-planning-${useId()}`
 const container = ref(null); const year = ref(''); const scale = ref('Month')
 const includeRelated = ref(true); const includeAllWork = ref(false); const certainty = ref('all')
 const showOptions = ref(false); const page = ref(1); const waitingLimit = ref(30); const showDates = ref(false); const chartError = ref('')
@@ -91,7 +92,7 @@ async function renderChart() {
     decorationFrame = requestAnimationFrame(() => { if (generation === renderGeneration && container.value) decorateChart() })
   } catch (error) {
     // Keep diagnostics in the browser console without logging funding records.
-    console.error('[Relations] Gantt rendering failed', error)
+    console.error('[Workspace] Gantt rendering failed', error)
     chartError.value = 'The chart could not be displayed. Your saved dates are available in the schedule list below.'
     showDates.value = true
   }
@@ -106,9 +107,9 @@ onBeforeUnmount(() => { renderGeneration += 1; cancelAnimationFrame(decorationFr
       <label v-if="years.length" class="gantt-select">Year<select v-model="year" aria-label="Timeline year"><option v-for="value in years" :key="value" :value="value">{{ value }}</option></select></label>
       <label class="gantt-select">Scale<select v-model="scale" aria-label="Timeline scale"><option value="Month">Months</option><option value="Week">Weeks</option><option value="Day">Days</option></select></label>
       <NcButton :pressed="showDates" variant="tertiary" size="small" @click="showDates = !showDates">{{ showDates ? 'Hide schedule list' : 'Show schedule list' }}</NcButton>
-      <NcButton :aria-expanded="showOptions" aria-controls="gantt-planning-options" variant="tertiary" size="small" @click="showOptions = !showOptions">{{ showOptions ? 'Fewer options' : 'Planning options' }}{{ includeAllWork || !includeRelated || certainty !== 'all' ? ' · active' : '' }}</NcButton>
+      <NcButton :aria-expanded="showOptions" :aria-controls="optionsId" variant="tertiary" size="small" @click="showOptions = !showOptions">{{ showOptions ? 'Fewer options' : 'Planning options' }}{{ includeAllWork || !includeRelated || certainty !== 'all' ? ' · active' : '' }}</NcButton>
     </div>
-    <div v-if="showOptions" id="gantt-planning-options" class="gantt-scope">
+    <div v-if="showOptions" :id="optionsId" class="gantt-scope">
       <label class="gantt-select">Dates<select v-model="certainty" aria-label="Timeline date certainty"><option value="all">All saved dates</option><option value="confirmed">Confirmed deadlines</option><option value="planning">Planning and estimates</option></select></label>
       <label><input v-model="includeRelated" type="checkbox" :disabled="includeAllWork" />Include connected work</label>
       <label><input v-model="includeAllWork" type="checkbox" />Include all workspace work</label>

@@ -1,0 +1,64 @@
+# GitLab 18.2+: one explicit request follows the complete tagged release.
+spec:
+  inputs:
+    action:
+      description: 'verify: tests only; release: publish the update; release-and-update: also back up and update the configured AIO installation'
+      default: verify
+      options: [verify, release, release-and-update]
+    release_version:
+      description: 'Keep current candidate version, or supply a new stable version such as 0.1.6'
+      default: current
+      regex: '^(current|(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))$'
+    previous_version:
+      description: 'Prior published stable for the isolated upgrade test; auto chooses the newest compatible older release'
+      default: auto
+      regex: '^(auto|(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))$'
+    expected_commit:
+      description: 'Internal exact-source guard; leave empty when starting from the default branch'
+      default: ''
+      regex: '^([0-9a-f]{40})?$'
+    release_request:
+      description: 'Internal request identity for safe continuation; leave empty for a new request'
+      default: ''
+      regex: '^([a-z0-9][a-z0-9-]{0,127})?$'
+---
+workflow:
+  name: 'VANSOR $[[ inputs.action ]] $[[ inputs.release_request ]]'
+  rules:
+    # Preparation dispatches the exact tag explicitly; avoid duplicate push runs.
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_TAG'
+      when: never
+    - if: '"$[[ inputs.action ]]" == "verify"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+    - if: '$CI_COMMIT_TAG =~ /^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/ && $CI_COMMIT_REF_PROTECTED == "true" && ($CI_PIPELINE_SOURCE == "pipeline" || $CI_PIPELINE_SOURCE == "web")'
+    - when: never
+
+stages: [prepare, dispatch, verify, sign, publish, acceptance, deploy, report]
+variables:
+  GIT_DEPTH: '0'
+  NPM_CONFIG_CACHE: '$CI_PROJECT_DIR/.npm'
+default:
+  image: node:24-trixie-slim
+  interruptible: true
+  before_script:
+    - bash scripts/ci-runtime.sh
+    - npm ci --no-fund
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+include:
+  - local: ci/gitlab/request.yml
+    inputs:
+      action: $[[ inputs.action ]]
+      release_version: $[[ inputs.release_version ]]
+      previous_version: $[[ inputs.previous_version ]]
+  - local: ci/gitlab/verify.yml
+    inputs:
+      action: $[[ inputs.action ]]
+      previous_version: $[[ inputs.previous_version ]]
+  - local: ci/gitlab/release.yml
+    inputs:
+      action: $[[ inputs.action ]]
+      expected_commit: $[[ inputs.expected_commit ]]
+      previous_version: $[[ inputs.previous_version ]]

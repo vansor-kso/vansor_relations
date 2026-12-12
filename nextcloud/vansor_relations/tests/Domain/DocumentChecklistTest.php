@@ -7,7 +7,7 @@ use OCA\VansorRelations\Domain\RecordValidator;
 
 /** Small fixtures keep domain tests independent of a live Files server. */
 function documentRequirement(array $overrides = []): array {
-    return array_replace(['id' => 'proposal', 'label' => 'Final proposal', 'category' => 'proposal', 'required' => true,
+    return array_replace(['id' => 'proposal', 'label' => 'Final proposal', 'category' => 'proposal', 'required' => true, 'workflowState' => 'untouched',
         'expectedFileName' => 'Proposal.pdf', 'notes' => '', 'fileIds' => [], 'reviewedFiles' => []], $overrides);
 }
 function documentFile(array $overrides = []): array {
@@ -16,6 +16,36 @@ function documentFile(array $overrides = []): array {
 }
 
 return [
+    'explicit document workflow is independent of files and version review and accepts old records' => static function (): void {
+        $legacy = documentRequirement(); unset($legacy['workflowState']);
+        check(DocumentChecklist::normalize([$legacy])[0]['workflowState'] === 'untouched', 'Legacy progress must default to untouched.');
+        foreach (DocumentChecklist::WORKFLOW_STATES as $state) {
+            $item = documentRequirement(['workflowState' => $state]);
+            $missing = DocumentChecklist::evaluate([$item], []);
+            check($missing['rows'][0]['workflowState'] === $state && $missing['rows'][0]['status'] === 'missing', 'File absence changed the selected workflow.');
+            $present = DocumentChecklist::evaluate([$item], [documentFile()]);
+            check($present['rows'][0]['workflowState'] === $state && $present['rows'][0]['status'] === 'present' && !$present['readyToSubmit'], 'Workflow progress invented review evidence.');
+            $unknown = DocumentChecklist::evaluate([$item], [documentFile()], false, false);
+            check($unknown['rows'][0]['workflowState'] === $state && $unknown['rows'][0]['status'] === 'unknown' && $unknown['rows'][0]['files'] === [], 'Unavailable Files changed progress or disclosed files.');
+        }
+        foreach ([null, true, 1, [], ['done'], '', 'green', 'reviewed', 'Done', '__proto__'] as $invalid) {
+            rejects(static fn() => DocumentChecklist::normalize([documentRequirement(['workflowState' => $invalid])]), 422, 'validation_failed');
+        }
+    },
+    'document progress edits preserve reviews but imports clear their local evidence' => static function (): void {
+        $proof = [['id' => 17, 'etag' => 'version-one']];
+        $previous = documentRequirement(['workflowState' => 'underway', 'fileIds' => [17], 'reviewedFiles' => $proof]);
+        foreach (DocumentChecklist::WORKFLOW_STATES as $state) {
+            $changed = array_replace($previous, ['workflowState' => $state]);
+            $saved = DocumentChecklist::reconcile([$changed], [$previous]);
+            check($saved[0]['workflowState'] === $state && $saved[0]['reviewedFiles'] === $proof, 'Progress changed review evidence.');
+            $imported = DocumentChecklist::forImport($saved);
+            check($imported[0]['workflowState'] === $state && $imported[0]['fileIds'] === [] && $imported[0]['reviewedFiles'] === [], 'Import lost progress or retained local proof.');
+            check(!DocumentChecklist::evaluate($imported, [documentFile()])['readyToSubmit'], 'Imported progress counted as review.');
+        }
+        $record = (new RecordValidator())->normalize(['kind' => 'funding', 'name' => 'Example fund', 'data' => ['documentChecklist' => [array_replace($previous, ['workflowState' => 'done'])]]], 'w1', 'alice', members());
+        check($record['data']['documentChecklist'][0]['workflowState'] === 'done' && $record['data']['documentChecklist'][0]['reviewedFiles'] === [], 'A new completed workflow inherited approval.');
+    },
     'document sections cover every record kind with stable folder categories' => static function (): void {
         $kinds = [];
         foreach (DocumentChecklist::SECTIONS as $key => $section) {

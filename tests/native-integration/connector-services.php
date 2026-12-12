@@ -38,7 +38,7 @@ use OCP\Server;
 function nativeDeckSnapshot(CardService $cards, int $id): array {
     $card = json_decode(json_encode($cards->find($id), JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
     return DeckSnapshot::normalize([
-        'title' => $card['title'], 'description' => preg_replace('/\n*\[Open the source record in Relations\]\([^\n]*\)\s*\n<!-- vansor-relations:[a-f0-9]{64} -->\s*$/u', '', $card['description'] ?? ''),
+        'title' => $card['title'], 'description' => preg_replace('/\n*\[Open the source record in (?:Relations|Workspace)\]\([^\n]*\)\s*\n<!-- vansor-relations:[a-f0-9]{64} -->\s*$/u', '', $card['description'] ?? ''),
         'startdate' => $card['startdate'] ?? null, 'duedate' => $card['duedate'] ?? null, 'done' => !empty($card['done']),
         'tags' => array_column($card['labels'] ?? [], 'title'),
         'assignees' => array_values(array_map(static fn(array $user): string => $user['participant']['uid'],

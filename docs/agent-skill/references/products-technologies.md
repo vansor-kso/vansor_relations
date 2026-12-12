@@ -2,6 +2,12 @@
 
 Read for the portfolio, roadmap, TRL or commercial decisions. A score summarizes the configured rubric and available evidence; it does not replace a feasibility or investment decision.
 
+## Product-led funding and partner work
+
+Start funding discovery from the actual active broad product, idea or theme records. Read their intended outcomes, maturity, customer evidence, implementation gaps and saved rubric before researching opportunities. Treat priorities as planning evidence rather than automatic approval. Do not rank every feature of one product as a separate business direction.
+
+For each candidate call, connect the relevant existing initiative, verify eligibility and the application round, record the missing capabilities, and prepare the actual proposal and budget using the current call templates. Use the stakeholder directory to identify evidence-backed partners and suppliers, distinguish proposed from confirmed relationships, and link preparation tasks and documents. Re-read all saved records and native file manifests. Never submit the application, send mail, assign new access, or claim a partner or award is confirmed without human evidence.
+
 ## App fields and score contract
 
 Use `kind: initiative` with `initiativeType: product`, `idea` or `theme`. The stage is `idea`, `evaluating`, `planned`, `in-progress`, `completed` or `parked`. Keep a speculative idea distinct from an existing product. The Products page can filter those types and sort by priority, stage or other available comparisons. Funding assessments belong to `initiativeType: funding` and appear under Funding priorities instead.

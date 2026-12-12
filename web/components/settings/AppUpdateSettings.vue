@@ -49,13 +49,13 @@ onBeforeUnmount(() => { active = false; clearCheck() })
 <template>
   <section class="settings-card app-update-settings" aria-labelledby="relations-updates-heading">
     <div class="section-line">
-      <div><h2 id="relations-updates-heading">App updates</h2><p class="muted">Keep Relations up to date from Nextcloud.</p></div>
+      <div><h2 id="relations-updates-heading">App updates</h2><p class="muted">Keep Workspace up to date from Nextcloud.</p></div>
       <span class="version-label">{{ native ? 'Installed' : 'Review' }} {{ version }}</span>
     </div>
     <template v-if="native">
       <p v-if="!isAdmin" class="info-card">A Nextcloud administrator installs app updates. Your workspace role does not change server administration access.</p>
       <template v-else>
-        <p>Check which version your server offers, then open the update screen for Relations. Nextcloud handles installation and any password confirmation.</p>
+        <p>Check which version your server offers, then open the update screen for Workspace. Nextcloud handles installation and any password confirmation.</p>
         <div class="button-row wrap update-actions">
           <NcButton variant="primary" :disabled="checking || !urls" @click="check"><template #icon><Icon name="refresh" :size="18" /></template>{{ checking ? 'Checking Nextcloud…' : 'Check for updates' }}</NcButton>
           <NcButton v-if="urls" :href="urls.manage" target="_blank" rel="noopener noreferrer" :variant="result?.availableVersion ? 'primary' : 'secondary'">
@@ -71,7 +71,7 @@ onBeforeUnmount(() => { active = false; clearCheck() })
           </div>
         </div>
         <p v-if="result && !result.availableVersion" class="field-hint">New releases can take time to appear in your server’s app catalogue. Check again later if a release has just been published.</p>
-        <div v-if="needsReload" class="info-card"><p>Your server has a different version from this open page. Save any pending changes, then reload Relations.</p><NcButton variant="secondary" @click="reload">Reload Relations</NcButton></div>
+        <div v-if="needsReload" class="info-card"><p>Your server has a different version from this open page. Save any pending changes, then reload Workspace.</p><NcButton variant="secondary" @click="reload">Reload Workspace</NcButton></div>
       </template>
     </template>
     <p v-else class="info-card">App updates are available in the installed Nextcloud app. This separate review does not install or update a server.</p>

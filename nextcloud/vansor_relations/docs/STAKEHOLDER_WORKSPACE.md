@@ -1,10 +1,17 @@
 # Stakeholder workspace
 
-Relations keeps one set of people, organisations and connections across the
+Workspace keeps one set of people, organisations and connections across the
 **Map**, **Stakeholder mindmap** and **Address book** views. Use the stakeholder
-tabs to switch between Address book and Mindmap; Map remains its own main
-destination with Stakeholders and Funding layers. None creates a second copy
+tabs to switch between Overview, Address book and Mindmap; Map remains its own main
+destination with Stakeholders, Funding and Products layers. Product locations
+come from explicitly linked sites or stakeholders. None creates a second copy
 of your contacts.
+
+## Interactive overview
+
+The stakeholder Overview shows people and organisations, relationship roles, location coverage and open follow-ups. Chart segments and their labelled legends can be activated with the keyboard or pointer. A drilldown retains the search and existing filters used by the count and applies the chart selection as an additional visible filter. Closed, completed, cancelled, archived and deleted tasks are excluded from open follow-ups; cancelled, archived and deleted locations do not count as active coordinates.
+
+Add or edit a stakeholder's linked location and open **Choose location on map** to pick coordinates from the offline map. Manual coordinates remain available. Confirm the location precision yourself; clicking a map does not establish a verified street address.
 
 ## Address book
 
@@ -21,7 +28,7 @@ opens the normal Nextcloud detail sidebar, with contact information, locations,
 tasks, documents, links, named dates and connections. The specialised **People**
 and **Organisations** views remain available.
 
-This is the Relations address book. It does not create a separate Nextcloud
+This is the Workspace address book. It does not create a separate Nextcloud
 Contacts/CardDAV address book or claim to synchronise with the Contacts app.
 The two applications continue to use their own records and sharing rules.
 
@@ -47,7 +54,7 @@ funding phases and project milestones remain available alongside these dates.
 
 ### Calendar connection
 
-Choose a writable calendar in **Relations settings** and enable creation of
+Choose a writable calendar in **Workspace settings** and enable creation of
 Calendar events for new deadlines. Saving a record then sends each named date
 to its own event. The existing connection and access checks apply. Date-only
 entries are all-day events; exact cutoffs retain their timestamp. Destination
@@ -55,11 +62,11 @@ access and connection settings must be verified for the current user/workspace.
 
 Select **Calendar connection** from the date section to inspect linked events
 and their synchronization status. Moving a generated event in Calendar updates
-the correct named date in Relations. Changing or removing one date leaves the
+the correct named date in Workspace. Changing or removing one date leaves the
 other dates' identities intact. A restricted record uses the existing generic
 Calendar title policy; private notes are not copied into generated reminders.
 
-Synchronization currently runs while Relations is open and visible, on saved
+Synchronization currently runs while Workspace is open and visible, on saved
 changes, return to the app and periodic checks. Newly saved records take priority
 after the current record finishes; saves made during an active pass are retained. Calendar conflicts remain
 visible and require choosing which version to retain. This release adds no

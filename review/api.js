@@ -11,6 +11,11 @@ import { normalizeFundingReminders } from '../shared/funding-reminders.js';
 import { normalizeBranding } from '../shared/branding.js';
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
+export const REVIEW_LINKS = Object.freeze({
+  packageUrl: `/downloads/vansor_relations-${VERSION}-unsigned.tar.gz`,
+  sourceUrl: `/downloads/vansor-relations-source-${VERSION}.tar.gz`,
+  verificationUrl: '/docs/VERIFICATION.md',
+});
 const CSV_FIELDS = ['id', 'kind', 'name', 'roles', 'status', 'priority', 'ownerName', 'organizationId', 'personId', 'email', 'phone', 'website', 'country', 'city', 'latitude', 'longitude', 'tags', 'description'];
 
 /** Read a bounded JSON payload and reject cross-origin mutations. */
@@ -91,7 +96,7 @@ async function previewImport(body, repo, context) {
 }
 
 /** Serve the same application API contract as the native Nextcloud backend. */
-export async function handleApi(request, env) {
+export async function handleApi(request, env, hasAsset = () => false) {
   try {
     requireThat(env.DB, 503, 'database_unavailable', 'The review database is not connected. Please retry after deployment finishes.');
     const url = new URL(request.url);
@@ -109,10 +114,9 @@ export async function handleApi(request, env) {
       ...context, mode: 'review', version: VERSION,
       capabilities: { canEdit: repo.canEdit, canManage: repo.canManage, canExport: true, canManageMembers: false, files: false, notifications: false },
       readiness: {
-        target: 'Nextcloud 35.0.3 · All-in-One', status: 'Standalone review', nativePackage: 'Unsigned review package', appStore: 'Not checked by this review service', productionReady: false,
-        packageUrl: `/downloads/vansor_relations-${VERSION}-unsigned.tar.gz`,
-        sourceUrl: `/downloads/vansor-relations-source-${VERSION}.tar.gz`,
-        verificationUrl: '/docs/VERIFICATION.md',
+        target: 'Nextcloud 35.0.3 · All-in-One', status: 'Standalone review', appStore: 'Not checked by this review service', productionReady: false,
+        nativePackage: hasAsset(REVIEW_LINKS.packageUrl) ? 'Unsigned review package' : null,
+        ...Object.fromEntries(Object.entries(REVIEW_LINKS).filter(([, href]) => hasAsset(href))),
       },
     });
     if (path === '/workspaces' && method === 'POST') return json({ workspace: await createWorkspace(env.DB, context.user, body.name) }, 201);

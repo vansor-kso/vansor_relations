@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import Icon from '../Icon.vue'
+import DocumentMigrationSettings from './DocumentMigrationSettings.vue'
 import { DOCUMENT_SECTIONS } from '../../../shared/document-workspaces.js'
 import { documentWorkspaceSettings, hasDocumentWorkspaces, pickDocumentFolder, prepareDocumentFolders, previewDocumentFolders, saveDocumentWorkspaceSettings } from '../../lib/documents/api.js'
 import { cleanDocumentSubpath, documentPathPreview, documentUrl } from '../../lib/documents/model.js'
@@ -135,7 +136,7 @@ onBeforeUnmount(() => { controller?.abort(); previewController?.abort(); generat
     <summary><span>Document folders</span><small>Choose where each section keeps its files</small></summary>
     <section class="settings-card">
       <header class="document-section-heading"><div><h2>Connect your Nextcloud folders</h2><p class="document-hint">Each record gets its own folder when you first upload a document or save its information.</p></div><NcButton v-if="native" variant="tertiary" size="small" :disabled="disabled || !!editing" aria-label="Refresh document folder connections" @click="load()"><template #icon><Icon name="refresh" :size="18" /></template></NcButton></header>
-      <p v-if="!native" class="document-notice">Document folders are available when Relations runs inside Nextcloud. This standalone review does not create or upload files.</p>
+      <p v-if="!native" class="document-notice">Document folders are available when Workspace runs inside Nextcloud. This standalone review does not create or upload files.</p>
       <p v-else-if="loading" class="document-hint" role="status">Checking connected folders…</p>
       <div v-else-if="error" class="message error" role="alert"><p>{{ error }}</p><NcButton variant="secondary" size="small" @click="load()">Try again</NcButton></div>
       <template v-else-if="result">
@@ -175,6 +176,7 @@ onBeforeUnmount(() => { controller?.abort(); previewController?.abort(); generat
             </form>
           </article>
         </div>
+        <DocumentMigrationSettings v-if="canConfigure" :revision="result.revision" :disabled="disabled || !!editing" :workspace-id="workspaceId" @changed="load(); emit('changed')" @notify="emit('notify', $event)" />
         <p class="document-permissions-note"><Icon name="shield" :size="16" /><span>{{ result.permissionsNote || 'Files access follows Nextcloud folder sharing. Workspace membership does not automatically grant access to these folders.' }}</span></p>
       </template>
     </section>

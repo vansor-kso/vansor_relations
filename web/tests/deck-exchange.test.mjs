@@ -42,11 +42,25 @@ test('group assignments are not incorrectly treated as individual user identifie
   assert.deepEqual(cardSnapshot(remote).assignees, ['anna', 'bo'])
 })
 
-test('managed source footer is removed while ordinary links and Markdown are preserved', () => {
+test('legacy and Workspace source footers normalize to the same task without a spurious sync', () => {
   const description = '# Proposal\n\n[Brief](https://example.invalid/brief)'
-  const footer = `\n\n[Open the source record in Relations](https://cloud.example.invalid/#tasks/record)\n<!-- vansor-relations:${'a'.repeat(64)} -->`
-  assert.equal(cleanDeckDescription(description + footer), description)
+  const snapshots = ['Relations', 'Workspace'].map(name => {
+    const footer = `\n\n[Open the source record in ${name}](https://cloud.example.invalid/#tasks/record)\n<!-- vansor-relations:${'a'.repeat(64)} -->`
+    assert.equal(cleanDeckDescription(description + footer), description)
+    return cardSnapshot({ ...card(), description: description + footer })
+  })
+  assert.deepEqual(snapshots[0], snapshots[1])
+  assert.equal(deckSyncDecision(snapshots[0], snapshots[1], { local: snapshots[0], remote: snapshots[0] }).action, 'none')
   assert.equal(cleanDeckDescription(description), description)
+})
+
+test('footer removal still requires the exact durable marker and leaves human text intact', () => {
+  for (const name of ['Relations', 'Workspace']) {
+    const link = `[Open the source record in ${name}](https://cloud.example.invalid/#tasks/record)`
+    for (const text of [link, `${link}\n<!-- vansor-workspace:${'a'.repeat(64)} -->`, `${link}\n<!-- vansor-relations:short -->`, `${link}\n<!-- vansor-relations:${'a'.repeat(64)} -->\nHuman follow-up`]) {
+      assert.equal(cleanDeckDescription(text), text)
+    }
+  }
 })
 
 test('board owner is available once even when also listed among board users', () => {

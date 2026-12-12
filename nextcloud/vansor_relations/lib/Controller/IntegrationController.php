@@ -151,7 +151,7 @@ final class IntegrationController extends Controller {
             $status = 403;
         } catch (\Throwable $error) {
             $this->logger->error('Relations integration request failed.', ['app' => Application::APP_ID, 'exception' => $error]);
-            $body = (new ApiException(500, 'integration_error', 'The integration request failed. The Relations record remains saved; retry when the Nextcloud app is available.'))->payload();
+            $body = (new ApiException(500, 'integration_error', 'The integration request failed. The Workspace record remains saved; retry when the Nextcloud app is available.'))->payload();
             $status = 500;
         }
         return new JSONResponse($body, $status, ['Cache-Control' => 'no-store', 'X-Content-Type-Options' => 'nosniff']);

@@ -9,7 +9,7 @@ use OCA\VansorRelations\Exception\ApiException;
 final class FundingReminders {
     public const DEFAULTS = ['enabled' => true, 'daysBefore' => 7];
     public const MARKER = 'X-VANSOR-FUNDING-REMINDER';
-    private const DESCRIPTION = 'Funding deadline: review the linked Relations record.';
+    private const DESCRIPTION = 'Funding deadline: review the linked Workspace record.';
 
     /** A complete workspace setting is required when the manager changes the policy. */
     public static function normalize(mixed $value): array {

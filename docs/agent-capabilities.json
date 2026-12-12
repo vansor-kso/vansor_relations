@@ -24,6 +24,10 @@
     "agentSkill": "GET /agents/skill",
     "documentSetupPreview": "POST /document-workspaces/settings/preview",
     "documentSetupPrepare": "POST /document-workspaces/settings/prepare",
+    "documentMigrationStatus": "GET /document-workspaces/migration",
+    "documentMigrationPreview": "POST /document-workspaces/migration/preview",
+    "documentMigrationRun": "POST /document-workspaces/migration/run",
+    "documentMigrationStop": "POST /document-workspaces/migration/stop",
     "workspaceAccess": "GET /access",
     "workspacePrincipalSearch": "GET /access/search?kind={user|group|team}&q={query}",
     "workspaceGrantSave": "POST /access/grants",
@@ -79,6 +83,7 @@
     "offlineFundingIntakePlanner": true,
     "publicMailApiQueryPlans": true,
     "guidedDocumentFolderSetup": true,
+    "journaledDocumentFolderMigration": true,
     "clientCalendarAndDeckDestinationCreation": true,
     "administratorAppUpdateCheck": true,
     "nativeGroupWorkspaceAccess": true,
@@ -209,7 +214,7 @@
     "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html",
     "https://github.com/nextcloud/mail/blob/v5.13.5/openapi.json"
   ],
-  "contractVersion": 6,
+  "contractVersion": 7,
   "sections": {
     "overview": "derived summaries; mutate source records",
     "map": "funding coordinates and stakeholder sites; common layer/date filters",
@@ -490,6 +495,68 @@
         "destinationExists",
         "recommendedFolderName"
       ]
+    },
+    "checklistWorkflow": {
+      "recordField": "data.documentChecklist[].workflowState",
+      "values": [
+        "untouched",
+        "underway",
+        "done",
+        "blocked"
+      ],
+      "default": "untouched",
+      "colors": {
+        "untouched": "white",
+        "underway": "yellow",
+        "done": "green",
+        "blocked": "red"
+      },
+      "write": "PUT /records/{id} with complete editable record and current integer revision",
+      "meaning": "Explicit preparation progress, independent from file presence, current-version review, human approval or submission",
+      "import": "Preserved; local file IDs and review proofs remain cleared"
+    },
+    "migration": {
+      "status": "GET /document-workspaces/migration",
+      "preview": "POST /document-workspaces/migration/preview",
+      "run": "POST /document-workspaces/migration/run",
+      "stop": "POST /document-workspaces/migration/stop",
+      "scope": "One section at a time; current manager and independent Files access; whole already-bound record folders",
+      "previewFields": [
+        "revision",
+        "section",
+        "folderId",
+        "includeRestricted"
+      ],
+      "startAdditionalFields": [
+        "planHash",
+        "confirmFilesAccess",
+        "confirmRestrictedAccess when includeRestricted is true"
+      ],
+      "continueOrStopFields": [
+        "migrationId"
+      ],
+      "restrictedDefault": "Excluded, including records that transitively reference a restricted record",
+      "sharing": "Does not change shares or workspace grants; moved files inherit destination native Files access. Current-user checks do not prove every member has access.",
+      "storage": "Sources: native local homes and home-backed user/group shares. Destinations: local home/shared/Team folders. Team-backed sources (including their shares) are unsupported because public listings can hide descendants. External, custom, remote, object and encrypted storage is unsupported; encrypted descendants are rejected.",
+      "collisionGuard": "Recheck target name and parent identity in the typed BeforeNodeRenamedEvent under native path locks; abort rather than overwrite a concurrent target.",
+      "mutationGuard": "Running/paused journals block record mutations, workspace settings/access writes, document settings and new app uploads/exports. Native Files and external group/Team administration remain independent.",
+      "nestedFolders": "Exclude folders bound to any other record, including deleted and Files-hidden records; only IDs enter this private exclusion index.",
+      "recovery": "Read saved journal after an uncertain response. Resume reconciles native IDs before another move. Stop retains moved folders and existing bindings.",
+      "limits": {
+        "boundFoldersPerSection": 1000,
+        "nodesPerRecordFolder": 10000,
+        "nodesPerPlan": 50000,
+        "destinationChildren": 10000,
+        "workspaceRecordIndex": 10000,
+        "foldersPerStep": 1
+      },
+      "statusValues": [
+        "running",
+        "paused",
+        "completed",
+        "stopped"
+      ],
+      "success": "Only completed confirms the destination for new records was committed"
     }
   },
   "stakeholderProfiles": {

@@ -9,7 +9,7 @@ import { csvSourceRows, jsonSourceRows, suggestMapping } from '../lib/import/rec
 import { importContract, agentInstructions } from '../lib/import/contract.js'
 import { importTemplate } from '../lib/import/templates.js'
 
-const requirement = (overrides = {}) => ({ id: 'proposal', label: 'Final proposal', category: 'proposal', required: true, expectedFileName: 'Proposal.pdf', notes: '', fileIds: [], reviewedFiles: [], ...overrides })
+const requirement = (overrides = {}) => ({ id: 'proposal', label: 'Final proposal', category: 'proposal', required: true, workflowState: 'untouched', expectedFileName: 'Proposal.pdf', notes: '', fileIds: [], reviewedFiles: [], ...overrides })
 const file = (overrides = {}) => ({ id: 17, name: 'Proposal.pdf', category: 'proposal', etag: 'version-one', url: '/f/17', mimeType: 'application/pdf', size: 1024, ...overrides })
 const context = { user: { id: 'alice' }, members: [{ userId: 'alice', displayName: 'Alice' }], settings: {} }
 

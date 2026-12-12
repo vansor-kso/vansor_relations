@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+// Nextcloud's web exception handler can exit successfully in a CLI fixture.
+// A failed native assertion must always fail CI, even after loading lib/base.php.
+set_exception_handler(static function (Throwable $error): never {
+    fwrite(STDERR, get_class($error) . ': ' . $error->getMessage() . "\n"
+        . $error->getFile() . ':' . $error->getLine() . "\n");
+    exit(1);
+});
+
 spl_autoload_register(static function (string $class): void {
     $prefix = 'OCA\\VansorRelations\\';
     if (str_starts_with($class, $prefix)) {

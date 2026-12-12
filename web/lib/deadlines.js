@@ -1,6 +1,6 @@
 import { DATE_TODAY, isDone, responsibleIds } from './model.js'
 import { scheduleDate } from './schedule.js'
-import { supportsScheduledDates } from './scheduled-dates.js'
+import { recordScheduleComplete, supportsScheduledDates } from './scheduled-dates.js'
 import { fundingApplicationDates } from '../../shared/funding-applications.js'
 
 /** Compare calendar dates without shifting them across time zones or DST changes. */
@@ -23,18 +23,15 @@ export function buildDeadlines(records, today = DATE_TODAY()) {
     if (!date) return
     const days = deadlineDays(date, today)
     if (!Number.isFinite(days)) return
-    deadlines.push({ id: `${record.id}:${key}`, recordId: record.id, record, date: date.slice(0, 10), category, label, completed, days,
-      ownerId: record.kind === 'task' ? record.data.assigneeId || record.ownerId : record.ownerId, ownerIds: responsibleIds(record), ...extra })
+    deadlines.push({ id: `${record.id}:${key}`, recordId: record.id, record, date: date.slice(0, 10), category, label, days,
+      ownerId: record.kind === 'task' ? record.data.assigneeId || record.ownerId : record.ownerId, ownerIds: responsibleIds(record), ...extra,
+      completed: recordScheduleComplete(record) || completed === true })
   }
   for (const record of records.filter(item => !item.deletedAt && !['archived', 'cancelled'].includes(item.status))) {
     const data = record.data || {}
     if (supportsScheduledDates(record.kind)) {
-      const completed = ['completed', 'done'].includes(record.status)
-        || record.kind === 'opportunity' && ['won', 'lost'].includes(data.stage)
-        || record.kind === 'project' && data.deliveryStatus === 'completed'
-        || record.kind === 'initiative' && data.stage === 'completed'
       for (const date of data.scheduledDates || []) {
-        add(record, `scheduled:${date.id}`, date.dueAt, 'scheduled', `${record.name} · ${date.label}`, completed || date.completed === true,
+        add(record, `scheduled:${date.id}`, date.dueAt, 'scheduled', `${record.name} · ${date.label}`, date.completed === true,
           { scheduledDateId: date.id, dateCategory: date.category || 'other', dueAt: date.dueAt })
       }
     }

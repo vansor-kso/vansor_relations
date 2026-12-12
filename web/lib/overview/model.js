@@ -1,10 +1,11 @@
-import { DATE_TODAY, isDone, references, responsibleIds, titleCase } from '../model.js'
+import { DATE_TODAY, responsibleIds, titleCase } from '../model.js'
 import { buildDeadlines, deadlineDays } from '../deadlines.js'
 import { directoryIndex } from '../directory.js'
 import { rankPriorities } from '../funding/priorities.js'
 import { summariseFundingApplications } from '../funding/applications.js'
 import { isProductRecord, productPortfolio, PRODUCT_STAGES } from '../products/model.js'
 import { overviewAttention } from './attention.js'
+import { isLiveRecord, isOpenFollowup, stakeholderCoverage } from '../stakeholders.js'
 
 const FUNDING_STAGES = ['researching', 'eligible', 'preparing', 'submitted', 'awarded', 'rejected', 'withdrawn', 'closed']
 const CLOSED_FUNDING = new Set(['awarded', 'rejected', 'withdrawn', 'closed'])
@@ -27,14 +28,14 @@ function accessibleRecords(records, { includeArchived = false } = {}) {
     const previous = unique.get(record.id)
     if (!previous || (Number(record.revision) || 0) >= (Number(previous.revision) || 0)) unique.set(record.id, record)
   }
-  return [...unique.values()].filter(record => !record.deletedAt && (includeArchived || !['archived', 'cancelled'].includes(record.status)))
+  return [...unique.values()].filter(record => includeArchived ? !record.deletedAt : isLiveRecord(record))
     .map(record => record.data && typeof record.data === 'object' ? record : { ...record, data: {} })
 }
 
 /** Ended work stays in portfolio counts but never creates an overdue suggestion. */
 function actionable(record) {
   if (CLOSED_STATUSES.has(record.status)) return false
-  if (record.kind === 'task') return !isDone(record)
+  if (record.kind === 'task') return isOpenFollowup(record)
   if (record.kind === 'funding') return !CLOSED_FUNDING.has(record.data.stage)
   if (record.kind === 'initiative') return !['completed', 'parked'].includes(record.data.stage)
   if (record.kind === 'opportunity') return !['won', 'lost'].includes(record.data.stage)
@@ -78,7 +79,7 @@ function stakeholderOverview(records, all, today, staleDays) {
     && ['meeting', 'call', 'email', 'visit'].includes(record.data.channel)
     && calendarDate(record.data.occurredAt) && calendarDate(record.data.occurredAt) <= today))
   const index = directoryIndex(pastInteractions)
-  const hasFollowup = new Set(all.filter(record => record.kind === 'task' && actionable(record)).flatMap(references))
+  const { followupIds: hasFollowup } = stakeholderCoverage(all)
   const lastContact = Object.fromEntries(stakeholders.map(record => [record.id, index.contact.get(record.id) || null]))
   const roles = new Map()
   for (const record of stakeholders) for (const role of new Set(record.roles || [])) roles.set(role, (roles.get(role) || 0) + 1)
@@ -138,6 +139,7 @@ export function buildOverview(records, { contextRecords = records, today = DATE_
     withoutNextStep: ranked.filter(item => !item.inactive && !item.record.data.decisionNotes?.trim()).map(item => item.record),
   }
   const stakeholders = stakeholderOverview(scoped, all, today, staleDays)
+  const attentionAll = overviewAttention({ funding, products, stakeholders, deadlines }, { includeAll: true })
   return { today, horizonDays, ownerId, records: scoped, funding, products, stakeholders, deadlines,
-    attention: overviewAttention({ funding, products, stakeholders, deadlines }) }
+    attention: attentionAll.slice(0, 6), attentionAll }
 }

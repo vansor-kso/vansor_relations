@@ -1,0 +1,131 @@
+<script setup>
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import NcButton from '@nextcloud/vue/components/NcButton'
+import { DOCUMENT_SECTIONS } from '../../../shared/document-workspaces.js'
+import { documentMigrationStatus, pickDocumentFolder, previewDocumentMigration, runDocumentMigration, stopDocumentMigration } from '../../lib/documents/api.js'
+import { advanceDocumentMigration } from '../../lib/documents/migration.js'
+import { documentUrl } from '../../lib/documents/model.js'
+
+const props = defineProps({ revision: Number, disabled: Boolean, workspaceId: String })
+const emit = defineEmits(['changed', 'notify'])
+const section = ref('funding'); const destination = ref(null); const includeRestricted = ref(false)
+const plan = ref(null); const state = ref(null); const error = ref(''); const busy = ref(false)
+const moving = ref(false); const stopRequested = ref(false)
+const confirmAccess = ref(false); const confirmRestricted = ref(false)
+let generation = 0
+const active = computed(() => ['running', 'paused'].includes(state.value?.status))
+const locked = computed(() => props.disabled || busy.value)
+const actions = { move: 'Move', keep: 'Already here', excluded: 'Keep in current folder', blocked: 'Needs attention' }
+const movedRows = computed(() => plan.value?.entries.filter(entry => entry.action === 'move') || [])
+
+/** A changed destination or restricted-record choice must be previewed again. */
+function discardPlan() { plan.value = null; confirmAccess.value = false; confirmRestricted.value = false }
+async function refresh() {
+  const token = ++generation; busy.value = true; error.value = ''; discardPlan()
+  try { const result = await documentMigrationStatus(); if (token === generation) state.value = result.migration }
+  catch (failure) { if (token === generation) error.value = failure.message }
+  finally { if (token === generation) busy.value = false }
+}
+async function choose() {
+  if (locked.value || active.value) return
+  const token = generation; busy.value = true; error.value = ''
+  try { const folder = await pickDocumentFolder(); if (token === generation && folder) { destination.value = folder; discardPlan() } }
+  catch (failure) { if (token === generation) error.value = failure.message }
+  finally { if (token === generation) busy.value = false }
+}
+async function preview() {
+  if (locked.value || active.value || !destination.value) return
+  const token = generation; busy.value = true; error.value = ''; discardPlan()
+  try {
+    const result = await previewDocumentMigration({ revision: props.revision, section: section.value, folderId: destination.value.id, includeRestricted: includeRestricted.value })
+    if (token === generation) plan.value = result
+  } catch (failure) { if (token === generation) error.value = failure.message }
+  finally { if (token === generation) busy.value = false }
+}
+/** Each successful request advances one record folder; interruption resumes the server's saved journal. */
+async function run(resume = false) {
+  if (locked.value) return
+  if (!resume && (!plan.value?.canStart || !confirmAccess.value || (includeRestricted.value && !confirmRestricted.value))) return
+  if (resume && (!active.value || !state.value.canResume)) return
+  const token = generation; busy.value = true; moving.value = true; stopRequested.value = false; error.value = ''
+  const body = resume ? { migrationId: state.value.id } : {
+    revision: plan.value.revision, section: plan.value.section, folderId: plan.value.folderId,
+    includeRestricted: plan.value.includeRestricted, planHash: plan.value.planHash,
+    confirmFilesAccess: confirmAccess.value, confirmRestrictedAccess: confirmRestricted.value,
+  }
+  try {
+    const result = await advanceDocumentMigration(body, { run: runDocumentMigration, readStatus: documentMigrationStatus,
+      stop: stopDocumentMigration, shouldStop: () => stopRequested.value,
+      onProgress: value => { state.value = value }, isCurrent: () => token === generation })
+    if (result?.status === 'completed') { discardPlan(); emit('changed'); emit('notify', 'Document folders moved and connections verified.') }
+    if (result?.status === 'stopped') { discardPlan(); emit('changed'); emit('notify', 'Migration stopped. Completed folder moves are kept.') }
+  } catch (failure) { if (token === generation) error.value = `${failure.message} Refresh migration status before resuming.` }
+  finally { if (token === generation) { busy.value = false; moving.value = false; stopRequested.value = false } }
+}
+/** Stopping keeps completed native moves and their bindings, and leaves pending folders in place. */
+async function stop() {
+  if (moving.value) { stopRequested.value = true; return }
+  if (locked.value || !active.value) return
+  const token = generation; busy.value = true; error.value = ''
+  try {
+    const result = await stopDocumentMigration({ migrationId: state.value.id })
+    if (token === generation) { state.value = result.migration; discardPlan(); emit('changed'); emit('notify', 'Migration stopped. Completed folder moves are kept.') }
+  } catch (failure) { if (token === generation) error.value = failure.message }
+  finally { if (token === generation) busy.value = false }
+}
+watch([section, includeRestricted, () => props.revision], discardPlan)
+watch(() => props.workspaceId, () => { destination.value = null; state.value = null; moving.value = false; stopRequested.value = false; refresh() }, { immediate: true })
+onBeforeUnmount(() => { generation++ })
+</script>
+
+<template>
+  <details class="document-migration">
+    <summary>Move existing documents to a shared or Team folder</summary>
+    <p class="document-hint">Move one section at a time into an existing folder. Record links and file IDs are checked after each move. Each selected folder moves with all its contents. Folders without a record connection stay in their current location.</p>
+    <p class="document-hint">Move local personal folders or shares backed by them into a local personal, shared or Team destination. For folders already inside Team folders, use Nextcloud Files.</p>
+    <p v-if="error" class="message error" role="alert">{{ error }}</p>
+    <div v-if="state" class="migration-progress" role="status" aria-live="polite">
+      <strong>{{ DOCUMENT_SECTIONS[state.section]?.label }} · {{ state.status }}</strong>
+      <span>{{ state.moved }} moved · {{ state.kept }} already in place · {{ state.pending }} remaining · {{ state.excluded }} excluded</span>
+      <a v-if="documentUrl(state.destination?.url)" :href="documentUrl(state.destination.url)" target="_blank" rel="noopener noreferrer">Open destination in Files</a>
+      <p v-if="state.error" class="message error">{{ state.error.message }}</p>
+      <p v-if="active && !state.canResume" class="document-hint">The account that prepared this migration can resume it. A workspace manager can stop it and create a fresh preview.</p>
+      <p v-if="state.status === 'stopped'" class="document-hint">Completed moves remain connected. The section’s destination for new records was kept. Create a fresh preview to move remaining folders.</p>
+    </div>
+    <div v-if="active || moving" class="document-actions">
+      <NcButton v-if="state?.canResume && !moving" variant="primary" :disabled="locked" @click="run(true)">Resume migration</NcButton>
+      <span v-if="moving" role="status">{{ stopRequested ? 'Finishing the current folder before stopping…' : 'Moving and verifying folders…' }}</span>
+      <NcButton variant="secondary" :disabled="disabled || stopRequested || (busy && !moving)" @click="stop">{{ stopRequested ? 'Stop requested' : 'Stop remaining moves' }}</NcButton>
+    </div>
+    <form v-if="!active" @submit.prevent="preview">
+      <div class="field-grid">
+        <label class="field-control field"><span>Section</span><select v-model="section" :disabled="locked"><option v-for="(item, key) in DOCUMENT_SECTIONS" :key="key" :value="key">{{ item.label }}</option></select></label>
+        <div class="field-control field"><span>Destination</span><NcButton variant="secondary" :disabled="locked" @click="choose">{{ destination?.path || destination?.name || 'Choose shared folder' }}</NcButton></div>
+      </div>
+      <label class="checkbox-label"><input v-model="includeRestricted" type="checkbox" :disabled="locked" />Include restricted records and records linked to them</label>
+      <p class="document-hint">Restricted records are excluded by default. Moving a folder can change who can read its files through the destination’s sharing.</p>
+      <NcButton variant="secondary" type="submit" :disabled="locked || !destination">Preview folder moves</NcButton>
+    </form>
+    <section v-if="plan && !active" class="migration-plan">
+      <h4>{{ movedRows.length }} folders will move to {{ plan.destination.path || plan.destination.name }}</h4>
+      <ul class="folder-setup-preview"><li v-for="entry in plan.entries" :key="entry.recordId"><div><strong>{{ entry.name }}</strong><span v-if="entry.targetName">{{ entry.source?.path }} → {{ entry.targetName }}</span><small v-if="entry.reason">{{ entry.reason }}</small></div><span>{{ actions[entry.action] }}</span></li></ul>
+      <p class="document-hint">After completion, new records in this section use the selected destination. Excluded and deleted records keep their existing folder bindings.</p>
+      <p class="document-hint">{{ plan.permissionsNote }}</p>
+      <label class="checkbox-label"><input v-model="confirmAccess" type="checkbox" :disabled="locked" />I have checked the destination’s collaborators and permissions in Files.</label>
+      <label v-if="includeRestricted" class="checkbox-label"><input v-model="confirmRestricted" type="checkbox" :disabled="locked" />The destination’s audience is appropriate for the included restricted records.</label>
+      <NcButton variant="primary" :disabled="locked || !plan.canStart || !confirmAccess || (includeRestricted && !confirmRestricted)" @click="run(false)">Move folders and update destination</NcButton>
+    </section>
+    <NcButton variant="tertiary" size="small" :disabled="locked" @click="refresh">Refresh migration status</NcButton>
+  </details>
+</template>
+
+<style scoped>
+.document-migration { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--doc-border); }
+.document-migration > summary { cursor: pointer; font-weight: 600; }
+.document-migration form, .migration-plan, .migration-progress { display: grid; gap: 12px; margin-block: 16px; }
+.migration-progress { border: 1px solid var(--doc-border); border-radius: 8px; padding: 14px; }
+.folder-setup-preview { list-style: none; padding: 0; max-height: 360px; overflow-y: auto; }
+.folder-setup-preview li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--doc-border); padding: 10px 0; }
+.folder-setup-preview li > div { display: grid; gap: 4px; min-width: 0; }
+.folder-setup-preview span, .folder-setup-preview small { font-size: 13px; overflow-wrap: anywhere; }
+</style>

@@ -4,10 +4,12 @@ import NcButton from '@nextcloud/vue/components/NcButton'
 import Icon from '../Icon.vue'
 import StakeholderMarker from './StakeholderMarker.vue'
 import { deadlineSummary, fundingAmount, locationMeaning } from '../../lib/funding/model.js'
+import { titleCase } from '../../lib/model.js'
 const props = defineProps({ rows: { type: Array, default: () => [] }, selectedId: String, cluster: Boolean })
 const emit = defineEmits(['select', 'clear-cluster', 'close'])
 const limit = ref(30)
 const fundingMarker = { data: { mapIcon: 'investor', mapColor: 'purple' } }
+const productMarker = { data: { mapIcon: 'hardware', mapColor: 'orange' } }
 const shown = computed(() => props.rows.slice(0, limit.value))
 watch(() => props.rows, () => { limit.value = 30 })
 </script>
@@ -17,10 +19,11 @@ watch(() => props.rows, () => { limit.value = 30 })
     <NcButton v-if="cluster" variant="tertiary" size="small" @click="emit('clear-cluster')">Show all matching records</NcButton>
     <div class="map-results-scroll">
       <article v-for="row in shown" :key="row.record.id" :class="{ selected: row.record.id === selectedId }">
-        <small>{{ row.category === 'funding' ? 'Funding opportunity' : row.record.kind === 'person' ? 'Person' : 'Organisation' }}<span v-if="!row.mapped"> · Not mapped</span></small>
-        <button class="map-result-title" @click="emit('select', row.record.id)"><StakeholderMarker :record="row.category === 'funding' ? fundingMarker : row.record" :size="30" /><span>{{ row.record.name }}</span></button>
+        <small>{{ row.category === 'products' ? titleCase(row.record.data.initiativeType) : row.category === 'funding' ? 'Funding opportunity' : row.record.kind === 'person' ? 'Person' : 'Organisation' }}<span v-if="!row.mapped"> · Not mapped</span></small>
+        <button class="map-result-title" @click="emit('select', row.record.id)"><StakeholderMarker :record="row.category === 'funding' ? fundingMarker : row.category === 'products' ? productMarker : row.record" :size="30" /><span>{{ row.record.name }}</span></button>
         <span>{{ row.location }}</span>
         <template v-if="row.category === 'funding'"><small>{{ locationMeaning(row.record) }}</small><p>{{ fundingAmount(row.record) }}</p><small>{{ deadlineSummary(row.record) }}</small></template>
+        <template v-else-if="row.category === 'products'"><small>{{ row.meaning }}</small><small>{{ titleCase(row.record.data.stage || 'evaluating') }}</small></template>
         <small v-else>{{ row.record.roles?.join(' · ') }}</small>
       </article>
       <p v-if="!rows.length" class="map-results-empty">No matching records. Select a category or adjust the filters.</p>

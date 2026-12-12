@@ -32,14 +32,14 @@ onBeforeUnmount(() => { active = false })
 </script>
 <template>
   <section class="integration-settings" aria-label="Calendar, Deck and Mail connections">
-    <p v-if="runtime().mode !== 'nextcloud'" class="info-card">Open Relations inside Nextcloud to connect Calendar, Deck and Mail.</p>
+    <p v-if="runtime().mode !== 'nextcloud'" class="info-card">Open Workspace inside Nextcloud to connect Calendar, Deck and Mail.</p>
     <template v-else>
       <div class="connection-intro"><h2>Calendar, Deck & Mail</h2><p class="muted">These choices are personal to you in this workspace. Check each app, choose your destination and save that connection.</p></div>
       <CalendarSettings @notify="emit('notify', $event)" @connections="emit('connections', $event)" />
       <DeckSettings :can-edit="canEdit" @notify="emit('notify', $event)" @connections="emit('connections', $event)" />
       <MailStatus />
       <section class="connection-sync" aria-labelledby="connection-sync-heading">
-        <div><h3 id="connection-sync-heading">Keep connected work up to date</h3><p class="muted">Calendar and Deck synchronize while Relations is open and visible. Reopening the app checks linked work again. Changing a destination does not grant access or change sharing in another app.</p></div>
+        <div><h3 id="connection-sync-heading">Keep connected work up to date</h3><p class="muted">Calendar and Deck synchronize while Workspace is open and visible. Reopening the app checks linked work again. Changing a destination does not grant access or change sharing in another app.</p></div>
         <div class="connection-sync__actions"><NcButton variant="secondary" :disabled="syncing || !canEdit" @click="synchronize"><template #icon><Icon name="refresh" /></template>{{ syncing ? 'Synchronizing…' : 'Sync connected work now' }}</NcButton></div>
         <p v-if="!canEdit" class="muted">Your workspace role can view connections. An editable role is required to synchronize record changes.</p>
         <p v-if="error" class="message error" role="alert">{{ error }}</p><p v-if="result" class="success-note" role="status">{{ result }}</p>

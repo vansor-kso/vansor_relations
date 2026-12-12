@@ -229,7 +229,7 @@ final class DocumentWorkspaceService {
             $jsonFlags = JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR;
             $text = '# ' . str_replace(["\r", "\n"], ' ', $record['name']) . "\n\n"
                 . 'Saved at: ' . $state['checkedAt'] . "\n\nSaved record revision: " . $record['revision'] . "\n\n" . self::PERMISSIONS_NOTE . "\n\n"
-                . "This is a dated snapshot. Current files and checklist progress are available in Relations.\n\n"
+                . "This is a dated snapshot. Current files and checklist progress are available in Workspace.\n\n"
                 . "## Record information\n\n```json\n" . json_encode($record, $jsonFlags) . "\n```\n";
             $contents = ['RECORD_INFO.md' => $text, 'RELATIONS_RECORD.json' => json_encode($manifest, $jsonFlags) . "\n",
                 'CHECKLIST.json' => json_encode(['schemaVersion' => 1, 'recordId' => $record['id'], 'recordRevision' => $record['revision'],

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "appId": "vansor_relations",
+  "version": "0.1.4",
+  "date": "2026-12-09",
+  "stage": "Signed stable 0.1.4 published; official Store installation and scoped production app update accepted",
+  "productionReady": true,
+  "productionReadinessScope": "Exact-source CI, signed artifact, official Store installation and scoped production upgrade passed. Existing connector access, workspace views, logo save/readback/reload and the in-app update check were verified; new production document/event/card writes and other users were not exercised in this acceptance.",
+  "appStorePublished": true,
+  "nativePackageSigned": true,
+  "publicRepository": "https://github.com/vansor-kso/vansor_relations",
+  "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+  "sourceTag": "v0.1.4",
+  "githubRelease": "https://github.com/vansor-kso/vansor_relations/releases/tag/v0.1.4",
+  "appStoreUrl": "https://apps.nextcloud.com/apps/vansor_relations",
+  "releaseChannel": "stable",
+  "snapshotOnly": true,
+  "currentStableVersion": "0.1.4",
+  "previousReleaseEvidence": "verification/release-status-0.1.3.json",
+  "signedArchive": {
+    "name": "vansor_relations-0.1.4-signed.tar.gz",
+    "sha256": "718091f5904aae04262a546481507d5ad3445e9fc2ac47159f6b9eb15facbaf3",
+    "sizeBytes": 1424759,
+    "regularFiles": 244
+  },
+  "exactSourceCi": {
+    "status": "passed",
+    "runId": 48170491759,
+    "runUrl": "https://github.com/vansor-kso/vansor_relations/actions/runs/48170491759",
+    "passedJobs": 8,
+    "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+    "evidence": "verification/native-ci-0.1.4.json"
+  },
+  "verificationEvidence": {
+    "candidate": "verification/settings-access-0.1.4.json",
+    "initialCiFailure": "verification/native-ci-0.1.4-initial.json",
+    "privacy": "verification/privacy-0.1.4-corrected.json",
+    "signedArtifact": "verification/independent-artifact-0.1.4-check.json",
+    "publicDownload": "verification/public-download-0.1.4-check.json",
+    "appStorePublication": "verification/appstore-publication-0.1.4.json",
+    "catalogueCheckpoint": "verification/catalogue-propagation-0.1.4.json",
+    "productionCheckpoint": "verification/production-update-0.1.4-check.json",
+    "publicFeed": "verification/public-feed-0.1.4.json",
+    "storeInstallation": "verification/appstore-install-0.1.4.json",
+    "productionAcceptance": "verification/live-acceptance-0.1.4.json",
+    "diagnosticsCi": "verification/native-ci-diagnostics-eee9845.json"
+  },
+  "remainingReleaseGates": [],
+  "storeInstallation": {
+    "status": "passed",
+    "runId": 48171870655,
+    "runUrl": "https://github.com/vansor-kso/vansor_relations/actions/runs/48171870655",
+    "sourceCommit": "cb70bf938cb948588c14fa149968a57e95aa9601",
+    "installedVersion": "0.1.4",
+    "installedFiles": 244,
+    "installedFilesMatchArchive": true,
+    "trustedIntegrityVerified": true,
+    "authenticatedNativeHttpPassed": true,
+    "initialRecords": 0,
+    "finalRecords": 0,
+    "nativeCatalogueReadyAtCheck": 5,
+    "catalogueWaitElapsedSeconds": 3606.7,
+    "evidence": "verification/appstore-install-0.1.4.json"
+  },
+  "productionAcceptance": {
+    "status": "passed-scoped-update-and-connection-acceptance",
+    "installedVersionObserved": "0.1.4",
+    "previousVersion": "0.1.3",
+    "nativeAppsUpdateCompleted": true,
+    "freshAppReloadVerified": true,
+    "existingConnectionAccessVerified": true,
+    "logoSaveReadbackReloadVerified": true,
+    "inAppUpdateCheckPassed": true,
+    "newerVersionOffered": false,
+    "observedAt": "2026-12-09T00:27:44+01:00",
+    "evidence": "verification/live-acceptance-0.1.4.json",
+    "previousEvidence": "verification/production-update-0.1.4-check.json"
+  },
+  "guides": {
+    "install": "INSTALL.md",
+    "settings": "SETTINGS.md",
+    "access": "WORKSPACE_ACCESS.md",
+    "verification": "VERIFICATION.md",
+    "release": "RELEASE.md"
+  },
+  "publicCatalogue": {
+    "status": "expected-release-present",
+    "versionObserved": "0.1.4",
+    "checkedAt": "2026-12-08T22:43:04.762951+00:00",
+    "evidence": "verification/public-feed-0.1.4.json"
+  }
+}

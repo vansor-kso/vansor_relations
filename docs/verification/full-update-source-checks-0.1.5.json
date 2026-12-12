@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "check": "dependency-audit",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 5.54,
+      "timedOut": false,
+      "log": "dependency-audit.log"
+    },
+    {
+      "check": "javascript",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 6.56,
+      "timedOut": false,
+      "log": "javascript.log"
+    },
+    {
+      "check": "source-contract",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.32,
+      "timedOut": false,
+      "log": "source-contract.log"
+    },
+    {
+      "check": "operator-helpers",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.37,
+      "timedOut": false,
+      "log": "operator-helpers.log"
+    },
+    {
+      "check": "browser-helpers",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.11,
+      "timedOut": false,
+      "log": "browser-helpers.log"
+    },
+    {
+      "check": "operator-package",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.07,
+      "timedOut": false,
+      "log": "operator-package.log"
+    },
+    {
+      "check": "document-mirrors",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.06,
+      "timedOut": false,
+      "log": "document-mirrors.log"
+    },
+    {
+      "check": "production-builds",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.55,
+      "timedOut": false,
+      "log": "production-builds.log"
+    },
+    {
+      "check": "php-syntax",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.35,
+      "timedOut": false,
+      "log": "php-syntax.log"
+    },
+    {
+      "check": "php-domain",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.06,
+      "timedOut": false,
+      "log": "php-domain.log"
+    },
+    {
+      "check": "public-api",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.07,
+      "timedOut": false,
+      "log": "public-api.log"
+    },
+    {
+      "check": "docker-helpers",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.37,
+      "timedOut": false,
+      "log": "docker-helpers.log"
+    },
+    {
+      "check": "addon-helpers",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.16,
+      "timedOut": false,
+      "log": "addon-helpers.log"
+    },
+    {
+      "check": "unsigned-package",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.42,
+      "timedOut": false,
+      "log": "unsigned-package.log"
+    },
+    {
+      "check": "source-package",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.68,
+      "timedOut": false,
+      "log": "source-package.log"
+    }
+  ],
+  "productionAccessed": false,
+  "sourceCommit": "07d55b601a352de4cc03c0d89bcdd0d78cc23b90",
+  "version": "0.1.5",
+  "unsignedArchive": {
+    "name": "vansor_relations-0.1.5-unsigned.tar.gz",
+    "sha256": "3504c5896f80687cb88827b64316887d46ebde55ccbbb933154587fae10e838a"
+  }
+}
