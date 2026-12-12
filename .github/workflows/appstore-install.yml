@@ -11,7 +11,7 @@ on:
       app_version:
         description: Expected published stable app version
         required: true
-        default: '0.1.5'
+        default: '0.1.7'
         type: string
       archive_sha256:
         description: SHA256 of the exact published signed app archive

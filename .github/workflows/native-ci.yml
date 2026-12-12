@@ -228,6 +228,15 @@ jobs:
       - run: npm run build:native
       - name: Upgrade actual alpha16 and restore a coordinated backup
         run: python tests/native-integration/lifecycle.py --target "$RUNNER_TEMP/lifecycle-nextcloud" --current-app "$GITHUB_WORKSPACE/nextcloud/vansor_relations" --report "$RUNNER_TEMP/lifecycle-report.json"
+      - name: Upgrade signed 0.1.4 and verify coordinated rollback
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/stable.tar.gz" \
+            https://github.com/vansor-kso/vansor_relations/releases/download/v0.1.4/vansor_relations-0.1.4-signed.tar.gz
+          python tests/native-integration/lifecycle.py --target "$RUNNER_TEMP/lifecycle-stable" \
+            --current-app "$GITHUB_WORKSPACE/nextcloud/vansor_relations" --stable-014 "$RUNNER_TEMP/stable.tar.gz" \
+            --server-archive "$RUNNER_TEMP/lifecycle-nextcloud/nextcloud-35.0.3.tar.bz2" \
+            --server-sha256 "$(jq -er .officialArchiveSha256 "$RUNNER_TEMP/lifecycle-nextcloud/setup-report.json")" \
+            --report "$RUNNER_TEMP/lifecycle-stable-report.json"
       - name: Preserve lifecycle evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -235,7 +244,9 @@ jobs:
           name: native-upgrade-and-restore
           retention-days: 14
           if-no-files-found: warn
-          path: ${{ runner.temp }}/lifecycle-report.json
+          path: |
+            ${{ runner.temp }}/lifecycle-report.json
+            ${{ runner.temp }}/lifecycle-stable-report.json
 
   companion-integrations:
     # Exercise optional apps once rather than multiplying the PHP/database matrix.
