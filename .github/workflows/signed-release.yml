@@ -4,12 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Existing version tag, for example v0.1.1
+        description: Existing version tag, for example v0.1.5
         required: true
         type: string
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: signed-release-${{ inputs.release_tag }}
@@ -79,7 +83,7 @@ jobs:
       - name: Preserve the verified signed candidate
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: vansor-relations-${{ inputs.release_tag }}-signed
+          name: vansor-workspace-${{ inputs.release_tag }}-signed
           path: ${{ runner.temp }}/signed-release/
           if-no-files-found: error
           retention-days: 30

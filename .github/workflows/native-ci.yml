@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    # Explicit Bash enables pipefail, including native suites retained with tee.
+    shell: bash
+
 jobs:
   sqlite:
     runs-on: ubuntu-latest
@@ -42,6 +47,12 @@ jobs:
         run: npm audit --audit-level=moderate
       - run: npm test
       - run: npm run check
+      - name: Operator helpers and skill contract
+        if: matrix.php == '8.4'
+        run: |
+          python -m unittest discover -s tests -p '*_test.py'
+          python scripts/package-agent-skill.py --source docs/agent-skill --check
+          python scripts/check-document-mirrors.py
       - name: Public API dependency guard
         run: php scripts/check-public-api.php
       - run: npm run build
@@ -51,6 +62,8 @@ jobs:
         run: php nextcloud/vansor_relations/tests/run.php
       - name: Install disposable Nextcloud 35.0.3
         run: python tests/native-integration/setup.py --target "$RUNNER_TEMP/vansor-nextcloud" --app-dir "$GITHUB_WORKSPACE/nextcloud/vansor_relations"
+      - name: Install release orchestration test dependency
+        run: python -m pip install --disable-pip-version-check 'PyYAML==6.0.3'
       - name: Release packaging and trusted certificate rejection
         env:
           NEXTCLOUD_RELEASE_TEST_ROOT: ${{ runner.temp }}/vansor-nextcloud/nextcloud
@@ -59,6 +72,25 @@ jobs:
         run: php scripts/check-native.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud"
       - name: Exercise real sessions, ACL, imports and concurrency
         run: python tests/native-integration/run.py --server-root "$RUNNER_TEMP/vansor-nextcloud/nextcloud" --credentials "$RUNNER_TEMP/vansor-nextcloud/credentials.json" --report "$RUNNER_TEMP/native-report.json"
+      - name: Check desktop and phone navigation in the review app
+        if: matrix.php == '8.4'
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          npx playwright test --config web/tests/playwright.config.mjs
+      - name: Verify desktop and mobile workflows with native persistence and cleanup
+        if: matrix.php == '8.4'
+        run: |
+          python -m unittest discover -s tests/browser -p 'test_*.py'
+          python scripts/ci-browser.py --server-root "$RUNNER_TEMP/vansor-nextcloud/nextcloud" \
+            --credentials "$RUNNER_TEMP/vansor-nextcloud/credentials.json" --report "$RUNNER_TEMP/browser/report.json"
+      - name: Preserve isolated browser results
+        if: always() && matrix.php == '8.4'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-chromium
+          retention-days: 7
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/browser/
       - name: Package unsigned review build
         run: python scripts/release-native.py
       - name: Preserve native evidence and unsigned archive
@@ -240,6 +272,14 @@ jobs:
             php "$RUNNER_TEMP/vansor-nextcloud/nextcloud/occ" app:enable "$addon"
             php "$RUNNER_TEMP/vansor-nextcloud/nextcloud/occ" integrity:check-app "$addon"
           done
+      - name: Install checksum-pinned Team folders migration fixture
+        run: |
+          node docker/fetch-review-addons.mjs --output "$RUNNER_TEMP/vansor-migration-addons" --manifest tests/native-integration/fixtures/migration-addons.json
+          cp "$RUNNER_TEMP/vansor-migration-addons/review-addons-provenance.json" "$RUNNER_TEMP/native-integration-reports/migration-companions.json"
+          mkdir -p "$RUNNER_TEMP/vansor-nextcloud/nextcloud/apps/groupfolders"
+          rsync -rlt --delete "$RUNNER_TEMP/vansor-migration-addons/groupfolders/" "$RUNNER_TEMP/vansor-nextcloud/nextcloud/apps/groupfolders/"
+          php "$RUNNER_TEMP/vansor-nextcloud/nextcloud/occ" app:enable groupfolders
+          php "$RUNNER_TEMP/vansor-nextcloud/nextcloud/occ" integrity:check-app groupfolders
       - name: Exercise CSV, Files, funding, Deck, Calendar and named dates
         # Reuse the trusted local port; each suite starts and stops its own listener.
         # files-upload owns a four-worker process group on this disposable Linux runner.
@@ -262,6 +302,7 @@ jobs:
           php tests/native-integration/integration-state.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/integration-state.log"
           php tests/native-integration/deck-commit-concurrency.php | tee "$RUNNER_TEMP/native-integration-reports/deck-commit-concurrency.json"
           php tests/native-integration/document-workspaces.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/document-workspaces.log"
+          php tests/native-integration/document-migration.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/document-migration.log"
           php tests/native-integration/connector-services.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/connector-services.log"
           php tests/native-integration/funding-reminders.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/funding-reminders.log"
           php tests/native-integration/funding-reminder-service.php "$RUNNER_TEMP/vansor-nextcloud/nextcloud" | tee "$RUNNER_TEMP/native-integration-reports/funding-reminder-service.log"
@@ -299,10 +340,15 @@ jobs:
           persist-credentials: false
       - name: Check local review credential guards
         run: python -m unittest discover -s docker/tests -p 'test_*.py'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Verify pinned companion download checks
+        run: node --test docker/tests/*.test.mjs
       - name: Build the Railway image without deployment
         run: docker build --file docker/railway.Dockerfile --tag vansor-relations-railway-ci:35.0.3 .
       - name: Build, start and recreate the disposable Docker review
-        run: python scripts/ci-docker-smoke.py --report-directory "$RUNNER_TEMP/docker-reports"
+        run: python scripts/ci-docker-smoke.py --report-directory "$RUNNER_TEMP/docker-reports" --cleanup-volumes
       - name: Preserve Docker evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

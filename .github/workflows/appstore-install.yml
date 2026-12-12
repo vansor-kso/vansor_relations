@@ -11,11 +11,15 @@ on:
       app_version:
         description: Expected published stable app version
         required: true
-        default: '0.1.4'
+        default: '0.1.5'
         type: string
       archive_sha256:
         description: SHA256 of the exact published signed app archive
         required: true
+        type: string
+      archive_url:
+        description: Exact public signed archive URL (blank uses the original GitHub repository)
+        required: false
         type: string
       expected_files:
         description: Expected number of regular files in the signed app archive
@@ -26,9 +30,34 @@ on:
         required: false
         default: '0'
         type: string
+  workflow_call:
+    inputs:
+      nextcloud_version:
+        required: true
+        type: string
+      app_version:
+        required: true
+        type: string
+      archive_sha256:
+        required: true
+        type: string
+      archive_url:
+        required: false
+        type: string
+      expected_files:
+        required: true
+        type: string
+      wait_for_catalogue_minutes:
+        required: false
+        default: '240'
+        type: string
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   install:
@@ -49,6 +78,7 @@ jobs:
           NEXTCLOUD_VERSION: ${{ inputs.nextcloud_version }}
           APP_VERSION: ${{ inputs.app_version }}
           ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+          ARCHIVE_URL: ${{ inputs.archive_url }}
           EXPECTED_FILES: ${{ inputs.expected_files }}
           CATALOGUE_WAIT_MINUTES: ${{ inputs.wait_for_catalogue_minutes }}
         run: |
@@ -56,6 +86,7 @@ jobs:
             --nextcloud-version "$NEXTCLOUD_VERSION" \
             --app-version "$APP_VERSION" \
             --archive-sha256 "$ARCHIVE_SHA256" \
+            --archive-url "$ARCHIVE_URL" \
             --expected-files "$EXPECTED_FILES" \
             --wait-for-catalogue-minutes "$CATALOGUE_WAIT_MINUTES" \
             --target "$RUNNER_TEMP/appstore-instance" \
